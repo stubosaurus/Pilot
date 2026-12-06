@@ -56,7 +56,7 @@ function autoRubric(q, text) {
   const t = (text || '').toLowerCase().replace(/\s+/g, ' ');
   return q.rubric.map(r => r[2].some(k => t.includes(k.toLowerCase())));
 }
-const numOk = (q, v) => { if (v == null || v === '') return false; let x = String(v).trim(); if (x.includes('/')) { const [a, b] = x.split('/'); x = a / b; } return Math.abs(+x - q.ans) < 1e-6; };
+const numOk = (q, v) => { if (v == null || v === '') return false; let x = String(v).trim(); if (x.includes('/')) { const [a, b] = x.split('/'); x = a / b; } return Math.abs(+x - q.ans) <= Math.max(1e-6, Math.abs(q.ans) * 5e-4); };
 const maxPts = q => q.type === 'frq' ? q.rubric.reduce((s, r) => s + r[0], 0) : 1;
 
 // ================= achievements =================
