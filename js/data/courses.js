@@ -1,0 +1,15 @@
+window.COURSES = [
+  { id: 'ap-bio', name: 'AP Biology', cat: 'Science', exam: 'AP', units: ['Chemistry of Life', 'Cell Structure & Function', 'Cellular Energetics', 'Cell Communication & Cycle', 'Heredity', 'Gene Expression & Regulation', 'Natural Selection', 'Ecology'] },
+  { id: 'ap-chem', name: 'AP Chemistry', cat: 'Science', exam: 'AP', units: ['Atomic Structure', 'Bonding', 'Intermolecular Forces', 'Chemical Reactions', 'Kinetics', 'Thermodynamics', 'Equilibrium', 'Acids & Bases', 'Electrochemistry'] },
+  { id: 'ap-phys1', name: 'AP Physics 1', cat: 'Science', exam: 'AP', units: ['Kinematics', 'Force & Dynamics', 'Work, Energy & Power', 'Linear Momentum', 'Torque & Rotation', 'Rotational Energy & Momentum', 'Oscillations', 'Fluids'] },
+  { id: 'ap-calc-ab', name: 'AP Calculus AB', cat: 'Math', exam: 'AP', units: ['Limits & Continuity', 'Derivatives: Definition', 'Derivatives: Chain & Implicit', 'Contextual Applications', 'Analytical Applications', 'Integration & Accumulation', 'Differential Equations', 'Applications of Integration'] },
+  { id: 'ap-stats', name: 'AP Statistics', cat: 'Math', exam: 'AP', units: ['One-Variable Data', 'Two-Variable Data', 'Collecting Data', 'Probability', 'Random Variables', 'Sampling Distributions', 'Inference: Proportions', 'Inference: Means'] },
+  { id: 'apush', name: 'AP US History', cat: 'History & Social Science', exam: 'AP', units: ['1491–1607', '1607–1754', '1754–1800', '1800–1848', '1844–1877', '1865–1898', '1890–1945', '1945–1980', '1980–Present'] },
+  { id: 'ap-world', name: 'AP World History', cat: 'History & Social Science', exam: 'AP', units: ['Global Tapestry', 'Networks of Exchange', 'Land-Based Empires', 'Transoceanic Interconnections', 'Revolutions', 'Industrialization', 'Global Conflict', 'Cold War & Decolonization', 'Globalization'] },
+  { id: 'ap-psych', name: 'AP Psychology', cat: 'History & Social Science', exam: 'AP', units: ['Biological Bases', 'Cognition', 'Development & Learning', 'Social Psych & Personality', 'Mental & Physical Health'] },
+  { id: 'ap-macro', name: 'AP Macroeconomics', cat: 'History & Social Science', exam: 'AP', units: ['Basic Concepts', 'Indicators & Business Cycle', 'National Income & Price', 'Financial Sector', 'Stabilization Policies', 'Open Economy'] },
+  { id: 'ap-lang', name: 'AP English Language', cat: 'English', exam: 'AP', units: ['Rhetorical Situation', 'Claims & Evidence', 'Reasoning & Organization', 'Style'] },
+  { id: 'sat-math', name: 'SAT Math', cat: 'SAT', exam: 'SAT', units: ['Algebra', 'Advanced Math', 'Problem-Solving & Data', 'Geometry & Trig'] },
+  { id: 'sat-rw', name: 'SAT Reading & Writing', cat: 'SAT', exam: 'SAT', units: ['Craft & Structure', 'Information & Ideas', 'Standard English Conventions', 'Expression of Ideas'] },
+];
+window.courseById = id => COURSES.find(c => c.id === id);

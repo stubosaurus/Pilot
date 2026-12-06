@@ -1,0 +1,461 @@
+(() => {
+// ================= state =================
+const KEY = 'apexly-state-v1';
+const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
+  favs: [], bookmarks: [], reports: {}, tests: [], owned: ['theme-ocean', 'av-owl'], equipped: { theme: 'ocean', avatar: '🦉', title: '' },
+  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: false, unlimitedRun: 0 };
+let S = Object.assign(structuredClone(DEF), JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); chrome(); };
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const day = (d = new Date()) => d.toLocaleDateString('en-CA');
+const addDays = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return day(d); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const qById = id => QUESTIONS.find(q => q.id === id);
+const toast = m => { const d = document.createElement('div'); d.innerHTML = m; $('#toast').append(d); setTimeout(() => d.remove(), 3500); };
+const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
+
+// ================= economy =================
+const mult = () => 1 + 0.1 * Math.min(Math.max(S.streak.days - 1, 0), 10);
+function touchStreak() {
+  const t = day(), l = S.streak.last;
+  if (l === t) return;
+  if (l === addDays(t, -1)) S.streak.days++;
+  else if (l && l === addDays(t, -2) && S.inv.freeze > 0) { S.inv.freeze--; S.streak.days++; toast('🧊 Streak Freeze used: your streak is safe'); }
+  else S.streak.days = 1;
+  S.streak.last = t;
+}
+function earn(base, why) {
+  let amt = base * mult();
+  if (S.doubleLeft > 0) { amt *= 2; S.doubleLeft--; }
+  amt = Math.round(amt);
+  S.sparks += amt; S.earned += amt;
+  const d = S.daily[day()] ||= { a: 0, c: 0, s: 0 }; d.s = (d.s || 0) + amt;
+  return amt;
+}
+// record one graded item. frac = 0..1 credit
+function record(q, frac) {
+  touchStreak();
+  const d = S.daily[day()] ||= { a: 0, c: 0, s: 0 };
+  const cs = S.courses[q.c] ||= { a: 0, c: 0 };
+  const ok = frac >= 0.999;
+  d.a++; cs.a++; if (ok) { d.c++; cs.c++; }
+  if (q.type === 'frq') S.frq++;
+  let got = 0;
+  if (frac > 0) {
+    const base = q.type === 'frq' ? 6 * q.rubric.reduce((s, r) => s + r[0], 0) * frac : [0, 8, 10, 14][q.d];
+    S.run = ok ? S.run + 1 : 0;
+    got = earn(base + (ok ? Math.min(S.run - 1, 10) * 0.5 : 0));
+  } else S.run = 0;
+  S.bestRun = Math.max(S.bestRun, S.run);
+  return got;
+}
+
+// ================= grading =================
+function autoRubric(q, text) {
+  const t = (text || '').toLowerCase().replace(/\s+/g, ' ');
+  return q.rubric.map(r => r[2].some(k => t.includes(k.toLowerCase())));
+}
+const numOk = (q, v) => { if (v == null || v === '') return false; let x = String(v).trim(); if (x.includes('/')) { const [a, b] = x.split('/'); x = a / b; } return Math.abs(+x - q.ans) < 1e-6; };
+const maxPts = q => q.type === 'frq' ? q.rubric.reduce((s, r) => s + r[0], 0) : 1;
+
+// ================= achievements =================
+const totals = () => Object.values(S.daily).reduce((t, d) => (t.a += d.a, t.c += d.c, t), { a: 0, c: 0 });
+const ACH = [
+  ['first', '🌱', 'First Step', 'Answer your first question', () => totals().a >= 1, 25],
+  ['c50', '📗', 'Getting Warm', 'Answer 50 questions correctly', () => totals().c >= 50, 100],
+  ['c250', '📚', 'Bookworm', 'Answer 250 questions correctly', () => totals().c >= 250, 300],
+  ['c1000', '🏛️', 'Scholar', 'Answer 1,000 questions correctly', () => totals().c >= 1000, 1000],
+  ['run5', '🔥', 'On Fire', 'Get 5 correct in a row', () => S.bestRun >= 5, 50],
+  ['run15', '☄️', 'Unstoppable', 'Get 15 correct in a row', () => S.bestRun >= 15, 200],
+  ['d3', '📅', 'Habit Forming', 'Keep a 3-day streak', () => S.streak.days >= 3, 75],
+  ['d7', '🗓️', 'Week Warrior', 'Keep a 7-day streak', () => S.streak.days >= 7, 250],
+  ['d30', '🏆', 'Iron Will', 'Keep a 30-day streak', () => S.streak.days >= 30, 1500],
+  ['test1', '📝', 'Test Taker', 'Finish a generated test', () => S.tests.length >= 1, 50],
+  ['test10', '🗂️', 'Exam Veteran', 'Finish 10 tests', () => S.tests.length >= 10, 300],
+  ['perfect', '💯', 'Flawless', 'Score 100% on a test with 5+ questions', () => S.perfect >= 1, 200],
+  ['frq5', '✍️', 'Free Responder', 'Complete 5 FRQs', () => S.frq >= 5, 100],
+  ['wide', '🧭', 'Explorer', 'Practice 5 different courses', () => Object.keys(S.courses).length >= 5, 100],
+  ['all', '🌐', 'Renaissance', 'Practice every course', () => Object.keys(S.courses).length >= COURSES.length, 500],
+  ['guide', '📖', 'Reader', 'Open 3 study guides', () => Object.keys(S.guides).length >= 3, 50],
+  ['shop', '🛍️', 'Treat Yourself', 'Buy something from the shop', () => S.owned.length > 2 || Object.values(S.inv).some(Boolean), 25],
+  ['rich', '💰', 'Saver', 'Earn 5,000 Sparks total', () => S.earned >= 5000, 250],
+  ['challenge', '⚡', 'Daily Challenger', 'Complete a daily challenge', () => !!S.challenge, 50],
+];
+function checkAch() {
+  let n = 0;
+  for (const [id, ic, name, , fn, rew] of ACH) if (!S.ach[id] && fn()) { S.ach[id] = day(); S.sparks += rew; S.earned += rew; toast(`${ic} Achievement unlocked: <b>${name}</b> · +${rew} ✦`); n++; }
+  if (n) checkAch();
+}
+const commit = () => { checkAch(); save(); };
+
+// ================= shop =================
+const SHOP = [
+  ['theme-ocean', 'Theme', 'Ocean', 0, { theme: 'ocean' }, '#2563eb'],
+  ['theme-emerald', 'Theme', 'Emerald', 400, { theme: 'emerald' }, '#059669'],
+  ['theme-violet', 'Theme', 'Violet', 500, { theme: 'violet' }, '#7c3aed'],
+  ['theme-sunset', 'Theme', 'Sunset', 600, { theme: 'sunset' }, '#ea580c'],
+  ['theme-rose', 'Theme', 'Rose', 600, { theme: 'rose' }, '#e11d48'],
+  ['theme-gold', 'Theme', 'Gold', 1500, { theme: 'gold' }, '#ca8a04'],
+  ['av-owl', 'Avatar', 'Owl', 0, { avatar: '🦉' }], ['av-fox', 'Avatar', 'Fox', 200, { avatar: '🦊' }], ['av-cat', 'Avatar', 'Cat', 200, { avatar: '🐱' }],
+  ['av-rocket', 'Avatar', 'Rocket', 400, { avatar: '🚀' }], ['av-brain', 'Avatar', 'Big Brain', 600, { avatar: '🧠' }], ['av-dragon', 'Avatar', 'Dragon', 1200, { avatar: '🐉' }], ['av-crown', 'Avatar', 'Crown', 3000, { avatar: '👑' }],
+  ['ti-grinder', 'Title', 'Grinder', 300, { title: 'Grinder' }], ['ti-scholar', 'Title', 'Scholar', 800, { title: 'Scholar' }], ['ti-five', 'Title', '5 Club', 1500, { title: '5 Club' }], ['ti-1600', 'Title', '1600 Bound', 1500, { title: '1600 Bound' }],
+];
+const POWER = [
+  ['freeze', '🧊', 'Streak Freeze', 'Saves your daily streak if you miss one day.', 250],
+  ['double', '✨', 'Double Sparks', 'Doubles Sparks earned on your next 25 rewards.', 400],
+  ['hint', '✂️', '50/50 Hint', 'Removes two wrong choices in Unlimited mode.', 60],
+];
+function applyLook() {
+  document.documentElement.dataset.accent = S.equipped.theme;
+  document.documentElement.dataset.theme = S.light ? 'light' : 'dark';
+}
+
+// ================= chrome =================
+function chrome() {
+  applyLook();
+  $('#wallet').innerHTML = `<span class="spark">✦</span> ${S.sparks.toLocaleString()} <span class="flame">🔥 ${S.streak.days} ×${mult().toFixed(1)}</span>`;
+  $('#me').innerHTML = `${S.equipped.avatar} ${esc(S.name)}`;
+  const r = location.hash.split('/')[1] || 'dashboard';
+  document.querySelectorAll('nav .links>a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r));
+}
+$('#themeBtn').onclick = () => { S.light = !S.light; save(); };
+
+// ================= question pool =================
+function pool(cfg) {
+  return QUESTIONS.filter(q => q.c === cfg.course && (!cfg.units?.length || cfg.units.includes(q.u)) && (cfg.diff === 'all' || q.d === +cfg.diff) &&
+    (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')));
+}
+const defCfg = c => ({ course: c, n: 10, time: 15, type: 'mcq', diff: 'all', units: [] });
+const cfgLabel = c => `${c.n} qs · ${c.time} min · ${{ mcq: 'MCQ', mix: 'MCQ+FRQ', frq: 'FRQ' }[c.type]}`;
+
+// ================= renderers =================
+const R = {};
+const A = window.A = {};
+
+// ---------- dashboard ----------
+R.dashboard = () => {
+  const t = S.daily[day()] || { a: 0, c: 0 }, tot = totals();
+  const range = A.range || 30, chartMode = A.chartMode || 'heat';
+  const sum = n => { let a = 0; for (let i = 0; i < n; i++) a += (S.daily[addDays(day(), -i)] || {}).a || 0; return a; };
+  const favs = [0, 1, 2, 3].map(i => { const f = S.favs[i]; return f ? `<div class="fav" onclick="A.startCfg(${i})"><b>${esc(courseById(f.course).name)}</b><div class="muted" style="margin-top:8px">${cfgLabel(f)}</div></div>` : '<div class="fav empty">Heart a config on Practice</div>'; }).join('');
+  const chDone = S.challenge === day();
+  const mastery = COURSES.filter(c => S.courses[c.id]).map(c => { const s = S.courses[c.id]; return `<div style="margin:10px 0"><div class="row between small"><span>${c.name}</span><span class="muted">${s.c}/${s.a} · ${pct(s.c, s.a)}%</span></div><div class="bar"><i style="width:${pct(s.c, s.a)}%"></i></div></div>`; }).join('') || '<p class="muted">Practice a course to see your mastery here.</p>';
+  app.innerHTML = `
+  <div class="grid" style="grid-template-columns:2fr 1fr">
+    <div class="card"><h1 style="font-size:24px">Welcome back, ${esc(S.name)} ${S.equipped.avatar}</h1><div class="muted">${S.equipped.title ? `<span class="tag">${esc(S.equipped.title)}</span> ` : ''}Ready to tackle some AP and SAT questions?</div></div>
+    <a class="big-cta" href="#/practice">✎ Practice</a>
+  </div>
+  <div class="card banner" style="margin-top:20px"><span>⚡ <b>Daily Challenge</b>: 5 mixed questions from every course${chDone ? ' · <span class="good">completed today ✓</span>' : ' · +100 ✦ bonus'}</span><button class="btn sm ${chDone ? '' : 'pri'}" onclick="A.challenge()">${chDone ? 'Play again' : 'Start →'}</button></div>
+  <div class="grid" style="grid-template-columns:1fr 2fr;margin-top:20px">
+    <div class="card" style="text-align:center"><div class="muted small">Daily correct answers</div><div class="stat"><span class="good">${t.c}</span> / ${t.a}</div><div class="muted small">🔥 ${S.streak.days}-day streak · ×${mult().toFixed(1)} Sparks · best run ${S.bestRun}</div></div>
+    <div class="card"><div class="row" style="align-items:flex-start"><h2 style="width:110px">Favorited configs</h2><div class="grid" style="grid-template-columns:repeat(4,1fr);flex:1;gap:10px">${favs}</div></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><div class="row between"><h2>Questions answered</h2><div class="row"><button class="btn sm ${chartMode === 'line' ? 'pri' : ''}" onclick="A.chartMode='line';render()">Line</button><button class="btn sm ${chartMode === 'heat' ? 'pri' : ''}" onclick="A.chartMode='heat';render()">Heatmap</button></div></div>
+      <div class="chips"><span>Today ${t.a}</span><span>This week ${sum(7)}</span><span>This month ${sum(30)}</span><span>All time ${tot.a}</span></div>
+      ${chartMode === 'heat' ? heatmap() : countLine()}</div>
+    <div class="card"><h2>Daily accuracy</h2>${gauge(pct(t.c, t.a), t.a)}</div>
+  </div>
+  <div class="card" style="margin-top:20px"><div class="row between"><h2>Accuracy over time</h2><div class="row"><button class="btn sm ${range === 30 ? 'pri' : ''}" onclick="A.range=30;render()">30d</button><button class="btn sm ${range === 90 ? 'pri' : ''}" onclick="A.range=90;render()">90d</button></div></div>${accChart(range)}</div>
+  <div class="card" style="margin-top:20px"><h2>Course mastery</h2>${mastery}</div>`;
+};
+function heatmap() {
+  let cells = ''; const start = addDays(day(), -(25 * 7 + new Date().getDay()));
+  const max = Math.max(1, ...Object.values(S.daily).map(d => d.a));
+  for (let i = 0; i < 26 * 7; i++) { const d = addDays(start, i); if (d > day()) { cells += '<i style="opacity:0"></i>'; continue; } const a = (S.daily[d] || {}).a || 0; cells += `<i title="${d}: ${a} answered" style="${a ? `background:var(--good);opacity:${0.25 + 0.75 * a / max}` : ''}"></i>`; }
+  return `<div class="heat">${cells}</div>`;
+}
+function countLine() {
+  const days = [...Array(30)].map((_, i) => addDays(day(), i - 29)), v = days.map(d => (S.daily[d] || {}).a || 0), max = Math.max(5, ...v);
+  const pts = v.map((y, i) => `${i * 1000 / 29},${180 - 170 * y / max}`).join(' ');
+  return `<svg viewBox="0 0 1000 190" width="100%" height="160" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--acc2)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="row between muted small"><span>${days[0]}</span><span>today</span></div>`;
+}
+function gauge(p, a) {
+  const r = 90, len = Math.PI * r, f = len * p / 100;
+  return `<svg viewBox="0 0 240 150" width="100%" height="220"><path d="M30 130 A90 90 0 0 1 210 130" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M30 130 A90 90 0 0 1 210 130" fill="none" stroke="var(--acc2)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${f} ${len}"/>
+  <text x="120" y="122" text-anchor="middle" font-size="44" font-weight="700" fill="var(--text)">${a ? p + '%' : '—'}</text></svg>`;
+}
+function accChart(n) {
+  const days = [...Array(n)].map((_, i) => addDays(day(), i - n + 1)), W = 1000, H = 200;
+  const X = i => 40 + i * (W - 50) / (n - 1), Y = p => 10 + (H - 20) * (1 - p / 100);
+  const pts = [], avg = [];
+  days.forEach((d, i) => {
+    const x = S.daily[d]; if (x?.a) pts.push([X(i), Y(pct(x.c, x.a))]);
+    let a = 0, c = 0; for (let k = 0; k < 7; k++) { const y = S.daily[addDays(d, -k)]; if (y) { a += y.a; c += y.c; } }
+    if (a) avg.push([X(i), Y(100 * c / a)]);
+  });
+  let a7 = 0, c7 = 0; for (let k = 0; k < 7; k++) { const y = S.daily[addDays(day(), -k)]; if (y) { a7 += y.a; c7 += y.c; } }
+  const grid = [0, 25, 50, 75, 100].map(p => `<line x1="40" x2="${W}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="0" y="${Y(p) + 4}" font-size="12" fill="var(--muted)">${p}%</text>`).join('');
+  return `<div class="chips"><span>7-day accuracy ${a7 ? pct(c7, a7) + '%' : '—'}</span><span>${pts.length} active days</span><span style="border-color:var(--acc2)">● Daily</span><span style="border-color:var(--warn)">— 7-day avg</span></div>
+  <svg viewBox="0 0 ${W} ${H}" width="100%" height="220">${grid}
+  ${pts.length > 1 ? `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--acc2)" stroke-width="2"/>` : ''}
+  ${avg.length > 1 ? `<polyline points="${avg.join(' ')}" fill="none" stroke="var(--warn)" stroke-width="2"/>` : ''}
+  ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--acc2)"/>`).join('')}</svg>
+  ${pts.length ? '' : '<p class="muted small">No answers in this range yet.</p>'}`;
+}
+
+// ---------- practice ----------
+R.practice = (args) => {
+  if (args.c) { try { A.cfg = JSON.parse(atob(args.c)); } catch { } history.replaceState(null, '', '#/practice'); }
+  A.cfg ||= defCfg(COURSES[0].id);
+  const c = A.cfg, course = courseById(c.course), f = A.filter || 'All', s = (A.search || '').toLowerCase();
+  const list = COURSES.filter(x => (f === 'All' || x.exam === f) && x.name.toLowerCase().includes(s));
+  const avail = pool(c).length, isFav = S.favs.some(x => JSON.stringify(x) === JSON.stringify(c));
+  const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${c[k] == v ? 'on' : ''}" onclick="A.set('${k}','${v}')">${l}</button>`).join('')}</div>`;
+  app.innerHTML = `<h1>Practice</h1><p class="muted">Pick an AP course or SAT section and configure your practice session.</p>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:20px">
+    <div class="card" style="padding:12px"><div class="row between" style="padding:6px 8px 12px"><b>Available courses</b><div class="row">${['All', 'AP', 'SAT'].map(x => `<button class="btn sm ${f === x ? 'pri' : ''}" onclick="A.filter='${x}';render()">${x}</button>`).join('')}</div></div>
+      <input placeholder="Search courses…" value="${esc(A.search || '')}" oninput="A.search=this.value;render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(99,99)" style="margin-bottom:8px">
+      <div class="list">${list.map(x => `<div class="item ${x.id === c.course ? 'on' : ''}" onclick="A.pick('${x.id}')"><span>${x.name}</span><span class="row"><span class="tag">${x.cat}</span><span class="tag">${QUESTIONS.filter(q => q.c === x.id).length} qs</span></span></div>`).join('')}</div></div>
+    <div class="card"><div class="row between"><h2 style="margin:0">Test configuration</h2><div class="row"><button class="btn sm" title="Copy share link" onclick="A.share()">🔗</button><button class="btn sm" title="Favorite" onclick="A.fav()">${isFav ? '❤️' : '♡'}</button></div></div>
+      <div class="muted small" style="margin-top:4px">${course.name}</div>
+      <div class="grid g2" style="gap:12px"><div><label class="f">Number of questions</label><input type="number" min="1" max="50" value="${c.n}" onchange="A.set('n',+this.value)"></div>
+      <div><label class="f">Time limit (minutes)</label><input type="number" min="1" max="180" value="${c.time}" onchange="A.set('time',+this.value)"></div></div>
+      <label class="f">Question type</label>${seg('type', [['mcq', 'MCQ'], ['mix', 'MCQ + FRQ'], ['frq', 'FRQ']])}
+      <div class="grid g2" style="gap:12px"><div><label class="f">Difficulty</label><select onchange="A.set('diff',this.value)">${[['all', 'All difficulties'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']].map(([v, l]) => `<option value="${v}" ${c.diff == v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div><label class="f">Units</label><details class="dd"><summary><input readonly value="${c.units.length ? c.units.length + ' selected' : 'All units'}" style="cursor:pointer"></summary><div>${course.units.map((u, i) => `<label><input type="checkbox" ${c.units.includes(i) ? 'checked' : ''} onchange="A.unit(${i},this.checked)">${u}</label>`).join('')}</div></details></div></div>
+      <p class="small ${avail ? 'muted' : 'bad'}">${avail} matching question${avail === 1 ? '' : 's'} in the bank${avail && avail < c.n ? ` (the test will use all ${avail})` : ''}.</p>
+      <div class="grid g2" style="gap:12px"><button class="btn pri" ${avail ? '' : 'disabled'} onclick="A.generate()">Generate Test</button><button class="btn" ${avail ? '' : 'disabled'} onclick="A.unlimited()">Unlimited</button></div>
+      <a class="card row between" style="margin-top:14px;padding:12px" href="#/guides/${course.id}"><span>📖 <b>Read the study guide</b><div class="muted small">${course.name}: key ideas and worked examples</div></span>›</a>
+    </div></div>`;
+};
+A.pick = id => { A.cfg = defCfg(id); render(); };
+A.set = (k, v) => { A.cfg[k] = v; render(); };
+A.unit = (i, on) => { const u = A.cfg.units; on ? u.push(i) : u.splice(u.indexOf(i), 1); u.sort(); render(); document.querySelector('details.dd').open = true; };
+A.fav = () => { const j = JSON.stringify(A.cfg), i = S.favs.findIndex(x => JSON.stringify(x) === j); if (i >= 0) S.favs.splice(i, 1); else { if (S.favs.length >= 4) S.favs.shift(); S.favs.push(structuredClone(A.cfg)); toast('Saved to favorites ❤️'); } save(); render(); };
+A.share = () => { const u = location.href.split('#')[0] + '#/practice?c=' + btoa(JSON.stringify(A.cfg)); navigator.clipboard?.writeText(u); toast('Share link copied'); };
+A.startCfg = i => { A.cfg = structuredClone(S.favs[i]); A.generate(); };
+
+// ---------- test ----------
+A.generate = () => {
+  const qs = shuffle(pool(A.cfg)).slice(0, A.cfg.n);
+  A.test = { cfg: structuredClone(A.cfg), qids: qs.map(q => q.id), ans: {}, phase: 'answer', end: Date.now() + A.cfg.time * 60000, title: courseById(A.cfg.course).name };
+  location.hash = '#/test';
+};
+A.challenge = () => {
+  let seed = [...day()].reduce((s, ch) => s * 31 + ch.charCodeAt(0) >>> 0, 7);
+  const rnd = () => (seed = (seed * 1103515245 + 12345) >>> 0) / 2 ** 32;
+  const mcq = QUESTIONS.filter(q => q.type === 'mcq'), ids = [];
+  while (ids.length < 5) { const q = mcq[Math.floor(rnd() * mcq.length)]; if (!ids.includes(q.id)) ids.push(q.id); }
+  A.test = { cfg: { course: 'mixed', n: 5, time: 8, type: 'mcq' }, qids: ids, ans: {}, phase: 'answer', end: Date.now() + 8 * 60000, title: 'Daily Challenge', challenge: true };
+  location.hash = '#/test';
+};
+let timer;
+R.test = () => {
+  const T = A.test; if (!T) return (location.hash = '#/practice');
+  clearInterval(timer);
+  const qs = T.qids.map(qById);
+  const head = `<div class="row between"><div><h1>${esc(T.title)}</h1><a class="muted small" href="#/practice">← Go back</a></div>${T.phase === 'answer' ? '<div class="pill" style="font-size:18px">⏱ <span id="clock"></span></div>' : ''}</div>`;
+  if (T.phase === 'done') return reviewTest(T, head);
+  app.innerHTML = head + `<p class="muted">${T.phase === 'grade' ? 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.' : `${qs.length} questions · answer, then submit.`}</p>` +
+    qs.map((q, i) => qCard(q, i, T)).join('') +
+    `<button class="btn pri" style="width:100%" onclick="${T.phase === 'grade' ? 'A.finish()' : 'A.submit()'}">${T.phase === 'grade' ? 'Finish grading' : 'Submit test'}</button>`;
+  if (T.phase === 'answer') {
+    const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("⏰ Time's up! Submitting."); A.submit(); } };
+    tick(); timer = setInterval(tick, 1000);
+  }
+};
+function qTools(q) { const b = S.bookmarks.includes(q.id); return `<span><button class="icon ${b ? 'on' : ''}" title="Bookmark" onclick="A.bm('${q.id}')">${b ? '★' : '☆'}</button><button class="icon" title="Report a problem" onclick="A.report('${q.id}')">⚠</button></span>`; }
+function qCard(q, i, T) {
+  const a = T.ans[q.id], c = courseById(q.c);
+  let body = '';
+  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button class="choice ${a === k ? 'sel' : ''}" ${T.phase !== 'answer' ? 'disabled' : ''} onclick="A.choose('${q.id}',${k})"><span class="dot"></span>${esc(ch)}</button>`).join('');
+  else if (q.type === 'num') body = `<input placeholder="Enter a number or fraction" value="${esc(a ?? '')}" ${T.phase !== 'answer' ? 'disabled' : ''} oninput="A.test.ans['${q.id}']=this.value">`;
+  else {
+    body = `<textarea placeholder="Write your response…" ${T.phase !== 'answer' ? 'disabled' : ''} oninput="A.test.ans['${q.id}']=this.value">${esc(a ?? '')}</textarea>`;
+    if (T.phase === 'grade') body += rubricBox(q, T.rub[q.id], `A.rub('${q.id}',`);
+  }
+  return `<div class="q"><div class="row between"><b>Question ${i + 1} <span class="tag">${c.name.replace('AP ', '')} · ${c.units[q.u]}</span> <span class="tag">${q.type === 'frq' ? 'FRQ · ' + maxPts(q) + ' pts' : q.type === 'num' ? 'Grid-in' : 'MCQ'}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}</div>`;
+}
+function rubricBox(q, checks, cb) {
+  return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} onchange="${cb}${k},this.checked)"> <span><b>${r[0]} pt</b> · ${esc(r[1])}</span></label>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div></div>`;
+}
+A.choose = (id, k) => { A.test.ans[id] = k; render(); };
+A.rub = (id, k, v) => { A.test.rub[id][k] = v; };
+A.submit = () => {
+  const T = A.test; clearInterval(timer);
+  const frqs = T.qids.map(qById).filter(q => q.type === 'frq');
+  if (frqs.length) { T.rub = {}; frqs.forEach(q => T.rub[q.id] = autoRubric(q, T.ans[q.id])); T.phase = 'grade'; render(); scrollTo(0, 0); }
+  else A.finish();
+};
+A.finish = () => {
+  const T = A.test; let score = 0, max = 0, got = 0; T.res = {};
+  for (const id of T.qids) {
+    const q = qById(id), m = maxPts(q); let p;
+    if (q.type === 'mcq') p = T.ans[id] === q.a ? 1 : 0;
+    else if (q.type === 'num') p = numOk(q, T.ans[id]) ? 1 : 0;
+    else p = q.rubric.reduce((s, r, k) => s + (T.rub[id][k] ? r[0] : 0), 0);
+    T.res[id] = p; score += p; max += m;
+    got += record(q, p / m);
+  }
+  if (T.challenge && S.challenge !== day()) { S.challenge = day(); got += earn(100); }
+  if (score === max && T.qids.length >= 5) S.perfect++;
+  Object.assign(T, { score, max, got, phase: 'done', date: new Date().toISOString(), id: Date.now() });
+  S.tests.unshift({ id: T.id, date: T.date, title: T.title, cfg: T.cfg, qids: T.qids, ans: T.ans, rub: T.rub, res: T.res, score, max, got });
+  S.tests = S.tests.slice(0, 100);
+  commit(); render(); scrollTo(0, 0);
+};
+function reviewTest(T, head) {
+  const qs = T.qids.map(qById);
+  app.innerHTML = head + `<div class="card row between" style="margin:16px 0"><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:20px">(${pct(T.score, T.max)}%)</span></div><div class="muted">+${T.got} ✦ earned · ${new Date(T.date).toLocaleString()}</div></div>
+  <div class="row"><button class="btn" onclick="A.retake(${T.id})">Retake</button><a class="btn pri" href="#/practice">New test</a></div></div>` +
+    qs.map((q, i) => {
+      const a = T.ans[q.id], c = courseById(q.c); let body = '';
+      if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot"></span>${esc(ch)}</div>`).join('');
+      else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
+      else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? '✅' : '⬜'} ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
+      return `<div class="q"><div class="row between"><b>${T.res[q.id] === maxPts(q) ? '✅' : '❌'} Question ${i + 1} <span class="tag">${c.name}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}</div>`;
+    }).join('');
+}
+A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash = '#/test'; render(); };
+
+// ---------- unlimited ----------
+A.unlimited = () => { A.U = { cfg: structuredClone(A.cfg), q: null, done: false, used: [], hidden: [] }; location.hash = '#/unlimited'; };
+function nextQ() {
+  const U = A.U, p = pool(U.cfg); let c = p.filter(q => !U.used.includes(q.id));
+  if (!c.length) { U.used = []; c = p; }
+  U.q = c[Math.floor(Math.random() * c.length)]; U.used.push(U.q.id); Object.assign(U, { done: false, sel: null, text: '', hidden: [], rub: null, got: 0 });
+}
+R.unlimited = () => {
+  const U = A.U; if (!U) return (location.hash = '#/practice');
+  if (!U.q) nextQ();
+  const q = U.q, c = courseById(q.c);
+  let body = '';
+  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button class="choice ${U.done ? (k === q.a ? 'right' : U.sel === k ? 'wrong' : '') : ''} ${U.hidden.includes(k) ? 'gone' : ''}" ${U.done || U.hidden.includes(k) ? 'disabled' : ''} onclick="A.uPick(${k})"><span class="dot"></span><kbd>${k + 1}</kbd> ${esc(ch)}</button>`).join('');
+  else if (q.type === 'num') body = `<input id="uin" placeholder="Enter a number" value="${esc(U.text)}" ${U.done ? 'disabled' : ''} oninput="A.U.text=this.value"><button class="btn pri" style="margin-top:10px" ${U.done ? 'disabled' : ''} onclick="A.uNum()">Check</button>`;
+  else {
+    body = `<textarea id="uin" ${U.rub ? 'disabled' : ''} oninput="A.U.text=this.value" placeholder="Write your response…">${esc(U.text)}</textarea>`;
+    body += U.rub ? rubricBox(q, U.rub, 'A.uRub(') + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrqDone()">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrq()">Submit response</button>';
+  }
+  const res = U.done ? `<div class="exp"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>` : '';
+  app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between"><a class="muted small" href="#/practice">← Go back</a><span class="muted small">Shortcuts: <kbd>1</kbd>–<kbd>6</kbd> answer · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint</span></div>
+  <div class="card" style="margin-top:14px"><p class="small" style="text-align:center;margin-top:0">🔥 ${S.run} correct in a row · next correct +${Math.min(S.run, 10) * 0.5} bonus ✦${S.doubleLeft ? ` · ✨ ×2 active (${S.doubleLeft} left)` : ''}</p>
+  <div class="q"><div class="row between"><b>Question <span class="tag">${c.units[q.u]}</span> <span class="tag">${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
+  <div class="row">${q.type === 'mcq' && !U.done ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} onclick="A.uHint()">✂️ 50/50 (${S.inv.hint})</button>` : ''}
+  <button class="btn pri" style="flex:1" onclick="A.uNext()">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
+};
+const uDone = (frac) => { const U = A.U; U.done = true; U.ok = frac >= 0.999; U.partial = frac > 0 && !U.ok; U.got = record(U.q, frac); commit(); render(); };
+A.uPick = k => { const U = A.U; if (U.done) return; U.sel = k; uDone(k === U.q.a ? 1 : 0); };
+A.uNum = () => uDone(numOk(A.U.q, A.U.text) ? 1 : 0);
+A.uFrq = () => { A.U.rub = autoRubric(A.U.q, A.U.text); render(); };
+A.uRub = (k, v) => { A.U.rub[k] = v; };
+A.uFrqDone = () => { const q = A.U.q; uDone(q.rubric.reduce((s, r, k) => s + (A.U.rub[k] ? r[0] : 0), 0) / maxPts(q)); };
+A.uNext = () => { if (!A.U.done) { S.run = 0; save(); } nextQ(); render(); };
+A.uHint = () => { const U = A.U, q = U.q; if (!S.inv.hint) return; S.inv.hint--; U.hidden = shuffle(q.ch.map((_, i) => i).filter(i => i !== q.a)).slice(0, 2); save(); render(); };
+document.addEventListener('keydown', e => {
+  if (!location.hash.startsWith('#/unlimited') || !A.U?.q || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const U = A.U, k = e.key.toLowerCase();
+  if (/^[1-6]$/.test(k) && U.q.type === 'mcq' && !U.done && +k <= U.q.ch.length && !U.hidden.includes(+k - 1)) A.uPick(+k - 1);
+  else if (k === 'enter' && U.done) { e.preventDefault(); A.uNext(); }
+  else if (k === 's') A.uNext();
+  else if (k === 'b') A.bm(U.q.id);
+  else if (k === 'h') A.uHint();
+});
+
+// ---------- bookmarks / report ----------
+A.bm = id => { const i = S.bookmarks.indexOf(id); i >= 0 ? S.bookmarks.splice(i, 1) : S.bookmarks.push(id); save(); render(); };
+A.report = id => { const r = prompt('What is wrong with this question? (saved locally for review)'); if (r) { S.reports[id] = r; save(); toast('Thanks — report saved.'); } };
+R.bookmarks = () => {
+  const qs = S.bookmarks.map(qById).filter(Boolean);
+  app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" onclick="A.bmTest()">Practice bookmarks as a test</button>' : ''}</div>` +
+    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with ☆ during practice.</p>');
+};
+A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
+
+// ---------- guides ----------
+function md(src) {
+  const toc = []; let html = '', table = null, list = false;
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const flush = () => { if (table) { html += '<table>' + table.map(r => '<tr>' + r.map(c => `<td>${inl(c)}</td>`).join('') + '</tr>').join('') + '</table>'; table = null; } if (list) { html += '</ul>'; list = false; } };
+  for (const raw of src.trim().split('\n')) {
+    const l = raw.trim();
+    if (l.startsWith('|')) { if (list) { html += '</ul>'; list = false; } (table ||= []).push(l.slice(1, -1).split('|').map(s => s.trim())); continue; }
+    if (l.startsWith('- ')) { if (table) flush(); if (!list) { html += '<ul>'; list = true; } html += `<li>${inl(l.slice(2))}</li>`; continue; }
+    flush();
+    if (l.startsWith('## ')) { const id = 's' + toc.length; toc.push([id, l.slice(3)]); html += `<h2 id="${id}">${inl(l.slice(3))}</h2>`; }
+    else if (l.startsWith('> ')) html += `<blockquote>${inl(l.slice(2))}</blockquote>`;
+    else if (l) html += `<p>${inl(l)}</p>`;
+  }
+  flush(); return { html, toc };
+}
+R.guides = (args, id) => {
+  if (id) {
+    const c = courseById(id); if (!c) return (location.hash = '#/guides');
+    if (!S.guides[id]) { S.guides[id] = day(); commit(); }
+    const g = md(GUIDES[id] || '## Coming soon');
+    app.innerHTML = `<div class="guide"><nav class="toc"><div class="muted" style="margin-bottom:6px">On this page</div>${g.toc.map(([i, t]) => `<a href="javascript:document.getElementById('${i}').scrollIntoView({behavior:'smooth'})">${esc(t)}</a>`).join('')}</nav>
+    <article><a class="muted small" href="#/guides">← All guides</a><h1>${c.name}</h1><div class="muted small">${c.exam} · ${c.units.length} units</div>
+    <button class="btn pri sm" style="margin:12px 0" onclick="A.pick('${id}');location.hash='#/practice'">Practice this course →</button>
+    <div class="card small"><b>Units:</b> ${c.units.map((u, i) => `${i + 1}. ${u}`).join(' · ')}</div>${g.html}</article></div>`;
+    return;
+  }
+  const groups = ['AP', 'SAT'].map(ex => { const cs = COURSES.filter(c => c.exam === ex); return `<h2 style="margin-top:28px">${ex === 'AP' ? 'AP Courses' : 'SAT'} <span class="muted small">${cs.length} guides</span></h2><div class="grid g3" style="gap:10px">${cs.map(c => `<a class="card row between" style="padding:12px 14px" href="#/guides/${c.id}"><span>${c.name}</span><span class="small muted">${S.guides[c.id] ? '✓ read' : '● ' + c.cat}</span></a>`).join('')}</div>`; }).join('');
+  app.innerHTML = `<h1>Apexly Guides</h1><p class="muted">Free study guides for every AP course and SAT section, with exam formats, key ideas, and worked examples.</p>${groups}`;
+};
+
+// ---------- archive ----------
+R.archive = (args, id) => {
+  if (id) { const t = S.tests.find(x => x.id === +id); if (!t) return (location.hash = '#/archive'); A.test = Object.assign(structuredClone(t), { phase: 'done' }); return R.test(); }
+  app.innerHTML = `<h1>Test Archive</h1><p class="muted">Every test you've taken. Click one to review it.</p>` + (S.tests.length ? `<div class="card"><table class="t"><tr><th>Date</th><th>Test</th><th>Config</th><th>Score</th><th>Sparks</th></tr>${S.tests.map(t => `<tr style="cursor:pointer" onclick="location.hash='#/archive/${t.id}'"><td>${new Date(t.date).toLocaleDateString()}</td><td>${esc(t.title)}</td><td class="muted">${t.cfg.course === 'mixed' ? 'mixed' : cfgLabel(t.cfg)}</td><td>${t.score}/${t.max} (${pct(t.score, t.max)}%)</td><td class="spark">+${t.got}</td></tr>`).join('')}</table></div>` : '<p class="muted">No tests yet. Generate one from Practice.</p>');
+};
+
+// ---------- leaderboard (vs. practice bots) ----------
+R.leaderboard = () => {
+  const now = new Date(), mon = addDays(day(), -((now.getDay() + 6) % 7));
+  let mine = 0; for (let i = 0; i < 7; i++) mine += (S.daily[addDays(mon, i)] || {}).s || 0;
+  const frac = ((now.getDay() + 6) % 7 + now.getHours() / 24) / 7;
+  const bots = [['NewtonBot', 2600], ['CurieBot', 2100], ['DarwinBot', 1650], ['LovelaceBot', 1200], ['TuringBot', 800], ['KeynesBot', 450], ['AustenBot', 200]];
+  const rows = bots.map(([n, w]) => ({ n: '🤖 ' + n, v: Math.round(w * frac) })).concat({ n: `${S.equipped.avatar} ${esc(S.name)} (you)`, v: mine, me: 1 }).sort((a, b) => b.v - a.v);
+  app.innerHTML = `<h1>Leaderboard</h1><p class="muted">Sparks earned this week (since Monday) against pace-setting practice bots. Bots earn at a steady rate through the week; beat them all to top the board.</p>
+  <div class="card"><table class="t"><tr><th>#</th><th>Player</th><th>Weekly ✦</th></tr>${rows.map((r, i) => `<tr class="${r.me ? 'me' : ''}"><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${r.n}</td><td class="spark">${r.v.toLocaleString()}</td></tr>`).join('')}</table></div>`;
+};
+
+// ---------- shop ----------
+R.shop = () => {
+  const sec = cat => `<h2 style="margin-top:28px">${cat}s</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px">${SHOP.filter(i => i[1] === cat).map(([id, , name, cost, eff, color]) => {
+    const own = S.owned.includes(id), on = Object.entries(eff).every(([k, v]) => S.equipped[k] === v);
+    return `<div class="card it">${color ? `<div class="swatch" style="background:${color}"></div>` : eff.avatar ? `<div class="avatar">${eff.avatar}</div>` : `<div><span class="tag" style="font-size:14px">${name}</span></div>`}<b>${name}</b>
+    ${own ? `<button class="btn sm ${on ? 'pri' : ''}" onclick="A.equip('${id}')">${on ? 'Equipped' : 'Equip'}</button>` : `<button class="btn sm" ${S.sparks < cost ? 'disabled' : ''} onclick="A.buy('${id}')">✦ ${cost}</button>`}</div>`;
+  }).join('')}</div>`;
+  app.innerHTML = `<div class="row between"><div><h1>Shop</h1><p class="muted">Spend Sparks earned from practice on cosmetics and power-ups.</p></div><div class="pill" style="font-size:18px"><span class="spark">✦</span> ${S.sparks.toLocaleString()}</div></div>
+  <div class="card small"><b>How to earn:</b> 8 / 10 / 14 ✦ per correct easy / medium / hard MCQ, 6 ✦ per FRQ rubric point, +0.5 ✦ per answer in your current correct streak (max +5), a ×1.0–×2.0 multiplier from your daily streak, +100 ✦ for the daily challenge, and achievement rewards.</div>
+  <h2 style="margin-top:28px">Power-ups</h2><div class="grid g3" style="gap:12px">${POWER.map(([id, ic, n, d, cost]) => `<div class="card it"><div class="avatar">${ic}</div><b>${n} <span class="muted small">(own ${S.inv[id]}${id === 'double' && S.doubleLeft ? `, ${S.doubleLeft} active` : ''})</span></b><span class="muted small">${d}</span><button class="btn sm" ${S.sparks < cost ? 'disabled' : ''} onclick="A.buyP('${id}')">✦ ${cost}</button>${id === 'double' && S.inv.double ? '<button class="btn sm pri" onclick="A.useDouble()">Activate</button>' : ''}</div>`).join('')}</div>
+  ${sec('Theme')}${sec('Avatar')}${sec('Title')}`;
+};
+A.buy = id => { const it = SHOP.find(i => i[0] === id); if (S.sparks < it[3]) return; S.sparks -= it[3]; S.owned.push(id); A.equip(id); toast(`Purchased <b>${it[2]}</b>`); };
+A.equip = id => { Object.assign(S.equipped, SHOP.find(i => i[0] === id)[4]); commit(); render(); };
+A.buyP = id => { const p = POWER.find(i => i[0] === id); if (S.sparks < p[4]) return; S.sparks -= p[4]; S.inv[id]++; toast(`${p[1]} Bought <b>${p[2]}</b>`); commit(); render(); };
+A.useDouble = () => { S.inv.double--; S.doubleLeft += 25; toast('✨ Double Sparks active for 25 rewards'); save(); render(); };
+
+// ---------- achievements ----------
+R.achievements = () => {
+  const n = Object.keys(S.ach).length;
+  app.innerHTML = `<h1>Achievements</h1><p class="muted">${n} / ${ACH.length} unlocked</p><div class="bar" style="margin-bottom:20px"><i style="width:${100 * n / ACH.length}%"></i></div>
+  <div class="grid g2" style="gap:12px">${ACH.map(([id, ic, name, desc, , rew]) => `<div class="card ach ${S.ach[id] ? '' : 'locked'}"><div class="ic">${S.ach[id] ? ic : '🔒'}</div><div style="flex:1"><b>${name}</b><div class="muted small">${desc}</div></div><div class="small">${S.ach[id] ? `<span class="good">✓ ${S.ach[id]}</span>` : `<span class="spark">+${rew} ✦</span>`}</div></div>`).join('')}</div>`;
+};
+
+// ---------- profile ----------
+R.profile = () => {
+  const t = totals();
+  app.innerHTML = `<h1>Profile &amp; data</h1><div class="grid g2" style="margin-top:16px"><div class="card"><label class="f">Display name</label><input value="${esc(S.name)}" onchange="A.rename(this.value)">
+  <p class="muted small">Progress is stored in this browser only (localStorage).</p><div class="row wrap"><button class="btn" onclick="A.exportData()">Export progress</button><label class="btn">Import progress<input type="file" accept=".json" hidden onchange="A.importData(this.files[0])"></label><button class="btn" style="border-color:var(--bad)" onclick="A.reset()">Reset everything</button></div></div>
+  <div class="card"><h2>Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></div></div>`;
+};
+A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
+A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'apexly-progress.json'; a.click(); };
+A.importData = f => f && f.text().then(t => { try { S = Object.assign(structuredClone(DEF), JSON.parse(t)); save(); render(); toast('Progress imported'); } catch { toast('That file is not valid.'); } });
+A.reset = () => { if (confirm('Erase all progress, Sparks and purchases?')) { S = structuredClone(DEF); save(); render(); } };
+
+// ================= router =================
+function render() {
+  const [path, qs] = location.hash.slice(2).split('?'), [r, id] = (path || 'dashboard').split('/');
+  const args = Object.fromEntries(new URLSearchParams(qs || ''));
+  (R[r] || R.dashboard)(args, id);
+  chrome();
+}
+window.render = render;
+window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+checkAch(); render();
+})();
