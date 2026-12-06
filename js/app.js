@@ -306,7 +306,7 @@ function reviewTest(T, head) {
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot"></span>${esc(ch)}</div>`).join('');
       else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
       else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? '✅' : '⬜'} ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
-      return `<div class="q"><div class="row between"><b>${T.res[q.id] === maxPts(q) ? '✅' : '❌'} Question ${i + 1} <span class="tag">${c.name}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}</div>`;
+      return `<div class="q"><div class="row between"><b>${T.res[q.id] === maxPts(q) ? '✅' : '❌'} Question ${i + 1} <span class="tag">${c.name}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}${aiTools(q, { ans: a, ok: T.res[q.id] === maxPts(q), pts: T.res[q.id] })}</div>`;
     }).join('');
 }
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash = '#/test'; render(); };
@@ -329,14 +329,14 @@ R.unlimited = () => {
     body = `<textarea id="uin" ${U.rub ? 'disabled' : ''} oninput="A.U.text=this.value" placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, 'A.uRub(') + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrqDone()">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrq()">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>` : '';
+  const res = U.done ? `<div class="exp"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>${aiTools(q, { ans: q.type === 'mcq' ? U.sel : U.text, ok: U.ok, pts: U.pts })}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between"><a class="muted small" href="#/practice">← Go back</a><span class="muted small">Shortcuts: <kbd>1</kbd>–<kbd>6</kbd> answer · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint</span></div>
   <div class="card" style="margin-top:14px"><p class="small" style="text-align:center;margin-top:0">🔥 ${S.run} correct in a row · next correct +${Math.min(S.run, 10) * 0.5} bonus ✦${S.doubleLeft ? ` · ✨ ×2 active (${S.doubleLeft} left)` : ''}</p>
   <div class="q"><div class="row between"><b>Question <span class="tag">${c.units[q.u]}</span> <span class="tag">${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
   <div class="row">${q.type === 'mcq' && !U.done ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} onclick="A.uHint()">✂️ 50/50 (${S.inv.hint})</button>` : ''}
   <button class="btn pri" style="flex:1" onclick="A.uNext()">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
 };
-const uDone = (frac) => { const U = A.U; U.done = true; U.ok = frac >= 0.999; U.partial = frac > 0 && !U.ok; U.got = record(U.q, frac); commit(); render(); };
+const uDone = (frac) => { const U = A.U; U.done = true; U.pts = Math.round(frac * maxPts(U.q)); U.ok = frac >= 0.999; U.partial = frac > 0 && !U.ok; U.got = record(U.q, frac); commit(); render(); };
 A.uPick = k => { const U = A.U; if (U.done) return; U.sel = k; uDone(k === U.q.a ? 1 : 0); };
 A.uNum = () => uDone(numOk(A.U.q, A.U.text) ? 1 : 0);
 A.uFrq = () => { A.U.rub = autoRubric(A.U.q, A.U.text); render(); };
@@ -365,34 +365,90 @@ R.bookmarks = () => {
 A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
 
 // ---------- guides ----------
-function md(src) {
-  const toc = []; let html = '', table = null, list = false;
-  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  const flush = () => { if (table) { html += '<table>' + table.map(r => '<tr>' + r.map(c => `<td>${inl(c)}</td>`).join('') + '</tr>').join('') + '</table>'; table = null; } if (list) { html += '</ul>'; list = false; } };
-  for (const raw of src.trim().split('\n')) {
-    const l = raw.trim();
-    if (l.startsWith('|')) { if (list) { html += '</ul>'; list = false; } (table ||= []).push(l.slice(1, -1).split('|').map(s => s.trim())); continue; }
-    if (l.startsWith('- ')) { if (table) flush(); if (!list) { html += '<ul>'; list = true; } html += `<li>${inl(l.slice(2))}</li>`; continue; }
-    flush();
-    if (l.startsWith('## ')) { const id = 's' + toc.length; toc.push([id, l.slice(3)]); html += `<h2 id="${id}">${inl(l.slice(3))}</h2>`; }
-    else if (l.startsWith('> ')) html += `<blockquote>${inl(l.slice(2))}</blockquote>`;
-    else if (l) html += `<p>${inl(l)}</p>`;
+window.GUIDES = window.GUIDES || {};
+const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+// Markdown subset: # unit/section (TOC), ## subsection (TOC), ### heading, - / 1. lists (2-space nesting),
+// | tables |, > [!key|example|warn|tip] Title callouts, ??? question + ": answer" lines, **bold**, *italic*, `code`.
+function md(src, toc = [], depth = 0) {
+  const lines = src.replace(/\r/g, '').split('\n'); let html = '', i = 0;
+  const CALL = { key: ['Key facts', '🔑'], example: ['Worked example', '✏️'], warn: ['Common pitfall', '⚠️'], tip: ['Exam tip', '🎯'], note: ['Note', '📝'] };
+  while (i < lines.length) {
+    const raw = lines[i], l = raw.trim();
+    if (!l) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,3}) (.+)$/))) {
+      const lvl = m[1].length, txt = m[2], um = txt.match(/^Unit (\d+)\b/);
+      const id = um ? 'u' + (um[1] - 1) : slug(txt) + '-' + toc.length;
+      if (lvl < 3 && !depth) toc.push([id, txt, lvl]);
+      html += `<h${lvl + 1} id="${id}">${inl(txt)}</h${lvl + 1}>`; i++; continue;
+    }
+    if (l.startsWith('> ')) {
+      const head = l.match(/^> \[!(\w+)\]\s*(.*)$/); const inner = [];
+      if (head) i++;
+      while (i < lines.length && lines[i].trim().startsWith('>')) { inner.push(lines[i].trim().replace(/^>\s?/, '')); i++; }
+      const [def, ic] = CALL[head?.[1]] || CALL.note;
+      html += `<div class="callout ${head?.[1] || 'note'}"><div class="callout-title">${ic} ${inl(head?.[2] || def)}</div>${md(inner.join('\n'), toc, depth + 1).html}</div>`; continue;
+    }
+    if (l.startsWith('??? ')) {
+      const q = l.slice(4), ans = []; i++;
+      while (i < lines.length && lines[i].trim().startsWith(': ')) { ans.push(lines[i].trim().slice(2)); i++; }
+      html += `<details class="ty"><summary>${inl(q)}</summary><div>${md(ans.join('\n'), toc, depth + 1).html}</div></details>`; continue;
+    }
+    if (l.startsWith('|')) {
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) { const r = lines[i].trim(); if (!/^\|[\s:|-]+\|$/.test(r)) rows.push(r.slice(1, -1).split('|').map(s => s.trim())); i++; }
+      html += '<div class="tw"><table>' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('') + '</tr>').join('') + '</table></div>'; continue;
+    }
+    if (/^(\s*)([-*]|\d+\.) /.test(raw)) {
+      const items = [];
+      while (i < lines.length && /^(\s*)([-*]|\d+\.) /.test(lines[i])) { const mm = lines[i].match(/^(\s*)([-*]|\d+\.) (.*)$/); items.push([mm[1].length >= 2 ? 1 : 0, /\d/.test(mm[2]), mm[3]]); i++; }
+      const ord = items[0][1]; let out = ord ? '<ol>' : '<ul>', open = false;
+      items.forEach(([lv, , t], k) => {
+        if (lv && !open) { out = out.replace(/<\/li>$/, ''); out += '<ul>'; open = true; }
+        if (!lv && open) { out += '</ul></li>'; open = false; }
+        out += `<li>${inl(t)}</li>`;
+      });
+      if (open) out += '</ul></li>';
+      html += out + (ord ? '</ol>' : '</ul>'); continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |> |\?\?\? |\||\s*([-*]|\d+\.) )/.test(lines[i].trim())) { para.push(lines[i].trim()); i++; }
+    html += `<p>${inl(para.join(' '))}</p>`;
   }
-  flush(); return { html, toc };
+  return { html, toc };
 }
+const loadGuide = id => GUIDES[id] ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/guides/${id}.js`; s.onload = ok; s.onerror = no; document.head.append(s); });
 R.guides = (args, id) => {
   if (id) {
     const c = courseById(id); if (!c) return (location.hash = '#/guides');
+    if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading guide…</p>'; loadGuide(id).then(() => R.guides(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
     if (!S.guides[id]) { S.guides[id] = day(); commit(); }
-    const g = md(GUIDES[id] || '## Coming soon');
-    app.innerHTML = `<div class="guide"><nav class="toc"><div class="muted" style="margin-bottom:6px">On this page</div>${g.toc.map(([i, t]) => `<a href="javascript:document.getElementById('${i}').scrollIntoView({behavior:'smooth'})">${esc(t)}</a>`).join('')}</nav>
-    <article><a class="muted small" href="#/guides">← All guides</a><h1>${c.name}</h1><div class="muted small">${c.exam} · ${c.units.length} units</div>
-    <button class="btn pri sm" style="margin:12px 0" onclick="A.pick('${id}');location.hash='#/practice'">Practice this course →</button>
-    <div class="card small"><b>Units:</b> ${c.units.map((u, i) => `${i + 1}. ${u}`).join(' · ')}</div>${g.html}</article></div>`;
+    const g = md(GUIDES[id]), words = GUIDES[id].split(/\s+/).length;
+    app.innerHTML = `<div class="guide"><nav class="toc"><div class="muted" style="margin-bottom:6px">On this page</div>${g.toc.map(([i, t, lv]) => `<a style="padding-left:${(lv - 1) * 14}px" href="javascript:A.goto('${i}')">${esc(t)}</a>`).join('')}</nav>
+    <article><a class="muted small" href="#/guides">← All guides</a><h1>${c.name}</h1><div class="muted small">${c.exam} · ${c.units.length} units · ~${Math.round(words / 230)} min read</div>
+    <button class="btn pri sm" style="margin:12px 0" onclick="A.pick('${id}');location.hash='#/practice'">Practice this course →</button>${g.html}</article></div>`;
+    if (args.u != null) setTimeout(() => document.getElementById('u' + args.u)?.scrollIntoView(), 30);
     return;
   }
   const groups = ['AP', 'SAT'].map(ex => { const cs = COURSES.filter(c => c.exam === ex); return `<h2 style="margin-top:28px">${ex === 'AP' ? 'AP Courses' : 'SAT'} <span class="muted small">${cs.length} guides</span></h2><div class="grid g3" style="gap:10px">${cs.map(c => `<a class="card row between" style="padding:12px 14px" href="#/guides/${c.id}"><span>${c.name}</span><span class="small muted">${S.guides[c.id] ? '✓ read' : '● ' + c.cat}</span></a>`).join('')}</div>`; }).join('');
-  app.innerHTML = `<h1>Apexly Guides</h1><p class="muted">Free study guides for every AP course and SAT section, with exam formats, key ideas, and worked examples.</p>${groups}`;
+  app.innerHTML = `<h1>Apexly Guides</h1><p class="muted">Free, in-depth study guides for every AP course and SAT section: every unit of the course framework, with key facts, worked examples, common pitfalls, and self-tests.</p>${groups}`;
+};
+A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+// ---------- AI review ----------
+A.ctx = {}; A.aiText = {};
+const fmtAI = t => t.split('\n').map(l => l.trim().startsWith('- ') ? `<li>${inl(l.trim().slice(2))}</li>` : l.trim() ? `<p>${inl(l)}</p>` : '').join('').replace(/(<li>.*?<\/li>)+/g, '<ul>$&</ul>');
+function aiTools(q, ctx) {
+  A.ctx[q.id] = ctx; const t = A.aiText[q.id];
+  return `<div class="row wrap" style="margin-top:10px"><button class="btn sm" onclick="A.explain('${q.id}')">🤖 ${t ? 'Explain again' : 'Explain with AI'}</button><a class="btn sm" href="#/guides/${q.c}?u=${q.u}">📖 Review in guide</a></div><div id="ai-${q.id}">${t ? `<div class="exp ai">${fmtAI(t)}</div>` : ''}</div>`;
+}
+A.explain = id => {
+  const q = qById(id), el = document.getElementById('ai-' + id);
+  if (!window.AI) return (el.innerHTML = '<div class="exp bad">The AI module did not load. Check your connection and reload.</div>');
+  A.aiText[id] = ''; el.innerHTML = '<div class="exp ai muted">Thinking…</div>';
+  AI.explain(q, A.ctx[id], courseById(q.c), d => { A.aiText[id] += d; const e = document.getElementById('ai-' + id); if (e) e.innerHTML = `<div class="exp ai">${fmtAI(A.aiText[id])}</div>`; })
+    .catch(e => { delete A.aiText[id]; const x = document.getElementById('ai-' + id); if (x) x.innerHTML = `<div class="exp bad">${esc(e.message)}${/API key/.test(e.message) ? ' <a href="#/profile"><u>Open Profile</u></a>' : ''}</div>`; });
 };
 
 // ---------- archive ----------
@@ -440,9 +496,12 @@ R.achievements = () => {
 R.profile = () => {
   const t = totals();
   app.innerHTML = `<h1>Profile &amp; data</h1><div class="grid g2" style="margin-top:16px"><div class="card"><label class="f">Display name</label><input value="${esc(S.name)}" onchange="A.rename(this.value)">
+  <label class="f">Anthropic API key (for AI explanations)</label><input type="password" placeholder="sk-ant-…" value="${esc(localStorage.getItem('apexly-anthropic-key') || '')}" onchange="A.setKey(this.value)">
+  <p class="muted small">Optional. Get a key at console.anthropic.com. It is saved only in this browser and sent only to Anthropic's API when you press "Explain with AI". Use a key with a spending limit, because anyone using this browser profile can read it.</p>
   <p class="muted small">Progress is stored in this browser only (localStorage).</p><div class="row wrap"><button class="btn" onclick="A.exportData()">Export progress</button><label class="btn">Import progress<input type="file" accept=".json" hidden onchange="A.importData(this.files[0])"></label><button class="btn" style="border-color:var(--bad)" onclick="A.reset()">Reset everything</button></div></div>
   <div class="card"><h2>Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></div></div>`;
 };
+A.setKey = v => { v.trim() ? localStorage.setItem('apexly-anthropic-key', v.trim()) : localStorage.removeItem('apexly-anthropic-key'); toast(v.trim() ? 'API key saved: AI explanations on' : 'API key removed'); };
 A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
 A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'apexly-progress.json'; a.click(); };
 A.importData = f => f && f.text().then(t => { try { S = Object.assign(structuredClone(DEF), JSON.parse(t)); save(); render(); toast('Progress imported'); } catch { toast('That file is not valid.'); } });
