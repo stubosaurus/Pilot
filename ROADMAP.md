@@ -1,0 +1,19 @@
+# Roadmap (top = highest priority)
+
+## Done
+- Static SPA: dashboard, practice, tests, unlimited mode, bookmarks, profile
+- Sparks economy, streaks, power-ups, shop cosmetics, 19 achievements, leaderboard
+- Guide engine: TOC, callouts, self-tests, tables, unit anchors, "Review in guide"
+- First-pass guides for all 12 courses (~60k words)
+- Question bank: 309 questions (MCQ, grid-in, FRQ with rubrics)
+- AI review removed (no API keys)
+
+## In Progress
+- Expand AP guides to scio.ly depth (~20k+ words each), one course at a time: Bio, Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang
+
+## Next
+1. Expand AP question bank to 100+ per course (more FRQs, hard items)
+2. Test Archive: full-length practice exams per AP course
+3. Per-unit mastery tracking on dashboard
+4. Guide search across all courses
+5. SAT guides and bank expansion (paused)
