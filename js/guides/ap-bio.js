@@ -1,16 +1,21 @@
 GUIDES['ap-bio'] = String.raw`
 AP Biology is built on four big ideas: **evolution**, **energetics**, **information storage and transmission**, and **systems interactions**. The exam rarely asks you to recite a fact on its own. It asks you to *use* facts: predict what happens when something changes, justify a claim with data, or read an experiment. This guide covers every topic in the eight units of the Course and Exam Description (CED). For each unit it gives the facts you need, worked examples in the exam's style, the traps students fall into, and self-test questions with hidden answers.
 
+> [!tip] How to use this guide
+> - **First time through a unit**: read the core sections, then the deep dives, then answer the self-tests without peeking.
+> - **Rapid exam review**: jump to each unit's **exam review** (CED checklist, frequently confused pairs, exam traps, practice MCQs), then *Condensed facts* and *Test yourself*.
+> - Callouts marked **Required vs. supplementary** separate what the CED requires from textbook depth included to help you reason.
+
 # How the exam works
 
 | Section | Questions | Time | Share of score |
 |---|---|---|---|
 | I: Multiple choice | 60 (single items and sets built on data or a passage) | 90 min | 50% |
-| II: Free response | 6: 2 long (8–10 pts each) + 4 short (4 pts each) | 90 min (incl. reading) | 50% |
+| II: Free response | 6: 2 long (9 pts each) + 4 short (4 pts each) | 90 min | 50% |
 
 The six free-response questions always follow the same pattern:
-1. **Long FRQ 1: Interpreting and evaluating experimental results**, usually with a graph you must draw or finish.
-2. **Long FRQ 2: Interpreting and evaluating experimental results with graphing**, or analyzing data across a data table.
+1. **Long FRQ 1 (9 pts): Interpreting and evaluating experimental results**: describe the biology, identify experimental design elements, analyze data, and make predictions.
+2. **Long FRQ 2 (9 pts): Interpreting and evaluating experimental results with graphing**: you must construct a graph from a data table.
 3. **Short: Scientific investigation**: identify variables, controls, and hypotheses, and justify a design.
 4. **Short: Conceptual analysis**: explain a biological process and predict the effect of a change.
 5. **Short: Analyze a model or visual representation**: a diagram, pedigree, or food web.
@@ -19,7 +24,7 @@ The six free-response questions always follow the same pattern:
 | Unit | Exam weight |
 |---|---|
 | 1 Chemistry of Life | 8–11% |
-| 2 Cell Structure and Function | 10–13% |
+| 2 Cells | 10–13% |
 | 3 Cellular Energetics | 12–16% |
 | 4 Cell Communication and Cell Cycle | 10–15% |
 | 5 Heredity | 8–11% |
@@ -30,16 +35,33 @@ The six free-response questions always follow the same pattern:
 > [!tip] What the scoring really rewards
 > FRQ points go to **specific, causal sentences**. "The enzyme denatures" earns less than "high temperature disrupts the hydrogen bonds that hold the enzyme's tertiary structure, so the active site changes shape and substrate can no longer bind." Name the structure, the mechanism, and the consequence.
 
-## Math and science practices you need everywhere
-- **Percent change** = (new − old)/old × 100.
-- **Mean, standard deviation, standard error.** SE = s/√n. A 95% confidence interval is roughly mean ± 2 SE. If the ±2 SE error bars of two groups **do not overlap**, the difference is likely statistically significant. If they overlap a lot, you cannot conclude a difference.
-- **Chi-square**: χ² = Σ (o − e)²/e, with df = number of categories − 1. Compare to the critical value at p = 0.05 (df 1: 3.84, df 2: 5.99, df 3: 7.81). If χ² > critical value, **reject the null hypothesis** (the deviation is not due to chance alone).
-- **Hardy–Weinberg**: p + q = 1; p² + 2pq + q² = 1.
-- **Water potential**: Ψ = Ψs + Ψp; Ψs = −iCRT (R = 0.0831 L·bar/mol·K, T in kelvin).
-- **Surface area to volume**: sphere SA = 4πr², V = (4/3)πr³; cube SA = 6s², V = s³.
-- **Rate** = Δy/Δx (the slope of the linear part of a graph).
-- **Q10** = (k₂/k₁)^(10/(T₂ − T₁)), the factor by which a rate rises with a 10 °C increase.
-- **Primary productivity**: GPP = NPP + respiration.
+## The official equations and formulas sheet
+You get this sheet on exam day (2025 CED, Appendix). Know what each variable means and when to use each formula.
+
+| Formula | Variables and use |
+|---|---|
+| Mean: x̄ = (1/n) Σ xᵢ | Sum of data ÷ number of data points |
+| Standard deviation: s = √[Σ(xᵢ − x̄)² ÷ (n − 1)] | Spread of individual data points around the mean |
+| Standard error: SE = s ÷ √n | Precision of the sample mean; error bars usually show ±2 SE (about a 95% confidence interval) |
+| Chi-square: χ² = Σ (o − e)² ÷ e | o = observed, e = expected; df = number of outcome categories − 1 |
+| Probability: P(A or B) = P(A) + P(B) for mutually exclusive events; P(A and B) = P(A) × P(B) for independent events | Genetics crosses |
+| Hardy–Weinberg: p + q = 1; p² + 2pq + q² = 1 | p, q = allele frequencies |
+| Rate: dY/dt | Amount of change ÷ change in time (slope) |
+| Population growth: dN/dt = B − D | B = births, D = deaths |
+| Exponential growth: dN/dt = r_max N | r_max = maximum per capita growth rate |
+| Logistic growth: dN/dt = r_max N (K − N) ÷ K | K = carrying capacity |
+| Simpson's diversity index: 1 − Σ(n/N)² | n = individuals of one species, N = all individuals |
+| Water potential: Ψ = Ψp + Ψs; Ψs = −iCRT | i = ionization constant (1.0 for sucrose), C = molarity, R = 0.0831 L·bar/(mol·K), T = °C + 273 |
+| Surface area and volume | Sphere SA = 4πr², V = (4/3)πr³; rectangular solid SA = 2lh + 2lw + 2wh, V = lwh; cylinder SA = 2πrh + 2πr², V = πr²h; cube SA = 6s², V = s³ |
+| Mode, median, range | Most frequent value; middle value; maximum − minimum |
+
+Chi-square critical values at p = 0.05: df 1 = 3.84, 2 = 5.99, 3 = 7.81, 4 = 9.49, 5 = 11.07, 6 = 12.59, 7 = 14.07, 8 = 15.51. If χ² is **greater** than the critical value, **reject the null hypothesis**.
+
+> [!note] Not on the sheet (supplementary)
+> - **Percent change** = (new − old) ÷ old × 100: you still need it, so memorize it.
+> - **Primary productivity**: GPP = NPP + respiration (Unit 8 lab skill).
+> - **Q10** = (k₂/k₁)^(10/(T₂ − T₁)) appears in textbooks and older AP materials but is not on the current sheet.
+> - The CED states the **Gibbs free energy equation is beyond the scope** of the exam: you need the concept of energy release and input, not ΔG = ΔH − TΔS.
 
 > [!warn] Experimental-design vocabulary graders insist on
 > - **Independent variable**: what the experimenter changes.
@@ -227,7 +249,53 @@ Every special property of water traces back to two facts: the O–H bonds are **
 ??? Why is GC-rich DNA harder to separate than AT-rich DNA?
 : G–C pairs have **three** hydrogen bonds; A–T pairs have **two**. More energy is required to separate GC-rich strands.
 
-# Unit 2 — Cell Structure and Function
+## Unit 1 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 1.1 Structure of water and hydrogen bonding | Water and hydrogen bonding; Deep dive: properties of water | Explain how polarity and hydrogen bonding cause cohesion, adhesion, surface tension, and water's biological roles |
+| 1.2 Elements of life | Elements of life | Say which elements build which macromolecules (S → proteins; P → phospholipids and nucleic acids; N → proteins and nucleic acids) |
+| 1.3 Introduction to macromolecules | Building and breaking polymers | Describe dehydration synthesis and hydrolysis |
+| 1.4 Carbohydrates | Carbohydrates; Deep dive | Describe monosaccharides as monomers; linear vs. branched polymers |
+| 1.5 Lipids | Lipids; Deep dive | Saturated vs. unsaturated; roles of fats, steroids, phospholipids |
+| 1.6 Nucleic acids | Nucleic acids; Deep dive | Nucleotide parts; 5′ → 3′ directionality; antiparallel pairing; DNA vs. RNA |
+| 1.7 Proteins | Proteins; Deep dive | Peptide bonds; R-group categories; four levels of structure determine function |
+
+> [!note] Required vs. supplementary in Unit 1
+> The CED's exclusion statements say the **molecular structures of specific carbohydrate polymers, specific nucleotides, and amino acids are beyond the scope** of the exam. The tables of glycosidic linkages (α 1–4, β 1–4), purine/pyrimidine ring counts, and named amino acids in this guide are **supplementary** (textbook depth): they help you reason, but you won't be asked to draw or identify them. What **is** required: R-group *categories* (nonpolar, polar, charged), the 3′ and 5′ ends, and how structure determines function.
+
+### Connections to later units
+- **Hydrogen bonds** reappear in base pairing (Unit 6), protein secondary structure, and water transport in plants.
+- **Nucleotide directionality** (Unit 1) explains why DNA polymerase builds only 5′ → 3′ and why there's a lagging strand (Unit 6).
+- **R-group chemistry** explains membrane protein orientation (Unit 2), enzyme active sites and pH sensitivity (Unit 3), and the effect of missense mutations (Unit 6).
+- **Phosphorus and nitrogen** in macromolecules connect to biogeochemical cycles (Unit 8).
+
+### Frequently confused
+| Pair | The difference |
+|---|---|
+| Dehydration synthesis vs. hydrolysis | Synthesis **removes** water to make a bond; hydrolysis **adds** water to break one |
+| Hydrogen bond vs. covalent bond | Hydrogen bonds are weak attractions **between** molecules (or distant parts of one); covalent bonds share electrons **within** a molecule |
+| Secondary vs. tertiary structure | Secondary: hydrogen bonds between **backbone** atoms. Tertiary: interactions between **R groups** |
+| Saturated vs. unsaturated | Saturated = only single C–C bonds, straight, solid. Unsaturated = at least one C=C double bond, kinked, liquid |
+| Cohesion vs. adhesion | Cohesion: water to water. Adhesion: water to another surface |
+
+### Original practice MCQs
+??? 1. A mutation replaces a polar amino acid on a protein's surface with a nonpolar one. Which is the most likely direct effect? (A) The peptide bonds of the protein break (B) The protein's solubility in water decreases (C) The protein's primary structure is unchanged (D) Hydrogen bonds between water molecules are disrupted
+: **(B)**. A nonpolar R group on the surface can't hydrogen-bond with water, so solubility decreases (and the protein may aggregate, as in sickle-cell hemoglobin). (C) is wrong: changing an amino acid **is** a change in primary structure.
+
+??? 2. Radioactive ³⁵S is supplied to cells. Which molecules will become labeled? (A) DNA (B) Proteins (C) Phospholipids (D) Carbohydrates
+: **(B)**. Sulfur is found in some amino acids (in proteins), not in nucleic acids, phospholipids, or carbohydrates. This is the logic of the Hershey–Chase experiment.
+
+??? 3. A nucleotide is added to a growing DNA strand. To which part of the existing strand does it attach? (A) The 5′ phosphate (B) The 3′ hydroxyl (C) The nitrogenous base (D) Either end
+: **(B)**. Nucleotides are always added to the **3′ –OH** end, forming a covalent phosphodiester bond; that's why strands grow 5′ → 3′.
+
+??? 4. Which property of water most directly allows a lake to stay liquid beneath a layer of ice in winter? (A) High specific heat (B) Cohesion (C) Ice is less dense than liquid water (D) Water is a good solvent
+: **(C)**. Ice floats and insulates the water below. High specific heat slows temperature change but isn't why the ice stays on top.
+
+??? 5. Heating a protein to 90 °C causes it to lose function. Which level of structure remains intact? (A) Primary (B) Secondary (C) Tertiary (D) Quaternary
+: **(A)**. Heat breaks weak interactions (hydrogen bonds, hydrophobic and ionic interactions) but not covalent peptide bonds.
+
+# Unit 2 — Cells
 
 ## Organelles and their jobs
 | Structure | Function | Found in |
@@ -405,6 +473,59 @@ Net result: the inside of the cell becomes **negative** relative to the outside 
 
 ??? A 0.1 M NaCl solution and a 0.2 M glucose solution are at the same temperature. Which has the lower solute potential?
 : They're **equal**: NaCl has i = 2, so iC = 0.2 for both.
+
+## Unit 2 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 2.1 Cell structure: subcellular components | Organelles and their jobs; Deep dive: endomembrane system | Describe ribosomes, ER, Golgi, mitochondria, lysosomes, vacuoles, chloroplasts |
+| 2.2 Cell size | Surface area to volume ratio | Explain how SA:V limits size and affects exchange of materials and heat |
+| 2.3 Plasma membrane | Fluid mosaic model; Deep dive: membrane transport | Phospholipid orientation; membrane protein regions; fluid mosaic components |
+| 2.4 Membrane permeability | Transport across membranes; Deep dive | Which molecules cross freely; role of cell walls |
+| 2.5 Membrane transport | Transport across membranes | Passive vs. active; endocytosis and exocytosis |
+| 2.6 Facilitated diffusion | Transport table; aquaporins | Channel and carrier proteins; ions polarizing membranes |
+| 2.7 Tonicity and osmoregulation | Tonicity and osmosis; Water potential | Predict water movement; osmoregulation |
+| 2.8 Mechanisms of transport | Sodium-potassium pump; cotransport | ATP-driven pumps maintain electrochemical gradients |
+| 2.9 Cell compartmentalization | Compartmentalization | Explain how membranes separate reactions and increase surface area |
+| 2.10 Origins of compartmentalization | Endosymbiotic theory | Endosymbiosis evidence; prokaryotes' specialized internal regions |
+
+### Gap fills
+- **Ribosomes and common ancestry (2.1)**: ribosomes are built of rRNA and protein, have **no membrane**, and are found in **every** known cell. Their universal presence and similar structure are evidence that all life shares a common ancestor.
+- **Glycolipids and glycoproteins (2.3)**: carbohydrate chains attached to lipids or proteins on the **outer** surface; they act as identification tags in cell recognition (blood types, immune self-recognition).
+- **Cell walls (2.4)**: found in **Bacteria, Archaea, fungi, and plants**. Besides support, walls are a permeability barrier and protect against **osmotic lysis** in hypotonic environments.
+- **Membrane polarization (2.6)**: when ion channels or pumps move charged ions unequally, one side of the membrane becomes more positive: an **electrochemical gradient** (a combined concentration and charge gradient). Neurons and the Na⁺/K⁺ pump are the classic examples.
+- **Osmoregulation (2.7)**: organisms balance water and solute levels. Freshwater fish excrete dilute urine; freshwater protists pump out water with contractile vacuoles; marine fish drink seawater and excrete salt.
+- **Why internal membranes help (2.9)**: they **minimize competing interactions** (digestive enzymes stay inside lysosomes) and **increase surface area** for reactions (inner mitochondrial cristae, thylakoid stacks).
+- **Prokaryotic specialization (2.10)**: prokaryotes lack membrane-bound organelles but still have specialized internal regions, such as the **nucleoid** and infoldings of the plasma membrane used in photosynthesis in some bacteria.
+
+### Connections to other units
+- **Membrane transport → Unit 3**: ATP synthase and proton gradients rely on a membrane that's impermeable to H⁺.
+- **Receptors → Unit 4**: membrane proteins receive signals; hydrophobic hormones cross membranes freely.
+- **Endosymbiosis → Unit 7**: evidence of evolution and common ancestry.
+- **SA:V → Unit 8**: small endotherms lose heat faster.
+
+### Exam traps
+- **Hypertonic and hypotonic describe solutions relative to each other**, not absolute states. Always say "the solution is hypertonic **to the cell**."
+- **Water moves toward the hypertonic side** (lower water potential), not toward "more water."
+- **Facilitated diffusion is passive**: it uses a protein but no ATP.
+- **Active transport isn't always uphill**: the CED notes it requires a **direct energy input** and is *sometimes* used to move substances against a gradient.
+- A **plant cell in pure water doesn't burst**: the wall's pressure (Ψp) rises until net water movement stops.
+
+### Original practice MCQs
+??? 1. A cell is 10 μm wide (a cube). Another is 20 μm wide. How does the SA:V ratio of the larger cell compare with the smaller? (A) Twice as large (B) Half as large (C) The same (D) Four times as large
+: **(B)**. For a cube, SA:V = 6s² ÷ s³ = 6/s. Doubling s halves the ratio (0.6 → 0.3 μm⁻¹), so the larger cell exchanges materials less efficiently per unit volume.
+
+??? 2. A drug makes the inner mitochondrial membrane freely permeable to H⁺. Which process is most directly disrupted? (A) Glycolysis (B) Diffusion of O₂ into the matrix (C) ATP synthesis by ATP synthase (D) Transcription of mitochondrial DNA
+: **(C)**. ATP synthase depends on the H⁺ gradient that the membrane maintains. Glycolysis happens in the cytosol and isn't directly affected.
+
+??? 3. Red blood cells are placed in a solution and swell and burst. The solution was: (A) Hypertonic to the cells (B) Hypotonic to the cells (C) Isotonic to the cells (D) At the same water potential as the cells
+: **(B)**. Water moved **into** the cells, toward the region of higher solute concentration (the cell interior).
+
+??? 4. Which observation is the strongest evidence that chloroplasts descended from free-living prokaryotes? (A) Chloroplasts contain chlorophyll (B) Chloroplasts have their own circular DNA and ribosomes similar to bacterial ones (C) Chloroplasts are found in plant cells (D) Chloroplasts produce glucose
+: **(B)**. Circular DNA, bacterial-type ribosomes, double membranes, and binary fission all match prokaryotes. The other choices describe function, not ancestry.
+
+??? 5. A protein spans the membrane. Its regions inside the bilayer most likely have which R groups? (A) Charged (B) Polar (C) Nonpolar (D) Acidic
+: **(C)**. The bilayer interior is hydrophobic, so membrane-spanning regions have **nonpolar** R groups; regions facing the cytosol or exterior are polar or charged.
 
 # Unit 3 — Cellular Energetics
 
@@ -610,6 +731,71 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 ??? Why does fermentation allow glycolysis to continue without oxygen?
 : Glycolysis needs **NAD⁺** to oxidize G3P. Fermentation transfers electrons from NADH to pyruvate (or acetaldehyde), regenerating NAD⁺.
 
+## Unit 3 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 3.1 Enzymes | Enzymes; Deep dive: enzyme kinetics | Explain active-site specificity and lowering of activation energy |
+| 3.2 Environmental impacts on enzyme function | Enzymes; Deep dive | Predict effects of temperature, pH, substrate and product concentration, and inhibitors |
+| 3.3 Cellular energy | Energy and metabolism | Explain energy input, the laws of thermodynamics, sequential pathways, conserved pathways |
+| 3.4 Photosynthesis | Photosynthesis sections; Deep dive | Light reactions make ATP and NADPH; ETC, proton gradient, ATP synthase; Calvin cycle in the stroma |
+| 3.5 Cellular respiration | Cellular respiration; Deep dive | Glycolysis, pyruvate oxidation, Krebs cycle, ETC, chemiosmosis, fermentation |
+
+### Gap fills
+- **Reversible denaturation (3.2)**: some denatured enzymes **refold and regain activity** when normal conditions return (for example, after a mild pH shift is reversed). Extreme denaturation, such as boiling, is usually permanent.
+- **Substrate and product concentrations (3.2)**: reaction efficiency depends on the **relative** amounts of substrate and product. Product buildup slows the net forward reaction; removing product (by the next enzyme in a pathway) keeps it running.
+- **Sequential pathways (3.3)**: energy is released in **small, controlled steps**. Each reaction's product is the next reaction's reactant, so energy can be captured (in ATP, NADH) rather than lost all at once as heat.
+- **Conserved pathways (3.3)**: glycolysis and oxidative phosphorylation are found in **Archaea, Bacteria, and Eukarya**, evidence of common ancestry. Glycolysis needs no oxygen and no organelles, consistent with early life in an oxygen-poor atmosphere.
+- **ETCs everywhere (3.4.B.1)**: electron transport chains operate in chloroplasts (thylakoid membrane), mitochondria (inner membrane), and **across the plasma membranes of prokaryotes**, which have no organelles.
+
+> [!note] Required vs. supplementary in Unit 3
+> Per the CED's exclusion statements, **memorizing the steps of glycolysis, the Krebs cycle, and the Calvin cycle, the structures of their molecules, and the names of their enzymes is beyond the scope** of the exam. **ATP synthase** is the one enzyme you must name. The CED also excludes the **Gibbs free energy equation**. So in this guide, names such as phosphofructokinase, rubisco, 3-PGA, G3P, citrate, P680/P700, and complex I–IV, plus ΔG values, are **supplementary** depth. What's required: where each stage occurs, its inputs and outputs, how electrons flow, how the proton gradient forms and drives ATP synthase, and why fermentation regenerates NAD⁺.
+
+### Process flowcharts
+**Photosynthesis (energy flow)**
+1. Light → excites electrons in chlorophyll (PSII)
+2. Water is split → replaces electrons; releases O₂
+3. Electrons flow through the ETC → H⁺ pumped into the thylakoid space
+4. PSI re-energizes electrons → NADPH
+5. H⁺ flows through ATP synthase → ATP
+6. ATP + NADPH → Calvin cycle (stroma) → CO₂ fixed into sugar
+
+**Cellular respiration (carbon and electron flow)**
+1. Glucose → (glycolysis, cytosol) → pyruvate + ATP + NADH
+2. Pyruvate → (matrix) → acetyl CoA + CO₂ + NADH
+3. Acetyl CoA → (Krebs cycle) → CO₂ + NADH + FADH₂ + ATP
+4. NADH, FADH₂ → electrons to the ETC (inner membrane) → H⁺ pumped to the intermembrane space
+5. O₂ accepts electrons → water
+6. H⁺ flows through ATP synthase → most of the ATP
+
+### Connections to other units
+- **ATP from Unit 3** powers active transport (Unit 2), signaling cascades (Unit 4), and translation (Unit 6).
+- **Photosynthesis and respiration** drive the **carbon cycle** and **energy flow** through ecosystems (Unit 8).
+- **Enzyme shape** depends on protein structure (Unit 1); mutations that change active sites alter fitness (Unit 7).
+
+### Exam traps
+- Enzymes **don't** change the energy released by a reaction or make a non-spontaneous reaction spontaneous.
+- **Plants do cellular respiration too**, in their mitochondria, day and night.
+- The O₂ from photosynthesis comes from **water**, not CO₂. The O₂ consumed in respiration ends up in **water**, not CO₂.
+- At high temperature, rate falls because of **denaturation**, not because molecules move "too fast."
+- Noncompetitive inhibition **can't** be overcome by adding more substrate.
+
+### Original practice MCQs
+??? 1. An enzyme's activity is measured at increasing substrate concentrations. The rate rises and then levels off. What explains the plateau? (A) The enzyme has denatured (B) All active sites are occupied (saturated) (C) The substrate has run out (D) The product activates the enzyme
+: **(B)**. At high substrate concentration, every enzyme molecule is working at its maximum rate, so adding substrate can't increase the rate further.
+
+??? 2. In a chloroplast, where is the H⁺ concentration highest during the light reactions? (A) Stroma (B) Thylakoid space (lumen) (C) Cytosol (D) Intermembrane space of the mitochondrion
+: **(B)**. The ETC pumps H⁺ into the thylakoid space; H⁺ flows back to the stroma through ATP synthase.
+
+??? 3. Yeast are moved from aerobic to anaerobic conditions. Which change is expected? (A) More ATP per glucose (B) Ethanol and CO₂ production increases; ATP per glucose drops (C) The Krebs cycle speeds up (D) Glycolysis stops
+: **(B)**. Without O₂, the ETC stops; yeast ferment to regenerate NAD⁺, producing ethanol and CO₂, and yield only 2 ATP per glucose.
+
+??? 4. Which statement best describes why metabolic energy is released in a series of steps? (A) It allows energy to be captured in small, usable amounts rather than lost as heat (B) It violates the second law of thermodynamics (C) It prevents enzymes from being used (D) It makes reactions endergonic
+: **(A)**. Sequential pathways allow controlled transfer of energy to carriers like ATP and NADH.
+
+??? 5. A noncompetitive inhibitor is added to an enzyme reaction. Which result is expected? (A) Vmax decreases; adding substrate does not restore it (B) Vmax is unchanged at high substrate concentration (C) The inhibitor binds the active site (D) The enzyme's primary structure changes
+: **(A)**. Binding at an allosteric site changes the enzyme's shape, so fewer enzymes function no matter how much substrate is added.
+
 # Unit 4 — Cell Communication and Cell Cycle
 
 ## Types of signaling
@@ -766,6 +952,67 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 
 ??? Why do cancer cells form tumors in culture while normal cells form a single layer?
 : Cancer cells have lost **density-dependent inhibition**, so they keep dividing and pile up instead of stopping at contact.
+
+## Unit 4 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 4.1 Cell communication | Types of signaling | Direct contact, local regulators, long-distance (hormone) signaling |
+| 4.2 Introduction to signal transduction | Signal transduction pathway; Deep dive | Reception, transduction (phosphorylation cascades, amplification), response |
+| 4.3 Signal transduction and changes in pathways | Deep dive: signal transduction | Predict effects of mutations or chemicals that activate or inhibit any pathway component |
+| 4.4 Feedback | Feedback; Deep dive: homeostasis | Negative vs. positive feedback with examples |
+| 4.5 Cell cycle | The cell cycle; Deep dive: mitosis | Interphase (G1, S, G2), mitosis, cytokinesis; G0; role of mitosis |
+| 4.6 Regulation of the cell cycle | Regulation; Deep dive | Checkpoints; cyclins and CDKs; cancer and apoptosis |
+
+### Gap fills
+- **Quorum sensing (4.1)**: bacteria release signaling molecules; when population density is high enough, the signal concentration crosses a threshold and the whole population switches on genes together (bioluminescence in *Vibrio fischeri*, biofilm formation). It's local signaling used to coordinate a group.
+- **Morphogens (4.1)**: signals that diffuse through embryonic tissue, forming concentration gradients that tell cells their position and fate.
+- **Plant immune responses (4.1)**: infected plant cells signal neighboring cells to strengthen walls and produce antimicrobial compounds.
+- **Long-distance signals (4.1)**: hormones such as human growth hormone, thyroid hormones, testosterone, and estrogen travel through the blood to distant targets.
+- **Chemicals that alter pathways (4.3)**: drugs, toxins, and microbial signals can **activate or inhibit** any step. Examples: β-blockers block adrenaline receptors (lowering heart rate); SSRIs keep serotonin in synapses; cholera toxin locks G proteins on.
+- **Mitosis vs. other divisions (4.5)**: mitosis supports **growth, tissue repair, and asexual reproduction**, producing genetically identical cells. Prokaryotes divide by **binary fission**, not mitosis.
+
+> [!note] Required vs. supplementary in Unit 4
+> The CED excludes knowledge of **specific cyclin–CDK pairs or growth factors**. MPF, p21, and Ras in this guide are **supplementary** examples. Required: that checkpoints exist, that cyclins and CDKs interact to drive the cycle, and that disrupting regulation can cause **cancer** or **apoptosis**.
+
+### Signal transduction as a flowchart
+1. **Ligand** (first messenger) binds a receptor's ligand-binding domain
+2. Receptor **changes shape**
+3. **Relay proteins** and **second messengers** (cAMP, Ca²⁺) pass the signal
+4. **Kinases phosphorylate** other proteins → a cascade with **amplification**
+5. **Response**: change in gene expression, enzyme activity, secretion, growth, or **apoptosis**
+6. **Termination**: phosphatases, second-messenger breakdown, ligand removal
+
+> [!key] How to predict a mutation's effect in a pathway
+> Ask two questions. (1) Is the mutant component **stuck on** or **stuck off**? (2) Is it **upstream** or **downstream** of the step being tested? A component stuck "on" produces a response even without the ligand. A broken component blocks everything **downstream** of it, but adding a downstream activator (such as extra cAMP) can bypass an upstream defect.
+
+### Connections to other units
+- **Receptors are proteins** (Unit 1) embedded in membranes (Unit 2).
+- **Signals change gene expression** (Unit 6): steroid hormone–receptor complexes act as transcription factors.
+- **Cell-cycle errors → mutations and cancer** (Unit 6); meiosis builds on the same chromosome mechanics (Unit 5).
+- **Feedback loops** regulate populations and ecosystems too (Unit 8).
+
+### Exam traps
+- Signal transduction **amplifies** a signal: one ligand can trigger thousands of responses.
+- The **same ligand** can cause **different responses** in different cells, because the cells have different receptors or relay proteins.
+- In negative feedback the response **reduces the original stimulus**; in positive feedback it **increases** it.
+- **DNA is replicated in S phase**, not during mitosis. Chromosome number doesn't change in S phase; DNA amount doubles.
+
+### Original practice MCQs
+??? 1. A mutation makes a receptor's relay protein permanently active, even without ligand. What is the most likely effect? (A) No response ever occurs (B) The cell responds continuously, whether or not the ligand is present (C) The ligand can no longer bind (D) The receptor is degraded
+: **(B)**. A component stuck "on" sends the signal downstream regardless of reception, like a permanently active Ras in many cancers.
+
+??? 2. A cell with a defective receptor is treated with a drug that raises cAMP inside the cell. If cAMP is downstream of the receptor, what happens? (A) Still no response (B) The response is restored (C) The receptor is repaired (D) The cell undergoes mitosis
+: **(B)**. Raising the second messenger bypasses the broken upstream step.
+
+??? 3. Which is an example of positive feedback? (A) Insulin release after a meal (B) Shivering when cold (C) Oxytocin release intensifying labor contractions (D) Sweating during exercise
+: **(C)**. The response (stronger contractions) increases the stimulus (more oxytocin). The others counteract a change.
+
+??? 4. A cell has twice as much DNA as it had in G1 but the same number of chromosomes. Which stage is it in? (A) G1 (B) G2 (C) Telophase after cytokinesis (D) G0
+: **(B)**. After S phase each chromosome has two sister chromatids: DNA has doubled, chromosome count hasn't.
+
+??? 5. A drug prevents cyclin from being degraded. What is the likely effect? (A) Cells stay arrested in G1 (B) Cyclin–CDK activity stays high, disrupting the normal exit from mitosis (C) DNA replication stops (D) Apoptosis is prevented in all cells
+: **(B)**. Cyclin levels must rise and **fall**; without degradation, CDK stays active and the cycle can't reset normally.
 
 # Unit 5 — Heredity
 
@@ -934,6 +1181,61 @@ Sources of variation:
 > 160 offspring of a dihybrid cross: 98, 28, 26, 8. Expected (9:3:3:1): 90, 30, 30, 10.
 > χ² = (8²/90) + (2²/30) + (4²/30) + (2²/10) = 0.71 + 0.13 + 0.53 + 0.40 = **1.77**.
 > df = 3, critical value 7.81. 1.77 < 7.81, so **fail to reject** the null: the data fit independent assortment.
+
+## Unit 5 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 5.1 Meiosis | Meiosis and genetic diversity; Deep dive: meiosis vs. mitosis | Steps of meiosis I and II; compare with mitosis |
+| 5.2 Meiosis and genetic diversity | Deep dive: sources of variation | Crossing over, independent assortment, fertilization; correct separation yields haploid gametes |
+| 5.3 Mendelian genetics | Mendelian genetics; Deep dive: toolkit | Segregation, independent assortment, probability, chi-square |
+| 5.4 Non-Mendelian genetics | Non-Mendelian inheritance; Linkage; Pedigrees | Linkage, sex linkage, pleiotropy, non-nuclear inheritance |
+| 5.5 Environmental effects on phenotype | Deep dive: environment and phenotype | Phenotypic plasticity |
+
+### Meiosis step by step (required in the 2025 CED)
+| Stage | Meiosis I | Meiosis II |
+|---|---|---|
+| **Prophase** | Homologs pair (**synapsis**) and condense; **crossing over** at chiasmata; spindle forms | Spindle forms; sister chromatids attach to it |
+| **Metaphase** | **Homologous pairs** line up at the plate (random orientation) | Individual chromosomes line up at the plate |
+| **Anaphase** | **Homologs** separate; sister chromatids stay together | **Sister chromatids** separate |
+| **Telophase and cytokinesis** | Two **haploid** cells, each chromosome still with two chromatids | Four **haploid** cells, genetically distinct |
+
+### Gap fills
+- **Fertilization (5.3)**: two haploid gametes fuse, restoring the diploid number and creating new allele combinations.
+- **Pleiotropy (5.4)**: because one gene produces several traits, those traits are inherited **together** and don't segregate independently.
+- **Non-nuclear inheritance (5.4)**: mitochondria and chloroplasts are **randomly distributed** to gametes and daughter cells, so their traits don't follow Mendelian ratios. In animals, mitochondrial DNA comes from the **egg** (maternal inheritance). Variegated leaves can result from random sorting of normal and mutant chloroplasts.
+- **Phenotypic plasticity (5.5)**: one genotype can produce different phenotypes in different environments. Examples: hydrangea flower color with soil pH; temperature-dependent sex determination in some reptiles; seasonal coat color in snowshoe hares; height of genetically identical plants at different altitudes.
+
+> [!note] Required vs. supplementary in Unit 5
+> The CED excludes **details of sexual reproduction cycles** in specific plants and animals (alternation of generations, for example). Epistasis ratios such as 9:3:4 are supplementary; the required skill is recognizing when data **deviate** from Mendelian predictions (using chi-square) and proposing a reason (linkage, sex linkage, pleiotropy, non-nuclear inheritance, environmental effects).
+
+### Connections to other units
+- **Meiosis builds genetic variation**, the raw material for natural selection (Unit 7).
+- **Nondisjunction** (Unit 5) connects to cell-cycle checkpoints (Unit 4).
+- **Alleles are DNA sequences**; dominance often reflects whether one functional copy makes enough protein (Unit 6).
+- **Chi-square** is used again for Hardy–Weinberg and behavior experiments (Units 7 and 8).
+
+### Exam traps
+- Homologous chromosomes are **not** identical; sister chromatids **are** (until crossing over).
+- **Independent assortment applies only to genes on different chromosomes** (or far apart on the same one).
+- "Dominant" doesn't mean "more common" or "better."
+- When you **fail to reject** the null in a chi-square test, you have **not proven** it true; the data are just consistent with it.
+
+### Original practice MCQs
+??? 1. A diploid cell with 2n = 12 completes meiosis I. How many chromosomes does each resulting cell have, and how many chromatids per chromosome? (A) 12; one (B) 6; two (C) 6; one (D) 12; two
+: **(B)**. Homologs separate in meiosis I, so each cell has 6 chromosomes, each still made of two sister chromatids.
+
+??? 2. In a cross of two heterozygous tall plants (Tt × Tt), 160 offspring are produced. How many are expected to be short? (A) 20 (B) 40 (C) 80 (D) 120
+: **(B)**. 1/4 are tt: 160 × 1/4 = 40.
+
+??? 3. A trait passes from mothers to all their offspring but never from fathers. The most likely explanation is that the trait is: (A) Autosomal dominant (B) X-linked recessive (C) Determined by mitochondrial DNA (D) Y-linked
+: **(C)**. Mitochondria are inherited through the egg.
+
+??? 4. Genetically identical Himalayan rabbits raised in cold conditions develop darker fur than those raised warm. This shows: (A) Pleiotropy (B) Phenotypic plasticity (C) Linkage (D) Nondisjunction
+: **(B)**. The environment changes gene expression (a temperature-sensitive pigment enzyme), producing different phenotypes from one genotype.
+
+??? 5. A dihybrid testcross produces 45% AB, 45% ab, 5% Ab, 5% aB. What best explains these results? (A) Independent assortment (B) The genes are linked, about 10 map units apart (C) The genes are on different chromosomes (D) Nondisjunction occurred
+: **(B)**. Mostly parental types means linkage; recombinants = 5% + 5% = 10%, so 10 map units.
 
 # Unit 6 — Gene Expression and Regulation
 
@@ -1136,6 +1438,69 @@ Mutations arise from replication errors, mutagens (UV makes thymine dimers; chem
 ??? Why do smaller DNA fragments move farther through an agarose gel?
 : Smaller fragments slip through the pores of the gel matrix more easily, so they travel farther toward the positive electrode in the same time.
 
+## Unit 6 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 6.1 DNA and RNA structure | Nucleic acids (Unit 1); DNA structure and replication | Prokaryotic vs. eukaryotic chromosomes; plasmids; conserved base pairing |
+| 6.2 Replication | DNA structure and replication; Deep dive: machinery | 5′ → 3′ synthesis; semiconservative; roles of helicase, topoisomerase, DNA polymerase, ligase; leading and lagging strands |
+| 6.3 Transcription and RNA processing | Transcription; Deep dive | mRNA, tRNA, rRNA roles; template strand read 3′ → 5′; cap, tail, splicing |
+| 6.4 Translation | Translation; Deep dive | Initiation, elongation, termination; codon chart; coupled in prokaryotes; retroviruses |
+| 6.5 Regulation of gene expression | Regulation; Deep dive: regulating gene expression | Regulatory sequences; constitutive vs. inducible genes; epigenetics; operons |
+| 6.6 Gene expression and cell specialization | Deep dive: regulating gene expression | Transcription factors, promoters, enhancers, repressors, small RNAs; differential expression |
+| 6.7 Mutations | Mutations; Deep dive: mutation types | Effects of mutations; causes; chromosome-number errors; horizontal transfer |
+| 6.8 Biotechnology | Biotechnology; Deep dive: techniques | Purpose of electrophoresis, PCR, bacterial transformation, sequencing |
+
+### Gap fills
+- **Genomes (6.1)**: prokaryotes usually have **circular** chromosomes; eukaryotes have multiple **linear** chromosomes. Both can carry **plasmids** (small, extra-chromosomal circular DNA), which often carry antibiotic-resistance genes. Some viruses store genetic information in **RNA**.
+- **Retroviruses (6.4)**: information flows **RNA → DNA**. **Reverse transcriptase** copies the viral RNA genome into DNA, which **integrates into the host genome** and is then transcribed and translated (HIV is the classic example). This is the main exception to the usual direction of the central dogma.
+- **Constitutive vs. inducible genes (6.5)**: **constitutive** genes are always expressed (housekeeping genes such as those for glycolysis enzymes); **inducible** genes are turned on in response to a signal (the lac operon).
+- **Coordinated regulation in eukaryotes (6.5)**: genes with the **same regulatory sequences** respond to the same transcription factor, even when they're on different chromosomes (for example, genes responding to a steroid hormone).
+- **Enhancers (6.6)**: can be **upstream or downstream** of the transcription start site, sometimes thousands of bases away.
+- **Negative regulators (6.6)**: repressor proteins bind DNA and **block transcription**.
+- **Chromosome-number errors (6.7)**: nondisjunction causes **aneuploidy** (trisomy 21); errors in whole sets cause **polyploidy** (triploidy), common in plants. Changes in chromosome **structure** (deletions, duplications, translocations) can also change phenotype.
+- **Viral recombination (6.7)**: when two viruses infect the same cell, their genetic material can recombine, producing new strains (one reason new influenza strains appear).
+
+> [!note] Required vs. supplementary in Unit 6
+> For replication, the CED says **the names of steps and enzymes are beyond the scope, except DNA polymerase, ligase, RNA polymerase, helicase, and topoisomerase**. Primase, single-strand binding proteins, DNA polymerase I and III, and the A/P/E sites are **supplementary**. For biotechnology, you need each technique's **purpose and interpretation** (reading a gel, why PCR amplifies DNA), not the **details** of each technique, which the CED excludes.
+
+### The central dogma and its exceptions
+| Flow | Enzyme | Where |
+|---|---|---|
+| DNA → DNA (replication) | DNA polymerase | Nucleus (eukaryotes); cytoplasm (prokaryotes) |
+| DNA → RNA (transcription) | RNA polymerase | Nucleus; cytoplasm in prokaryotes |
+| RNA → protein (translation) | Ribosome (rRNA catalyzes peptide bonds) | Cytoplasm; rough ER |
+| RNA → DNA (reverse transcription) | Reverse transcriptase | Retrovirus-infected cells |
+
+### Connections to other units
+- **Mutations → new alleles → natural selection** (Unit 7).
+- **Transcription factors are often activated by signal transduction** (Unit 4).
+- **Plasmid transfer of resistance genes** explains rapid evolution of antibiotic resistance (Unit 7).
+- **Gene regulation responds to the environment**, producing phenotypic plasticity (Unit 5).
+
+### Exam traps
+- The mRNA sequence matches the **coding (non-template) strand**, with U for T, and is **complementary** to the template.
+- **Every cell has the same DNA**; cells differ because of **which genes are expressed**.
+- **Introns are removed from mRNA**, not from DNA.
+- A **silent** mutation changes the DNA but not the amino acid; it's still a mutation.
+- Smaller DNA fragments travel **farther** on a gel.
+
+### Original practice MCQs
+??? 1. A DNA template strand reads 3′-TAC CGA AAT-5′. What is the mRNA? (A) 5′-AUG GCU UUA-3′ (B) 5′-ATG GCT TTA-3′ (C) 3′-AUG GCU UUA-5′ (D) 5′-UAC CGA AAU-3′
+: **(A)**. mRNA is complementary and antiparallel to the template, built 5′ → 3′, with U in place of T.
+
+??? 2. A drug blocks reverse transcriptase. Which would it most directly affect? (A) Translation in human cells (B) Replication of a retrovirus such as HIV (C) Transcription of bacterial genes (D) DNA replication in human cells
+: **(B)**. Only retroviruses depend on copying RNA into DNA.
+
+??? 3. Muscle and nerve cells in the same person produce different proteins because they have: (A) Different genes (B) Different combinations of active transcription factors (C) Different genetic codes (D) Different numbers of chromosomes
+: **(B)**. Same genome, different gene expression.
+
+??? 4. Which mutation is most likely to have the largest effect on a protein? (A) A substitution in the third base of a codon (B) An insertion of one nucleotide near the start of the coding sequence (C) A substitution in an intron (D) A deletion of three nucleotides near the end of the gene
+: **(B)**. A frameshift near the start changes nearly every downstream codon.
+
+??? 5. A bacterium acquires a plasmid carrying an antibiotic-resistance gene from another species. This is: (A) Mutation (B) Horizontal gene transfer (C) Meiosis (D) Transcription
+: **(B)**. Transfer between organisms other than parent to offspring, such as conjugation.
+
 # Unit 7 — Natural Selection
 
 ## Natural selection
@@ -1326,6 +1691,75 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 - **Protocells**: lipid vesicles that self-assemble and can enclose molecules.
 - **Endosymbiosis** led to eukaryotes (mitochondria from aerobic bacteria; chloroplasts from cyanobacteria).
 
+## Unit 7 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 7.1 Introduction to natural selection | Natural selection; Deep dive: the logic | Competition and differential survival; fitness = reproductive success; fluctuating environments |
+| 7.2 Natural selection | Modes of selection | Selection acts on phenotypes; molecular variation increases survival across environments |
+| 7.3 Artificial selection | Modes table | Humans change variation in other species |
+| 7.4 Population genetics | Other mechanisms; Genetic drift | Mutation, drift (bottleneck, founder), migration; allele-frequency change = evolution |
+| 7.5 Hardy–Weinberg equilibrium | Hardy–Weinberg sections | Five conditions; calculations |
+| 7.6 Evidence of evolution | Evidence for evolution | Fossils, morphology, molecules, biogeography |
+| 7.7 Common ancestry | Evidence; gap fills below | Shared features of all eukaryotes |
+| 7.8 Continuing evolution | Gap fills below | Ongoing evolution: genomes, fossils, resistance, emerging diseases |
+| 7.9 Phylogeny | Phylogeny; Deep dive: trees | Trees vs. cladograms; nodes; outgroups; trees as hypotheses |
+| 7.10 Speciation | Speciation; Deep dive | Isolation, BSC, tempo, divergent and convergent evolution, barriers |
+| 7.11 Variations in populations | Gap fills below | Genetic diversity and response to environmental change |
+| 7.12 Origins of life on Earth | Origin of life; Deep dive | Geological evidence; RNA world |
+
+### Gap fills
+- **Molecular variation (7.2.B)**: populations with more **kinds** of molecules can survive in more environments. Examples:
+  - Different **phospholipid** compositions keep membranes fluid at different temperatures.
+  - Multiple **chlorophyll** types and accessory pigments absorb more wavelengths.
+  - Different **hemoglobin** variants (fetal hemoglobin binds O₂ more tightly than adult; high-altitude populations).
+  - **Antifreeze proteins** in polar fish.
+  - **MHC** proteins in vertebrates recognize more pathogens.
+- **Fluctuating environments (7.1.B.2)**: when conditions change, the trait that's favored can change too (finch beak size shifted during droughts and wet years), so evolution's direction and rate vary.
+- **Common ancestry of eukaryotes (7.7)**: all eukaryotes share **membrane-bound organelles**, **linear chromosomes**, and **genes containing introns**. Universal features of all life (DNA/RNA, the genetic code, ribosomes, core metabolic pathways) point to a single origin.
+- **Continuing evolution (7.8)**: evolution is ongoing.
+  - **Genomic changes** over time.
+  - **Continuous change in the fossil record**.
+  - **Resistance** to antibiotics, pesticides, herbicides, and chemotherapy drugs.
+  - **Pathogens** that evolve and cause **emerging diseases** (new influenza strains, coronaviruses).
+- **Trees vs. cladograms (7.9.A.2)**: **phylogenetic trees** can show the **amount of change over time**, calibrated by fossils or a **molecular clock** (branch lengths matter). **Cladograms** show only branching order, with no time scale or amount of difference. Both are **hypotheses**, revised as new evidence appears.
+- **Divergent vs. convergent evolution (7.10.B)**: divergent evolution produces diversity from a common ancestor (adaptive radiation of *Anolis* lizards on Caribbean islands); convergent evolution produces **similar traits in unrelated groups** under similar pressures (wings in birds and bats; streamlined bodies in sharks and dolphins).
+- **Variation and survival (7.11)**: genetic diversity lets a population respond to environmental change. Low diversity (cheetahs; clonal crops like bananas and the 1840s Irish potatoes) makes populations vulnerable to disease and change.
+- **Origin of life evidence (7.12)**:
+  - **Geological evidence**: Earth formed about **4.6 billion years ago**; early Earth was too hostile for life until about **3.9 billion years ago**; the earliest fossils (stromatolites) date to about **3.5 billion years ago**.
+  - **RNA world assumptions**: (1) genetic continuity was first maintained by **replication of RNA**; (2) DNA and proteins came later; (3) RNA **catalyzed** reactions (ribozymes) as well as storing information.
+
+### Hardy–Weinberg conditions (memory aid: no Mutation, Random mating, No selection, Large population, No migration)
+If any condition is violated, allele frequencies can change: the population is **evolving**.
+
+### Connections to other units
+- **Mutations (Unit 6) and meiosis (Unit 5)** create the variation selection acts on.
+- **Endosymbiosis (Unit 2)** and **conserved pathways (Unit 3)** are evidence of common ancestry.
+- **Heterozygote advantage** and **adaptations** reappear in Unit 8.
+
+### Exam traps
+- **Individuals don't evolve**; populations do.
+- Mutations are **random**; the environment selects among variants that already exist.
+- **Hardy–Weinberg is a null model**: real populations almost never meet all five conditions.
+- **Genetic drift is random** and strongest in small populations; it isn't adaptive.
+- Two species that look alike may not be closely related (**convergence**); use molecular data.
+
+### Original practice MCQs
+??? 1. In a population, the frequency of a recessive phenotype is 0.25. Assuming Hardy–Weinberg equilibrium, what fraction of the population is heterozygous? (A) 0.25 (B) 0.50 (C) 0.75 (D) 0.125
+: **(B)**. q² = 0.25 → q = 0.5, p = 0.5; 2pq = 0.5.
+
+??? 2. A pesticide is sprayed on a field each year, and the proportion of resistant insects rises over time. What best explains this? (A) The pesticide caused resistance mutations (B) Resistant insects already present survived and reproduced more (C) Insects learned to avoid the pesticide (D) Genetic drift
+: **(B)**. Selection acts on existing variation; the pesticide doesn't cause the mutations.
+
+??? 3. Which feature would be found in a cladogram but not reveal time since divergence? (A) Branch lengths scaled to a molecular clock (B) Branching order of lineages (C) Fossil dates on each node (D) The amount of genetic change
+: **(B)**. Cladograms show only branching order (relationships).
+
+??? 4. Sharks (fish) and dolphins (mammals) both have streamlined bodies and fins. This is best explained by: (A) Common ancestry of the fins (B) Convergent evolution (C) Genetic drift (D) Divergent evolution
+: **(B)**. Similar selective pressures in water produced similar adaptations in unrelated lineages.
+
+??? 5. A hurricane kills most of a lizard population at random; the survivors' allele frequencies differ from the original. This is: (A) Natural selection (B) Bottleneck effect (C) Gene flow (D) Founder effect
+: **(B)**. A random catastrophe drastically reduced population size.
+
 # Unit 8 — Ecology
 
 ## Responses to the environment
@@ -1503,6 +1937,72 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 ??? A shrew and an elephant are both endotherms. Which needs more food per gram of body mass, and why?
 : The **shrew**. Its higher surface-area-to-volume ratio loses heat faster, so it has a higher mass-specific metabolic rate.
 
+## Unit 8 exam review: CED checklist, traps, and practice
+### CED topic checklist
+| CED topic | Where it's covered | Must be able to… |
+|---|---|---|
+| 8.1 Responses to the environment | Responses to the environment; Deep dive: behavior | Behavioral and physiological responses; communication types; behavior and fitness |
+| 8.2 Energy flow through ecosystems | Energy flow; Biogeochemical cycles; Deep dives | Energy strategies, trophic levels, cycles, autotrophs and heterotrophs, energy availability |
+| 8.3 Population ecology | Population ecology; Deep dive: growth models | Growth depends on birth rate, death rate, and population size; exponential growth |
+| 8.4 Effect of density of populations | Deep dive: growth models | Carrying capacity; density-dependent vs. -independent factors; logistic growth |
+| 8.5 Community ecology | Community ecology; Deep dive: interactions | Species composition and diversity (Simpson's index); interactions and their effects |
+| 8.6 Biodiversity | Deep dive: disruptions; gap fills below | Diversity and resilience; keystone species |
+| 8.7 Disruptions to ecosystems | Ecosystem disruption; Deep dive | Adaptations, heterozygote advantage, invasive species, human impacts, geological and climate events |
+
+### Gap fills
+- **Communication signals (8.1.B)**: visual, auditory, tactile, **electrical** (electric fish), and chemical (pheromones). Examples: predator warning calls, plant chemical signals that attract predators of herbivores, bee dances. Behaviors that increase survival and reproduction are favored by natural selection; cooperative behaviors can increase fitness of the individual or its relatives.
+- **Daily activity patterns (8.1)**: **nocturnal** and **diurnal** activity reduce competition and predation or conserve water and energy.
+- **Reproductive strategies and energy (8.2.A.2)**: some organisms (aphids, *Daphnia*, many plants) **reproduce asexually when resources are abundant** (fast growth) and **sexually when conditions worsen** (variation for a changing environment).
+- **Thermoregulation and energy (8.2.A.1)**: endotherms use metabolic heat (more food required); ectotherms rely on the environment (less food, activity limited by temperature). Smaller endotherms have higher metabolic rates per gram.
+- **Water cycle (8.2.B.4)**: reservoirs are oceans, surface water, the atmosphere, groundwater, and organisms; processes include evaporation, transpiration, condensation, precipitation, and runoff.
+- **Autotrophs and heterotrophs (8.2.D)**: autotrophs capture energy from **light** (photosynthesis) or **inorganic chemicals** (chemosynthesis, such as bacteria at deep-sea vents oxidizing hydrogen sulfide). Heterotrophs (herbivores, carnivores, omnivores, decomposers, scavengers) obtain energy by breaking down organic molecules.
+- **Energy availability (8.2.C)**: less energy at the base (less sunlight, fewer producers) means fewer and smaller trophic levels and smaller populations; a sudden energy change can disrupt the whole ecosystem.
+- **Resilience (8.6.A)**: ecosystems with **fewer parts and less diversity** (monoculture farms) are **less resilient** to environmental change. **Keystone species, producers, and essential abiotic factors** maintain diversity.
+- **Adaptation and heterozygote advantage (8.7.A)**: an **adaptation** is a genetic variation favored by selection that gives an advantage in a particular environment. **Heterozygote advantage**: heterozygotes have higher fitness than either homozygote (sickle-cell heterozygotes resist malaria).
+- **Geological and meteorological events (8.7.D)**: El Niño, continental drift, meteor impacts, and volcanic eruptions change habitats and ecosystem distribution; mass extinctions open niches for **adaptive radiation**.
+- **Human impacts (8.7.C)**: biomagnification, eutrophication, habitat loss and fragmentation, climate change, overharvesting, pollution, and invasive species all accelerate extinction.
+
+> [!note] Required vs. supplementary in Unit 8
+> The CED excludes knowledge of **specific behavioral or physiological mechanisms**. Names such as fixed action pattern, auxin, and phytochrome are **supplementary** examples. Required: that organisms respond to and communicate about environmental changes, and that these responses affect fitness.
+
+### Ecology calculations at a glance
+| Quantity | Formula | Example |
+|---|---|---|
+| Population change | dN/dt = B − D | 80 births, 30 deaths → +50 |
+| Exponential growth | dN/dt = r_max N | r = 0.1, N = 200 → 20 per unit time |
+| Logistic growth | dN/dt = r_max N (K − N)/K | r = 0.1, N = 200, K = 400 → 10 |
+| Simpson's index | 1 − Σ(n/N)² | Species counts 5, 5, 10 (N = 20) → 1 − (0.0625 + 0.0625 + 0.25) = 0.625 |
+| Energy transfer | About 10% per level | 10,000 kcal producers → 100 kcal secondary consumers |
+
+### Connections to other units
+- **Photosynthesis and respiration** (Unit 3) power energy flow and the carbon cycle.
+- **Signal transduction** (Unit 4) underlies organism responses to the environment.
+- **Natural selection** (Unit 7) shapes behavior, life history strategies, and adaptations.
+- **Nitrogen and phosphorus** (Unit 1) build proteins, nucleic acids, ATP, and phospholipids.
+
+### Exam traps
+- **Energy flows; matter cycles.** Energy is lost as heat at each level and doesn't recycle.
+- Logistic growth is **fastest at K/2**, not at K.
+- **Density-independent** factors (a flood) affect a population regardless of its size.
+- **A higher Simpson's index means more diversity** (it includes evenness, not just species count).
+- Invasive species succeed because they **lack predators or competitors** in the new habitat.
+
+### Original practice MCQs
+??? 1. A population of 1,000 has 120 births and 70 deaths per year, with no migration. What is dN/dt? (A) 190 per year (B) 50 per year (C) −50 per year (D) 0.05 per year
+: **(B)**. dN/dt = B − D = 120 − 70 = 50 individuals per year.
+
+??? 2. Which ecosystem is likely most resilient to a new plant disease? (A) A field of a single corn variety (B) A diverse prairie with many plant species (C) A greenhouse of cloned plants (D) A tree plantation of one species
+: **(B)**. Higher diversity means more species and genotypes able to survive and maintain ecosystem functions.
+
+??? 3. Sea otters are removed from a kelp forest, and kelp disappears as urchin populations grow. Sea otters are best described as: (A) Producers (B) A keystone species (C) An invasive species (D) Decomposers
+: **(B)**. Their effect is large relative to their abundance; their removal collapses the community.
+
+??? 4. Deep-sea vent bacteria produce organic molecules using energy from hydrogen sulfide. They are: (A) Photoautotrophs (B) Chemoautotrophs (C) Decomposers (D) Heterotrophs
+: **(B)**. They capture energy from inorganic chemicals (chemosynthesis).
+
+??? 5. A population is at N = 300 with K = 600 and r_max = 0.2. What is dN/dt? (A) 60 (B) 30 (C) 120 (D) 0
+: **(B)**. 0.2 × 300 × (600 − 300)/600 = 30.
+
 # Free-response strategy
 
 ## The experimental-design FRQ, step by step
@@ -1530,6 +2030,21 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 
 > [!tip] When you can't remember the term
 > Describe the mechanism in plain words. Graders award points for correct biology, not vocabulary alone. "The protein that lets water through the membrane" can still earn credit if "aquaporin" escapes you.
+
+
+## What recent released FRQs ask (2023–2025 scoring guidelines)
+College Board's released scoring guidelines show the same small set of tasks again and again. Recent prompts asked students to:
+- **Describe a function**: the function of ribosomes, of S phase, the role of water in ATP hydrolysis, a characteristic of an active site that makes catalysis specific.
+- **Identify design elements**: a control group, the independent variable, why a variable (such as an equal number of cells per dish) was held constant, the null hypothesis.
+- **Predict and justify** the effect of a disruption: an ATP synthase inhibitor on the proton gradient; nondisjunction on chromosome copy number; removing a keystone species or adding a predator to a community.
+- **Explain a mechanism**: how a geographic barrier leads to speciation; how an invasive species changes the number of native species; how a post-zygotic barrier prevents gene flow.
+- **Use data**: determine which treatment was affected, identify which group exceeded a threshold, decide whether error bars support a claim.
+
+> [!key] How points are awarded
+> - Each point is tied to **one specific idea**; extra correct statements earn nothing, but a contradictory statement can cost the point.
+> - **Justify** points require the reasoning *after* the prediction ("because the proton gradient can no longer be used, it will increase").
+> - The long graphing FRQ awards separate points for an **appropriate graph type**, **accurate plotting with error bars**, and **correct labels** (axes, units, legend).
+> - "Examples of acceptable responses" lists show that **any one correct, specific example** is enough; vague phrases such as "it affects the cell" are not accepted.
 
 # Worked free-response questions
 Each worked FRQ below is modeled on the six official FRQ types. Try each one before opening the answers.
@@ -1709,4 +2224,9 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 
 ??? What would happen to the Calvin cycle shortly after a plant is moved into darkness?
 : ATP and NADPH from the light reactions run out. Reduction of 3-PGA to G3P stops, so 3-PGA builds up and RuBP is depleted. Carbon fixation stops.
+
+# Sources and scope
+- **Primary curriculum source**: College Board, *AP Biology Course and Exam Description*, effective Fall 2025 (apcentral.collegeboard.org). Unit titles, exam weights, exam format, FRQ types and point values, topic list, essential knowledge, exclusion statements, and the equations and formulas sheet in this guide follow that document.
+- **Textbook reference**: Campbell Biology was **not accessed** while writing this guide. Supplementary explanations draw on standard introductory biology knowledge and are written in original words; they are marked as supplementary where they go beyond the CED.
+- **Practice questions** in this guide are original and modeled on the CED's question types; they are not released College Board items.
 `;

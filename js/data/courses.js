@@ -1,5 +1,5 @@
 window.COURSES = [
-  { id: 'ap-bio', name: 'AP Biology', cat: 'Science', exam: 'AP', units: ['Chemistry of Life', 'Cell Structure & Function', 'Cellular Energetics', 'Cell Communication & Cycle', 'Heredity', 'Gene Expression & Regulation', 'Natural Selection', 'Ecology'] },
+  { id: 'ap-bio', name: 'AP Biology', cat: 'Science', exam: 'AP', units: ['Chemistry of Life', 'Cells', 'Cellular Energetics', 'Cell Communication & Cycle', 'Heredity', 'Gene Expression & Regulation', 'Natural Selection', 'Ecology'] },
   { id: 'ap-chem', name: 'AP Chemistry', cat: 'Science', exam: 'AP', units: ['Atomic Structure & Properties', 'Compound Structure & Bonding', 'Properties of Substances & Mixtures', 'Chemical Reactions', 'Kinetics', 'Thermochemistry', 'Equilibrium', 'Acids & Bases', 'Thermodynamics & Electrochemistry'] },
   { id: 'ap-phys1', name: 'AP Physics 1', cat: 'Science', exam: 'AP', units: ['Kinematics', 'Force & Dynamics', 'Work, Energy & Power', 'Linear Momentum', 'Torque & Rotation', 'Rotational Energy & Momentum', 'Oscillations', 'Fluids'] },
   { id: 'ap-calc-ab', name: 'AP Calculus AB', cat: 'Math', exam: 'AP', units: ['Limits & Continuity', 'Derivatives: Definition', 'Derivatives: Chain & Implicit', 'Contextual Applications', 'Analytical Applications', 'Integration & Accumulation', 'Differential Equations', 'Applications of Integration'] },
