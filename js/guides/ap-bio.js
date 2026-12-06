@@ -249,6 +249,53 @@ Every special property of water traces back to two facts: the O–H bonds are **
 ??? Why is GC-rich DNA harder to separate than AT-rich DNA?
 : G–C pairs have **three** hydrogen bonds; A–T pairs have **two**. More energy is required to separate GC-rich strands.
 
+## Deep dive: chemical bonds, isotopes, and functional groups (supplementary)
+### Bond types, strongest to weakest (in a cell's watery environment)
+| Bond or interaction | What happens to electrons | Biological example |
+|---|---|---|
+| **Nonpolar covalent** | Shared equally (similar electronegativity) | C–H bonds in fatty acid tails; O₂ |
+| **Polar covalent** | Shared unequally; partial charges (δ⁺, δ⁻) | O–H bonds in water and sugars; N–H in amino groups |
+| **Ionic** | Transferred, forming oppositely charged ions that attract | Na⁺Cl⁻; salt bridges between charged R groups |
+| **Hydrogen bond** | Attraction between a δ⁺ hydrogen and a δ⁻ O or N on another molecule (or another part of the same one) | Between water molecules; DNA base pairs; protein secondary structure |
+| **Hydrophobic interaction / van der Waals** | Nonpolar molecules cluster away from water; weak, brief attractions between close atoms | Protein folding; gecko feet; membrane bilayers |
+
+- **Electronegativity** (an atom's pull on shared electrons) decides whether a bond is polar. Oxygen and nitrogen are highly electronegative, so bonds between them and hydrogen are polar. That's why molecules rich in O–H and N–H groups are **hydrophilic**.
+- Ionic bonds are strong in a dry crystal but weak in water, where ions become surrounded by water molecules (**hydration shells**).
+
+### Isotopes and radioactive tracers
+- **Isotopes** are atoms of the same element with different numbers of **neutrons** (¹²C, ¹³C, ¹⁴C). They behave the same chemically, so cells use them normally.
+- **Radioisotopes** decay at a constant rate (**half-life**), which makes them useful for:
+  - **Tracing** atoms through pathways: ³⁵S labels protein and ³²P labels DNA (Hershey–Chase); ¹⁸O showed that photosynthetic O₂ comes from water; ¹⁴C traced carbon through the Calvin cycle; ¹⁵N and ¹⁴N showed semiconservative replication (Meselson–Stahl).
+  - **Radiometric dating** of fossils and rocks (Unit 7).
+
+> [!example] Tracer logic on the exam
+> Which molecules become labeled if cells are fed ³²P? Anything containing **phosphorus**: DNA, RNA, ATP, and phospholipids. Not proteins (unless phosphorylated) and not carbohydrates. Which become labeled with ³⁵S? Proteins (some amino acids contain sulfur), but not nucleic acids.
+
+### Carbon and functional groups
+Carbon forms **four covalent bonds**, so it builds chains, branches, and rings: the skeletons of all macromolecules. **Functional groups** attached to those skeletons give molecules their chemical behavior.
+
+| Functional group | Structure | Property | Found in |
+|---|---|---|---|
+| **Hydroxyl** | –OH | Polar; makes molecules water-soluble | Sugars, alcohols |
+| **Carbonyl** | C=O | Polar | Sugars (aldehydes and ketones) |
+| **Carboxyl** | –COOH | **Acidic** (releases H⁺, becomes –COO⁻) | Amino acids, fatty acids |
+| **Amino** | –NH₂ | **Basic** (accepts H⁺, becomes –NH₃⁺) | Amino acids |
+| **Phosphate** | –OPO₃²⁻ | Acidic, negatively charged; stores energy in ATP | Nucleotides, ATP, phospholipids |
+| **Sulfhydryl** | –SH | Forms **disulfide bridges** (–S–S–) | Cysteine in proteins |
+| **Methyl** | –CH₃ | Nonpolar; alters gene expression when added to DNA | Methylated DNA, steroids |
+
+- **Isomers** have the same formula but different arrangements, and often different functions. Glucose and fructose are **structural isomers**; α- and β-glucose differ only in the position of one –OH, which is why starch is digestible and cellulose isn't. **Enantiomers** are mirror images; cells usually use only one form (L-amino acids, D-sugars).
+
+### Protein folding helpers
+- **Chaperone proteins** help newly made polypeptides fold correctly and refold misfolded ones; they don't determine the final shape (the amino acid sequence does).
+- Misfolded proteins can aggregate and cause disease (prion diseases; amyloid plaques in Alzheimer's disease).
+
+??? Why does a carboxyl group make a molecule acidic?
+: It **releases H⁺** into solution, leaving a negatively charged –COO⁻ group.
+
+??? Cells are grown in ³²P. Which macromolecules are labeled, and why aren't proteins?
+: **Nucleic acids** (and ATP and phospholipids) because they contain phosphate groups. Proteins generally contain no phosphorus in their backbone or R groups.
+
 ## Unit 1 exam review: CED checklist, traps, and practice
 ### CED topic checklist
 | CED topic | Where it's covered | Must be able to… |
@@ -333,6 +380,9 @@ As a cell grows, its volume (∝ r³) increases faster than its surface area (�
 > The smaller cube has three times the relative surface for exchange.
 
 ## The plasma membrane: fluid mosaic model
+
+!fig ap-bio/membrane.svg | Fluid mosaic model: phospholipid bilayer with integral and peripheral proteins, cholesterol, and glycoproteins. Original diagram.
+
 - A **phospholipid bilayer** with embedded proteins.
   - **Integral** (transmembrane) proteins are amphipathic and span the bilayer.
   - **Peripheral** proteins sit loosely on the surface.
@@ -474,6 +524,26 @@ Net result: the inside of the cell becomes **negative** relative to the outside 
 ??? A 0.1 M NaCl solution and a 0.2 M glucose solution are at the same temperature. Which has the lower solute potential?
 : They're **equal**: NaCl has i = 2, so iC = 0.2 for both.
 
+## Deep dive: studying cells, and transport protein vocabulary (supplementary)
+### Cell theory and microscopy
+- **Cell theory**: all living things are made of one or more cells; the cell is the basic unit of life; all cells arise from pre-existing cells.
+- **Light microscopes** view living cells in color but are limited to about 0.2 μm resolution (bacteria, nuclei, chloroplasts).
+- **Electron microscopes** (transmission for internal structure, scanning for surfaces) resolve much finer detail (ribosomes, membranes) but require dead, specially prepared samples.
+- **Cell fractionation** (centrifugation at increasing speeds) separates organelles by size and density so their functions can be studied, which is how mitochondria were shown to perform respiration.
+
+### Transporter types
+| Transporter | Moves | Example |
+|---|---|---|
+| **Uniporter** | One substance in one direction | GLUT glucose transporters (facilitated diffusion) |
+| **Symporter** | Two substances in the **same** direction | Na⁺–glucose cotransporter in the intestine |
+| **Antiporter** | Two substances in **opposite** directions | Na⁺/K⁺ pump (3 Na⁺ out, 2 K⁺ in) |
+
+- The Na⁺/K⁺ pump is **electrogenic**: by moving more positive charge out than in, it helps generate the membrane potential.
+- **Bulk transport**: **phagocytosis** ("cell eating"; white blood cells engulf bacteria), **pinocytosis** ("cell drinking"; nonspecific uptake of fluid), and **receptor-mediated endocytosis** (specific; coated pits capture particular molecules such as LDL cholesterol). Defective LDL receptors cause **familial hypercholesterolemia**, a classic example of a transport defect causing disease.
+
+??? Why can't a light microscope show ribosomes, while an electron microscope can?
+: Ribosomes (about 25 nm) are far smaller than a light microscope's resolution limit (about 200 nm). Electron beams have much shorter wavelengths, giving much higher resolution.
+
 ## Unit 2 exam review: CED checklist, traps, and practice
 ### CED topic checklist
 | CED topic | Where it's covered | Must be able to… |
@@ -557,6 +627,9 @@ Factors that affect enzyme activity:
 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂. It happens in two linked stages.
 
 ### Light-dependent reactions (thylakoid membranes)
+
+!fig ap-bio/light-reactions.svg | Light reactions in the thylakoid membrane: PSII, electron transport, PSI, and ATP synthase. Original diagram.
+
 1. Light excites electrons in chlorophyll at **photosystem II** (P680).
 2. The excited electrons pass down an **electron transport chain**. The plastoquinone/cytochrome complex pumps H⁺ **into the thylakoid lumen**.
 3. **Photolysis**: water is split to replace PSII's electrons. This releases **O₂** (the source of all atmospheric O₂) and H⁺ into the lumen.
@@ -698,6 +771,9 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 - By the end of the Krebs cycle, all six carbons of glucose have left as **CO₂**.
 
 ### Oxidative phosphorylation (inner mitochondrial membrane)
+
+!fig ap-bio/etc-chemiosmosis.svg | Electron transport chain and chemiosmosis: H⁺ pumped into the intermembrane space flows back through ATP synthase. Original diagram.
+
 1. **NADH** donates electrons to complex I; **FADH₂** enters later (complex II), so it produces less ATP.
 2. Electrons move down the chain to progressively more **electronegative** carriers, releasing energy in small steps.
 3. Complexes I, III, and IV **pump H⁺** from the matrix into the **intermembrane space**.
@@ -730,6 +806,47 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 
 ??? Why does fermentation allow glycolysis to continue without oxygen?
 : Glycolysis needs **NAD⁺** to oxidize G3P. Fermentation transfers electrons from NADH to pyruvate (or acetaldehyde), regenerating NAD⁺.
+
+## Deep dive: redox, energy coupling, and how pathways connect (supplementary)
+### Oxidation and reduction
+- **Oxidation** = loss of electrons (often with H atoms); **reduction** = gain of electrons. Memory aid: **OIL RIG** (Oxidation Is Loss, Reduction Is Gain).
+- In respiration, glucose is **oxidized** to CO₂ and O₂ is **reduced** to H₂O. In photosynthesis, water is **oxidized** to O₂ and CO₂ is **reduced** to sugar.
+- **NAD⁺ → NADH** and **FAD → FADH₂** are reductions: these carriers pick up high-energy electrons and deliver them to the electron transport chain. **NADP⁺ → NADPH** does the same job in photosynthesis.
+- Electrons release energy as they move to more **electronegative** acceptors; O₂ is the most electronegative acceptor in the mitochondrial chain, which is why aerobic respiration yields so much ATP.
+
+### Energy and ATP
+- **Potential energy** is stored energy (in chemical bonds, concentration gradients); **kinetic energy** is energy of motion (heat, moving molecules).
+- **ATP** releases usable energy when its terminal phosphate is removed by **hydrolysis** (ATP + H₂O → ADP + Pᵢ). The products are more stable than ATP, so the reaction releases energy.
+- **Energy coupling**: cells drive energy-requiring reactions by linking them to ATP hydrolysis, usually by transferring a phosphate to a reactant or protein (**phosphorylation**), which changes its shape or reactivity. Example: the Na⁺/K⁺ pump changes shape when phosphorylated.
+
+### Connections among metabolic pathways
+Glucose isn't the only fuel. Other macromolecules feed into respiration at different points, and the same intermediates supply building blocks for synthesis.
+
+| Fuel | How it enters respiration |
+|---|---|
+| **Polysaccharides** (glycogen, starch) | Hydrolyzed to glucose → glycolysis |
+| **Fats** | Glycerol → enters glycolysis; fatty acids are broken into 2-carbon units (**beta-oxidation**) → acetyl CoA → Krebs cycle |
+| **Proteins** | Amino acids lose their amino group (**deamination**; nitrogen is excreted as ammonia, urea, or uric acid) → carbon skeletons enter glycolysis or the Krebs cycle |
+
+- Fats yield more ATP per gram than carbohydrates because fatty acids are highly **reduced** (many C–H bonds) and produce many acetyl CoA, NADH, and FADH₂.
+- Pathway intermediates are drawn off for **biosynthesis** (for example, acetyl CoA → fatty acids; Krebs intermediates → amino acids), so the cycle both breaks down and builds molecules.
+
+### Regulation of respiration
+- Respiration speeds up or slows down to match the cell's ATP needs, mainly through **allosteric enzymes** early in glycolysis and at key Krebs cycle steps.
+- **High ATP** (energy plentiful) inhibits; **high ADP or AMP** (energy needed) activates. Citrate buildup also slows glycolysis. This is **feedback inhibition** applied to metabolism.
+
+### How photosystems capture light
+- A **photosystem** contains a **light-harvesting (antenna) complex** of hundreds of pigment molecules that absorb photons and pass the energy inward to a **reaction center**, where a special pair of chlorophyll a molecules loses an excited electron to a primary electron acceptor.
+- A **photon** is a packet of light energy; shorter wavelengths (blue) carry more energy than longer ones (red).
+
+??? Why do fats provide more energy per gram than carbohydrates?
+: Fatty acids are more **reduced** (more C–H bonds, fewer O atoms), so oxidizing them releases more electrons to NADH and FADH₂ and produces more ATP through the ETC.
+
+??? A person on a high-protein diet excretes more urea. Explain the connection to respiration.
+: Amino acids used for energy are **deaminated**; the removed nitrogen is converted to urea for excretion, while the carbon skeletons enter glycolysis or the Krebs cycle.
+
+??? In glucose oxidation during respiration, which molecule is oxidized and which is reduced?
+: **Glucose** is oxidized (loses electrons, becomes CO₂); **O₂** is reduced (gains electrons, becomes H₂O).
 
 ## Unit 3 exam review: CED checklist, traps, and practice
 ### CED topic checklist
@@ -836,6 +953,9 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 > When glucose is low, **α cells** release **glucagon**, which stimulates glycogen breakdown. In type 1 diabetes, no insulin is made; in type 2, cells are resistant to it.
 
 ## The cell cycle
+
+!fig ap-bio/cell-cycle.svg | The cell cycle: G1, S, G2, and M phases with the G1, G2, and M checkpoints. Original diagram.
+
 - **Interphase** (about 90% of the cycle):
   - **G1**: growth and normal function.
   - **S**: DNA replication; each chromosome becomes two sister chromatids.
@@ -953,6 +1073,40 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 ??? Why do cancer cells form tumors in culture while normal cells form a single layer?
 : Cancer cells have lost **density-dependent inhibition**, so they keep dividing and pile up instead of stopping at contact.
 
+## Deep dive: signaling vocabulary, chromatin packing, and cancer genes (supplementary)
+### Signal types by distance
+| Signal type | Distance | Example |
+|---|---|---|
+| **Autocrine** | Acts on the **same** cell that released it | Some immune cells stimulating their own division |
+| **Juxtacrine (direct contact)** | Neighboring cells via surface molecules or gap junctions | Immune cell antigen recognition; plasmodesmata |
+| **Paracrine** | Nearby cells (local regulators) | Growth factors; neurotransmitters at **synapses** |
+| **Endocrine** | Distant cells via the bloodstream | Hormones such as insulin, thyroid hormone, estrogen |
+
+- **Signal integration**: a cell receives many signals at once; overlapping pathways combine them, so the response depends on the whole set of signals, not just one.
+- **Yeast mating factors** and bacterial **autoinducers** (quorum sensing) show that cell signaling evolved in single-celled organisms long before multicellularity, evidence that signaling pathways are ancient and conserved.
+
+### From chromatin to chromosomes
+- DNA wraps around **histone** proteins to form **nucleosomes** ("beads on a string"), which coil further into chromatin fibers. Packing lets about 2 meters of DNA fit into a nucleus a few micrometers across.
+- Before mitosis, **condensin** proteins compact chromatin into visible chromosomes, which makes separation possible without tangling.
+- Each duplicated chromosome has two **sister chromatids** joined at the **centromere**, where the **kinetochore** attaches spindle microtubules.
+
+### Positive and negative cell-cycle regulators
+| Type | Role | Example | Cancer connection |
+|---|---|---|---|
+| **Positive regulators** | Push the cell forward | Cyclins and CDKs | Overactive (oncogenes) → excessive division |
+| **Negative regulators** | Halt the cycle | **Rb** (blocks G1 → S until growth signals arrive), **p53** (halts on DNA damage), **p21** | Lost (tumor suppressors) → no brakes |
+
+- **Rb (retinoblastoma protein)** binds transcription factors needed for S-phase genes; when growth signals lead to Rb phosphorylation by cyclin–CDK, the factors are released and the cell enters S phase.
+- **Prokaryotes** divide by **binary fission**: the circular chromosome replicates from one origin, the copies move apart as the cell elongates, and a protein ring (FtsZ, related to tubulin) helps pinch the cell in two. There's no spindle and no mitosis.
+
+!fig ap-bio/signal-transduction.svg | Reception, transduction, and response: a cAMP pathway with amplification at each step. Original diagram.
+
+??? A cell lacks functional Rb protein. What happens at the G1 checkpoint, and why?
+: The cell enters S phase **without the normal growth signals**: Rb normally holds back the transcription factors for S-phase genes. Losing this brake promotes uncontrolled division.
+
+??? Why is quorum sensing considered evidence that signaling pathways are evolutionarily ancient?
+: Single-celled bacteria already use receptor-based signaling to coordinate group behavior, suggesting signaling mechanisms predate multicellular life.
+
 ## Unit 4 exam review: CED checklist, traps, and practice
 ### CED topic checklist
 | CED topic | Where it's covered | Must be able to… |
@@ -1017,6 +1171,9 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 # Unit 5 — Heredity
 
 ## Meiosis and genetic diversity
+
+!fig ap-bio/meiosis.svg | Meiosis I separates homologs; meiosis II separates sister chromatids, giving four haploid cells. Original diagram.
+
 Meiosis produces **four haploid, genetically unique gametes** from one diploid cell. It has two divisions after **one** round of DNA replication.
 - **Meiosis I** (reductional division):
   - In **prophase I**, homologous chromosomes pair up (**synapsis**) and **crossing over** occurs at chiasmata.
@@ -1181,6 +1338,34 @@ Sources of variation:
 > 160 offspring of a dihybrid cross: 98, 28, 26, 8. Expected (9:3:3:1): 90, 30, 30, 10.
 > χ² = (8²/90) + (2²/30) + (4²/30) + (2²/10) = 0.71 + 0.13 + 0.53 + 0.40 = **1.77**.
 > df = 3, critical value 7.81. 1.77 < 7.81, so **fail to reject** the null: the data fit independent assortment.
+
+## Deep dive: classic experiments and chromosome-level inheritance (supplementary)
+### Mendel's experimental approach
+- Mendel used **pea plants**: many contrasting traits, fast generations, and control over pollination (self-pollination or deliberate cross-pollination, including **reciprocal crosses** to test whether the sex of the parent mattered).
+- He started from **true-breeding** lines, crossed them (P → F₁ → F₂), and counted thousands of offspring. Applying **probability** to large samples is what revealed the 3:1 and 9:3:3:1 ratios.
+- **Law of segregation**: the two alleles of a gene separate into different gametes (explained by homologs separating in **meiosis I**).
+- **Law of independent assortment**: alleles of different genes assort independently (explained by random orientation of homologous pairs at **metaphase I**), for genes on different chromosomes.
+
+### The chromosomal theory of inheritance
+- **Sutton and Boveri** noticed that chromosomes behave like Mendel's factors: they come in pairs, separate in meiosis, and assort independently.
+- **Thomas Hunt Morgan** (fruit flies) found the white-eye mutation was inherited differently in males and females, providing the first evidence that a specific gene sits on a specific chromosome (the X).
+- **Alfred Sturtevant** used recombination frequencies to build the first **genetic map**: 1% recombination = 1 map unit (centimorgan).
+
+### Chromosome-level analysis
+- A **karyotype** is an image of a cell's chromosomes arranged in pairs by size and banding pattern; it reveals **aneuploidy** (trisomy 21) and large structural changes.
+- **Autosomes** are all chromosomes except the sex chromosomes.
+- **Structural changes**: **deletion**, **duplication**, **inversion** (a segment reversed), **translocation** (a segment moved to a nonhomologous chromosome).
+- **X inactivation**: in female mammals, one X in each cell condenses into a **Barr body**. Which X is inactivated is random and is maintained in that cell's descendants, producing mosaic patterns (calico cats).
+
+### Alleles and survival
+- **Wild type** is the most common phenotype in natural populations; **mutant** alleles differ from it.
+- **Lethal alleles** cause death when present in the right genotype. A **recessive lethal** allele kills only homozygotes (and can produce a 2:1 rather than 3:1 ratio among survivors, because the homozygous class never appears). **Dominant lethal** alleles are rare unless they act late in life (Huntington's disease), allowing transmission before symptoms appear.
+
+??? In a cross of two heterozygotes, offspring appear in a 2:1 ratio instead of 3:1. Propose an explanation.
+: The allele is **recessive lethal**: homozygous recessive offspring die before birth, leaving heterozygotes and dominant homozygotes in a 2:1 ratio.
+
+??? Why was Morgan's white-eye result evidence that genes are on chromosomes?
+: The trait's inheritance pattern matched the inheritance of the **X chromosome** (different results in males and females), linking a specific gene to a specific chromosome.
 
 ## Unit 5 exam review: CED checklist, traps, and practice
 ### CED topic checklist
@@ -1382,6 +1567,9 @@ Mutations arise from replication errors, mutagens (UV makes thymine dimers; chem
 
 ## Deep dive: regulating gene expression
 ### Prokaryotes: operons
+
+!fig ap-bio/lac-operon.svg | The lac operon with and without lactose: the repressor blocks transcription until allolactose inactivates it. Original diagram.
+
 | Feature | **lac operon** (inducible) | **trp operon** (repressible) |
 |---|---|---|
 | Pathway | Catabolic (breaks down lactose) | Anabolic (makes tryptophan) |
@@ -1437,6 +1625,46 @@ Mutations arise from replication errors, mutagens (UV makes thymine dimers; chem
 
 ??? Why do smaller DNA fragments move farther through an agarose gel?
 : Smaller fragments slip through the pores of the gel matrix more easily, so they travel farther toward the positive electrode in the same time.
+
+## Deep dive: how we learned DNA is the genetic material (supplementary)
+| Experiment | What was done | Conclusion |
+|---|---|---|
+| **Griffith (1928)** | Heat-killed virulent pneumonia bacteria mixed with live harmless bacteria killed mice; live virulent bacteria were recovered | A "transforming principle" from dead cells changed harmless cells: **transformation** |
+| **Avery, MacLeod, McCarty (1944)** | Destroyed protein, RNA, or DNA in the extract; only destroying DNA prevented transformation | The transforming principle is **DNA** |
+| **Hershey–Chase (1952)** | Labeled phage protein with ³⁵S and DNA with ³²P; infected bacteria; separated phage coats from cells | Only ³²P (DNA) entered the cells: **DNA is the genetic material** |
+| **Chargaff's rules** | Measured base composition across species | %A = %T and %G = %C; composition varies by species |
+| **Franklin and Wilkins** | X-ray diffraction of DNA | Helical structure with a regular repeat |
+| **Watson and Crick (1953)** | Built a model using the data above | Antiparallel double helix with complementary base pairing |
+| **Meselson–Stahl (1958)** | Grew bacteria on ¹⁵N, then ¹⁴N; separated DNA by density | Replication is **semiconservative** |
+
+> [!example] Chargaff calculation
+> A DNA sample is 22% thymine. A = T = 22%, so A + T = 44%, leaving 56% for G + C. **G = C = 28%**.
+
+### DNA repair (connects to mutations and cancer)
+- **Proofreading**: DNA polymerase removes a mismatched nucleotide immediately.
+- **Mismatch repair**: enzymes fix errors that escaped proofreading (defects cause some hereditary colon cancers).
+- **Nucleotide excision repair**: a damaged segment, such as a **thymine dimer** from UV light, is cut out and replaced (defects cause **xeroderma pigmentosum**, extreme UV sensitivity).
+- **Spontaneous mutations** arise from replication errors; **induced mutations** come from mutagens (radiation, chemicals).
+
+### Gene regulation after transcription
+- **Untranslated regions (UTRs)** at the 5′ and 3′ ends of mRNA contain sequences that regulatory proteins and microRNAs bind, controlling mRNA stability and translation.
+- **microRNAs** load into a protein complex (**RISC**) that binds complementary mRNA and blocks translation or causes degradation.
+- **Polysomes**: many ribosomes translate one mRNA at once, producing many copies of a protein quickly.
+- **Cancer and gene regulation**: cancers can result from changes at any control point: methylation that silences tumor suppressors, amplified oncogenes, or miRNAs that are over- or under-expressed.
+
+### Genome-scale biotechnology (purposes only)
+- **DNA microarrays** and **RNA-seq** measure the expression of thousands of genes at once, comparing, for example, tumor and normal cells.
+- **Single nucleotide polymorphisms (SNPs)** are single-base differences between individuals; they serve as **genetic markers** for disease risk and ancestry.
+- **Whole-genome sequencing** reads an organism's entire DNA; **genomics** compares genomes, while **proteomics** studies the full set of proteins a cell makes.
+- **Pharmacogenomics** uses a person's genotype to choose drugs and doses.
+
+!fig ap-bio/replication-fork.svg | The replication fork: leading strand made continuously, lagging strand made in Okazaki fragments. Original diagram.
+
+??? A DNA sample is 35% guanine. What percentage is adenine?
+: G = C = 35%, so G + C = 70%; A + T = 30%, and **A = 15%**.
+
+??? Why did Hershey and Chase use ³²P and ³⁵S?
+: Phosphorus is in DNA but not most proteins; sulfur is in protein but not DNA. Tracking each label showed which molecule entered the bacteria.
 
 ## Unit 6 exam review: CED checklist, traps, and practice
 ### CED topic checklist
@@ -1691,6 +1919,38 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 - **Protocells**: lipid vesicles that self-assemble and can enclose molecules.
 - **Endosymbiosis** led to eukaryotes (mitochondria from aerobic bacteria; chloroplasts from cyanobacteria).
 
+## Deep dive: population genetics vocabulary and sexual selection (supplementary)
+- **Gene pool**: all the alleles in a population. **Microevolution** is a change in allele frequencies within a population; **macroevolution** is large-scale change above the species level (new groups, mass extinctions).
+- **Modern synthesis**: the merger of Darwinian natural selection with Mendelian genetics, explaining evolution as changes in allele frequencies.
+- **Relative fitness**: an individual's reproductive contribution compared with others in the population. Selection acts on **relative**, not absolute, success.
+- **Heritability** describes how much of the variation in a trait among individuals in a population is due to genetic differences; only heritable variation responds to selection.
+- **Inbreeding depression**: mating between relatives increases homozygosity, exposing harmful recessive alleles and reducing fitness (a concern for small, isolated populations such as Florida panthers).
+- **Geographic variation**: allele frequencies differ among populations in different places, sometimes forming a **cline** (gradual change along a geographic gradient).
+
+### Sexual selection
+- **Intrasexual selection**: competition **within** one sex for mates (male elk fighting with antlers).
+- **Intersexual selection**: one sex **chooses** mates of the other based on traits (peahens choosing males with elaborate tails).
+- The **good genes hypothesis** proposes that elaborate traits are **honest signals** of genetic quality: only healthy individuals can afford costly displays (the **handicap principle**).
+
+### Speciation outcomes and reinforcement
+- **Hybrid zones** form where diverging populations meet and interbreed. Outcomes:
+  - **Reinforcement**: hybrids are less fit, so selection strengthens prezygotic barriers and the species diverge further.
+  - **Fusion**: barriers weaken and the populations merge back into one.
+  - **Stability**: hybrids continue to form at the zone.
+- **Polyploidy** can produce instant speciation in plants: **autopolyploids** have extra sets from one species; **allopolyploids** result from hybridization of two species (wheat).
+
+### Reading trees more carefully
+- **Shared ancestral characters** are present in the common ancestor of the whole group (backbones in mammals): they don't help sort relationships within the group. **Shared derived characters** arose within the group (hair in mammals) and define clades.
+- **Homologous** traits come from common ancestry; **analogous** traits arise by convergent evolution. Only homologous traits should be used to build trees.
+- A **polytomy** is a node with more than two branches, meaning the relationships aren't yet resolved.
+- **Horizontal gene transfer** among prokaryotes (and endosymbiosis) means the early "tree of life" is better described as a **web** at its base.
+
+??? Peahens choose males with the most eyespots. Which form of selection is this, and why might the trait be an honest signal?
+: **Intersexual selection** (mate choice). Large, elaborate tails are costly to grow and carry, so only healthy, well-fed males can maintain them, signaling good genes.
+
+??? Why can't shared ancestral characters distinguish relationships within a clade?
+: Every member inherited them from the common ancestor, so they don't separate subgroups; only **shared derived** characters identify which members share a more recent ancestor.
+
 ## Unit 7 exam review: CED checklist, traps, and practice
 ### CED topic checklist
 | CED topic | Where it's covered | Must be able to… |
@@ -1774,6 +2034,9 @@ If any condition is violated, allele frequencies can change: the population is *
   - **Ectotherms** rely on their surroundings.
 
 ## Energy flow
+
+!fig ap-bio/energy-pyramid.svg | Energy pyramid: roughly 10% of energy passes from each trophic level to the next. Original diagram.
+
 - **Producers (autotrophs)** capture energy by photosynthesis or **chemosynthesis**. Chemosynthetic bacteria at deep-sea vents oxidize H₂S.
 - Consumers come at successive trophic levels; **decomposers** (detritivores, fungi, bacteria) recycle nutrients.
 - **10% rule**: only about 10% of the energy at one trophic level is stored as biomass at the next. The rest is lost as **heat** through respiration or is never eaten or absorbed. This limits food chains to about 4–5 levels.
@@ -1848,6 +2111,9 @@ If any condition is violated, allele frequencies can change: the population is *
 : Density-dependent. Predators encounter and catch prey more often, and their own numbers grow, when prey density is high, so mortality rises with density.
 
 ## Deep dive: population growth models
+
+!fig ap-bio/population-growth.svg | Exponential (J-shaped) vs. logistic (S-shaped) growth; logistic growth levels off at carrying capacity K. Original diagram.
+
 - **Exponential growth**: dN/dt = r_max·N. A **J-shaped** curve with unlimited resources (bacteria in fresh media; invasive species).
 - **Logistic growth**: dN/dt = r_max·N·(K − N)/K. An **S-shaped** curve that levels at **carrying capacity (K)**; growth is fastest at **K/2**.
 - **Density-dependent** factors (their effect intensifies with crowding): competition, predation, disease, waste accumulation.
@@ -2002,6 +2268,58 @@ If any condition is violated, allele frequencies can change: the population is *
 
 ??? 5. A population is at N = 300 with K = 600 and r_max = 0.2. What is dN/dt? (A) 60 (B) 30 (C) 120 (D) 0
 : **(B)**. 0.2 × 300 × (600 − 300)/600 = 30.
+
+## Deep dive: population studies, life histories, and community patterns (supplementary)
+### Measuring populations
+- **Quadrat sampling**: count organisms in randomly placed squares, then scale up (for plants and slow-moving animals).
+- **Mark-recapture**: capture and mark M individuals; later capture n individuals, of which m are marked. Estimated population size **N = (M × n) ÷ m**. It assumes marked individuals mix randomly and marks aren't lost.
+
+> [!example] Mark-recapture estimate
+> 40 fish are tagged and released. Later 50 are caught, and 8 are tagged. N = (40 × 50) ÷ 8 = **250 fish**.
+
+- **Dispersion patterns**: **clumped** (around resources or in social groups; most common), **uniform** (territorial behavior or chemical competition), **random** (no strong interactions).
+- **Age structure diagrams**: a wide base means rapid future growth; a column shape means stable; a narrow base means decline. Human populations with many young people will keep growing for decades even if birth rates fall.
+- **Life tables** record survival and reproduction at each age; they produce **survivorship curves** (Types I, II, III).
+
+### Life history strategies
+- **Semelparity**: reproduce once, then die (Pacific salmon, many annual plants), usually when survival to breed again is unlikely.
+- **Iteroparity**: reproduce repeatedly over a lifetime (most mammals, trees).
+- **Trade-offs**: energy spent on reproduction can't go to growth or survival, so organisms balance offspring number against parental investment (connect to r- and K-selection).
+
+### Community patterns
+- **Species richness** is the number of species; **relative abundance** is how evenly individuals are spread among them. Simpson's index combines both.
+- **Island biogeography**: larger islands and islands closer to the mainland have more species, because they have higher immigration rates (closer) and lower extinction rates (larger, with more habitats). The same logic applies to habitat "islands" such as fragmented forests.
+- **Foundation species** physically create habitat (corals, kelp); **keystone species** have effects disproportionate to their abundance (sea otters).
+- **Defensive coloration and mimicry**:
+  - **Aposematic (warning) coloration** advertises toxicity (poison dart frogs).
+  - **Batesian mimicry**: a harmless species copies a harmful one (hoverflies resembling wasps).
+  - **Müllerian mimicry**: two harmful species resemble each other, reinforcing predators' learning (monarch and viceroy butterflies are now thought to fit this pattern).
+- **Disturbance and succession**: communities change after disturbances; intermediate levels of disturbance often maintain the highest diversity.
+
+### Ecosystem productivity and climate
+- **Ecological pyramids** can show energy, biomass, or numbers. **Energy pyramids are never inverted**; biomass and number pyramids sometimes are (a single tree supports many insects; phytoplankton turn over rapidly).
+- **Trophic level transfer efficiency** is usually 5–20% (about 10% is the rule of thumb).
+- **Greenhouse effect**: CO₂, methane, and water vapor absorb infrared radiation emitted by Earth, warming the planet. Rising CO₂ from fossil fuels and deforestation intensifies this, driving **global climate change**: warming, sea-level rise, ocean acidification, and shifts in species ranges and seasonal timing (**phenology**).
+
+### Biodiversity: why it matters and what threatens it
+- **Ecosystem services**: pollination, water purification, soil formation, climate regulation, food, and medicines (many drugs come from plant compounds).
+- **Threats**: habitat loss (the largest), invasive species, overharvesting, pollution, climate change, and disease (chytrid fungus in amphibians; white-nose syndrome in bats).
+- Five past **mass extinctions** (the end-Permian was the largest; the end-Cretaceous ended the non-avian dinosaurs) were each followed by **adaptive radiations**. Current extinction rates are far above the background rate.
+- **Conservation tools**: protected areas, **wildlife corridors** that connect fragmented habitats, and seed banks.
+
+### Animal behavior: proximate vs. ultimate causes
+- **Proximate causes** explain **how** a behavior happens (hormones, nerves, stimuli). **Ultimate causes** explain **why** it evolved (how it increases fitness).
+- **Optimal foraging**: animals tend to maximize energy gained per unit of time and risk.
+- Mating systems (monogamy, polygyny, polyandry) reflect parental care needs and sexual selection.
+
+??? Ten turtles are tagged. A later sample of 30 turtles includes 3 tagged ones. Estimate the population size.
+: N = (10 × 30) ÷ 3 = **100 turtles**.
+
+??? Why does a small, distant island usually have fewer species than a large, nearby island?
+: **Fewer immigrants** reach a distant island, and a **small** island supports smaller populations with fewer habitats, so extinction rates are higher.
+
+??? Explain the difference between a proximate and an ultimate cause of birdsong.
+: Proximate: hormones triggered by lengthening days stimulate brain regions controlling song. Ultimate: singing attracts mates and defends territory, increasing reproductive success.
 
 # Free-response strategy
 
@@ -2227,6 +2545,7 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 
 # Sources and scope
 - **Primary curriculum source**: College Board, *AP Biology Course and Exam Description*, effective Fall 2025 (apcentral.collegeboard.org). Unit titles, exam weights, exam format, FRQ types and point values, topic list, essential knowledge, exclusion statements, and the equations and formulas sheet in this guide follow that document.
-- **Textbook reference**: Campbell Biology was **not accessed** while writing this guide. Supplementary explanations draw on standard introductory biology knowledge and are written in original words; they are marked as supplementary where they go beyond the CED.
+- **Textbook reference**: *OpenStax Biology 2e* (Rice University, CC BY 4.0, openstax.org) chapters 2–20 and 44–47 were mapped to the eight units and used to find missing concepts; all explanations are original wording. Campbell Biology was **not accessed** (no authorized copy was available). Sections beyond the CED are marked as supplementary.
+- **Diagrams** are original SVGs drawn for this guide.
 - **Practice questions** in this guide are original and modeled on the CED's question types; they are not released College Board items.
 `;

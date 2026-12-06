@@ -15,4 +15,7 @@ Guide: js/guides/ap-bio.js. Each unit ends with "## Unit N exam review" (checkli
 | Exam info | Format, weights, FRQ types, formula sheet | Updated to 2025 CED |
 
 Bank: 78 AP Bio questions (questions.js, bank2.js, bank-bio.js).
-Open gaps: Campbell not accessed; no images/diagrams (engine is text-only, flowcharts as lists); Released FRQs: 2023–2025 scoring guidelines reviewed (task patterns summarized in guide); older years not reviewed.
+OpenStax Biology 2e map (gap-checked by key terms; fills in "Deep dive: … (supplementary)" sections):
+U1 ch2–3 (bonds, isotopes/tracers, functional groups, isomers, chaperones) · U2 ch4–5 (cell theory, microscopy, fractionation, uni/sym/antiporters, bulk transport) · U3 ch6–8 (redox, coupling, fuel entry, regulation, photosystems) · U4 ch9–10 (signal types, nucleosomes, Rb, binary fission) · U5 ch11–13 (Mendel's method, chromosomal theory, karyotypes, X inactivation, lethal alleles) · U6 ch14–17 (DNA-history experiments, Chargaff, repair, RISC, polysomes, SNPs) · U7 ch18–20 (gene pool, relative fitness, sexual selection, hybrid zones, character types) · U8 ch44–47 (mark-recapture, dispersion, life history, island biogeography, mimicry, pyramids, climate, biodiversity, proximate/ultimate).
+Diagrams: 10 original SVGs in img/ap-bio/ (`!fig path | caption`).
+Open gaps: Campbell not accessed (no authorized copy); Released FRQs: 2023–2025 scoring guidelines reviewed (task patterns summarized in guide); older years not reviewed.

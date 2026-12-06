@@ -5,7 +5,7 @@
 - Sparks economy, streaks, power-ups, shop cosmetics, 19 achievements, leaderboard
 - Guide engine: TOC, callouts, self-tests, tables, unit anchors, "Review in guide"
 - First-pass guides for all 12 courses (~60k words)
-- AP Bio guide: full 2025 CED audit, per-unit exam reviews, scope notes, sources (docs/ap-bio-coverage.md)
+- AP Bio guide: full 2025 CED audit, per-unit exam reviews, scope notes, sources, OpenStax gap fills, 10 SVG diagrams (docs/ap-bio-coverage.md)
 - Question bank: 357 questions (78 AP Bio) (MCQ, grid-in, FRQ with rubrics)
 - AI review removed (no API keys)
 

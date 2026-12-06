@@ -390,6 +390,7 @@ function md(src, toc = [], depth = 0) {
       const [def, ic] = CALL[head?.[1]] || CALL.note;
       html += `<div class="callout ${head?.[1] || 'note'}"><div class="callout-title">${ic} ${inl(head?.[2] || def)}</div>${md(inner.join('\n'), toc, depth + 1).html}</div>`; continue;
     }
+    if ((m = l.match(/^!fig ([\w/.-]+\.svg)\s*\|\s*(.+)$/))) { html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(m[2])}" loading="lazy"><figcaption>${inl(m[2])}</figcaption></figure>`; i++; continue; }
     if (l.startsWith('??? ')) {
       const q = l.slice(4), ans = []; i++;
       while (i < lines.length && lines[i].trim().startsWith(': ')) { ans.push(lines[i].trim().slice(2)); i++; }
@@ -413,7 +414,7 @@ function md(src, toc = [], depth = 0) {
       html += out + (ord ? '</ol>' : '</ul>'); continue;
     }
     const para = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |> |\?\?\? |\||\s*([-*]|\d+\.) )/.test(lines[i].trim())) { para.push(lines[i].trim()); i++; }
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |> |\?\?\? |!fig |\||\s*([-*]|\d+\.) )/.test(lines[i].trim())) { para.push(lines[i].trim()); i++; }
     html += `<p>${inl(para.join(' '))}</p>`;
   }
   return { html, toc };
