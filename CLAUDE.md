@@ -24,3 +24,4 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - New questions go in a new or existing bank*.js with a unique id prefix; never renumber existing ids.
 - Content must be accurate and aligned to the College Board CED.
 - Keep edits minimal; don't touch unrelated code.
+- After each task: commit, then `git push -u origin <branch>`. If the push gets a 403, GitHub access was lost: reconnect at claude.ai/connect-github.
