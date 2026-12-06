@@ -14,3 +14,15 @@
 **Additions beyond scio.ly:** a Shop (themes, avatars, titles; Streak Freeze, Double Sparks, and 50/50 power-ups), 19 Achievements, a Bookmarks page (practice bookmarks as a test), Profile export/import/reset, and light/dark mode.
 
 **Limits:** everything is client-side (localStorage); there are no accounts, real leaderboards, or teams. The question bank is original AP/SAT-style content and can be extended in `js/data/questions.js`.
+
+## Live-site findings (scio.ly, browsed directly)
+- Study guides are very long (tens of thousands of words per event), with a sticky table of contents and in-page anchors.
+- The question bank holds 400k+ questions, filterable by event, division, difficulty, and type (MCQ/FRQ).
+- The Test Archive holds thousands of past tournament tests; it opens behind a modal.
+- AI explanations (sign-in required) explain why an answer is right or wrong; there is also a "Review in guide" link to the relevant section.
+- A public developer API serves questions.
+
+## Apexly equivalents
+- Guides: 12 courses (about 60k words total) using a markdown subset with callouts, self-test dropdowns, tables, and per-unit anchors.
+- Bank: 309 questions (MCQ, grid-in, FRQ with rubrics); expansion continues in js/data/bank*.js.
+- AI review: Anthropic API with the user's own key (Profile page); a "Review in guide" link jumps to the unit.
