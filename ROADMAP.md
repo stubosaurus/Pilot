@@ -5,11 +5,12 @@
 - Sparks economy, streaks, power-ups, shop cosmetics, 19 achievements, leaderboard
 - Guide engine: TOC, callouts, self-tests, tables, unit anchors, "Review in guide"
 - First-pass guides for all 12 courses (~60k words)
+- AP Bio guide expanded to scio.ly depth (~20k words)
 - Question bank: 309 questions (MCQ, grid-in, FRQ with rubrics)
 - AI review removed (no API keys)
 
 ## In Progress
-- Expand AP guides to scio.ly depth (~20k+ words each), one course at a time: Bio, Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang
+- Expand AP guides to scio.ly depth (~20k+ words each), one course at a time: Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang
 
 ## Next
 1. Expand AP question bank to 100+ per course (more FRQs, hard items)
