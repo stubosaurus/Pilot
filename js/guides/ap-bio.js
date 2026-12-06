@@ -137,6 +137,96 @@ Monomers are **nucleotides**: a five-carbon sugar, a phosphate, and a nitrogenou
 ??? A student heats an enzyme to 90 °C. Which levels of protein structure are disrupted?
 : Secondary, tertiary, and quaternary structure, which depend on H-bonds and other weak interactions. Primary structure (the peptide bonds) stays intact.
 
+## Deep dive: properties of water in living systems
+Every special property of water traces back to two facts: the O–H bonds are **polar covalent** (oxygen is far more electronegative than hydrogen), and the molecule is **bent** (about 104.5°). The bent shape means the partial charges don't cancel, so each water molecule is a **dipole** that can form up to **four hydrogen bonds** with neighbors.
+
+| Property | Molecular cause | Biological consequence |
+|---|---|---|
+| **Cohesion** | Water molecules hydrogen-bond to each other | Transpiration pulls a continuous water column up xylem; surface tension lets insects walk on ponds |
+| **Adhesion** | Water hydrogen-bonds to other polar surfaces (cellulose) | Capillary action in xylem vessels and soil |
+| **High specific heat** | Energy must break hydrogen bonds before molecules speed up | Oceans and body fluids resist temperature change; coastal climates are mild |
+| **High heat of vaporization** | Many hydrogen bonds must break for a molecule to escape | Evaporative cooling (sweating, transpiration) |
+| **Ice floats** | Hydrogen bonds lock molecules into an open lattice, less dense than liquid | Ice insulates lakes so life survives winter beneath |
+| **Universal solvent** | Partial charges surround ions and polar molecules (hydration shells) | Cytoplasm, blood, and sap can dissolve and transport solutes |
+
+> [!example] Applying the table on an FRQ
+> "Explain how the structure of water allows water to move from roots to leaves."
+> Strong answer: water is polar, so molecules form hydrogen bonds with one another (**cohesion**) and with the cellulose walls of xylem (**adhesion**). As water evaporates from leaves during transpiration, cohesion pulls the column of water upward, and adhesion counteracts gravity.
+
+### Hydrophilic vs. hydrophobic
+- **Hydrophilic** substances are polar or charged (sugars, ions, amino acids with charged R groups). They dissolve in water.
+- **Hydrophobic** substances are nonpolar (hydrocarbons, fats, the tails of phospholipids). They cluster together in water, not because they attract each other strongly, but because water molecules hydrogen-bond to each other and exclude them. This **hydrophobic effect** drives membrane formation and protein folding.
+- **Amphipathic** molecules (phospholipids, detergents) have both regions, so they form **bilayers** and **micelles** in water.
+
+### pH and buffers
+- pH = −log[H⁺]. Each pH unit is a **tenfold** change: pH 4 has 10× more H⁺ than pH 5 and 1,000× more than pH 7.
+- **Buffers** resist pH changes by accepting or donating H⁺. Human blood uses the **carbonic acid–bicarbonate** buffer: CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. Blood is held near **pH 7.4**.
+- Enzymes and other proteins depend on pH because H⁺ concentration changes the charges on R groups, which changes ionic bonds and hydrogen bonds that maintain shape.
+
+??? A solution at pH 3 is compared with one at pH 6. How many times more H⁺ does the pH 3 solution have?
+: 10³ = **1,000 times** more.
+
+??? Why does sweating cool the body?
+: Water has a high heat of vaporization. The molecules that evaporate carry away a lot of heat energy as their hydrogen bonds break, lowering the temperature of the skin.
+
+## Deep dive: macromolecule structure and function
+### Carbohydrates in detail
+- **Monosaccharides**: glucose, fructose, galactose (C₆H₁₂O₆ isomers); ribose and deoxyribose (5-carbon). Glucose exists as **α** and **β** ring forms, which differ only in the position of the –OH on carbon 1.
+- **Disaccharides** form by **dehydration synthesis** (a glycosidic linkage): sucrose = glucose + fructose; lactose = glucose + galactose; maltose = glucose + glucose.
+- **Polysaccharides**:
+
+| Polysaccharide | Monomer and linkage | Function | Organisms |
+|---|---|---|---|
+| **Starch** (amylose, amylopectin) | α-glucose, α 1–4 (some 1–6 branches) | Energy storage | Plants |
+| **Glycogen** | α-glucose, highly branched | Energy storage (liver, muscle) | Animals |
+| **Cellulose** | β-glucose, β 1–4 (every other glucose flipped) | Structure: straight chains hydrogen-bond into strong microfibrils | Plant cell walls |
+| **Chitin** | β-glucose with a nitrogen group | Structure | Arthropod exoskeletons, fungal walls |
+
+- Most animals can't digest cellulose because their enzymes can't hydrolyze β linkages. Cows and termites rely on **symbiotic microbes**.
+
+### Lipids in detail
+- Lipids are not polymers; they're grouped because they're **hydrophobic**.
+- **Triglycerides (fats)**: glycerol + 3 fatty acids joined by **ester linkages**.
+  - **Saturated** fatty acids have no C=C double bonds; straight chains pack tightly, so they're solid at room temperature (butter).
+  - **Unsaturated** fatty acids have one or more **cis** double bonds that create kinks; they're liquid at room temperature (oils).
+  - **Trans fats** (artificially hydrogenated) pack like saturated fats and are linked to heart disease.
+- **Phospholipids**: glycerol + 2 fatty acids + a phosphate group. The hydrophilic head faces water; the hydrophobic tails face inward.
+- **Steroids**: four fused carbon rings. **Cholesterol** sits in animal membranes and is the precursor of steroid hormones (testosterone, estrogen).
+- Fats store about **twice as much energy per gram** as carbohydrates (9 vs. 4 kcal/g) because they have more C–H bonds.
+
+### Proteins in detail
+- 20 amino acids share a central carbon bonded to an **amino group**, a **carboxyl group**, a hydrogen, and an **R group** (side chain). R groups determine the amino acid's chemistry:
+  - **Nonpolar** (hydrophobic): glycine, alanine, valine, leucine, phenylalanine. Found in protein interiors and membrane-spanning regions.
+  - **Polar** (hydrophilic): serine, threonine, asparagine, glutamine.
+  - **Charged**: acidic (aspartate, glutamate: negative) and basic (lysine, arginine, histidine: positive).
+- **Peptide bonds** form between the carboxyl group of one amino acid and the amino group of the next, so a polypeptide has an **N-terminus** and a **C-terminus** (directionality).
+
+| Level | What holds it | Example |
+|---|---|---|
+| **Primary** | Peptide bonds (covalent) | The amino acid sequence |
+| **Secondary** | Hydrogen bonds between **backbone** atoms | α-helix, β-pleated sheet |
+| **Tertiary** | **R-group interactions**: hydrophobic effect, hydrogen bonds, ionic bonds, **disulfide bridges** | A folded enzyme |
+| **Quaternary** | Interactions between multiple polypeptides | Hemoglobin (4 subunits) |
+
+- **Denaturation**: heat, pH extremes, or salts disrupt the weak bonds of secondary, tertiary, and quaternary structure. The primary sequence stays intact, but function is lost.
+- **Sickle-cell disease**: one amino acid change (glutamic acid → valine, polar charged → nonpolar) in hemoglobin's β chain makes molecules stick together, deforming red blood cells. It's the classic example of **primary structure determining function**.
+
+### Nucleic acids in detail
+- **Nucleotide** = phosphate + 5-carbon sugar + nitrogenous base.
+- **Purines** (two rings): adenine, guanine. **Pyrimidines** (one ring): cytosine, thymine (DNA), uracil (RNA).
+- **Phosphodiester bonds** link the 3′ carbon of one sugar to the 5′ phosphate of the next, giving each strand a **5′ → 3′ direction**.
+- DNA strands are **antiparallel**. A pairs with T by **two** hydrogen bonds; G pairs with C by **three**, so GC-rich DNA is more stable (higher melting temperature).
+- **DNA vs. RNA**: deoxyribose vs. ribose; T vs. U; usually double- vs. single-stranded.
+
+??? A protein has a region of nonpolar amino acids that spans the membrane. Explain where these amino acids sit and why.
+: In the **hydrophobic interior of the lipid bilayer**. Nonpolar R groups interact favorably with the fatty-acid tails and are excluded from water, anchoring the protein in the membrane.
+
+??? Which bonds are broken when a protein is denatured by heat? Which aren't?
+: Weak bonds (hydrogen bonds, ionic bonds, hydrophobic interactions) of secondary, tertiary, and quaternary structure break. **Peptide bonds** (primary structure) are not broken.
+
+??? Why is GC-rich DNA harder to separate than AT-rich DNA?
+: G–C pairs have **three** hydrogen bonds; A–T pairs have **two**. More energy is required to separate GC-rich strands.
+
 # Unit 2 — Cell Structure and Function
 
 ## Organelles and their jobs
@@ -234,6 +324,87 @@ Membranes let cells keep separate chemical environments and increase the area fo
 
 ??? Give two lines of evidence for endosymbiosis.
 : Any two of: double membranes; their own circular DNA; 70S bacterial-type ribosomes; replication by binary fission; antibiotic sensitivity similar to bacteria.
+
+## Deep dive: the cytoskeleton, cell junctions, and the endomembrane system
+### Cytoskeleton
+| Component | Structure | Functions |
+|---|---|---|
+| **Microtubules** | Hollow tubes of **tubulin** | Spindle fibers in division; tracks for **motor proteins** (kinesin, dynein); cilia and flagella (9+2 arrangement); centrioles |
+| **Microfilaments** | Two twisted strands of **actin** | Muscle contraction (with myosin); cytoplasmic streaming; amoeboid movement; **cleavage furrow** in animal cytokinesis |
+| **Intermediate filaments** | Various fibrous proteins (keratin) | Tension-bearing; anchor the nucleus; nuclear lamina |
+
+### The endomembrane system in sequence
+Follow a secreted protein (e.g., insulin) from gene to exit:
+1. **Nucleus**: the gene is transcribed; mRNA exits through nuclear pores.
+2. A **ribosome** begins translation; a **signal peptide** directs it to the **rough ER**.
+3. In the **rough ER lumen**, the protein folds and may be glycosylated.
+4. A **transport vesicle** buds from the ER and fuses with the **cis face of the Golgi**.
+5. The **Golgi** modifies (adds or trims carbohydrates), sorts, and packages the protein; vesicles leave the **trans face**.
+6. A secretory vesicle fuses with the plasma membrane: **exocytosis**.
+
+> [!warn] Free vs. bound ribosomes
+> Ribosomes are identical; location depends on the protein being made. **Free ribosomes** (in cytosol) make proteins used in the cytosol. **Bound ribosomes** (on rough ER) make proteins for **secretion, membranes, or lysosomes**.
+
+### Other membrane structures
+- **Smooth ER**: lipid synthesis, detoxification (abundant in liver cells), **Ca²⁺ storage** in muscle (sarcoplasmic reticulum).
+- **Lysosomes**: hydrolytic enzymes work at **acidic pH (~5)**; digest food vacuoles and worn-out organelles (**autophagy**). Defective lysosomal enzymes cause storage diseases (Tay-Sachs).
+- **Vacuoles**: the plant **central vacuole** stores water and ions and maintains **turgor pressure**; **contractile vacuoles** pump excess water out of freshwater protists.
+- **Peroxisomes**: break down fatty acids and detoxify; produce and destroy H₂O₂.
+
+### Cell walls and junctions
+- **Plant cell walls**: cellulose; **plasmodesmata** connect cytoplasm of adjacent cells.
+- **Fungi**: chitin walls. **Bacteria**: **peptidoglycan** walls (target of penicillin).
+- **Animal cells** have an **extracellular matrix** (collagen, fibronectin, integrins) and junctions:
+  - **Tight junctions**: seal cells together, preventing leakage (intestinal lining).
+  - **Desmosomes**: anchor cells together like rivets (skin, heart).
+  - **Gap junctions**: channels between cells for ions and small molecules (heart muscle).
+
+## Deep dive: membrane transport mechanisms
+### Membrane structure and permeability
+- **Fluidity** increases with **unsaturated** fatty acids and higher temperature. **Cholesterol** is a fluidity buffer: it restrains movement at warm temperatures and prevents tight packing at cold temperatures.
+- **Selective permeability**: small nonpolar molecules (O₂, CO₂, N₂) and small amounts of water pass directly. **Ions** and **large polar molecules** (glucose) need **transport proteins**.
+- **Membrane proteins**: **integral** (span or embed in the bilayer; amphipathic) and **peripheral** (attached to the surface). Functions: transport, enzymatic activity, signal reception, cell recognition (**glycoproteins**), intercellular joining, attachment to the cytoskeleton.
+
+### Transport summary
+| Type | Energy? | Direction | Protein? | Example |
+|---|---|---|---|---|
+| **Simple diffusion** | No | Down gradient | No | O₂, CO₂ |
+| **Facilitated diffusion** | No | Down gradient | Channel or carrier | Glucose via GLUT; water via **aquaporins**; ions via channels |
+| **Primary active transport** | ATP directly | **Against** gradient | Pump | Na⁺/K⁺-ATPase; proton pumps |
+| **Secondary active transport (cotransport)** | Uses a gradient made by a pump | One substance down, one against | Cotransporter | Na⁺–glucose symport; H⁺–sucrose cotransport in plants |
+| **Endocytosis** | Yes | Into cell | Vesicles | **Phagocytosis** (solids), **pinocytosis** (fluids), **receptor-mediated** (LDL) |
+| **Exocytosis** | Yes | Out of cell | Vesicles | Neurotransmitter release, insulin secretion |
+
+### The sodium-potassium pump
+1. The pump binds **3 Na⁺** from the cytoplasm.
+2. ATP **phosphorylates** the pump, changing its shape; it releases the 3 Na⁺ outside.
+3. It binds **2 K⁺** from outside; the phosphate is released.
+4. The pump returns to its original shape, releasing 2 K⁺ inside.
+
+Net result: the inside of the cell becomes **negative** relative to the outside (a **membrane potential** of about −70 mV in neurons), which powers nerve impulses and secondary active transport.
+
+??? A drug blocks the Na⁺/K⁺ pump. Predict the effect on glucose uptake by an intestinal cell that uses a Na⁺–glucose cotransporter.
+: Glucose uptake **decreases**. Without the pump, the Na⁺ gradient dissipates, so there's no downhill Na⁺ flow to drive glucose in against its gradient.
+
+??? Why can O₂ cross a membrane without a protein but Na⁺ cannot?
+: O₂ is small and **nonpolar**, so it dissolves through the hydrophobic interior. Na⁺ is **charged** and is surrounded by a hydration shell, so it can't pass the hydrophobic core.
+
+## Deep dive: water potential calculations
+- **Ψ = Ψs + Ψp**. Water moves from **higher** (less negative) Ψ to **lower** Ψ.
+- **Solute potential**: Ψs = −iCRT
+  - i = ionization constant (1 for sucrose and glucose; 2 for NaCl).
+  - C = molar concentration (mol/L).
+  - R = 0.0831 L·bar/(mol·K).
+  - T = temperature in **kelvin** (°C + 273).
+- Pure water at atmospheric pressure has Ψ = 0. Adding solute makes Ψs **negative**. In an open beaker, Ψp = 0.
+
+> [!example] Worked calculation
+> Find the solute potential of 0.2 M sucrose at 22 °C.
+> Ψs = −(1)(0.2)(0.0831)(295) = **−4.9 bar**.
+> A plant cell with Ψ = −3.0 bar is placed in this solution. Water moves from the cell (−3.0) to the solution (−4.9), so the cell **loses water** and may plasmolyze.
+
+??? A 0.1 M NaCl solution and a 0.2 M glucose solution are at the same temperature. Which has the lower solute potential?
+: They're **equal**: NaCl has i = 2, so iC = 0.2 for both.
 
 # Unit 3 — Cellular Energetics
 
@@ -333,6 +504,112 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 ??? A competitive inhibitor is added. How could you restore the reaction rate?
 : Increase the substrate concentration, so that substrate outcompetes the inhibitor for the active site.
 
+## Deep dive: enzyme kinetics and regulation
+### How enzymes work
+- Enzymes lower the **activation energy (Ea)** by stabilizing the **transition state**, straining substrate bonds, orienting substrates, or providing a favorable microenvironment (such as an acidic pocket).
+- They don't change **ΔG**, the equilibrium, or whether a reaction is spontaneous; they only change the **rate**.
+- **Induced fit**: the active site changes shape slightly as the substrate binds, tightening the fit.
+- **Cofactors** (inorganic, such as Zn²⁺ and Mg²⁺) and **coenzymes** (organic, often vitamin-derived, such as NAD⁺ and FAD) assist many enzymes.
+
+### Rate graphs
+- **Substrate concentration**: rate rises, then **plateaus** when all active sites are occupied (saturation, Vmax).
+- **Temperature**: rate rises with more collisions, peaks at the **optimum** (about 37 °C for human enzymes), then drops steeply as the enzyme **denatures**.
+- **pH**: bell-shaped curve. Pepsin (stomach) peaks near **pH 2**; trypsin (small intestine) near **pH 8**.
+
+### Inhibition
+| Type | Binds | Effect of more substrate | Effect on Vmax |
+|---|---|---|---|
+| **Competitive** | Active site | **Overcomes** inhibition | Unchanged (reachable) |
+| **Noncompetitive** | **Allosteric site** (elsewhere) | Doesn't overcome | **Lowered** |
+
+- **Allosteric regulation**: activators stabilize the active form; inhibitors stabilize the inactive form.
+- **Feedback inhibition**: the **end product** of a pathway inhibits an **early enzyme**, preventing wasteful overproduction. Example: ATP allosterically inhibits **phosphofructokinase** in glycolysis.
+- **Cooperativity**: binding of one substrate makes the other subunits' active sites more receptive (also seen in hemoglobin's O₂ binding).
+
+??? An inhibitor's effect disappears when substrate concentration is greatly increased. What type of inhibitor is it, and why?
+: **Competitive**. It competes with the substrate for the active site, so at high substrate concentration substrate molecules almost always win the site.
+
+## Deep dive: photosynthesis in detail
+### The light reactions, step by step
+1. Light excites electrons in the **reaction-center chlorophyll a** of **photosystem II (P680)**.
+2. The excited electron passes to the **primary electron acceptor**, then down an **electron transport chain** (plastoquinone, cytochrome complex, plastocyanin).
+3. **Photolysis**: an enzyme splits water (2H₂O → 4H⁺ + 4e⁻ + O₂) to replace PSII's electrons. **This is the source of the O₂ released**.
+4. As electrons pass through the cytochrome complex, it **pumps H⁺ into the thylakoid space**.
+5. At **photosystem I (P700)**, light re-energizes the electrons, which pass to **ferredoxin** and then **NADP⁺ reductase**, making **NADPH** in the stroma.
+6. The H⁺ gradient (high in the **thylakoid lumen**) drives H⁺ through **ATP synthase** into the stroma: **chemiosmosis** (photophosphorylation).
+
+- **Cyclic electron flow**: electrons from PSI cycle back to the cytochrome complex, making **extra ATP but no NADPH or O₂**. The Calvin cycle uses more ATP than NADPH (3 ATP : 2 NADPH per CO₂), so cyclic flow balances the ratio.
+- **Pigments**: chlorophyll a (main), chlorophyll b and carotenoids (accessory pigments that broaden the absorption spectrum; carotenoids also protect against excess light). Chlorophyll absorbs **blue and red** light best and reflects green.
+- **Action spectrum vs. absorption spectrum**: the action spectrum (rate of photosynthesis by wavelength) roughly matches the combined absorption spectra of the pigments (Engelmann's experiment).
+
+### The Calvin cycle in three phases
+1. **Carbon fixation**: **rubisco** attaches CO₂ to **RuBP** (5C), forming an unstable 6C molecule that splits into two **3-PGA**.
+2. **Reduction**: ATP and NADPH convert 3-PGA to **G3P** (glyceraldehyde 3-phosphate).
+3. **Regeneration**: most G3P is rearranged, using ATP, to regenerate RuBP.
+
+- For **one net G3P**, the cycle turns **3 times**: 3 CO₂, **9 ATP, 6 NADPH**. Two G3P make one glucose (6 turns).
+
+### Photorespiration and adaptations
+- **Rubisco** also binds **O₂**. On hot, dry days stomata close, CO₂ falls and O₂ builds up, and rubisco fixes O₂: **photorespiration**, which wastes energy and releases CO₂.
+- **C₄ plants** (corn, sugarcane): **PEP carboxylase** (which has no affinity for O₂) fixes CO₂ in **mesophyll cells**; the 4-carbon product moves to **bundle-sheath cells**, where CO₂ is released for the Calvin cycle. This is spatial separation.
+- **CAM plants** (cacti, pineapple): open stomata **at night** and store CO₂ as organic acids; close stomata by day and release CO₂ for the Calvin cycle. This is temporal separation, which saves water.
+
+??? Where does the O₂ produced by photosynthesis come from, and how would you show it?
+: From **water** split at PSII. Experiments with ¹⁸O-labeled water show the label appears in released O₂, while ¹⁸O-labeled CO₂ puts the label into sugar, not O₂.
+
+??? A herbicide blocks electron flow from PSII. What happens to NADPH and ATP production, and to the Calvin cycle?
+: Noncyclic electron flow stops, so NADPH production stops and ATP production falls (only some cyclic flow can continue). Without NADPH, the Calvin cycle **stops** at the reduction step and RuBP isn't regenerated.
+
+## Deep dive: cellular respiration in detail
+### Glycolysis (cytoplasm, no O₂ required)
+- **Energy investment phase**: 2 ATP are used to phosphorylate glucose; the 6C molecule splits into two 3C G3P.
+- **Payoff phase**: each G3P is oxidized, making **NADH**, and **substrate-level phosphorylation** makes ATP.
+- Net yield per glucose: **2 pyruvate, 2 ATP (net), 2 NADH**.
+- **Phosphofructokinase** is the key regulatory enzyme: inhibited by **ATP** and citrate; activated by **AMP**.
+
+### Pyruvate oxidation (mitochondrial matrix)
+- Each pyruvate (3C) loses a **CO₂**, is oxidized (making **NADH**), and joins **coenzyme A** to form **acetyl CoA** (2C).
+- Per glucose: 2 acetyl CoA, **2 CO₂, 2 NADH**.
+
+### Krebs (citric acid) cycle (matrix)
+- Acetyl CoA (2C) + oxaloacetate (4C) → **citrate** (6C). The cycle releases 2 CO₂ and regenerates oxaloacetate.
+- Per glucose (two turns): **4 CO₂, 6 NADH, 2 FADH₂, 2 ATP** (or GTP).
+- By the end of the Krebs cycle, all six carbons of glucose have left as **CO₂**.
+
+### Oxidative phosphorylation (inner mitochondrial membrane)
+1. **NADH** donates electrons to complex I; **FADH₂** enters later (complex II), so it produces less ATP.
+2. Electrons move down the chain to progressively more **electronegative** carriers, releasing energy in small steps.
+3. Complexes I, III, and IV **pump H⁺** from the matrix into the **intermembrane space**.
+4. **O₂ is the final electron acceptor**, combining with electrons and H⁺ to form **water**.
+5. H⁺ flows back through **ATP synthase** (which rotates like a turbine), making about **26–28 ATP**.
+
+- Total: about **30–32 ATP per glucose** (older texts say 36–38). Only about 4 come from substrate-level phosphorylation.
+
+| Stage | Location | Inputs (per glucose) | Outputs (per glucose) |
+|---|---|---|---|
+| Glycolysis | Cytoplasm | Glucose, 2 ATP, 2 NAD⁺ | 2 pyruvate, 4 ATP (2 net), 2 NADH |
+| Pyruvate oxidation | Matrix | 2 pyruvate, 2 NAD⁺, 2 CoA | 2 acetyl CoA, 2 CO₂, 2 NADH |
+| Krebs cycle | Matrix | 2 acetyl CoA | 4 CO₂, 6 NADH, 2 FADH₂, 2 ATP |
+| ETC + chemiosmosis | Inner membrane | 10 NADH, 2 FADH₂, 6 O₂ | ~26–28 ATP, 6 H₂O |
+
+### Poisons and uncouplers (favorite FRQ scenarios)
+- **Cyanide** and **carbon monoxide** block **complex IV**: electrons can't reach O₂, so H⁺ pumping and ATP synthesis stop.
+- **Oligomycin** blocks **ATP synthase**: the H⁺ gradient builds up, and electron transport slows because pumping against the steep gradient becomes impossible.
+- **Uncouplers** (DNP; **thermogenin** in brown fat) make the inner membrane **leaky to H⁺**: electron transport and O₂ consumption continue or increase, but ATP synthesis drops and the energy is released as **heat**. Brown fat uses this to keep hibernating mammals and newborns warm.
+
+### Anaerobic respiration and fermentation
+- **Anaerobic respiration** (some prokaryotes) uses an ETC with a final acceptor other than O₂ (such as sulfate).
+- **Fermentation** regenerates **NAD⁺** so glycolysis can continue, yielding only **2 ATP**:
+  - **Alcohol fermentation** (yeast): pyruvate → CO₂ + ethanol.
+  - **Lactic acid fermentation** (muscle cells, some bacteria): pyruvate → lactate.
+- **Obligate anaerobes**, **facultative anaerobes** (yeast, E. coli), **obligate aerobes**.
+
+??? Why does a cell treated with an uncoupler consume MORE oxygen even though it makes LESS ATP?
+: The leaky membrane keeps the H⁺ gradient small, so electron transport runs without resistance. Electrons flow rapidly to O₂, increasing O₂ use, but the energy is lost as heat instead of driving ATP synthase.
+
+??? Why does fermentation allow glycolysis to continue without oxygen?
+: Glycolysis needs **NAD⁺** to oxidize G3P. Fermentation transfers electrons from NADH to pyruvate (or acetaldehyde), regenerating NAD⁺.
+
 # Unit 4 — Cell Communication and Cell Cycle
 
 ## Types of signaling
@@ -406,6 +683,89 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 
 ??? What is the difference between a proto-oncogene and a tumor-suppressor gene?
 : A proto-oncogene normally promotes division; a gain-of-function mutation makes it an oncogene, and one mutant allele is enough to have an effect. A tumor suppressor normally inhibits division; usually *both* alleles must lose function before control is lost.
+
+## Deep dive: signal transduction pathways
+### Three stages
+1. **Reception**: a **ligand** binds a receptor protein, changing its shape.
+2. **Transduction**: a cascade of molecular interactions relays and **amplifies** the signal.
+3. **Response**: the cell changes: gene expression, enzyme activity, cytoskeleton rearrangement, opening of channels, or apoptosis.
+
+### Receptor types
+| Receptor | Location | How it works | Example |
+|---|---|---|---|
+| **G protein-coupled receptor (GPCR)** | Plasma membrane | Ligand binding activates a **G protein** (GDP swapped for GTP), which activates an enzyme such as **adenylyl cyclase** | Epinephrine (adrenaline) |
+| **Receptor tyrosine kinase (RTK)** | Plasma membrane | Ligand binding causes two receptors to **dimerize** and **phosphorylate** each other's tyrosines; relay proteins bind and activate | Insulin, growth factors |
+| **Ligand-gated ion channel** | Plasma membrane | Ligand binding opens a channel for ions | Acetylcholine at neuromuscular junctions |
+| **Intracellular receptor** | Cytoplasm or nucleus | **Hydrophobic** ligands cross the membrane; the hormone–receptor complex acts as a **transcription factor** | Steroid hormones (testosterone, estrogen), thyroid hormone |
+
+### The epinephrine pathway (the classic example)
+1. Epinephrine binds a **GPCR** on a liver cell.
+2. The G protein activates **adenylyl cyclase**, which converts ATP to **cAMP** (second messenger).
+3. cAMP activates **protein kinase A**.
+4. A **phosphorylation cascade** activates **glycogen phosphorylase**, which breaks **glycogen into glucose-1-phosphate**.
+5. Glucose is released into the blood: energy for "fight or flight."
+
+- **Amplification**: each enzyme in the cascade activates many of the next, so one hormone molecule can release millions of glucose molecules.
+- **Turning signals off**: **phosphatases** remove phosphates; **phosphodiesterase** converts cAMP to AMP; G proteins hydrolyze GTP back to GDP. Without these off-switches, a cell would stay "on."
+- **Ca²⁺ and IP₃** are other second messengers: IP₃ opens channels in the ER, releasing Ca²⁺.
+
+### When signaling goes wrong
+- **Cholera toxin** keeps a G protein permanently active, so cAMP stays high and intestinal cells secrete chloride and water: severe diarrhea.
+- **Ras** mutations that keep the protein locked "on" cause constant growth signaling and contribute to about 30% of cancers.
+- **Type 1 diabetes**: no insulin is made. **Type 2**: cells respond poorly to insulin (receptor or pathway defects).
+
+??? A mutation prevents a G protein from hydrolyzing GTP. Predict the effect on the cell's response to epinephrine.
+: The G protein stays **permanently active**, so adenylyl cyclase keeps making cAMP and the response (glycogen breakdown) continues even after epinephrine is removed.
+
+??? Why can steroid hormones bind intracellular receptors but peptide hormones cannot?
+: Steroids are **nonpolar** and diffuse through the lipid bilayer. Peptide hormones are large and polar, so they bind receptors on the cell surface.
+
+## Deep dive: homeostasis and feedback
+- **Negative feedback** reverses a change, returning the variable to its set point:
+  - **Blood glucose**: high glucose → pancreas β cells release **insulin** → cells take up glucose, liver stores glycogen → glucose falls. Low glucose → α cells release **glucagon** → liver breaks down glycogen → glucose rises.
+  - **Thermoregulation**: the hypothalamus triggers sweating and vasodilation when hot, shivering and vasoconstriction when cold.
+- **Positive feedback** amplifies a change toward an endpoint:
+  - **Childbirth**: pressure on the cervix → **oxytocin** release → stronger contractions → more oxytocin, until birth.
+  - **Blood clotting**: activated platelets release chemicals that attract more platelets.
+  - **Fruit ripening**: ripening fruit releases **ethylene**, which triggers more ripening in neighboring fruit.
+
+??? Explain why insulin and glucagon together are an example of negative feedback.
+: Each hormone **opposes** the deviation that triggered it: insulin lowers high blood glucose, glucagon raises low glucose, keeping levels near a set point.
+
+## Deep dive: mitosis and its regulation
+### Phases of mitosis
+| Phase | Key events |
+|---|---|
+| **Prophase** | Chromatin condenses into visible chromosomes (sister chromatids joined at the centromere); spindle forms from centrosomes |
+| **Prometaphase** | Nuclear envelope breaks down; **kinetochore** microtubules attach to chromosomes |
+| **Metaphase** | Chromosomes line up at the **metaphase plate**; the spindle checkpoint verifies attachment |
+| **Anaphase** | **Cohesin** is cleaved; sister chromatids separate and move to opposite poles; the cell elongates |
+| **Telophase** | Nuclear envelopes re-form; chromosomes decondense |
+| **Cytokinesis** | Animals: **cleavage furrow** (actin-myosin ring). Plants: **cell plate** from Golgi vesicles |
+
+- **DNA content**: a diploid cell with 2n = 46 has 46 chromosomes throughout mitosis. DNA content doubles in **S phase** (from 2c to 4c) and halves at cytokinesis.
+- **G₀**: a non-dividing state (most nerve and muscle cells).
+
+### Cyclins and CDKs
+- **Cyclin-dependent kinases (CDKs)** are always present but are only active when bound to **cyclins**, whose concentrations rise and fall through the cycle.
+- **MPF** (maturation-promoting factor, a cyclin–CDK complex) peaks at the G₂/M transition and triggers mitosis; cyclin is then degraded, so MPF activity falls.
+- **Checkpoints**:
+  - **G₁** (the "restriction point"): is the cell big enough, are nutrients and growth factors present, is DNA undamaged?
+  - **G₂**: is DNA fully and correctly replicated?
+  - **M (spindle)**: are all chromosomes attached to the spindle?
+- **Density-dependent inhibition** and **anchorage dependence** stop normal cells from dividing when crowded or detached. Cancer cells lose both.
+
+### Cancer genes
+- **Proto-oncogenes** promote division normally; a gain-of-function mutation makes them **oncogenes** (gas pedal stuck down). Example: *ras*.
+- **Tumor suppressor genes** inhibit division or trigger repair; loss-of-function mutations remove the brakes. Example: **p53** ("guardian of the genome"), which activates p21 to halt the cycle at G₁ and can trigger **apoptosis**.
+- Cancer usually needs **several** mutations (multistep model).
+- **Apoptosis**: programmed cell death through **caspases**; important in development (separating fingers) and in eliminating damaged cells.
+
+??? A graph shows MPF activity spiking just before each mitosis. Explain the relationship between cyclin and MPF activity.
+: Cyclin accumulates during interphase and binds CDK, forming active MPF, which triggers mitosis. During anaphase, cyclin is degraded, so MPF activity drops and the cell exits mitosis.
+
+??? Why do cancer cells form tumors in culture while normal cells form a single layer?
+: Cancer cells have lost **density-dependent inhibition**, so they keep dividing and pile up instead of stopping at contact.
 
 # Unit 5 — Heredity
 
@@ -488,6 +848,93 @@ Sources of variation:
 ??? Why can recombination frequency never exceed 50%?
 : When genes are very far apart, multiple crossovers make recombinant and parental gametes equally likely. That 50:50 is exactly what independent assortment gives.
 
+## Deep dive: meiosis vs. mitosis
+| Feature | Mitosis | Meiosis |
+|---|---|---|
+| Number of divisions | 1 | 2 |
+| Daughter cells | 2, **diploid** | 4, **haploid** |
+| Genetic makeup | Identical to the parent | Genetically different |
+| Synapsis and crossing over | No | Yes, in **prophase I** |
+| Homologs line up | Individually at the plate | As **pairs (tetrads)** at metaphase I |
+| Separated in anaphase | Sister chromatids | **Homologs** (anaphase I); sister chromatids (anaphase II) |
+| Role | Growth, repair, asexual reproduction | Gamete formation (sexual reproduction) |
+
+### Sources of genetic variation
+1. **Crossing over** (prophase I): homologous **non-sister chromatids** exchange segments at **chiasmata**, creating recombinant chromosomes.
+2. **Independent assortment** (metaphase I): each homologous pair orients randomly, giving **2ⁿ** combinations (2²³ ≈ 8.4 million in humans).
+3. **Random fertilization**: any sperm can fuse with any egg (≈ 70 trillion zygote combinations before crossing over).
+
+### Errors in meiosis
+- **Nondisjunction**: homologs (meiosis I) or sister chromatids (meiosis II) fail to separate, producing **aneuploid** gametes (n + 1 or n − 1).
+  - **Trisomy 21** (Down syndrome); **Klinefelter syndrome** (XXY); **Turner syndrome** (XO, the only viable monosomy).
+  - Nondisjunction in **meiosis I** affects all four gametes; in **meiosis II**, only two.
+- **Polyploidy** (extra full sets of chromosomes) is common in plants and can cause instant speciation.
+- **Chromosomal rearrangements**: deletions, duplications, inversions, translocations (the "Philadelphia chromosome" in chronic myeloid leukemia).
+
+??? A cell with 2n = 8 undergoes meiosis. How many chromosomes are in each daughter cell, and how many combinations are possible from independent assortment alone?
+: Each daughter has **4** chromosomes. Combinations = 2⁴ = **16**.
+
+## Deep dive: genetics problem-solving toolkit
+### Probability rules
+- **Product rule (AND)**: multiply probabilities of independent events. P(aa from Aa × Aa AND bb from Bb × Bb) = 1/4 × 1/4 = 1/16.
+- **Sum rule (OR)**: add probabilities of mutually exclusive events. P(heterozygous from Aa × Aa) = P(Aa) + P(aA) = 1/4 + 1/4 = 1/2.
+- For multi-gene crosses, **split the cross into single-gene problems**, then multiply. Faster and safer than a 16-box Punnett square.
+
+> [!example] Trihybrid shortcut
+> AaBbCc × AaBbCc. What fraction of offspring is AaBBcc?
+> P(Aa) = 1/2, P(BB) = 1/4, P(cc) = 1/4. Product = **1/32**.
+
+### Classic ratios to recognize
+| Ratio | Meaning |
+|---|---|
+| 3 : 1 | Monohybrid cross, complete dominance (Aa × Aa) |
+| 1 : 2 : 1 | Monohybrid cross, incomplete dominance or codominance (phenotypes) |
+| 1 : 1 | Testcross of a heterozygote (Aa × aa) |
+| 9 : 3 : 3 : 1 | Dihybrid cross, unlinked genes, complete dominance |
+| 1 : 1 : 1 : 1 | Dihybrid testcross, unlinked genes (AaBb × aabb) |
+| 9 : 3 : 4 | **Recessive epistasis** (e.g., Labrador coat color) |
+| Mostly parental types | **Linked** genes |
+
+### Sex linkage
+- **X-linked recessive** traits (hemophilia, red-green color blindness, Duchenne muscular dystrophy) appear more in **males** (hemizygous: only one X).
+- An affected male passes the allele to **all daughters** (carriers) and **no sons**.
+- **X-inactivation**: in female mammals one X condenses into a **Barr body**, making females mosaics (calico cats).
+
+### Pedigree reasoning
+- **Autosomal recessive**: can skip generations; two unaffected parents can have an affected child.
+- **Autosomal dominant**: every affected individual has an affected parent; two affected parents can have an unaffected child.
+- **X-linked recessive**: mostly males; affected sons usually have carrier mothers.
+- **Mitochondrial**: passed only from the **mother** to all her children.
+
+### Environment and phenotype
+- **Phenotypic plasticity**: hydrangea flower color varies with soil pH; Himalayan rabbits have dark fur on cold extremities.
+- **Polygenic** traits (height, skin color) show continuous variation and a bell-shaped distribution.
+- **Pleiotropy**: one gene affects many traits (sickle-cell, Marfan syndrome).
+
+??? A woman whose father had hemophilia marries a man without hemophilia. What is the probability their son has hemophilia?
+: She's a carrier (XᴴXʰ). Sons get her X: **1/2**.
+
+??? Two unaffected parents have an affected daughter. What's the most likely mode of inheritance?
+: **Autosomal recessive**. (It can't be X-linked recessive, because her unaffected father would have to pass a recessive X.)
+
+## Deep dive: chi-square step by step
+1. State the **null hypothesis**: there's no significant difference between observed and expected (e.g., the genes assort independently with a 9:3:3:1 ratio).
+2. Calculate **expected** counts from the ratio and the total.
+3. Compute χ² = Σ (O − E)² ÷ E.
+4. **Degrees of freedom** = number of categories − 1.
+5. Compare to the **critical value** at p = 0.05.
+   - χ² **> critical value**: **reject** the null; the difference is significant (something other than chance, such as linkage).
+   - χ² **≤ critical value**: **fail to reject** the null.
+
+| df | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Critical value (p = 0.05) | 3.84 | 5.99 | 7.81 | 9.49 |
+
+> [!example] Worked chi-square
+> 160 offspring of a dihybrid cross: 98, 28, 26, 8. Expected (9:3:3:1): 90, 30, 30, 10.
+> χ² = (8²/90) + (2²/30) + (4²/30) + (2²/10) = 0.71 + 0.13 + 0.53 + 0.40 = **1.77**.
+> df = 3, critical value 7.81. 1.77 < 7.81, so **fail to reject** the null: the data fit independent assortment.
+
 # Unit 6 — Gene Expression and Regulation
 
 ## DNA structure and replication
@@ -569,6 +1016,125 @@ Mutations arise from replication errors, mutagens (UV makes thymine dimers; chem
 
 ??? Every cell in your body has the same DNA. How can liver cells and neurons be different?
 : Differential gene expression. Each cell type has a different set of transcription factors and different chromatin states, so it transcribes a different subset of genes.
+
+## Deep dive: DNA replication machinery
+| Enzyme or protein | Role |
+|---|---|
+| **Helicase** | Unwinds the double helix at the replication fork by breaking hydrogen bonds |
+| **Single-strand binding proteins** | Keep separated strands from re-pairing |
+| **Topoisomerase** | Relieves supercoiling ahead of the fork by breaking and rejoining DNA |
+| **Primase** | Makes short **RNA primers** |
+| **DNA polymerase III** | Adds nucleotides to the **3′ end** of a primer; synthesizes **5′ → 3′** |
+| **DNA polymerase I** | Removes RNA primers and replaces them with DNA |
+| **DNA ligase** | Joins **Okazaki fragments** by forming phosphodiester bonds |
+
+- **Leading strand**: synthesized **continuously** toward the fork.
+- **Lagging strand**: synthesized **discontinuously** away from the fork in Okazaki fragments, because polymerase can only add to the 3′ end.
+- **Semiconservative replication**: each new DNA molecule has one old and one new strand (**Meselson–Stahl** experiment with ¹⁵N and ¹⁴N: after one generation, all DNA was hybrid density; after two, half hybrid and half light).
+- **Proofreading**: DNA polymerase checks each nucleotide; **mismatch repair** and **nucleotide excision repair** fix remaining errors (excision repair fixes UV-induced thymine dimers).
+- **Telomeres**: repetitive DNA at chromosome ends that shortens with each replication; **telomerase** extends them in germ cells, stem cells, and many cancer cells.
+- **Prokaryotes**: one circular chromosome, one origin of replication. **Eukaryotes**: linear chromosomes, many origins.
+
+## Deep dive: from gene to protein in eukaryotes
+### Transcription
+- **Initiation**: **transcription factors** bind the **promoter** (including the **TATA box**), recruiting **RNA polymerase II**.
+- **Elongation**: RNA polymerase reads the **template (antisense) strand** 3′ → 5′, building mRNA **5′ → 3′**. The mRNA matches the **coding (sense) strand**, with U for T.
+- **Termination**: in eukaryotes, polymerase continues past a polyadenylation signal, and the pre-mRNA is cut.
+
+### RNA processing (eukaryotes only)
+- **5′ cap** (modified guanine): protects from degradation and helps ribosomes attach.
+- **Poly-A tail** (50–250 adenines at the 3′ end): stability and export.
+- **Splicing**: **spliceosomes** (snRNPs) remove **introns** and join **exons**.
+- **Alternative splicing**: different exon combinations make **different proteins from one gene**, which explains how humans make far more proteins than their ~20,000 genes.
+
+### Translation
+- **mRNA codons** (triplets) are read 5′ → 3′; **64 codons** code for 20 amino acids plus stop signals. The code is **redundant** (several codons per amino acid) but **unambiguous**, and nearly **universal** (evidence of common ancestry).
+- **Start codon**: **AUG** (methionine). **Stop codons**: UAA, UAG, UGA (bound by release factors, not tRNA).
+- **tRNA**: carries a specific amino acid; its **anticodon** pairs with the codon. **Aminoacyl-tRNA synthetases** attach the correct amino acid (using ATP).
+- **Ribosome sites**: **A** (aminoacyl: new tRNA arrives), **P** (peptidyl: holds the growing chain), **E** (exit).
+- Stages: **initiation** (small subunit + mRNA + initiator tRNA, then large subunit), **elongation** (codon recognition, peptide bond formation by rRNA, translocation), **termination**.
+- **Prokaryotes**: transcription and translation are **coupled** (no nucleus, no processing); polyribosomes are common.
+
+> [!example] Reading the genetic code
+> Template strand: 3′-TAC GGA TTT ACT-5′
+> mRNA: 5′-AUG CCU AAA UGA-3′
+> Protein: Met–Pro–Lys–stop.
+
+### Mutation types and effects
+| Mutation | Effect | Example consequence |
+|---|---|---|
+| **Silent** | A base change yields the same amino acid (code redundancy) | No change in protein |
+| **Missense** | One amino acid changes | Sickle-cell disease |
+| **Nonsense** | Codon becomes a **stop** | Truncated, usually nonfunctional protein |
+| **Frameshift** | Insertion or deletion not in multiples of 3 | Every downstream codon changes; often a premature stop |
+
+- **Mutagens**: UV light (thymine dimers), X-rays, chemicals.
+- Mutations are the **ultimate source of new alleles** and genetic variation.
+- **Horizontal gene transfer** in prokaryotes: **transformation** (taking up DNA from the environment), **transduction** (viruses carry DNA), **conjugation** (direct transfer through a pilus, often plasmids carrying antibiotic resistance).
+
+??? A deletion of three nucleotides occurs in the middle of a gene. Why is this usually less harmful than a deletion of one nucleotide?
+: Deleting **three** nucleotides removes one amino acid but keeps the **reading frame**. Deleting one causes a **frameshift**, changing every downstream codon.
+
+??? Explain how one gene can produce different proteins in different tissues.
+: **Alternative splicing**: different combinations of exons are kept in the mature mRNA, producing different polypeptides.
+
+## Deep dive: regulating gene expression
+### Prokaryotes: operons
+| Feature | **lac operon** (inducible) | **trp operon** (repressible) |
+|---|---|---|
+| Pathway | Catabolic (breaks down lactose) | Anabolic (makes tryptophan) |
+| Default state | **Off**: the repressor binds the operator | **On**: the repressor is inactive |
+| Signal | **Allolactose** binds and **inactivates** the repressor, turning genes on | **Tryptophan** (corepressor) binds and **activates** the repressor, turning genes off |
+| Logic | Make enzymes only when the food is present | Stop making a product when there's enough |
+
+- **Positive control of lac**: when glucose is low, **cAMP** rises and binds **CAP**, which helps RNA polymerase bind the promoter. Lac genes are strongly expressed only when **lactose is present AND glucose is absent**.
+
+### Eukaryotes: many control points
+1. **Chromatin structure**:
+   - **Histone acetylation** loosens chromatin, **increasing** transcription.
+   - **DNA methylation** (cytosines) usually **silences** genes. Methylation patterns can be inherited: **epigenetics** (genomic imprinting, X-inactivation).
+2. **Transcription initiation**:
+   - **General transcription factors** and **specific transcription factors** (activators and repressors).
+   - Activators bind **enhancers** (distal control elements), which may be far away; DNA bends so activators contact the promoter complex.
+   - **Combinatorial control**: each cell type has its own set of activators, so the same genome produces different cell types (**cell differentiation**).
+3. **RNA processing**: alternative splicing.
+4. **mRNA degradation**: lifespan varies; **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).
+5. **Translation**: initiation factors can be regulated.
+6. **Protein processing and degradation**: cleavage, chemical modification, and **ubiquitin**-tagging for destruction by **proteasomes**.
+
+### Development
+- **Differential gene expression** drives cell specialization; all cells (except gametes and some immune cells) have the **same genome**.
+- **Homeotic (Hox) genes** control body plan; mutations can put legs where antennae should be (*Drosophila*).
+- **Morphogen gradients** (such as bicoid in fruit flies) set up the head–tail axis.
+- **Induction**: signals from one group of cells change the gene expression of others.
+
+??? E. coli is grown with both glucose and lactose. Is the lac operon highly expressed? Explain.
+: **No** (only low levels). Lactose inactivates the repressor, but glucose keeps cAMP low, so **CAP** doesn't bind and RNA polymerase binds the promoter weakly.
+
+??? A drug inhibits histone deacetylases. Predict the effect on gene expression.
+: Histones stay **acetylated**, chromatin remains loose, and transcription of affected genes **increases**.
+
+## Deep dive: biotechnology techniques
+| Technique | What it does | Key details |
+|---|---|---|
+| **PCR** | Amplifies a DNA segment millions of times | Cycles: **denature** (~95 °C), **anneal** primers (~55–65 °C), **extend** with **Taq polymerase** (~72 °C). Doubles each cycle: 2ⁿ copies |
+| **Gel electrophoresis** | Separates DNA by **size** | DNA is **negative** (phosphates), so it moves toward the **positive** electrode; **smaller fragments travel farther** |
+| **Restriction enzymes** | Cut DNA at specific sequences | Often leave **sticky ends**; used to make recombinant DNA |
+| **Bacterial transformation** | Inserts a plasmid into bacteria | Plasmid carries the gene plus an **antibiotic-resistance marker** for selection |
+| **DNA sequencing** | Reads the base order | Sanger (dideoxy) and next-generation sequencing |
+| **CRISPR-Cas9** | Edits genes | A guide RNA directs Cas9 to cut a specific sequence; the cell's repair inserts or disables genes |
+| **Gene expression analysis** | Measures mRNA | RT-PCR, microarrays, RNA-seq |
+
+- **Applications**: genetic testing, DNA fingerprinting (STR analysis in forensics and paternity), **GMOs** (Bt corn, golden rice), insulin production by bacteria, gene therapy.
+
+> [!example] Reading a gel
+> A suspect's DNA fingerprint matches crime-scene DNA if **all bands** line up at the same positions. A child's bands must each come from either the mother or the father.
+
+??? After 10 cycles of PCR starting from one DNA molecule, about how many copies exist?
+: 2¹⁰ = **1,024** copies.
+
+??? Why do smaller DNA fragments move farther through an agarose gel?
+: Smaller fragments slip through the pores of the gel matrix more easily, so they travel farther toward the positive electrode in the same time.
 
 # Unit 7 — Natural Selection
 
@@ -676,6 +1242,90 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 ??? Why is genetic drift a bigger concern for endangered species?
 : Small populations lose alleles randomly. Genetic diversity falls and harmful alleles can become fixed, which reduces the population's ability to adapt.
 
+## Deep dive: evolution in depth
+### Natural selection: the logic
+1. **Variation** exists among individuals in a population.
+2. Some variation is **heritable**.
+3. More offspring are produced than can survive (**overproduction**, competition).
+4. Individuals with traits better suited to the environment survive and reproduce more (**differential reproductive success**).
+5. Over generations, the frequency of favorable heritable traits **increases** in the population.
+
+> [!warn] Common misconceptions on FRQs
+> - **Individuals don't evolve; populations do**. Individuals are selected, but allele frequencies change in populations.
+> - Organisms don't develop traits **because they need them**. Mutations arise **randomly**; selection acts on existing variation.
+> - "Fitness" means **reproductive success**, not strength or speed.
+> - Antibiotics don't cause resistance mutations; they **select** for bacteria that already had them.
+
+### Modes of selection, illustrated
+| Mode | What's favored | Effect on the distribution | Example |
+|---|---|---|---|
+| **Directional** | One extreme | Shifts the curve | Peppered moths during industrial pollution; antibiotic resistance |
+| **Stabilizing** | Intermediate phenotypes | Narrows the curve | Human birth weight |
+| **Disruptive** | Both extremes | Splits into two peaks | Seedcracker finches with large or small beaks |
+| **Sexual selection** | Traits that improve mating success | Can produce **sexual dimorphism** | Peacock tails |
+
+- **Balancing selection** maintains multiple alleles: **heterozygote advantage** (sickle-cell heterozygotes resist malaria) and **frequency-dependent selection**.
+- **Artificial selection**: humans choose traits (dog breeds, crops from wild mustard).
+
+### Hardy–Weinberg in depth
+- Conditions: **no mutation**, **random mating**, **no natural selection**, **very large population** (no drift), **no gene flow**.
+- p + q = 1 (allele frequencies). p² + 2pq + q² = 1 (genotype frequencies).
+- **Start with q²** (the frequency of the recessive phenotype), take the square root to get q, then p = 1 − q.
+
+> [!example] Hardy–Weinberg calculation
+> In a population of 1,000 cats, 90 have white fur (recessive, ww).
+> q² = 90/1,000 = 0.09, so q = 0.3 and p = 0.7.
+> Heterozygotes: 2pq = 2(0.7)(0.3) = 0.42, or **420 cats**.
+> Homozygous dominant: p² = 0.49, or **490 cats**.
+
+- If observed genotype frequencies differ significantly from expected (use chi-square), at least one condition is violated: the population is **evolving**.
+
+### Genetic drift
+- Random changes in allele frequencies, strongest in **small populations**.
+- **Bottleneck effect**: a disaster drastically reduces population size (northern elephant seals, cheetahs), cutting genetic diversity.
+- **Founder effect**: a few individuals colonize a new area (high polydactyly rates in the Amish).
+- Drift can fix harmful alleles or eliminate beneficial ones, and it **reduces variation**.
+
+### Speciation
+- **Biological species concept**: populations that can **interbreed** and produce **fertile offspring**.
+- **Allopatric speciation**: geographic isolation (a river, a mountain range), then divergence by selection and drift.
+- **Sympatric speciation**: in the same area, through **polyploidy**, habitat differentiation, or sexual selection.
+- **Reproductive barriers**:
+  - **Prezygotic**: habitat, temporal (breeding seasons), behavioral (courtship), mechanical (incompatible structures), gametic (sperm can't fertilize the egg).
+  - **Postzygotic**: reduced hybrid viability, reduced hybrid fertility (the **mule**), hybrid breakdown.
+- **Tempo**: **gradualism** vs. **punctuated equilibrium** (long stasis, then rapid change).
+- **Adaptive radiation**: rapid diversification into many niches (Darwin's finches, Hawaiian honeycreepers, mammals after the dinosaurs).
+
+### Phylogenetic trees and cladograms
+- **Nodes** represent common ancestors; **sister taxa** share an immediate common ancestor.
+- Trees are built from **shared derived characters** (synapomorphies), and increasingly from **molecular data** (DNA and protein sequences). More shared sequence means a more recent common ancestor.
+- **Parsimony**: the best tree requires the fewest evolutionary changes.
+- **Outgroup**: a lineage that diverged before the group studied; it helps determine which traits are ancestral.
+- Rotating branches around a node doesn't change relationships.
+
+??? Use a phylogenetic tree principle to explain why humans and chimps share more DNA sequence than humans and mice.
+: Humans and chimps share a **more recent common ancestor**, so there has been less time for mutations to accumulate independently in each lineage.
+
+??? A population of 200 beetles has allele frequencies p = 0.6 and q = 0.4. If 50 beetles of genotype aa migrate in, which Hardy–Weinberg condition is violated?
+: **No gene flow** (migration). The influx of aa individuals changes allele frequencies.
+
+### Evidence for evolution, organized
+| Type | Example |
+|---|---|
+| **Fossil record** | Transitional fossils (*Tiktaalik*, whale ancestors with legs); radiometric dating |
+| **Comparative anatomy** | **Homologous structures** (vertebrate forelimbs), **vestigial structures** (human appendix, whale pelvis) |
+| **Embryology** | Pharyngeal pouches and tails in vertebrate embryos |
+| **Molecular biology** | Universal genetic code; shared genes (cytochrome c); sequence comparisons |
+| **Biogeography** | Island species resemble nearby mainland species (Galápagos finches) |
+| **Direct observation** | Antibiotic resistance; beak changes in finches during droughts |
+
+## Deep dive: the origin of life
+- Earth formed about **4.6 billion years ago**; the earliest fossil evidence of life (stromatolites) is about **3.5 billion years old**.
+- **Miller–Urey experiment** (1953): electric sparks in a mix of gases thought to resemble the early atmosphere produced **amino acids**, supporting abiotic synthesis of organic molecules.
+- **RNA world hypothesis**: RNA was the first genetic material because it can **store information** and **catalyze reactions** (ribozymes).
+- **Protocells**: lipid vesicles that self-assemble and can enclose molecules.
+- **Endosymbiosis** led to eukaryotes (mitochondria from aerobic bacteria; chloroplasts from cyanobacteria).
+
 # Unit 8 — Ecology
 
 ## Responses to the environment
@@ -763,6 +1413,96 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 ??? Is predation density-dependent or density-independent? Explain.
 : Density-dependent. Predators encounter and catch prey more often, and their own numbers grow, when prey density is high, so mortality rises with density.
 
+## Deep dive: population growth models
+- **Exponential growth**: dN/dt = r_max·N. A **J-shaped** curve with unlimited resources (bacteria in fresh media; invasive species).
+- **Logistic growth**: dN/dt = r_max·N·(K − N)/K. An **S-shaped** curve that levels at **carrying capacity (K)**; growth is fastest at **K/2**.
+- **Density-dependent** factors (their effect intensifies with crowding): competition, predation, disease, waste accumulation.
+- **Density-independent** factors (affect a population regardless of size): weather, fire, floods.
+- **r-selected** species: many small offspring, little care, early maturity (insects, weeds). **K-selected** species: few large offspring, much care, populations near K (elephants, humans).
+- **Survivorship curves**: Type I (most die old: humans), Type II (constant death rate: some birds), Type III (most die young: oysters, plants).
+
+> [!example] Population growth calculation
+> A population of 500 rabbits has r = 0.2 per month and K = 1,000. Find dN/dt.
+> dN/dt = 0.2 × 500 × (1,000 − 500)/1,000 = **50 rabbits per month**.
+
+??? Why does a logistic growth curve level off?
+: As N approaches K, **density-dependent factors** (limited food, space, more disease) reduce birth rates and raise death rates until births equal deaths.
+
+## Deep dive: community interactions and ecosystem energetics
+### Species interactions
+| Interaction | Effect on species 1 / 2 | Example |
+|---|---|---|
+| **Competition** | − / − | Two bird species eating the same seeds |
+| **Predation** | + / − | Lynx and hare (population cycles) |
+| **Herbivory** | + / − | Deer eating shrubs |
+| **Parasitism** | + / − | Tapeworms in mammals |
+| **Mutualism** | + / + | Pollinators and flowers; mycorrhizae and roots |
+| **Commensalism** | + / 0 | Barnacles on whales |
+
+- **Competitive exclusion principle**: two species can't occupy the same **niche** indefinitely; one outcompetes the other (Gause's paramecium experiments). Coexistence happens through **resource partitioning** (anoles using different perches) and **character displacement**.
+- **Fundamental niche** (where a species could live) vs. **realized niche** (where it actually lives, given competition).
+- **Keystone species** have an outsized effect relative to their abundance: sea otters eat urchins, protecting kelp forests; removing *Pisaster* sea stars reduced tidepool diversity.
+- **Trophic cascades**: wolves reintroduced to Yellowstone reduced elk browsing, allowing willows and aspens to recover.
+- **Simpson's diversity index**: D = 1 − Σ(n/N)². Higher values mean greater diversity (both **richness** and **evenness** count).
+- **Ecological succession**:
+  - **Primary**: starts on bare rock (after a volcano or glacier); pioneer species such as **lichens and mosses** build soil.
+  - **Secondary**: starts where soil remains (after a fire or abandoned farm); faster.
+
+### Energy budgets
+- **Gross primary productivity (GPP)**: total energy fixed by photosynthesis.
+- **Net primary productivity (NPP)** = GPP − energy used in **plant respiration**. NPP is the energy available to consumers.
+- Only about **10%** of energy passes to the next trophic level; the rest is lost as **heat** from respiration or never consumed or digested. That's why food chains rarely exceed 4–5 levels, and why **eating lower on the food chain** feeds more people.
+- **Biomagnification**: fat-soluble toxins (DDT, mercury) become more concentrated at each trophic level, so top predators (eagles, tuna) carry the highest levels.
+
+> [!example] NPP from a light/dark bottle experiment
+> Initial dissolved O₂ = 8.0 mg/L. After 24 hours: light bottle 9.5 mg/L, dark bottle 6.5 mg/L.
+> - Respiration = 8.0 − 6.5 = **1.5** mg O₂/L/day.
+> - NPP = 9.5 − 8.0 = **1.5**.
+> - GPP = NPP + respiration = **3.0**.
+
+### Biogeochemical cycles, in depth
+- **Carbon**: photosynthesis removes CO₂; respiration, decomposition, and **burning fossil fuels** release it. Fossil fuel burning and deforestation drive rising atmospheric CO₂ and **climate change**; oceans absorb CO₂, causing **ocean acidification**.
+- **Nitrogen**: N₂ makes up 78% of air but is unusable by most organisms.
+  - **Nitrogen fixation** (N₂ → NH₃) by bacteria such as *Rhizobium* in legume root nodules, and by lightning.
+  - **Nitrification** (NH₄⁺ → NO₂⁻ → NO₃⁻) by soil bacteria.
+  - **Assimilation** by plants (nitrogen goes into amino acids and nucleotides).
+  - **Ammonification** (decomposers return NH₄⁺).
+  - **Denitrification** (NO₃⁻ → N₂).
+- **Phosphorus**: **no atmospheric component**; it cycles from rocks (weathering) to soil, organisms, and sediments. Needed for DNA, ATP, and phospholipids.
+- **Water**: evaporation, transpiration, condensation, precipitation, runoff.
+- **Eutrophication**: fertilizer runoff (N and P) causes **algal blooms**; when the algae die, decomposers use up O₂, creating **dead zones** (hypoxia) and fish kills.
+
+### Disruptions to ecosystems
+- **Invasive species** (zebra mussels, kudzu, cane toads) spread without natural predators and outcompete natives.
+- **Habitat loss** is the leading cause of extinction.
+- **Human impacts**: climate change, pollution, overharvesting.
+- **Biodiversity** increases ecosystem **resilience**: diverse ecosystems recover faster from disturbance.
+- **Genetic diversity** within a population increases its ability to survive environmental change (contrast: the Irish potato famine, where genetically identical crops were all susceptible).
+
+??? A farmer applies excess nitrogen fertilizer near a lake. Describe the sequence that could lead to a fish kill.
+: Runoff adds nitrogen, so **algae bloom**. When the algae die, **decomposers** break them down using up dissolved **O₂**. The water becomes hypoxic and fish suffocate.
+
+??? Explain why a top predator might have very high mercury levels even though the water has only trace amounts.
+: **Biomagnification**: mercury isn't excreted and accumulates in tissue. Each trophic level eats many organisms from the level below, concentrating the toxin up the food chain.
+
+??? Using the 10% rule, how much energy reaches tertiary consumers from 50,000 kcal of producers?
+: 50,000 → 5,000 → 500 → **50 kcal**.
+
+## Deep dive: plant and animal responses (behavior and timing)
+- **Tropisms**: **phototropism** (auxin accumulates on the shaded side, elongating those cells so the shoot bends toward light), **gravitropism**, **thigmotropism**.
+- **Photoperiodism**: flowering responds to night length via **phytochrome** (short-day plants flower when nights are long).
+- **Animal behavior**:
+  - **Innate** behavior: **fixed action patterns** (stickleback aggression to red), **kinesis** (random movement change), **taxis** (directed movement toward or away from a stimulus).
+  - **Learned** behavior: **imprinting**, **classical** and **operant conditioning**, **habituation**.
+  - **Communication**: visual, auditory, chemical (**pheromones**), tactile (the honeybee **waggle dance**).
+- **Cooperative behavior** increases fitness: **altruism** via kin selection (worker bees).
+- **Circadian rhythms**: about 24-hour internal clocks.
+- **Ectotherms** (body temperature set by the environment; less food needed) vs. **endotherms** (metabolic heat; more food, more activity in cold).
+- **Metabolic rate** per gram is higher in smaller endotherms (larger surface area to volume ratio loses heat faster).
+
+??? A shrew and an elephant are both endotherms. Which needs more food per gram of body mass, and why?
+: The **shrew**. Its higher surface-area-to-volume ratio loses heat faster, so it has a higher mass-specific metabolic rate.
+
 # Free-response strategy
 
 ## The experimental-design FRQ, step by step
@@ -790,6 +1530,133 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 
 > [!tip] When you can't remember the term
 > Describe the mechanism in plain words. Graders award points for correct biology, not vocabulary alone. "The protein that lets water through the membrane" can still earn credit if "aquaporin" escapes you.
+
+# Worked free-response questions
+Each worked FRQ below is modeled on the six official FRQ types. Try each one before opening the answers.
+
+## FRQ type 1: Interpreting and evaluating experimental results (long)
+> [!example] Scenario
+> Researchers measured the rate of O₂ production by spinach leaf disks in sodium bicarbonate solutions of different concentrations (0%, 0.1%, 0.2%, 0.4%) under constant light at 25 °C. Mean rates (± 2 SE) were 0.0 ± 0.1, 1.8 ± 0.3, 3.1 ± 0.3, and 3.2 ± 0.4 μmol O₂/min.
+
+??? (a) Describe the role of sodium bicarbonate in this experiment.
+: It dissolves to supply **CO₂** (as bicarbonate), the substrate for **carbon fixation** in the Calvin cycle.
+
+??? (b) Identify the independent variable, the dependent variable, and one controlled variable.
+: IV: **bicarbonate concentration**. DV: **rate of O₂ production**. Controlled: light intensity, temperature, leaf disk size, or plant species.
+
+??? (c) Identify the control treatment and justify it.
+: The **0% bicarbonate** solution: it shows the rate without added CO₂, so differences can be attributed to bicarbonate.
+
+??? (d) Based on the error bars, is the difference between 0.2% and 0.4% significant? Explain.
+: **No**. The ±2 SE error bars overlap (2.8–3.4 vs. 2.8–3.6), so the difference isn't statistically significant.
+
+??? (e) Explain why the rate levels off at high bicarbonate.
+: Another factor becomes **limiting**: light intensity (the light reactions can only make ATP and NADPH so fast) or the amount of **rubisco**, which becomes saturated with CO₂.
+
+??? (f) Predict the rate if the experiment were repeated at 0.4% bicarbonate but with lower light, and justify.
+: The rate would **decrease**. Less light produces less ATP and NADPH, slowing the Calvin cycle even with plenty of CO₂.
+
+## FRQ type 2: Interpreting and evaluating experimental results with graphing (long)
+> [!example] Scenario
+> A student measured the population of two species of *Paramecium* grown separately and together over 16 days.
+> - Alone, *P. aurelia* reached about 200 cells/mL; *P. caudatum* reached about 65 cells/mL.
+> - Together, *P. aurelia* reached about 180 cells/mL, while *P. caudatum* declined to near 0 by day 16.
+
+??? (a) What type of graph is most appropriate, and what goes on each axis?
+: A **line graph** (data change over time): **time (days)** on the x-axis and **population density (cells/mL)** on the y-axis, with separate lines for each species and condition, plus a key.
+
+??? (b) Identify the interaction and the principle the data illustrate.
+: **Interspecific competition**; the data illustrate the **competitive exclusion principle**: two species with the same niche can't coexist indefinitely.
+
+??? (c) Predict what might happen if a second food source used only by *P. caudatum* were added. Justify.
+: Both species might **coexist** through **resource partitioning**. Their niches would no longer fully overlap, reducing competition.
+
+??? (d) Explain why *P. aurelia* reaches a lower density when grown with *P. caudatum* than alone.
+: Even as it wins, *P. aurelia* shares resources with *P. caudatum* early on, so competition lowers its effective **carrying capacity** during the experiment.
+
+## FRQ type 3: Scientific investigation (short)
+??? A student hypothesizes that the enzyme amylase from saliva works best near pH 7. Describe an experimental design to test this, including a control and how results would be measured.
+: Mix equal volumes of amylase and starch solution in buffers at pH 3, 5, 7, 9, and 11, at the same temperature (37 °C). At fixed time intervals, test samples with **iodine** (it turns blue-black with starch); measure the time until starch disappears or measure color intensity with a spectrophotometer. **Control**: starch + buffer with no enzyme (or boiled enzyme) at each pH, to show starch doesn't break down on its own. Repeat each trial at least three times.
+
+??? Predict and justify the result of the above experiment at pH 2.
+: Little or no starch breakdown. Strongly acidic conditions **denature** amylase by disrupting the ionic and hydrogen bonds that hold its active site shape.
+
+## FRQ type 4: Conceptual analysis (short)
+??? Explain how a mutation in the gene encoding a sodium channel could lead to reduced nerve signaling, connecting gene, protein structure, and function.
+: The mutation changes the **DNA sequence**, so mRNA codons change during transcription and the **amino acid sequence** changes during translation. A different primary structure alters folding (tertiary structure), so the channel may not open properly. Fewer Na⁺ ions enter the neuron during depolarization, so action potentials are weaker or don't fire.
+
+??? Explain how the structure of a phospholipid allows the formation of a membrane bilayer.
+: Phospholipids are **amphipathic**: the phosphate head is hydrophilic and the fatty acid tails are hydrophobic. In water, the tails cluster away from water while the heads face the aqueous environment inside and outside the cell, forming a bilayer.
+
+## FRQ type 5: Analyze model or visual representation (short)
+> [!example] Model
+> A diagram shows the inner mitochondrial membrane with complexes I–IV, ATP synthase, a high H⁺ concentration in the intermembrane space, and a low H⁺ concentration in the matrix.
+
+??? Describe what the model shows about how ATP is made.
+: Electron transport complexes use energy from electrons to **pump H⁺** into the intermembrane space, creating an electrochemical gradient. H⁺ flows back into the matrix through **ATP synthase**, which uses that energy to phosphorylate ADP: **chemiosmosis**.
+
+??? Using the model, predict what happens to the pH of the intermembrane space if a toxin blocks complex IV.
+: The pH **rises** (less acidic). Electron flow stops, so H⁺ is no longer pumped into the intermembrane space while existing H⁺ continues leaking or flowing back.
+
+## FRQ type 6: Analyze data (short)
+> [!example] Data
+> Hardy–Weinberg data for a flower population: 360 red (RR), 480 pink (Rr), 160 white (rr) out of 1,000 plants.
+
+??? Calculate the frequency of the R allele.
+: R alleles = 2(360) + 480 = 1,200 out of 2,000 alleles, so **p = 0.6**.
+
+??? Calculate the expected number of pink flowers if the population is in equilibrium. Is it?
+: q = 0.4; 2pq = 0.48; expected pink = **480**, which matches observed. The population appears to be in **Hardy–Weinberg equilibrium** (no evidence of evolution at this locus).
+
+??? Predict how allele frequencies would change if pollinators strongly preferred red flowers.
+: Red-flowered plants would reproduce more, so the **R** allele frequency would **increase** and r would decrease (directional selection).
+
+# Lab skills and data analysis
+## The 13 investigations behind the exam
+The CED's recommended labs are a frequent source of FRQ scenarios. Know the setup and the biological principle for each:
+
+| Lab | What's measured | Principle |
+|---|---|---|
+| **Diffusion and osmosis** | Mass change of potato cores or dialysis bags in sucrose solutions | Water moves toward lower water potential; the x-intercept of the mass-change graph estimates the cell's solute concentration |
+| **Photosynthesis** | Floating leaf disks (time for 50% to float) | O₂ production makes disks buoyant |
+| **Cellular respiration** | O₂ consumption of germinating vs. dormant peas (respirometer) | Germinating seeds respire faster; KOH absorbs CO₂ |
+| **Enzyme activity** | Rate of product formation (peroxidase, catalase) | Temperature, pH, and substrate effects |
+| **Mitosis** | Counting cells in each phase in onion root tips | Proportion in a phase ∝ time spent in it |
+| **Meiosis** | Crossing-over in *Sordaria* asci | Map distance = (% recombinant asci) ÷ 2 |
+| **Artificial selection** | Trichome count in Wisconsin Fast Plants over generations | Selected traits shift the distribution |
+| **Hardy–Weinberg modeling** | Simulated allele frequencies | Which conditions cause evolution |
+| **BLAST** | Comparing gene sequences | Similarity infers relatedness |
+| **Transformation** | Bacteria taking up a plasmid (pGLO) | Antibiotic selection; arabinose induces GFP |
+| **Gel electrophoresis** | Separating restriction fragments | Size-based separation |
+| **Energy dynamics** | Biomass of plants and butterflies | Energy transfer between levels |
+| **Transpiration** | Water loss under different conditions | Wind, light, and humidity affect stomata and water loss |
+
+> [!example] The Sordaria calculation
+> 300 asci counted: 210 show the 4:4 parental arrangement; 90 show crossover arrangements (2:2:2:2 or 2:4:2).
+> Percent recombinant = 90/300 = 30%. Map distance = 30 ÷ 2 = **15 map units** from the centromere (divide by 2 because only half the spores in each crossover ascus are recombinant).
+
+## Statistics for AP Biology
+- **Mean** and **standard deviation**: SD describes spread of individual data points.
+- **Standard error of the mean (SEM)** = SD ÷ √n. It estimates how precisely the sample mean estimates the population mean.
+- **Error bars of ± 2 SEM** approximate a 95% confidence interval. **If 2 SEM error bars don't overlap, the difference is likely significant**; if they overlap substantially, it likely isn't.
+- **Chi-square**: compares observed vs. expected **counts** (genetics, behavior choice chambers).
+- **Percent change** = (final − initial) ÷ initial × 100.
+- **Rate** = change in the dependent variable ÷ change in time (the slope of the linear part of a graph).
+
+??? A data set has mean 12.0, SD 3.0, and n = 9. What is the SEM, and what range do ± 2 SEM error bars span?
+: SEM = 3.0 ÷ √9 = **1.0**. Error bars span **10.0 to 14.0**.
+
+??? In the potato core osmosis lab, the line of percent mass change crosses zero at 0.3 M sucrose. What does this mean?
+: At 0.3 M, there's **no net water movement**, so the potato cells' water potential equals that of 0.3 M sucrose: their solute concentration is about **0.3 M**.
+
+## Graphing rules that earn points
+1. Choose the right graph: **line graph** for continuous data over a range (time, temperature); **bar graph** for categories or treatment comparisons; **scatterplot** for correlations; **histogram** for distributions.
+2. Put the **independent variable on the x-axis**.
+3. Label both axes with **units**.
+4. Use an evenly spaced, linear **scale** that uses most of the grid.
+5. Plot points accurately; include **error bars** if data are given.
+6. Add a **key** when there's more than one data series.
+7. Don't connect points with a best-fit line unless asked; connecting data points directly is standard.
 
 # Common pitfalls across the course
 - Calling a mutation "adaptive" when it happens: mutations are **random**, and selection acts afterward.
