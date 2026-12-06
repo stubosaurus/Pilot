@@ -306,7 +306,7 @@ function reviewTest(T, head) {
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot"></span>${esc(ch)}</div>`).join('');
       else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
       else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? '✅' : '⬜'} ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
-      return `<div class="q"><div class="row between"><b>${T.res[q.id] === maxPts(q) ? '✅' : '❌'} Question ${i + 1} <span class="tag">${c.name}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}${aiTools(q, { ans: a, ok: T.res[q.id] === maxPts(q), pts: T.res[q.id] })}</div>`;
+      return `<div class="q"><div class="row between"><b>${T.res[q.id] === maxPts(q) ? '✅' : '❌'} Question ${i + 1} <span class="tag">${c.name}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}${aiTools(q)}</div>`;
     }).join('');
 }
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash = '#/test'; render(); };
@@ -329,7 +329,7 @@ R.unlimited = () => {
     body = `<textarea id="uin" ${U.rub ? 'disabled' : ''} oninput="A.U.text=this.value" placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, 'A.uRub(') + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrqDone()">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrq()">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>${aiTools(q, { ans: q.type === 'mcq' ? U.sel : U.text, ok: U.ok, pts: U.pts })}` : '';
+  const res = U.done ? `<div class="exp"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>${aiTools(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between"><a class="muted small" href="#/practice">← Go back</a><span class="muted small">Shortcuts: <kbd>1</kbd>–<kbd>6</kbd> answer · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint</span></div>
   <div class="card" style="margin-top:14px"><p class="small" style="text-align:center;margin-top:0">🔥 ${S.run} correct in a row · next correct +${Math.min(S.run, 10) * 0.5} bonus ✦${S.doubleLeft ? ` · ✨ ×2 active (${S.doubleLeft} left)` : ''}</p>
   <div class="q"><div class="row between"><b>Question <span class="tag">${c.units[q.u]}</span> <span class="tag">${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
@@ -436,20 +436,8 @@ R.guides = (args, id) => {
 };
 A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
-// ---------- AI review ----------
-A.ctx = {}; A.aiText = {};
-const fmtAI = t => t.split('\n').map(l => l.trim().startsWith('- ') ? `<li>${inl(l.trim().slice(2))}</li>` : l.trim() ? `<p>${inl(l)}</p>` : '').join('').replace(/(<li>.*?<\/li>)+/g, '<ul>$&</ul>');
-function aiTools(q, ctx) {
-  A.ctx[q.id] = ctx; const t = A.aiText[q.id];
-  return `<div class="row wrap" style="margin-top:10px"><button class="btn sm" onclick="A.explain('${q.id}')">🤖 ${t ? 'Explain again' : 'Explain with AI'}</button><a class="btn sm" href="#/guides/${q.c}?u=${q.u}">📖 Review in guide</a></div><div id="ai-${q.id}">${t ? `<div class="exp ai">${fmtAI(t)}</div>` : ''}</div>`;
-}
-A.explain = id => {
-  const q = qById(id), el = document.getElementById('ai-' + id);
-  if (!window.AI) return (el.innerHTML = '<div class="exp bad">The AI module did not load. Check your connection and reload.</div>');
-  A.aiText[id] = ''; el.innerHTML = '<div class="exp ai muted">Thinking…</div>';
-  AI.explain(q, A.ctx[id], courseById(q.c), d => { A.aiText[id] += d; const e = document.getElementById('ai-' + id); if (e) e.innerHTML = `<div class="exp ai">${fmtAI(A.aiText[id])}</div>`; })
-    .catch(e => { delete A.aiText[id]; const x = document.getElementById('ai-' + id); if (x) x.innerHTML = `<div class="exp bad">${esc(e.message)}${/API key/.test(e.message) ? ' <a href="#/profile"><u>Open Profile</u></a>' : ''}</div>`; });
-};
+// ---------- Review in guide ----------
+function aiTools(q) { return `<div class="row wrap" style="margin-top:10px"><a class="btn sm" href="#/guides/${q.c}?u=${q.u}">📖 Review in guide</a></div>`; }
 
 // ---------- archive ----------
 R.archive = (args, id) => {
@@ -496,12 +484,9 @@ R.achievements = () => {
 R.profile = () => {
   const t = totals();
   app.innerHTML = `<h1>Profile &amp; data</h1><div class="grid g2" style="margin-top:16px"><div class="card"><label class="f">Display name</label><input value="${esc(S.name)}" onchange="A.rename(this.value)">
-  <label class="f">Anthropic API key (for AI explanations)</label><input type="password" placeholder="sk-ant-…" value="${esc(localStorage.getItem('apexly-anthropic-key') || '')}" onchange="A.setKey(this.value)">
-  <p class="muted small">Optional. Get a key at console.anthropic.com. It is saved only in this browser and sent only to Anthropic's API when you press "Explain with AI". Use a key with a spending limit, because anyone using this browser profile can read it.</p>
   <p class="muted small">Progress is stored in this browser only (localStorage).</p><div class="row wrap"><button class="btn" onclick="A.exportData()">Export progress</button><label class="btn">Import progress<input type="file" accept=".json" hidden onchange="A.importData(this.files[0])"></label><button class="btn" style="border-color:var(--bad)" onclick="A.reset()">Reset everything</button></div></div>
   <div class="card"><h2>Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></div></div>`;
 };
-A.setKey = v => { v.trim() ? localStorage.setItem('apexly-anthropic-key', v.trim()) : localStorage.removeItem('apexly-anthropic-key'); toast(v.trim() ? 'API key saved: AI explanations on' : 'API key removed'); };
 A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
 A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'apexly-progress.json'; a.click(); };
 A.importData = f => f && f.text().then(t => { try { S = Object.assign(structuredClone(DEF), JSON.parse(t)); save(); render(); toast('Progress imported'); } catch { toast('That file is not valid.'); } });

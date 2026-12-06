@@ -25,4 +25,4 @@
 ## Apexly equivalents
 - Guides: 12 courses (about 60k words total) using a markdown subset with callouts, self-test dropdowns, tables, and per-unit anchors.
 - Bank: 309 questions (MCQ, grid-in, FRQ with rubrics); expansion continues in js/data/bank*.js.
-- AI review: Anthropic API with the user's own key (Profile page); a "Review in guide" link jumps to the unit.
+- AI review: removed for now. A "Review in guide" link jumps to the unit.
