@@ -24,7 +24,7 @@
   M('ap-chem', 2, 2, 'Which substance has the highest boiling point?', ['CH₄', 'H₂O', 'H₂S', 'Ne'], 1, 'Water forms strong hydrogen bonds.');
   M('ap-chem', 3, 1, 'How many moles are in 36.0 g of H₂O?', ['1.00', '2.00', '3.00', '0.50'], 1, '36.0 g ÷ 18.0 g/mol = 2.00 mol.');
   M('ap-chem', 4, 2, 'For rate = k[A]², what happens to the rate when [A] doubles?', ['Doubles', 'Triples', 'Quadruples', 'No change'], 2, '2² = 4.');
-  M('ap-chem', 5, 2, 'A reaction with ΔH < 0 and ΔS > 0 is:', ['Never spontaneous', 'Spontaneous only at high T', 'Spontaneous only at low T', 'Spontaneous at all temperatures'], 3, 'ΔG = ΔH − TΔS is always negative.');
+  M('ap-chem', 8, 2, 'A reaction with ΔH < 0 and ΔS > 0 is:', ['Never spontaneous', 'Spontaneous only at high T', 'Spontaneous only at low T', 'Spontaneous at all temperatures'], 3, 'ΔG = ΔH − TΔS is always negative.');
   M('ap-chem', 6, 2, 'N₂ + 3H₂ ⇌ 2NH₃ is exothermic. Raising the temperature will:', ['Shift right and increase K', 'Shift left and decrease K', 'Shift right with no change in K', 'Have no effect'], 1, 'Heat acts as a product; adding it shifts left and lowers K.');
   M('ap-chem', 7, 1, 'What is the pH of 0.010 M HCl?', ['1', '2', '12', '0.01'], 1, 'Strong acid: [H⁺] = 10⁻² M → pH 2.');
   M('ap-chem', 7, 3, 'A buffer contains equal concentrations of acetic acid (pKa 4.74) and acetate. Its pH is:', ['2.37', '4.74', '7.00', '9.26'], 1, 'Henderson–Hasselbalch: pH = pKa + log(1) = pKa.');
@@ -61,11 +61,11 @@
   M('ap-stats', 1, 2, 'A correlation of r = −0.9 indicates:', ['Weak negative linear association', 'Strong negative linear association', 'No association', 'Strong negative causation'], 1, '|r| near 1 is strong; correlation never shows causation.');
   M('ap-stats', 2, 2, 'What feature of a study allows a cause-and-effect conclusion?', ['Random sampling', 'Large sample size', 'Random assignment to treatments', 'A census'], 2, 'Random assignment balances confounders between groups.');
   M('ap-stats', 3, 2, 'If A and B are independent with P(A) = 0.3 and P(B) = 0.5, P(A and B) =', ['0.15', '0.2', '0.8', '0.65'], 0, 'Multiply for independent events.');
-  M('ap-stats', 4, 2, 'X is binomial with n = 10 and p = 0.2. The mean of X is:', ['0.2', '1.6', '2', '5'], 2, 'μ = np.');
-  M('ap-stats', 5, 2, 'A population has σ = 12. The standard deviation of x̄ for samples of size 36 is:', ['12', '6', '2', '1/3'], 2, 'σ/√n = 12/6.');
-  M('ap-stats', 6, 2, 'A test gives p = 0.03 with α = 0.05. The correct conclusion is:', ['Fail to reject H₀', 'Reject H₀; convincing evidence for Hₐ', 'Accept H₀', 'H₀ is proven false'], 1, 'p < α → reject H₀.');
-  M('ap-stats', 7, 2, 'A Type I error is:', ['Failing to reject a false H₀', 'Rejecting a true H₀', 'Using the wrong test', 'Rejecting a false H₀'], 1, 'Type I = false positive.');
-  F('ap-stats', 6, 2, 'A random sample of 600 voters gives a 95% confidence interval of (0.42, 0.50) for the proportion who support a measure. Interpret this interval in context.', [[1, 'States the confidence level (95% confident)', ['95%', '95 percent']], [1, 'Refers to the true/population proportion, not the sample', ['true', 'population', 'all voters']], [1, 'In context with the interval bounds', ['0.42', '0.50', 'support']]], 'We are 95% confident that the interval from 0.42 to 0.50 captures the true proportion of all voters who support the measure.');
+  M('ap-stats', 3, 2, 'X is binomial with n = 10 and p = 0.2. The mean of X is:', ['0.2', '1.6', '2', '5'], 2, 'μ = np.');
+  M('ap-stats', 4, 2, 'A population has σ = 12. The standard deviation of x̄ for samples of size 36 is:', ['12', '6', '2', '1/3'], 2, 'σ/√n = 12/6.');
+  M('ap-stats', 5, 2, 'A test gives p = 0.03 with α = 0.05. The correct conclusion is:', ['Fail to reject H₀', 'Reject H₀; convincing evidence for Hₐ', 'Accept H₀', 'H₀ is proven false'], 1, 'p < α → reject H₀.');
+  M('ap-stats', 5, 2, 'A Type I error is:', ['Failing to reject a false H₀', 'Rejecting a true H₀', 'Using the wrong test', 'Rejecting a false H₀'], 1, 'Type I = false positive.');
+  F('ap-stats', 5, 2, 'A random sample of 600 voters gives a 95% confidence interval of (0.42, 0.50) for the proportion who support a measure. Interpret this interval in context.', [[1, 'States the confidence level (95% confident)', ['95%', '95 percent']], [1, 'Refers to the true/population proportion, not the sample', ['true', 'population', 'all voters']], [1, 'In context with the interval bounds', ['0.42', '0.50', 'support']]], 'We are 95% confident that the interval from 0.42 to 0.50 captures the true proportion of all voters who support the measure.');
 
   // ---------- APUSH ----------
   M('apush', 0, 1, 'The Columbian Exchange refers to:', ['Trade between Spain and Portugal', 'The transfer of plants, animals, and diseases between the hemispheres', 'Columbus\'s exchange of prisoners', 'A treaty dividing the Americas'], 1, 'Crops like maize and potatoes moved east; horses, wheat, and smallpox moved west.');
