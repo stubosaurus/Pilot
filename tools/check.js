@@ -34,6 +34,7 @@ ok(`bank: ${QUESTIONS.length} questions`);
 const bio = QUESTIONS.filter(q => q.c === 'ap-bio'), bioUnits = byId.get('ap-bio').units;
 if (bio.length < 100) bad(`ap-bio has ${bio.length} questions (<100)`);
 bioUnits.forEach((_, u) => { const n = bio.filter(q => q.u === u && q.type === 'mcq').length, f = bio.filter(q => q.u === u && q.type === 'frq').length; if (n < 8 || f < 1) bad(`ap-bio unit ${u + 1}: ${n} MCQ, ${f} FRQ`); });
+for (const q of bio) if (q.type === 'frq') { const t = String(q.sample || '').toLowerCase().replace(/\s+/g, ' '); q.rubric.forEach((r, k) => { if (!r[2].some(w => t.includes(w.toLowerCase()))) bad(`${q.id}: sample misses rubric row ${k + 1}`); }); }
 ok(`ap-bio: ${bio.length} questions`);
 for (const x of ctx.EXAMS || []) {
   const qs = [...x.mcq, ...x.frq].map(id => QUESTIONS.find(q => q.id === id));
