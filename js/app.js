@@ -2,7 +2,7 @@
 // ================= state =================
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
-  favs: [], bookmarks: [], reports: {}, tests: [], owned: [], equipped: { theme: '', avatar: '', title: '' }, palette: '',
+  favs: [], bookmarks: [], miss: [], reports: {}, tests: [], owned: [], equipped: { theme: '', avatar: '', title: '' }, palette: '',
   inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -25,7 +25,7 @@ function shape(o, d = DEF) {
   r.courses = statMap(r.courses); r.daily = statMap(r.daily);
   r.units = Object.fromEntries(Object.entries(r.units).filter(([c, v]) => courseById(c) && isObj(v)).map(([c, v]) => [c, statMap(v)]));
   r.favs = r.favs.map(validCfg).filter(Boolean).slice(0, 4);
-  r.bookmarks = r.bookmarks.filter(known);
+  r.bookmarks = r.bookmarks.filter(known); r.miss = r.miss.filter(known).slice(-200);
   r.tests = r.tests.filter(t => isObj(t) && Number.isFinite(t.id) && Array.isArray(t.qids) && t.qids.every(known) && isObj(t.cfg) && (t.cfg.course === 'mixed' || validCfg(t.cfg)))
     .map(t => Object.assign({ title: 'Practice test', date: '', ans: {}, rub: {}, res: {}, score: 0, max: 0, got: 0 }, t)).slice(0, 100);
   r.owned = r.owned.filter(x => typeof x === 'string'); if (r.equipped.title === 'Grinder') r.equipped.title = 'Steady Learner'; r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
@@ -72,6 +72,7 @@ function record(q, frac) {
   const us = (S.units[q.c] ||= {})[q.u] ||= { a: 0, c: 0 };
   d.a++; cs.a++; us.a++; if (ok) { d.c++; cs.c++; us.c++; }
   if (q.type === 'frq') S.frq++;
+  else { const i = S.miss.indexOf(q.id); if (i >= 0) S.miss.splice(i, 1); if (!ok) { S.miss.push(q.id); if (S.miss.length > 200) S.miss.shift(); } }
   let got = 0;
   if (frac > 0) {
     const base = q.type === 'frq' ? 6 * q.rubric.reduce((s, r) => s + r[0], 0) * frac : [0, 8, 10, 14][q.d];
@@ -364,6 +365,7 @@ R.bookmarks = () => {
   app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" data-click="bmTest">Practice bookmarks as a test</button>' : ''}</div>` +
     (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with the star button during practice.</p>');
 };
+A.missTest = () => { const ids = shuffle(S.miss.slice(-20)); A.test = { cfg: { course: 'mixed', n: ids.length, time: ids.length * 2, type: 'mix' }, qids: ids, ans: {}, phase: 'answer', end: Date.now() + ids.length * 120000, title: 'Missed questions' }; location.hash = '#/test'; };
 A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
 
 
@@ -381,7 +383,7 @@ R.profile = () => {
   <p class="small muted">Choosing "Don't save" erases stored progress from this browser; your current session keeps working until you close the tab.</p></section>
   <section class="card" aria-labelledby="gf"><h2 id="gf">Game features</h2><p class="small muted">Sparks, the shop, achievements and the practice leaderboard. Turning them off hides them; your study progress is kept.</p><button class="btn" aria-pressed="${S.game}" data-click="game">Game features: ${S.game ? 'on' : 'off'}</button></section>
   <section class="card" aria-labelledby="dn"><h2 id="dn">Display name</h2><label class="f" for="dname">Name shown in the app (use a nickname, not your real full name)</label><input id="dname" maxlength="24" autocomplete="off" value="${esc(S.name)}" ${on('change','rename','$v')}></section>
-  <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" data-click="exportData">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" ${on('change','importData','$f')}></label><button class="btn danger" data-click="reset">Delete all my data</button></div>
+  <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, missed questions, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" data-click="exportData">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" ${on('change','importData','$f')}></label><button class="btn danger" data-click="reset">Delete all my data</button></div>
   <p class="small muted">See the <a class="link" href="#/legal/privacy">privacy policy</a> and <a class="link" href="#/legal/cookies">storage policy</a>.</p></section>
   <section class="card" aria-labelledby="rp"><h2 id="rp">Your question reports</h2>${Object.keys(S.reports).length ? `<p class="small muted">Saved only in this browser. Copy them to send through the contact details on the <a class="link" href="#/legal/about">About</a> page.</p><ul class="plain replist">${Object.entries(S.reports).map(([id, r]) => `<li><b class="small">${esc(id)}</b> <span class="small muted">${esc((qById(id)?.q || '').slice(0, 80))}</span><p>${esc(r)}</p></li>`).join('')}</ul><div class="row wrap"><button class="btn" data-click="copyReports">Copy reports</button><button class="btn danger" data-click="clearReports">Delete reports</button></div>` : '<p class="small muted">None yet. Use "Report a problem" on any question to flag a mistake.</p>'}</section></div>
   <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;

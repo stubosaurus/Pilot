@@ -19,11 +19,11 @@ If you choose to save progress, {BRAND} stores this in your browser's localStora
 - Your display name. This is free text you pick. The default is "Student". Please do not use your real full name.
 - Practice history and scores, by course, unit, and day.
 - Test history, including your answers and any free-response text you type.
-- Bookmarks.
+- Bookmarks and the list of questions you missed and have not yet answered correctly.
 - Local question-problem reports.
-- Shop and cosmetic choices.
+- Shop choices (titles and power-ups).
 - Streaks and achievements.
-- Your theme preference.
+- Your appearance preference (color palette, light or dark).
 
 A second key, apexly-consent, remembers your storage choice.
 
@@ -178,9 +178,9 @@ If you choose to save progress, {BRAND} uses your browser's localStorage. This i
 - Display name (free text, default "Student")
 - Practice history and scores by course, unit, and day
 - Test history with answers, including free-response text
-- Bookmarks
+- Bookmarks and missed-question ids
 - Local question-problem reports
-- Shop and cosmetic choices
+- Shop choices (titles and power-ups)
 - Streaks and achievements
 - Theme preference
 

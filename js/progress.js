@@ -7,7 +7,7 @@ R.dashboard = () => {
   const t = st().daily[day()] || { a: 0, c: 0 }, tot = totals();
   const range = A.range || 30, chartMode = A.chartMode || 'heat';
   const sum = n => { let a = 0; for (let i = 0; i < n; i++) a += (st().daily[addDays(day(), -i)] || {}).a || 0; return a; };
-  const chDone = st().challenge === day();
+  const chDone = st().challenge === day(), miss = st().miss.length;
   const favs = st().favs.map((f, i) => `<li><button class="link-btn" ${on('click','startCfg',i)}>${esc(courseById(f.course)?.name || 'Practice')}</button> <span class="muted small">${cfgLabel(f)}</span></li>`).join('');
   const mastery = COURSES.filter(c => st().courses[c.id]).map(c => { const s = st().courses[c.id]; return `<li><div class="row between small"><a class="link" href="#/course/${c.id}">${esc(c.name)}</a><span class="muted">${s.c} of ${s.a} correct · ${pct(s.c, s.a)}%</span></div><div class="bar" role="progressbar" aria-label="${esc(c.name)} accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(s.c, s.a)}"><i style="width:${pct(s.c, s.a)}%"></i></div></li>`; }).join('');
   app.innerHTML = `<h1>Your progress</h1><p class="muted">Everything here is stored only in this browser.</p>
@@ -15,6 +15,7 @@ R.dashboard = () => {
   <div class="grid cgrid">
     <section class="card" aria-labelledby="cm"><h2 id="cm">Courses</h2>${mastery ? `<ul class="plain mastery">${mastery}</ul><p class="small muted">Open a course to see accuracy by unit.</p>` : `<p class="muted">Nothing to track yet. A good first session:</p><ol class="startlist"><li><a class="link" href="#/guides/ap-bio">Read Unit 1 of the AP Biology guide</a></li><li><a class="link" href="#/course/ap-bio">Take a unit quiz</a> to see where you stand</li><li>Review the explanations for anything you missed</li></ol>`}</section>
     <div class="stack">
+      <section class="card" aria-labelledby="rm"><h2 id="rm">Review mistakes</h2>${miss ? `<p class="muted small">${miss} question${miss === 1 ? '' : 's'} you missed and have not yet answered correctly. A correct answer clears it.</p><button class="btn" data-click="missTest">Retry ${Math.min(miss, 20)} missed</button>` : '<p class="muted small">Questions you miss appear here until you answer them correctly.</p>'}</section>
       <section class="card" aria-labelledby="dc"><h2 id="dc">Daily challenge</h2><p class="muted small">Five mixed questions, the same for everyone today.${chDone ? ' Done for today.' : st().game ? ' Worth 100 bonus Sparks.' : ''}</p><button class="btn ${chDone ? '' : 'pri'}" data-click="challenge">${chDone ? 'Play again' : 'Start challenge'}</button></section>
       <section class="card" aria-labelledby="sp"><h2 id="sp">Saved presets</h2>${favs ? `<ul class="plain">${favs}</ul>` : '<p class="muted small">Save a session setup on the Practice page to start it here in one click.</p>'}</section>
     </div>
