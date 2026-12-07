@@ -65,7 +65,8 @@ function guideParts(id) {
   const src = GUIDES[id], units = [...src.matchAll(/^# Unit \d+\b.*$/gm)].map(m => m.index), last = units.at(-1);
   const tm = last == null ? null : /^# (?!Unit \d).*$/m.exec(src.slice(last + 1)), cuts = tm ? [...units, last + 1 + tm.index] : units;
   const parts = [src.slice(0, cuts[0] ?? src.length), ...cuts.map((st, k) => { const p = src.slice(st, cuts[k + 1] ?? src.length); return k < units.length ? p.replace(/^# .*\n/, '') : p; })];
-  const P = parts.map(p => { const g = md(p); return { html: g.html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)) }; });
+  const P = parts.map(p => { const g = md(p); return { html: g.html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)),
+    cards: [...p.matchAll(/^\?\?\? (.+)\n((?:[ \t]*: .*(?:\n|$))+)/gm)].map(m => ({ q: inl(m[1]), a: md(m[2].split('\n').map(x => x.trim().replace(/^: /, '')).join('\n')).html })) }; });
   P.nU = units.length; return (gcache[id] = P);
 }
 function guideIndex(id) {
@@ -106,7 +107,7 @@ R.guides = (args, id) => {
       <div class="row wrap gtools"><label class="sr-only" for="gq">Search the ${esc(c.name)} guide</label><input id="gq" type="search" placeholder="Search the whole guide" autocomplete="off" ${on('input','gsearch',id,'$v')}>
       <label class="sr-only" for="gu">Go to unit</label><select id="gu" class="mobile-only" ${on('change','hash','$v')}>${P.map((_, i) => `<option value="${href(i)}" ${i === k ? 'selected' : ''}>${lab(i)}</option>`).join('')}</select></div>
       <div id="gres" class="gres" hidden></div>
-      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button></div>` : ''}</header>
+      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button>${cur.cards.length ? `<a class="btn" href="#/cards/${id}?u=${k - 1}">${ic('layers')} Flashcards (${cur.cards.length})</a>` : ''}</div>` : ''}</header>
     ${k ? '' : `<section aria-labelledby="ul"><h2 id="ul">Units</h2><ol class="plain gcards">${units}${P.length > P.nU + 1 ? `<li><a class="card" href="${href(P.nU + 1)}"><span class="mk" aria-hidden="true">${ic('file')}</span><span><b>Exam review and sources</b><span class="small">FRQ strategy, worked FRQs, lab skills, mixed review</span></span></a></li>` : ''}</ol></section>`}
     ${cur.html}${pager}</article></div>`;
     if (args.s) setTimeout(() => { const el = document.getElementById(args.s); if (el) { el.scrollIntoView(); el.classList.add('hit'); } }, 30);
@@ -119,5 +120,27 @@ R.guides = (args, id) => {
 };
 A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
+// ---------- flashcards from the guide's self-check questions ----------
+R.cards = (args, id) => {
+  const c = courseById(id); if (!c) return (location.hash = '#/guides');
+  if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading cards…</p>'; loadGuide(id).then(() => R.cards(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
+  const P = guideParts(id), u = int(args.u, 0, P.nU - 1, 0), cards = P[u + 1].cards;
+  let d = A.deck; if (!d || d.id !== id || d.u !== u) d = A.deck = { id, u, left: cards.map((_, i) => i).sort(() => Math.random() - 0.5), shown: false, again: new Set(), done: 0 };
+  const back = `<a class="small toc-back" href="#/guides/${id}?u=${u}">${ic('back')} Unit ${u + 1}: ${esc(c.units[u])}</a>`;
+  if (!d.left.length) {
+    app.innerHTML = `${back}<h1>Flashcards done</h1><p class="muted">${cards.length} card${cards.length === 1 ? '' : 's'}; ${d.again.size} needed another look.</p>
+    <div class="row wrap"><button class="btn pri" id="crestart" data-click="cardsRestart">Go again</button><button class="btn" ${on('click','quiz',id,u)}>Quiz yourself on this unit</button></div>`;
+    return;
+  }
+  const x = cards[d.left[0]];
+  app.innerHTML = `${back}<h1>Unit ${u + 1} flashcards</h1><p class="muted small" aria-live="polite">${d.left.length} left · ${d.done} cleared</p>
+  <div class="card fcard"><div class="fq">${x.q}</div>${d.shown ? `<div class="fa">${x.a}</div>` : ''}</div>
+  <div class="row wrap fbtns">${d.shown ? `<button class="btn" id="cagain" data-click="cardAgain">Again</button><button class="btn pri" id="cgot" data-click="cardGot">Got it</button>` : `<button class="btn pri" id="cshow" data-click="cardShow">Show answer</button>`}</div>`;
+};
+const cardGo = f => { const d = A.deck; if (!d) return; f(d); window.APX.render(); const b = $(d.shown ? '#cgot' : '#cshow') || $('#crestart'); b?.focus(); };
+A.cardShow = () => cardGo(d => (d.shown = true));
+A.cardGot = () => cardGo(d => { d.left.shift(); d.done++; d.shown = false; });
+A.cardAgain = () => cardGo(d => { const i = d.left.shift(); d.again.add(i); d.left.push(i); d.shown = false; });
+A.cardsRestart = () => { const d = A.deck; A.deck = null; if (d) { window.APX.render(); $('#cshow')?.focus(); } };
 Object.assign(window.APX, { md, loadGuide });
 })();
