@@ -3,7 +3,7 @@
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
   favs: [], bookmarks: [], reports: {}, tests: [], owned: ['theme-ocean', 'av-owl'], equipped: { theme: 'ocean', avatar: '🦉', title: '' },
-  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, unlimitedRun: 0, units: {}, gread: {} };
+  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
 let consent = ls.get(CKEY);
@@ -44,21 +44,19 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const qById = id => QUESTIONS.find(q => q.id === id);
 const toast = m => { const d = document.createElement('div'); d.innerHTML = m; $('#toast').append(d); setTimeout(() => d.remove(), 3500); };
 const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
-const ICONS = { book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
+const ICONS = { book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
 
 // ================= economy =================
-const mult = () => 1 + 0.1 * Math.min(Math.max(S.streak.days - 1, 0), 10);
 function touchStreak() {
   const t = day(), l = S.streak.last;
   if (l === t) return;
   if (l === addDays(t, -1)) S.streak.days++;
-  else if (l && l === addDays(t, -2) && S.inv.freeze > 0) { S.inv.freeze--; S.streak.days++; toast('🧊 Streak Freeze used: your streak is safe'); }
   else S.streak.days = 1;
   S.streak.last = t;
 }
 function earn(base, why) {
-  let amt = base * mult();
+  let amt = base;
   if (S.doubleLeft > 0) { amt *= 2; S.doubleLeft--; }
   amt = Math.round(amt);
   S.sparks += amt; S.earned += amt;
@@ -95,26 +93,26 @@ const maxPts = q => q.type === 'frq' ? q.rubric.reduce((s, r) => s + r[0], 0) : 
 // ================= achievements =================
 const totals = () => Object.values(S.daily).reduce((t, d) => (t.a += d.a, t.c += d.c, t), { a: 0, c: 0 });
 const ACH = [
-  ['first', '🌱', 'First Step', 'Answer your first question', () => totals().a >= 1, 25],
-  ['c50', '📗', 'Getting Warm', 'Answer 50 questions correctly', () => totals().c >= 50, 100],
-  ['c250', '📚', 'Bookworm', 'Answer 250 questions correctly', () => totals().c >= 250, 300],
-  ['c1000', '🏛️', 'Scholar', 'Answer 1,000 questions correctly', () => totals().c >= 1000, 1000],
-  ['run5', '🔥', 'On Fire', 'Get 5 correct in a row', () => S.bestRun >= 5, 50],
-  ['run15', '☄️', 'Unstoppable', 'Get 15 correct in a row', () => S.bestRun >= 15, 200],
-  ['d3', '📅', 'Habit Forming', 'Keep a 3-day streak', () => S.streak.days >= 3, 75],
-  ['d7', '🗓️', 'Week Warrior', 'Keep a 7-day streak', () => S.streak.days >= 7, 250],
-  ['d30', '🏆', 'Iron Will', 'Keep a 30-day streak', () => S.streak.days >= 30, 1500],
-  ['test1', '📝', 'Test Taker', 'Finish a generated test', () => S.tests.length >= 1, 50],
-  ['test10', '🗂️', 'Exam Veteran', 'Finish 10 tests', () => S.tests.length >= 10, 300],
-  ['perfect', '💯', 'Flawless', 'Score 100% on a test with 5+ questions', () => S.perfect >= 1, 200],
-  ['frq5', '✍️', 'Free Responder', 'Complete 5 FRQs', () => S.frq >= 5, 100],
-  ['all', '🌐', 'Renaissance', 'Practice every unit of a finished course', () => COURSES.some(c => c.status === 'ready' && c.units.every((_, i) => S.units[c.id]?.[i])), 500],
-  ['guide', '📖', 'Reader', 'Open 3 study guides', () => Object.keys(S.guides).length >= 3, 50],
-  ['challenge', '⚡', 'Daily Challenger', 'Complete a daily challenge', () => !!S.challenge, 50],
+  ['first', 'check', 'First Step', 'Answer your first question', () => totals().a >= 1, 25],
+  ['c50', 'target', 'Getting Warm', 'Answer 50 questions correctly', () => totals().c >= 50, 100],
+  ['c250', 'book', 'Bookworm', 'Answer 250 questions correctly', () => totals().c >= 250, 300],
+  ['c1000', 'layers', 'Scholar', 'Answer 1,000 questions correctly', () => totals().c >= 1000, 1000],
+  ['run5', 'chart', 'On Fire', 'Get 5 correct in a row', () => S.bestRun >= 5, 50],
+  ['run15', 'chart', 'Unstoppable', 'Get 15 correct in a row', () => S.bestRun >= 15, 200],
+  ['read4', 'book', 'Curious', 'Read 4 units of a study guide', () => Object.values(S.gread).some(v => v.filter(k => k > 0).length >= 4), 75],
+  ['read8', 'book', 'Cover to Cover', 'Read every unit of a finished course', () => COURSES.some(c => c.status === 'ready' && c.units.every((_, i) => S.gread[c.id]?.includes(i + 1))), 250],
+  ['exam1', 'clock', 'Exam Day', 'Finish a full-length practice exam', () => S.tests.some(t => t.qids.length >= 60), 500],
+  ['test1', 'file', 'Test Taker', 'Finish a generated test', () => S.tests.length >= 1, 50],
+  ['test10', 'file', 'Exam Veteran', 'Finish 10 tests', () => S.tests.length >= 10, 300],
+  ['perfect', 'check', 'Flawless', 'Score 100% on a test with 5+ questions', () => S.perfect >= 1, 200],
+  ['frq5', 'pen', 'Free Responder', 'Complete 5 FRQs', () => S.frq >= 5, 100],
+  ['all', 'layers', 'Renaissance', 'Practice every unit of a finished course', () => COURSES.some(c => c.status === 'ready' && c.units.every((_, i) => S.units[c.id]?.[i])), 500],
+  ['guide', 'book', 'Reader', 'Open 3 study guides', () => Object.keys(S.guides).length >= 3, 50],
+  ['challenge', 'target', 'Daily Challenger', 'Complete a daily challenge', () => !!S.challenge, 50],
 ];
 function checkAch() {
   let n = 0;
-  for (const [id, ic, name, , fn, rew] of ACH) if (!S.ach[id] && fn()) { S.ach[id] = day(); S.sparks += rew; S.earned += rew; toast(`${ic} Achievement unlocked: <b>${name}</b> · +${rew} ✦`); n++; }
+  for (const [id, , name, , fn, rew] of ACH) if (!S.ach[id] && fn()) { S.ach[id] = day(); S.sparks += rew; S.earned += rew; if (S.game) toast(`Achievement unlocked: <b>${name}</b> · +${rew} Sparks`); n++; }
   if (n) checkAch();
 }
 const commit = () => { checkAch(); save(); };
@@ -132,9 +130,8 @@ const SHOP = [
   ['ti-grinder', 'Title', 'Steady Learner', 300, { title: 'Steady Learner' }], ['ti-scholar', 'Title', 'Scholar', 800, { title: 'Scholar' }], ['ti-five', 'Title', '5 Club', 1500, { title: '5 Club' }], ['ti-1600', 'Title', '1600 Bound', 1500, { title: '1600 Bound' }],
 ];
 const POWER = [
-  ['freeze', '🧊', 'Streak Freeze', 'Saves your daily streak if you miss one day.', 250],
-  ['double', '✨', 'Double Sparks', 'Doubles Sparks earned on your next 25 rewards.', 400],
-  ['hint', '✂️', '50/50 Hint', 'Removes two wrong choices in Unlimited mode.', 60],
+  ['double', 'layers', 'Double Sparks', 'Doubles Sparks earned on your next 25 rewards.', 400],
+  ['hint', 'target', '50/50 Hint', 'Removes two wrong choices in Unlimited mode.', 60],
 ];
 function applyLook() {
   document.documentElement.dataset.accent = S.equipped.theme;
@@ -146,6 +143,7 @@ function chrome() {
   applyLook();
   const lg = $('#logo'); if (!lg.dataset.b) { lg.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; lg.setAttribute('aria-label', BRAND.name + ' home'); lg.dataset.b = 1; const fb = $('#fbrand'); if (fb) fb.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; }
   $('#themeBtn').textContent = S.light ? 'Dark mode' : 'Light mode';
+  document.querySelectorAll('[data-game]').forEach(a => { a.hidden = !S.game; });
   const r = (location.hash.split('/')[1] || '').split('?')[0], sec = { course: 'guides', test: 'practice', unlimited: 'practice' }[r] || r;
   document.querySelectorAll('nav .links>a').forEach(a => { const on = a.getAttribute('href') === '#/' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 }
@@ -196,7 +194,7 @@ R.dashboard = () => {
   <div class="grid cgrid">
     <section class="card" aria-labelledby="cm"><h2 id="cm">Courses</h2>${mastery ? `<ul class="plain mastery">${mastery}</ul><p class="small muted">Open a course to see accuracy by unit.</p>` : '<p class="muted">Take a unit quiz to start tracking. <a class="link" href="#/course/ap-bio">Go to AP Biology</a></p>'}</section>
     <div class="stack">
-      <section class="card" aria-labelledby="dc"><h2 id="dc">Daily challenge</h2><p class="muted small">Five mixed questions, the same for everyone today.${chDone ? ' Done for today.' : ' Worth 100 bonus Sparks.'}</p><button class="btn ${chDone ? '' : 'pri'}" data-click="challenge">${chDone ? 'Play again' : 'Start challenge'}</button></section>
+      <section class="card" aria-labelledby="dc"><h2 id="dc">Daily challenge</h2><p class="muted small">Five mixed questions, the same for everyone today.${chDone ? ' Done for today.' : S.game ? ' Worth 100 bonus Sparks.' : ''}</p><button class="btn ${chDone ? '' : 'pri'}" data-click="challenge">${chDone ? 'Play again' : 'Start challenge'}</button></section>
       <section class="card" aria-labelledby="sp"><h2 id="sp">Saved presets</h2>${favs ? `<ul class="plain">${favs}</ul>` : '<p class="muted small">Save a session setup on the Practice page to start it here in one click.</p>'}</section>
     </div>
   </div>
@@ -269,7 +267,7 @@ A.pick = id => { A.cfg = defCfg(id); render(); };
 A.csearch = el => { const p = el.selectionStart; A.search = el.value; render(); const i = $('#csearch'); i.focus(); i.setSelectionRange(p, p); };
 A.set = (k, v) => { A.cfg[k] = v; A.cfg = validCfg(A.cfg) || defCfg(COURSES[0].id); render(); };
 A.unit = (i, on) => { const u = A.cfg.units; on ? u.push(i) : u.splice(u.indexOf(i), 1); u.sort(); render(); document.querySelector('details.dd').open = true; };
-A.fav = () => { const j = JSON.stringify(A.cfg), i = S.favs.findIndex(x => JSON.stringify(x) === j); if (i >= 0) S.favs.splice(i, 1); else { if (S.favs.length >= 4) S.favs.shift(); S.favs.push(structuredClone(A.cfg)); toast('Saved to favorites ❤️'); } save(); render(); };
+A.fav = () => { const j = JSON.stringify(A.cfg), i = S.favs.findIndex(x => JSON.stringify(x) === j); if (i >= 0) S.favs.splice(i, 1); else { if (S.favs.length >= 4) S.favs.shift(); S.favs.push(structuredClone(A.cfg)); toast('Saved as a preset'); } save(); render(); };
 A.share = () => { const u = location.href.split('#')[0] + '#/practice?c=' + btoa(JSON.stringify(A.cfg)); navigator.clipboard?.writeText(u); toast('Share link copied'); };
 A.startCfg = i => { A.cfg = structuredClone(S.favs[i]); A.generate(); };
 
@@ -347,7 +345,7 @@ A.finish = () => {
 function reviewTest(T, head) {
   const qs = T.qids.map(qById);
   const right = qs.filter(q => T.res[q.id] === maxPts(q)).length;
-  app.innerHTML = head + `<div class="card score"><div class="ring" style="--p:${pct(T.score, T.max)}"><b>${pct(T.score, T.max)}%</b></div><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${right} of ${qs.length} fully correct · ${T.got} Sparks earned · ${new Date(T.date).toLocaleString()}</div></div>
+  app.innerHTML = head + `<div class="card score"><div class="ring" style="--p:${pct(T.score, T.max)}"><b>${pct(T.score, T.max)}%</b></div><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${right} of ${qs.length} fully correct · ${S.game ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
   <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` +
     qs.map((q, i) => {
       const a = T.ans[q.id], c = courseById(q.c); let body = '';
@@ -377,11 +375,11 @@ R.unlimited = () => {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, ['uRub']) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
+  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
-  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks${S.doubleLeft ? ` · ✨ ×2 active (${S.doubleLeft} left)` : ''}</p>
+  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row${S.game ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
   <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
-  <div class="row">${q.type === 'mcq' && !U.done ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} data-click="uHint">✂️ 50/50 (${S.inv.hint})</button>` : ''}
+  <div class="row">${q.type === 'mcq' && !U.done && S.game ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} data-click="uHint">50/50 hint (${S.inv.hint} left)</button>` : ''}
   <button class="btn pri" style="flex:1" data-click="uNext">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
 };
 const uDone = (frac) => { const U = A.U; U.done = true; U.pts = Math.round(frac * maxPts(U.q)); U.ok = frac >= 0.999; U.partial = frac > 0 && !U.ok; U.got = record(U.q, frac); commit(); render(); };
@@ -548,38 +546,43 @@ R.archive = (args, id) => {
 };
 
 // ---------- leaderboard (vs. practice bots) ----------
+const gameOff = () => { app.innerHTML = `<div class="pagehead"><h1>Game features are off</h1><p class="muted">Sparks, the shop, achievements and the practice leaderboard are hidden. Your study progress is unaffected.</p></div><button class="btn pri" data-click="game">Turn game features on</button>`; };
+A.game = () => { S.game = !S.game; save(); render(); };
 R.leaderboard = () => {
+  if (!S.game) return gameOff();
   const now = new Date(), mon = addDays(day(), -((now.getDay() + 6) % 7));
   let mine = 0; for (let i = 0; i < 7; i++) mine += (S.daily[addDays(mon, i)] || {}).s || 0;
   const frac = ((now.getDay() + 6) % 7 + now.getHours() / 24) / 7;
   const bots = [['NewtonBot', 2600], ['CurieBot', 2100], ['DarwinBot', 1650], ['LovelaceBot', 1200], ['TuringBot', 800], ['KeynesBot', 450], ['AustenBot', 200]];
-  const rows = bots.map(([n, w]) => ({ n: '🤖 ' + n, v: Math.round(w * frac) })).concat({ n: `${S.equipped.avatar} ${esc(S.name)} (you)`, v: mine, me: 1 }).sort((a, b) => b.v - a.v);
+  const rows = bots.map(([n, w]) => ({ n: n + ' <span class="muted small">(practice bot)</span>', v: Math.round(w * frac) })).concat({ n: `${S.equipped.avatar} ${esc(S.name)} (you)`, v: mine, me: 1 }).sort((a, b) => b.v - a.v);
   app.innerHTML = `<h1>Leaderboard</h1><p class="muted">Sparks earned this week (since Monday) against pace-setting practice bots. Bots earn at a steady rate through the week; beat them all to top the board.</p>
-  <div class="card"><table class="t"><tr><th>#</th><th>Player</th><th>Weekly ✦</th></tr>${rows.map((r, i) => `<tr class="${r.me ? 'me' : ''}"><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${r.n}</td><td class="spark">${r.v.toLocaleString()}</td></tr>`).join('')}</table></div>`;
+  <div class="card"><table class="t"><tr><th>#</th><th>Player</th><th>Weekly ✦</th></tr>${rows.map((r, i) => `<tr class="${r.me ? 'me' : ''}"><td class="num">${i + 1}</td><td>${r.n}</td><td class="spark">${r.v.toLocaleString()}</td></tr>`).join('')}</table></div>`;
 };
 
 // ---------- shop ----------
 R.shop = () => {
+  if (!S.game) return gameOff();
   const sec = cat => `<h2 style="margin-top:28px">${cat}s</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px">${SHOP.filter(i => i[1] === cat).map(([id, , name, cost, eff, color]) => {
     const own = S.owned.includes(id), eq = Object.entries(eff).every(([k, v]) => S.equipped[k] === v);
     return `<div class="card it">${color ? `<div class="swatch" style="background:${color}"></div>` : eff.avatar ? `<div class="avatar">${eff.avatar}</div>` : `<div><span class="tag" style="font-size:14px">${name}</span></div>`}<b>${name}</b>
     ${own ? `<button class="btn sm ${eq ? 'pri' : ''}" ${on('click','equip',id)}>${eq ? 'Equipped' : 'Equip'}</button>` : `<button class="btn sm" ${S.sparks < cost ? 'disabled' : ''} ${on('click','buy',id)}>✦ ${cost}</button>`}</div>`;
   }).join('')}</div>`;
   app.innerHTML = `<div class="row between"><div><h1>Shop</h1><p class="muted">Spend Sparks earned from practice on cosmetics and power-ups.</p></div><div class="pill" style="font-size:18px"><span class="spark">✦</span> ${S.sparks.toLocaleString()}</div></div>
-  <div class="card small"><b>How to earn:</b> 8 / 10 / 14 ✦ per correct easy / medium / hard MCQ, 6 ✦ per FRQ rubric point, +0.5 ✦ per answer in your current correct streak (max +5), a ×1.0–×2.0 multiplier from your daily streak, +100 ✦ for the daily challenge, and achievement rewards.</div>
-  <h2 style="margin-top:28px">Power-ups</h2><div class="grid g3" style="gap:12px">${POWER.map(([id, ic, n, d, cost]) => `<div class="card it"><div class="avatar">${ic}</div><b>${n} <span class="muted small">(own ${S.inv[id]}${id === 'double' && S.doubleLeft ? `, ${S.doubleLeft} active` : ''})</span></b><span class="muted small">${d}</span><button class="btn sm" ${S.sparks < cost ? 'disabled' : ''} ${on('click','buyP',id)}>✦ ${cost}</button>${id === 'double' && S.inv.double ? '<button class="btn sm pri" data-click="useDouble">Activate</button>' : ''}</div>`).join('')}</div>
+  <div class="card small"><b>How to earn:</b> 8 / 10 / 14 ✦ per correct easy / medium / hard MCQ, 6 ✦ per FRQ rubric point, +0.5 ✦ per answer in your current correct streak (max +5) +100 ✦ for the daily challenge, and achievement rewards.</div>
+  <h2 style="margin-top:28px">Power-ups</h2><div class="grid g3" style="gap:12px">${POWER.map(([id, icn, n, d, cost]) => `<div class="card it"><div class="mk">${ic(icn)}</div><b>${n} <span class="muted small">(own ${S.inv[id]}${id === 'double' && S.doubleLeft ? `, ${S.doubleLeft} active` : ''})</span></b><span class="muted small">${d}</span><button class="btn sm" ${S.sparks < cost ? 'disabled' : ''} ${on('click','buyP',id)}>✦ ${cost}</button>${id === 'double' && S.inv.double ? '<button class="btn sm pri" data-click="useDouble">Activate</button>' : ''}</div>`).join('')}</div>
   ${sec('Theme')}${sec('Avatar')}${sec('Title')}`;
 };
 A.buy = id => { const it = SHOP.find(i => i[0] === id); if (S.sparks < it[3]) return; S.sparks -= it[3]; S.owned.push(id); A.equip(id); toast(`Purchased <b>${it[2]}</b>`); };
 A.equip = id => { Object.assign(S.equipped, SHOP.find(i => i[0] === id)[4]); commit(); render(); };
-A.buyP = id => { const p = POWER.find(i => i[0] === id); if (S.sparks < p[4]) return; S.sparks -= p[4]; S.inv[id]++; toast(`${p[1]} Bought <b>${p[2]}</b>`); commit(); render(); };
-A.useDouble = () => { S.inv.double--; S.doubleLeft += 25; toast('✨ Double Sparks active for 25 rewards'); save(); render(); };
+A.buyP = id => { const p = POWER.find(i => i[0] === id); if (S.sparks < p[4]) return; S.sparks -= p[4]; S.inv[id]++; toast(`Bought <b>${p[2]}</b>`); commit(); render(); };
+A.useDouble = () => { S.inv.double--; S.doubleLeft += 25; toast('Double Sparks active for 25 rewards'); save(); render(); };
 
 // ---------- achievements ----------
 R.achievements = () => {
+  if (!S.game) return gameOff();
   const n = ACH.filter(a => S.ach[a[0]]).length;
   app.innerHTML = `<h1>Achievements</h1><p class="muted">${n} / ${ACH.length} unlocked</p><div class="bar" style="margin-bottom:20px"><i style="width:${100 * n / ACH.length}%"></i></div>
-  <div class="grid g2" style="gap:12px">${ACH.map(([id, ic, name, desc, , rew]) => `<div class="card ach ${S.ach[id] ? '' : 'locked'}"><div class="ic">${S.ach[id] ? ic : '🔒'}</div><div style="flex:1"><b>${name}</b><div class="muted small">${desc}</div></div><div class="small">${S.ach[id] ? `<span class="good">✓ ${S.ach[id]}</span>` : `<span class="spark">+${rew} ✦</span>`}</div></div>`).join('')}</div>`;
+  <div class="grid g2" style="gap:12px">${ACH.map(([id, icn, name, desc, , rew]) => `<div class="card ach ${S.ach[id] ? '' : 'locked'}"><div class="ic">${ic(S.ach[id] ? icn : 'lock')}</div><div style="flex:1"><b>${name}</b><div class="muted small">${desc}</div></div><div class="small">${S.ach[id] ? `<span class="good">✓ ${S.ach[id]}</span>` : `<span class="spark">+${rew} ✦</span>`}</div></div>`).join('')}</div>`;
 };
 
 // ---------- profile ----------
@@ -591,6 +594,7 @@ R.profile = () => {
   <section class="card" aria-labelledby="st"><h2 id="st">Storage choice</h2><p><b>Current:</b> ${mode}</p>
   <div class="row wrap"><button class="btn ${consent === 'save' ? 'pri' : ''}" aria-pressed="${consent === 'save'}" data-click="consent" data-args='["save"]'>Save on this device</button><button class="btn ${consent === 'none' ? 'pri' : ''}" aria-pressed="${consent === 'none'}" data-click="consent" data-args='["none"]'>Don't save</button></div>
   <p class="small muted">Choosing "Don't save" erases stored progress from this browser; your current session keeps working until you close the tab.</p></section>
+  <section class="card" aria-labelledby="gf"><h2 id="gf">Game features</h2><p class="small muted">Sparks, the shop, achievements and the practice leaderboard. Turning them off hides them; your study progress is kept.</p><button class="btn" aria-pressed="${S.game}" data-click="game">Game features: ${S.game ? 'on' : 'off'}</button></section>
   <section class="card" aria-labelledby="dn"><h2 id="dn">Display name</h2><label class="f" for="dname">Name shown in the app (use a nickname, not your real full name)</label><input id="dname" maxlength="24" autocomplete="off" value="${esc(S.name)}" ${on('change','rename','$v')}></section>
   <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" data-click="exportData">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" ${on('change','importData','$f')}></label><button class="btn danger" data-click="reset">Delete all my data</button></div>
   <p class="small muted">See the <a class="link" href="#/legal/privacy">privacy policy</a> and <a class="link" href="#/legal/cookies">storage policy</a>.</p></section></div>
