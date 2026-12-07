@@ -4,7 +4,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
-- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 84 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md).
+- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 103 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md).
 - Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft". SAT cards still show on the home page.
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Remove CSP `'unsafe-inline'` (delegated listeners) and choose HTTPS-only hosting.
 3. **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js.
-4. **High** Continue AP Biology depth: ≥20k-word guide check, bank to ≥100, full-length exam.
+4. **High** Continue AP Biology depth: ≥20k-word guide check, full-length exam.
 5. **High** Automated tests/CI and the gamification review for minors.
 
 ## 3. Legend
@@ -65,7 +65,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **High** Expand question banks to ≥100 per course, with hard items and FRQs, AP Biology first (criterion: per-course count and per-unit minimum pass bank check). Other courses (blocked: on hold until instructed).
 - [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
 - [ ] **High** Confirm every question has an explanation, since the home page promises one per answer (criterion: count of questions with empty `exp` is 0).
-- [ ] **Medium** Expand AP Biology bank from 84 to ≥100 (criterion: count ≥100).
+- [x] **Medium** Expand AP Biology bank from 84 to ≥100 (verified 2026-12-07: 103 AP Bio questions; 382 ids unique, 0 out-of-range units/answers; node --check passes; Playwright load of home, course and practice gives 0 console errors).
 - [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
 - [ ] **Medium** Fix copy that overstates draft courses: home "Every unit of the course framework" and guide cards (criterion: copy only claims full coverage for ready courses).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
