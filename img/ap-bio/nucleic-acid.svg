@@ -12,6 +12,7 @@
 <rect x="206" y="170.87538820250188" width="52" height="36" rx="6" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.5"/>
 <text x="232" y="193.87538820250188" text-anchor="middle" font-size="12" font-weight="bold">base</text>
 <text x="150" y="206" text-anchor="middle" font-size="12" font-weight="bold">sugar</text>
+<text x="150" y="180" text-anchor="middle" font-size="11">O</text>
 <text x="187.23803458662553" y="204.87538820250188" font-size="11">1′</text>
 <text x="167.16026908252903" y="245.12461179749812" font-size="11">2′</text>
 <text x="116.83973091747097" y="245.12461179749812" font-size="11">3′</text>

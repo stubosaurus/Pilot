@@ -394,7 +394,7 @@ As a cell grows, its volume (∝ r³) increases faster than its surface area (�
 | **Endocytosis** | Yes | Into cell | Vesicles | **Phagocytosis** (solids), **pinocytosis** (fluids), **receptor-mediated** (LDL) |
 | **Exocytosis** | Yes | Out of cell | Vesicles | Neurotransmitter release, insulin secretion |
 
-!fig ap-bio/membrane-transport.svg | Passive transport (simple diffusion, channels, carriers) moves substances down their gradients; active transport (the Na⁺/K⁺ pump, cotransport) uses energy to move them against. Original diagram.
+!fig ap-bio/membrane-transport.svg | Passive transport (simple diffusion, channels, carriers) moves substances down their gradients; active transport (the Na⁺/K⁺ pump, cotransport) uses energy to move at least one substance against its gradient. Original diagram.
 
 The Na⁺/K⁺ pump moves **3 Na⁺ out and 2 K⁺ in per ATP**. It maintains the Na⁺ and K⁺ gradients that neurons and cotransporters use; together with K⁺ leaking out through channels, these gradients keep the inside of the cell negative (the membrane potential).
 
@@ -1494,7 +1494,7 @@ The core sections above give the steps. Added detail:
    - Activators bind **enhancers** (distal control elements), which may be far away; DNA bends so activators contact the promoter complex.
    - **Combinatorial control**: each cell type has its own set of activators, so the same genome produces different cell types (**cell differentiation**).
 3. **RNA processing**: alternative splicing.
-4. **mRNA degradation**: lifespan varies. An mRNA with a longer **half-life** (protected by its 5′ cap and poly-A tail) is translated more times, so it yields more protein; dividing the protein made by the mRNA amount compares how much protein each message produces. **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).
+4. **mRNA degradation**: lifespan varies. An mRNA with a longer **half-life** is translated more times before it is broken down, so it yields more protein. The 5′ cap and poly-A tail protect every mRNA from degradation; a longer poly-A tail and sequences in the 3′ untranslated region can lengthen half-life. In data questions, dividing the protein made by the mRNA half-life tests whether lifespan explains the difference: equal values mean the mRNAs are translated equally well while they last, and a lower value means translation itself is reduced (for example, without the 5′ cap ribosomes bind poorly). **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).
 5. **Translation**: initiation factors can be regulated.
 6. **Protein processing and degradation**: cleavage, chemical modification, and **ubiquitin**-tagging for destruction by **proteasomes**.
 
@@ -1731,7 +1731,7 @@ If observed genotype frequencies differ significantly from p², 2pq, and q² (te
 !fig ap-bio/speciation.svg | Allopatric vs. sympatric speciation, and reproductive barriers. Original diagram.
 
 - **Biological species concept**: organisms that can interbreed and produce **fertile, viable offspring**.
-- **Allopatric speciation**: a geographic barrier (a river, a mountain range) splits a population, and the isolated groups diverge by selection and drift. Geographic isolation is itself the barrier to gene flow; prezygotic and postzygotic barriers can evolve later.
+- **Allopatric speciation**: a geographic barrier (a river, a mountain range) splits a population, and the isolated groups diverge by selection and drift. Geographic isolation is itself the barrier to gene flow; prezygotic and postzygotic barriers can evolve as the separated groups diverge, and they decide whether the groups stay separate species if they meet again.
 - **Sympatric speciation**: happens in the same place, through polyploidy (common in plants), habitat differentiation, or sexual selection.
 - **Prezygotic barriers** act before fertilization: habitat, temporal, behavioral, mechanical, gametic isolation.
 - **Postzygotic barriers** act after fertilization: reduced hybrid viability, reduced hybrid fertility (the mule), hybrid breakdown.

@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
-4. **Medium** Second-reader review of 2026-12-07 additions (bio5-ap-bio-4 to -9, guide gap fills, 3 figures).
+4. **Medium** Split remaining app.js renderers (dashboard, practice, test, game pages) into modules like js/guides.js.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -68,7 +68,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **Medium** Expand AP Biology bank from 84 to ≥100 (verified 2026-12-07: 103 AP Bio questions; 382 ids unique, 0 out-of-range units/answers; node --check passes; Playwright load of home, course and practice gives 0 console errors).
 - [x] **Medium** Review AP Biology released FRQs from 2019–2022 (verified 2026-12-07: docs/frq-review-2019-2022.md; 2021–2022 from College Board PDFs, 2019 unverified, 2020 not public; guide gaps 1–6 added; respiration and pedigree FRQs bio5-ap-bio-4/5 added, samples pre-check 4/4).
 - [x] **Medium** FRQ skill gaps: signaling data with controls, null hypothesis and percent change (bio5-ap-bio-6), mRNA stability (bio5-ap-bio-7), food-web model (bio5-ap-bio-8) (verified 2026-12-07: check.js; samples pre-check 4/4).
-- [x] **Medium** Scatterplot/correlation graphing FRQ (verified 2026-12-07: bio5-ap-bio-9 added; check.js; sample pre-checks 4/4; second-reader review pending).
+- [x] **Medium** Scatterplot/correlation graphing FRQ (verified 2026-12-07: bio5-ap-bio-9 added; check.js; sample pre-checks 4/4; second-reader review applied, docs/content-review-2026-12-07b.md).
 - [x] **Medium** Fix copy that overstates draft courses (verified 2026-12-07: Playwright text scan of home, guides, practice finds no full-coverage claim for drafts; home "Read a unit" now names AP Biology; drafts sit under "In development" with an unreviewed note).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
@@ -113,7 +113,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 **Tech debt**
 - [x] **High** Repo-local check script and CI (verified 2026-12-07: `node tools/check.js` runs syntax, bank (ids, units, answers, difficulty, explanations, FRQ rubrics, AP Bio ≥100 and ≥8 MCQ + 1 FRQ per unit) and guide checks (unit headings match courses.js, no backtick or `${`); passes locally; negative test with a bad answer index, misnumbered unit and syntax error fails with exit 1; `.github/workflows/check.yml` runs it on push).
 - [x] **Medium** Browser checks script (verified 2026-12-07: `AXE=<path to axe.min.js> node tools/browser-check.js` serves the repo itself, runs axe WCAG 2.2 AA on 16 routes and 6 interactive states in both themes, 390px overflow on 16 routes, and a malformed import followed by every route; all pass in ~60 s. Dev-only: needs Playwright and axe-core, so not in CI).
-- [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines).
+- [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines). Progress 2026-12-07: guide renderer and search moved to js/guides.js (app.js 626 → 510 lines; browser-check passes; guide search and all unit pages tested, 0 errors).
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
 - [x] **Low** Cache parsed guide HTML (verified 2026-12-07: `guideParts` already caches per guide in `gcache`; measured re-render 2 ms).
 - [x] **Low** Rename `aiTools()` to `guideLink()` (verified 2026-12-07: `grep aiTools` returns 0; quiz review shows "Review this unit in the guide" links, 0 page errors).
