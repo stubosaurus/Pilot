@@ -1,12 +1,10 @@
 # Roadmap (top = highest priority)
 
-## Now: Website prototype (AP Bio baseline)
-1. Accessibility pass (WCAG 2.2 AA): semantics, alt text, focus, contrast, keyboard, reduced motion; automated axe check
-2. Security pass: CSP + security headers config, XSS review of renderers, no secrets, dependency audit
-3. Remove misleading content (fake leaderboard players, unsupported claims); pre-launch compliance and security checklist (docs/LAUNCH_CHECKLIST.md)
-4. Verify desktop/mobile, publish preview
-
 ## Done
+- Website prototype task 7: desktop/mobile smoke tests pass, axe 0 violations, preview republished (1796621894-700c)
+- Website prototype task 5: security pass (_headers CSP/security headers, secrets grep clean, XSS tests, no runtime deps)
+- Website prototype task 6: removed misleading content, added docs/LAUNCH_CHECKLIST.md
+- Website prototype task 4: accessibility pass, WCAG 2.2 AA (axe: 0 violations across 13 pages, both themes; keyboard checks pass)
 - Website prototype task 3: legal pages, footer, consent banner (essential-only storage), data export/delete
 - Website prototype task 1: site shell, landing, course catalog, config-driven course dashboard with unit nav (c2cbc41)
 - Website prototype task 2: AP Bio unit quizzes, per-unit progress tracking (c2cbc41)
