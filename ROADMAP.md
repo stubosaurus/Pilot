@@ -16,7 +16,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty states next.
+3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
 4. **Medium** Review AP Biology released FRQs from 2019–2022.
 
 ## 3. Legend

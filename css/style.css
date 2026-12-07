@@ -100,7 +100,7 @@ label.f,span.f{display:block;font-size:.875rem;font-weight:580;margin:16px 0 6px
 details.dd{position:relative}details.dd summary{list-style:none;cursor:pointer}.ddsum{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);padding:10px 12px}.ddsum::after{content:'';width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
 details.dd>div{position:absolute;z-index:5;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px;max-height:280px;overflow:auto;box-shadow:var(--shadow)}details.dd label{display:flex;gap:10px;align-items:center;padding:6px;font-size:.875rem;border-radius:var(--r)}details.dd label:hover{background:var(--surface-2)}details.dd input{width:auto}
 input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
-.list{max-height:560px;overflow:auto;margin:0 -8px}.exl li+li{margin-top:12px}.exl+p{margin:16px 0 0}
+.list{max-height:560px;overflow:auto;margin:0 -8px}.exl li+li{margin-top:12px}.exl+p{margin:16px 0 0}.startlist{margin:8px 0 0;padding-left:1.25em}.startlist li+li{margin-top:8px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border-radius:var(--r);border-left:3px solid transparent;transition:background-color .12s}
 button.item{width:100%;text-align:left;background:transparent;border-top:0;border-right:0;border-bottom:0}
 .item:hover{background:var(--surface-2)}.item.on{background:var(--acc-soft);border-left-color:var(--acc);font-weight:620}
