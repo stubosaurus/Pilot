@@ -154,6 +154,8 @@ Monomers are **nucleotides**: a five-carbon sugar, a phosphate, and a nitrogenou
 - Nucleotides are joined by **phosphodiester** bonds (3′ carbon of one sugar to the 5′ phosphate of the next), which make a sugar–phosphate backbone with a **5′ end** (phosphate) and a **3′ end** (–OH).
 - The strands are **antiparallel**: one runs 5′→3′ and the other 3′→5′.
 
+!fig ap-bio/nucleic-acid.svg | A nucleotide (phosphate, sugar with numbered carbons, base) and two antiparallel strands joined by A–T and G–C pairs. Original diagram.
+
 ??? Which macromolecule contains nitrogen but no phosphorus in its monomers, and which bond links those monomers?
 : Proteins. Amino acids contain N (in the amino group) and are linked by peptide bonds. Some contain S, but no phosphorus.
 
@@ -389,6 +391,8 @@ As a cell grows, its volume (∝ r³) increases faster than its surface area (�
 | **Secondary active transport (cotransport)** | Uses a gradient made by a pump | One substance down, one against | Cotransporter | Na⁺–glucose symport; H⁺–sucrose cotransport in plants |
 | **Endocytosis** | Yes | Into cell | Vesicles | **Phagocytosis** (solids), **pinocytosis** (fluids), **receptor-mediated** (LDL) |
 | **Exocytosis** | Yes | Out of cell | Vesicles | Neurotransmitter release, insulin secretion |
+
+!fig ap-bio/membrane-transport.svg | Passive transport (simple diffusion, channels, carriers) moves substances down their gradients; active transport (the Na⁺/K⁺ pump, cotransport) uses energy to move them against. Original diagram.
 
 The Na⁺/K⁺ pump moves **3 Na⁺ out and 2 K⁺ in per ATP**. It maintains the Na⁺ and K⁺ gradients that neurons and cotransporters use; together with K⁺ leaking out through channels, these gradients keep the inside of the cell negative (the membrane potential).
 
@@ -632,6 +636,8 @@ Cyclic electron flow uses PSI only. It makes extra ATP but no NADPH and no O₂.
 3. **Regeneration**: most of the G3P is rearranged, using ATP, to regenerate RuBP.
 
 Fixing 3 CO₂ costs 9 ATP and 6 NADPH and yields 1 net G3P. Two G3P make one glucose.
+
+!fig ap-bio/calvin-cycle.svg | The Calvin cycle per 3 CO₂: rubisco fixes carbon, ATP and NADPH reduce 3-PGA to G3P, and ATP regenerates RuBP. Original diagram.
 
 Rubisco also binds O₂, which wastes energy (photorespiration) in hot, dry conditions; C₄ and CAM plants reduce it (see the photosynthesis deep dive).
 
