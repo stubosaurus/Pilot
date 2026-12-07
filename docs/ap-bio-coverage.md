@@ -14,7 +14,7 @@ Guide: js/guides/ap-bio.js. Each unit ends with "## Unit N exam review" (checkli
 | 8 Ecology | 8.1–8.7 | Covered; gaps filled (signals, reproductive strategy, water cycle, chemoautotrophs, resilience, heterozygote advantage, geologic events); scope note |
 | Exam info | Format, weights, FRQ types, formula sheet | Updated to 2025 CED |
 
-Bank: 84 AP Bio questions (questions.js, bank2.js, bank-bio.js; the "bio3-" block adds one MCQ to each unit that had 7, so every unit has at least 8 MCQs and 1 FRQ).
+Bank: 103 AP Bio questions (questions.js, bank2.js, bank-bio.js, bank-bio2.js; the "bio4-" block adds 19 items across all 8 units, with distractor reasoning in every MCQ explanation; the "bio3-" block adds one MCQ to each unit that had 7, so every unit has at least 8 MCQs and 1 FRQ).
 OpenStax Biology 2e map (gap-checked by key terms; fills in "Deep dive: … (supplementary)" sections):
 U1 ch2–3 (bonds, isotopes/tracers, functional groups, isomers, chaperones) · U2 ch4–5 (cell theory, microscopy, fractionation, uni/sym/antiporters, bulk transport) · U3 ch6–8 (redox, coupling, fuel entry, regulation, photosystems) · U4 ch9–10 (signal types, nucleosomes, Rb, binary fission) · U5 ch11–13 (Mendel's method, chromosomal theory, karyotypes, X inactivation, lethal alleles) · U6 ch14–17 (DNA-history experiments, Chargaff, repair, RISC, polysomes, SNPs) · U7 ch18–20 (gene pool, relative fitness, sexual selection, hybrid zones, character types) · U8 ch44–47 (mark-recapture, dispersion, life history, island biogeography, mimicry, pyramids, climate, biodiversity, proximate/ultimate).
 Visuals: 36 original SVGs (img/ap-bio/) + 16 OpenStax CC BY photos (img/ap-bio/photo/, CREDITS.md); syntax `!fig path.svg|jpg | caption`. Every unit has 3+ figures.
