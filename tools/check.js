@@ -29,6 +29,7 @@ for (const q of QUESTIONS) {
   if (q.type === 'frq' && (!Array.isArray(q.rubric) || !q.rubric.length)) bad(`${tag}: FRQ without rubric`);
   if (q.type !== 'frq' && !String(q.exp || '').trim()) bad(`${tag}: empty explanation`);
 }
+for (const q of QUESTIONS) if (byId.get(q.c)?.status === 'ready' && !((q.type === 'frq' ? q.sample : q.exp) || '').trim()) bad(`${q.id}: ready course item without explanation or sample`);
 ok(`bank: ${QUESTIONS.length} questions`);
 const bio = QUESTIONS.filter(q => q.c === 'ap-bio'), bioUnits = byId.get('ap-bio').units;
 if (bio.length < 100) bad(`ap-bio has ${bio.length} questions (<100)`);
