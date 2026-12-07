@@ -42,6 +42,7 @@ for (const x of ctx.EXAMS || []) {
   else if (x.mcq.some(id => QUESTIONS.find(q => q.id === id).type !== 'mcq') || x.frq.some(id => QUESTIONS.find(q => q.id === id).type !== 'frq')) bad(`exam ${x.id}: section type mismatch`);
   if (new Set([...x.mcq, ...x.frq]).size !== qs.length) bad(`exam ${x.id}: repeated question`);
 }
+{ const all = (ctx.EXAMS || []).flatMap(x => x.mcq); if (new Set(all).size !== all.length) bad('an MCQ appears in more than one exam'); }
 ok(`exams: ${(ctx.EXAMS || []).length}`);
 
 // 4. Guides: unit headings match courses.js, no backticks or ${ inside text
