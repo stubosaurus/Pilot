@@ -20,7 +20,8 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)
+- 2026-12-07: Redesign: themes are free (12 OKLCH palettes x light/dark in an Appearance dialog); shop themes and emoji avatars removed (shop sells titles); self-hosted Atkinson Hyperlegible Next/Mono (OFL) replace the system stack. Verified: browser-check (axe 16 routes both modes, contrast sweep 12 palettes x 2 modes x 4 routes, 390px overflow, focus) passes.
 - 2026-12-07: Report-a-problem destination: reports stay on-device; students copy them from Privacy & your data and send them via the contact on the About page. No server, form service or email collection.
 - 2026-12-07: Recommended host: Cloudflare Pages (applies _headers). Deploying stays with the owner.
-- 2026-12-07: Gamification: streak multiplier, Streak Freeze and streak achievements removed; Game features toggle (default on) hides Sparks, shop, leaderboard, achievements and toasts; bot leaderboard kept behind it; avatar emoji kept as avatars.
+- 2026-12-07: Gamification: streak multiplier, Streak Freeze and streak achievements removed; Game features toggle (default on) hides Sparks, shop, leaderboard, achievements and toasts; bot leaderboard kept behind it; avatar emoji kept as avatars (superseded: avatars removed in the redesign).
 - 2026-12-07: Skills, agents and commands from worldflowai/everything-claude-code live in .claude/ and in the Pilot environment's setup script. Hooks, rules and MCP configs from that repo were not installed.
