@@ -18,7 +18,7 @@ const states = [
   ['test review', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.locator('.q .choice').first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); }],
   ['report dialog', '#/practice', async p => { await p.getByRole('button', { name: 'One at a time' }).click(); await p.getByRole('button', { name: 'Report a problem with this question' }).first().click(); }],
   ['archive detail', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); await p.evaluate(() => (location.hash = '#/archive')); await p.waitForTimeout(200); await p.locator('table.t a').first().click(); }],
-  ['full-length exam', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /full-length practice exam/ }).click(); }],
+  ['full-length exam', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /full-length practice exam 2/ }).click(); }],
 ];
 const fails = [], log = m => console.log(m);
 (async () => {
