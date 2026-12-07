@@ -1,11 +1,12 @@
-# Apexly Roadmap
+# PolyFive Roadmap
 
 Single source of truth for development progress. Audited 2026-12-07 (static prototype, AP Biology baseline).
 
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
 - AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 78 questions (docs/ap-bio-coverage.md).
-- 11 other courses are early drafts (unreviewed guides, small banks), labeled "Early draft" in the UI. SAT is paused per CLAUDE.md, but SAT cards still show on the home page.
+- Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft". SAT cards still show on the home page.
+- Brand: temporary name PolyFive (renamed from Apexly); brand values to be centralized in one config. Design conventions go in DESIGN.md (being created).
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 13 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
 - Debt: js/app.js (537 lines, ~46 KB) mixes state, economy, grading and renderers; inline `on*` handlers force CSP `'unsafe-inline'`; no tests or CI in the repo.
@@ -13,11 +14,11 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Gamification (Sparks, shop, bot leaderboard) is not reviewed for minors or dark patterns.
 
 ## 2. Recommended next steps
-1. **Critical** Clear the Unresolved items in docs/LAUNCH_CHECKLIST.md, starting with operator details and hosting (blocks public launch).
-2. **High** Schema-validate imported progress and fix the favorites crash; add a repo-local check script (bank check, import test).
-3. **High** Finish AP guides and question banks one course at a time, starting with Chem (in progress).
-4. **High** Move inline handlers to delegated listeners to drop CSP `'unsafe-inline'`.
-5. **High** Run NVDA, VoiceOver and TalkBack passes, and extend axe to unlimited mode, test grading and dialogs.
+1. **High** Rebrand to PolyFive with centralized brand config and the original visual identity in DESIGN.md.
+2. **Critical** Fix the import crash and the practice search caret bug; schema-validate imported progress.
+3. **High** AP Biology audit of all 8 units, then diagrams, explanations and practice questions.
+4. **High** Guide navigation (unit jump, in-guide search, back to top) and practice search, sessions, quizzes and progress UX.
+5. **Critical** Launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved), then the Phase 2 accessibility and performance checks.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -44,7 +45,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Low** Delete stray `gd.png` from repo root after confirming no references (criterion: file absent, grep for `gd.png` returns 0).
 
 ### Phase 2: MVP (content depth and core features)
-- Goal: every AP course in the catalog reaches AP Biology depth, so the site works for real study.
+- Goal: AP Biology at full depth as the flagship and reusable course template, plus a rebranded, polished prototype.
 - Dependencies: Phase 1. Content needs College Board CED and OpenStax sources. No new runtime dependencies.
 - Exit criteria:
   - Each AP guide has ≥20,000 words (`wc -w js/guides/<id>.js`) and a CED coverage doc like docs/ap-bio-coverage.md.
@@ -53,35 +54,47 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
   - Guide search works across all courses by keyboard, with axe 0 violations.
   - Bank check passes (ids unique, unit indices in range); not re-verified in this audit.
   - Zero open High bugs.
+  - Other courses are on hold until instructed; the criteria above apply to AP Biology now.
+
+**Brand/design**
+- [ ] **High** Rebrand to PolyFive with centralized brand config: name, logo, colors and typography in one file (criterion: `grep -ri apexly` returns 0 outside docs and history; brand file is the only place these values are defined).
+- [ ] **High** Original visual identity per DESIGN.md, not a scio.ly clone (criterion: DESIGN.md exists; no gradients, no ALL CAPS subtitles, no pill or badge styling, radius ≤8px, one type family plus system mono for code).
 
 **Courses/content**
-- [ ] **High** (in progress) Expand AP guides to ~20k+ words, one course at a time: Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang (criterion: word count ≥20k and CED checklist per course; status set to ready only after review).
-- [ ] **High** Expand AP question banks to ≥100 per course, with hard items and FRQs (criterion: per-course count and per-unit minimum pass bank check).
-- [ ] **High** Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
+- [ ] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (criterion: `wc -w js/guides/<biology id>.js` ≥20,000 and checklist complete; status ready only after review). Other courses: Chem (in progress), Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang (blocked: on hold until instructed).
+- [ ] **High** Expand question banks to ≥100 per course, with hard items and FRQs, AP Biology first (criterion: per-course count and per-unit minimum pass bank check). Other courses (blocked: on hold until instructed).
+- [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
 - [ ] **High** Confirm every question has an explanation, since the home page promises one per answer (criterion: count of questions with empty `exp` is 0).
 - [ ] **Medium** Expand AP Biology bank from 78 to ≥100 (criterion: count ≥100).
 - [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
 - [ ] **Medium** Fix copy that overstates draft courses: home "Every unit of the course framework" and guide cards (criterion: copy only claims full coverage for ready courses).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
+- [ ] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (criterion: each unit has a dated audit entry in docs/ap-bio-coverage.md; issues fixed or logged).
+- [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md).
 
 **Features**
 - [x] Per-unit mastery on course dashboard (verified: js/pages.js `R.course` shows accuracy, mastery label and meter per unit).
-- [ ] **High** Test archive: add full-length practice exams per AP course (current archive only lists tests the user generated) (criterion: each AP course has ≥1 selectable full-length exam, scored).
+- [ ] **High** Test archive: add full-length practice exams (current archive only lists tests the user generated) (criterion: AP Biology has ≥1 selectable full-length exam, scored; other courses blocked: on hold until instructed).
 - [ ] **High** Guide search across all courses (criterion: search finds a term in any guide, keyboard operable, axe 0).
+- [ ] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (criterion: all three work by keyboard on the AP Biology guide, axe 0).
+- [ ] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (criterion: each flow completes by keyboard with explanation shown and progress updated; axe 0 in both themes).
 - [ ] **Medium** Hide or clearly label SAT cards on home while SAT is paused (criterion: SAT not presented as available).
 - [ ] **Medium** Report-a-problem saves only to localStorage, so no maintainer receives reports (criterion: one path chosen and built, or the feature removed).
 
 **Bugs**
-- [ ] **High** Favorites with an unknown course id crash the dashboard (`courseById(f.course).name` in `R.dashboard`) (criterion: crafted import file produces no uncaught errors on any route).
-- [ ] **Medium** Practice search: `setSelectionRange(99,99)` moves the caret to the end and every keystroke re-renders (criterion: typing mid-string keeps caret and focus).
+- [ ] **Critical** Favorites with an unknown course id crash the dashboard (`courseById(f.course).name` in `R.dashboard`) (criterion: crafted import file produces no uncaught errors on any route).
+- [ ] **High** Practice search: `setSelectionRange(99,99)` moves the caret to the end and every keystroke re-renders (criterion: typing mid-string keeps caret and focus).
 - [ ] **Low** `A.retake` renders twice, once directly and once via hashchange (criterion: one render per action).
 
 **UI/UX**
 - [ ] **Medium** Check the consent banner at 390px: it must not hide content and must be reachable by keyboard (criterion: manual check plus axe 0).
 - [ ] **Low** Derive the hardcoded `figures: 52` in js/data/courses.js from the image data (criterion: value computed, not typed).
+- [ ] **High** Desktop and mobile usability pass on every route (criterion: no horizontal overflow at 390px and 1280px; touch targets ≥44px; results recorded).
+- [ ] **High** Performance check (criterion: home and AP Biology guide first render measured and recorded; no console errors).
 
 **Accessibility**
 - [ ] **Medium** Extend axe runs beyond the 13 routes to unlimited mode, test grading, report dialog, archive detail and callout-heavy guide pages (criterion: axe 0 in both themes).
+- [ ] **High** axe 0 violations on every new or changed screen in both themes (criterion: axe run recorded per change).
 
 **Security**
 - [ ] **High** Schema-validate imported progress: `load` only strips characters, so favorites and test configs are not checked (criterion: crafted-import test rejects or sanitizes unknown course ids and wrong types).
@@ -132,6 +145,15 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Low** Accounts or cloud sync (blocked: COPPA, GDPR, FERPA reviews; no backend today).
 - [ ] **Low** Analytics (blocked: privacy stance; CCPA recheck).
 - [ ] **Low** Monetization (blocked: pricing, billing, renewal and refund disclosures must be written first).
+
+**Future course order** (on hold until instructed; AP Biology is the template)
+1. AP United States History
+2. AP Macroeconomics
+3. AP Microeconomics (not yet in catalog)
+4. AP Psychology
+5. AP Statistics
+6. AP Seminar (not yet in catalog)
+7. Others: TBD
 
 ## 5. Done
 - Website prototype tasks 1–7 (c2cbc41, preview 1796621894-700c): shell, landing, catalog, course dashboard with unit nav; AP Bio unit quizzes and per-unit progress; legal pages, footer, consent banner (essential-only storage), data export and delete; WCAG 2.2 AA pass (axe 0 on 13 routes, both themes); misleading content removed and docs/LAUNCH_CHECKLIST.md added; security pass (`_headers`, secrets grep, XSS tests, no runtime deps); smoke tests and republish.

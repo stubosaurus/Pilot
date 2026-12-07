@@ -3,11 +3,16 @@ ROADMAP.md is the single source of truth for progress. At session start, read it
 - Mark a task [x] only after verifying it (tests, axe, manual check), and note how it was verified.
 - Add newly found work as prioritized checkboxes in the right phase; update the Current state summary when it changes.
 
+Design conventions and the course template are in DESIGN.md; follow them for any UI change.
+Focus: website prototype and AP Biology only. Do not develop other courses until the user says so (order is in ROADMAP.md).
+
 ## Stack
 Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, hash router, localStorage ('apexly-state-v1'). No AI or API keys anywhere.
 
 ## Structure
-- index.html: shell; loads courses.js, questions.js, bank2.js, app.js
+- index.html: shell; loads brand.js, data files, legal.js, app.js, pages.js
+- js/brand.js: brand name, tagline and logo (colors and fonts: tokens at the top of css/style.css)
+- js/pages.js: home, course, legal pages and the storage notice (uses window.APX from app.js)
 - css/style.css: themes and components
 - js/app.js: state, economy (Sparks), grading, achievements, shop, all page renderers
 - js/data/courses.js: courses and units (unit order = guide `# Unit N —` order)

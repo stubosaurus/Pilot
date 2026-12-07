@@ -3,14 +3,37 @@
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
   favs: [], bookmarks: [], reports: {}, tests: [], owned: ['theme-ocean', 'av-owl'], equipped: { theme: 'ocean', avatar: '🦉', title: '' },
-  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: false, unlimitedRun: 0, units: {} };
+  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
 let consent = ls.get(CKEY);
 // Strip characters that could break out of HTML/attribute/JS contexts from any stored or imported data.
 const clean = v => typeof v === 'string' ? v.replace(/[<>"`\\]/g, '').slice(0, 5000) : typeof v === 'number' ? (Number.isFinite(v) ? v : 0) : Array.isArray(v) ? v.slice(0, 5000).map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).slice(0, 5000).map(([k, x]) => [clean(k), clean(x)])) : typeof v === 'boolean' || v === null ? v : null;
 const load = t => { try { const o = clean(JSON.parse(t || '{}')); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
-let S = Object.assign(structuredClone(DEF), consent === 'none' ? {} : load(ls.get(KEY)));
+// Keep only fields whose type matches DEF, and drop entries that would break renderers (bad courses, unknown question ids).
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const statMap = o => Object.fromEntries(Object.entries(o).filter(([, v]) => isObj(v) && Number.isFinite(v.a) && Number.isFinite(v.c)));
+function shape(o, d = DEF) {
+  const r = structuredClone(d); if (!isObj(o)) return r;
+  for (const k in d) { const v = o[k], t = d[k];
+    if (Array.isArray(t)) { if (Array.isArray(v)) r[k] = v; }
+    else if (isObj(t)) { if (isObj(v)) r[k] = Object.keys(t).length ? shape(v, t) : v; }
+    else if (t === null) { if (v === null || typeof v === 'string') r[k] = v; }
+    else if (typeof v === typeof t) r[k] = v; }
+  if (d !== DEF) return r;
+  const known = id => typeof id === 'string' && QUESTIONS.some(q => q.id === id);
+  r.courses = statMap(r.courses); r.daily = statMap(r.daily);
+  r.units = Object.fromEntries(Object.entries(r.units).filter(([c, v]) => courseById(c) && isObj(v)).map(([c, v]) => [c, statMap(v)]));
+  r.favs = r.favs.map(validCfg).filter(Boolean).slice(0, 4);
+  r.bookmarks = r.bookmarks.filter(known);
+  r.tests = r.tests.filter(t => isObj(t) && Number.isFinite(t.id) && Array.isArray(t.qids) && t.qids.every(known) && isObj(t.cfg) && (t.cfg.course === 'mixed' || validCfg(t.cfg)))
+    .map(t => Object.assign({ title: 'Practice test', date: '', ans: {}, rub: {}, res: {}, score: 0, max: 0, got: 0 }, t)).slice(0, 100);
+  r.owned = r.owned.filter(x => typeof x === 'string'); r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
+  r.gread = Object.fromEntries(Object.entries(r.gread).filter(([, v]) => Array.isArray(v)).map(([c, v]) => [c, v.filter(Number.isInteger)]));
+  for (const k of ['sparks', 'earned', 'doubleLeft', 'run', 'bestRun']) r[k] = Math.max(0, r[k]);
+  return r;
+}
+let S = shape(consent === 'none' ? {} : load(ls.get(KEY)));
 const persist = () => { if (consent === 'save') ls.set(KEY, JSON.stringify(S)); };
 const save = () => { persist(); chrome(); };
 const $ = s => document.querySelector(s), app = $('#app');
@@ -122,12 +145,13 @@ function applyLook() {
 // ================= chrome =================
 function chrome() {
   applyLook();
-  $('#wallet').innerHTML = `<span class="spark">✦</span> ${S.sparks.toLocaleString()} <span class="flame">🔥 ${S.streak.days} ×${mult().toFixed(1)}</span>`;
-  $('#me').innerHTML = `${S.equipped.avatar} ${esc(S.name)}`;
-  const r = location.hash.split('/')[1] || 'dashboard';
-  document.querySelectorAll('nav .links>a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r));
+  const lg = $('#logo'); if (!lg.dataset.b) { lg.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; lg.setAttribute('aria-label', BRAND.name + ' home'); lg.dataset.b = 1; }
+  $('#themeBtn').textContent = S.light ? 'Dark mode' : 'Light mode';
+  const r = (location.hash.split('/')[1] || '').split('?')[0], sec = { course: 'guides', test: 'practice', unlimited: 'practice' }[r] || r;
+  document.querySelectorAll('nav .links>a').forEach(a => { const on = a.getAttribute('href') === '#/' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 }
 $('#themeBtn').onclick = () => { S.light = !S.light; save(); };
+const toTop = $('#toTop'); addEventListener('scroll', () => { toTop.hidden = scrollY < 1200; }, { passive: true });
 
 // ================= question pool =================
 function pool(cfg) {
@@ -135,7 +159,7 @@ function pool(cfg) {
     (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')));
 }
 const defCfg = c => ({ course: c, n: 10, time: 15, type: 'mcq', diff: 'all', units: [] });
-const int = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+function int(v, lo, hi, d) { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
 function validCfg(x) { const c = courseById(x?.course); if (!c) return null; return { course: c.id, n: int(x.n, 1, 50, 10), time: int(x.time, 1, 180, 15), type: ['mcq', 'mix', 'frq'].includes(x.type) ? x.type : 'mcq', diff: ['all', '1', '2', '3'].includes(String(x.diff)) ? String(x.diff) : 'all', units: Array.isArray(x.units) ? [...new Set(x.units.map(u => int(u, 0, c.units.length - 1, 0)))] : [] }; }
 const cfgLabel = c => `${c.n} qs · ${c.time} min · ${{ mcq: 'MCQ', mix: 'MCQ+FRQ', frq: 'FRQ' }[c.type]}`;
 
@@ -148,27 +172,22 @@ R.dashboard = () => {
   const t = S.daily[day()] || { a: 0, c: 0 }, tot = totals();
   const range = A.range || 30, chartMode = A.chartMode || 'heat';
   const sum = n => { let a = 0; for (let i = 0; i < n; i++) a += (S.daily[addDays(day(), -i)] || {}).a || 0; return a; };
-  const favs = [0, 1, 2, 3].map(i => { const f = S.favs[i]; return f ? `<button class="fav" onclick="A.startCfg(${i})"><b>${esc(courseById(f.course).name)}</b><div class="muted" style="margin-top:8px">${cfgLabel(f)}</div></button>` : '<div class="fav empty">Heart a config on Practice</div>'; }).join('');
   const chDone = S.challenge === day();
-  const mastery = COURSES.filter(c => S.courses[c.id]).map(c => { const s = S.courses[c.id]; return `<div style="margin:10px 0"><div class="row between small"><span>${c.name}</span><span class="muted">${s.c}/${s.a} · ${pct(s.c, s.a)}%</span></div><div class="bar"><i style="width:${pct(s.c, s.a)}%"></i></div></div>`; }).join('') || '<p class="muted">Practice a course to see your mastery here.</p>';
-  app.innerHTML = `
-  <div class="grid" style="grid-template-columns:2fr 1fr">
-    <div class="card"><h1 style="font-size:24px">Welcome back, ${esc(S.name)} ${S.equipped.avatar}</h1><div class="muted">${S.equipped.title ? `<span class="tag">${esc(S.equipped.title)}</span> ` : ''}Ready to tackle some AP and SAT questions?</div></div>
-    <a class="big-cta" href="#/practice">✎ Practice</a>
+  const favs = S.favs.map((f, i) => `<li><button class="link-btn" onclick="A.startCfg(${i})">${esc(courseById(f.course)?.name || 'Practice')}</button> <span class="muted small">${cfgLabel(f)}</span></li>`).join('');
+  const mastery = COURSES.filter(c => S.courses[c.id]).map(c => { const s = S.courses[c.id]; return `<li><div class="row between small"><a class="link" href="#/course/${c.id}">${esc(c.name)}</a><span class="muted">${s.c} of ${s.a} correct · ${pct(s.c, s.a)}%</span></div><div class="bar" role="progressbar" aria-label="${esc(c.name)} accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(s.c, s.a)}"><i style="width:${pct(s.c, s.a)}%"></i></div></li>`; }).join('');
+  app.innerHTML = `<h1>Your progress</h1><p class="muted">Everything here is stored only in this browser.</p>
+  <dl class="stats"><div><dt>Answered today</dt><dd>${t.a}</dd></div><div><dt>Accuracy today</dt><dd>${t.a ? pct(t.c, t.a) + '%' : '–'}</dd></div><div><dt>Study streak</dt><dd>${S.streak.days} day${S.streak.days === 1 ? '' : 's'}</dd></div><div><dt>All time</dt><dd>${tot.a} <span class="muted small">${tot.a ? pct(tot.c, tot.a) + '% correct' : ''}</span></dd></div></dl>
+  <div class="grid cgrid">
+    <section class="card" aria-labelledby="cm"><h2 id="cm">Courses</h2>${mastery ? `<ul class="plain mastery">${mastery}</ul><p class="small muted">Open a course to see accuracy by unit.</p>` : '<p class="muted">Take a unit quiz to start tracking. <a class="link" href="#/course/ap-bio">Go to AP Biology</a></p>'}</section>
+    <div class="stack">
+      <section class="card" aria-labelledby="dc"><h2 id="dc">Daily challenge</h2><p class="muted small">Five mixed questions, the same for everyone today.${chDone ? ' Done for today.' : ' Worth 100 bonus Sparks.'}</p><button class="btn ${chDone ? '' : 'pri'}" onclick="A.challenge()">${chDone ? 'Play again' : 'Start challenge'}</button></section>
+      <section class="card" aria-labelledby="sp"><h2 id="sp">Saved presets</h2>${favs ? `<ul class="plain">${favs}</ul>` : '<p class="muted small">Save a session setup on the Practice page to start it here in one click.</p>'}</section>
+    </div>
   </div>
-  <div class="card banner" style="margin-top:20px"><span>⚡ <b>Daily Challenge</b>: 5 mixed questions from every course${chDone ? ' · <span class="good">completed today ✓</span>' : ' · +100 ✦ bonus'}</span><button class="btn sm ${chDone ? '' : 'pri'}" onclick="A.challenge()">${chDone ? 'Play again' : 'Start →'}</button></div>
-  <div class="grid" style="grid-template-columns:1fr 2fr;margin-top:20px">
-    <div class="card" style="text-align:center"><div class="muted small">Daily correct answers</div><div class="stat"><span class="good">${t.c}</span> / ${t.a}</div><div class="muted small">🔥 ${S.streak.days}-day streak · ×${mult().toFixed(1)} Sparks · best run ${S.bestRun}</div></div>
-    <div class="card"><div class="row" style="align-items:flex-start"><h2 style="width:110px">Favorited configs</h2><div class="grid" style="grid-template-columns:repeat(4,1fr);flex:1;gap:10px">${favs}</div></div></div>
-  </div>
-  <div class="grid g2" style="margin-top:20px">
-    <div class="card"><div class="row between"><h2>Questions answered</h2><div class="row"><button class="btn sm ${chartMode === 'line' ? 'pri' : ''}" onclick="A.chartMode='line';render()">Line</button><button class="btn sm ${chartMode === 'heat' ? 'pri' : ''}" onclick="A.chartMode='heat';render()">Heatmap</button></div></div>
-      <div class="chips"><span>Today ${t.a}</span><span>This week ${sum(7)}</span><span>This month ${sum(30)}</span><span>All time ${tot.a}</span></div>
-      ${chartMode === 'heat' ? heatmap() : countLine()}</div>
-    <div class="card"><h2>Daily accuracy</h2>${gauge(pct(t.c, t.a), t.a)}</div>
-  </div>
-  <div class="card" style="margin-top:20px"><div class="row between"><h2>Accuracy over time</h2><div class="row"><button class="btn sm ${range === 30 ? 'pri' : ''}" onclick="A.range=30;render()">30d</button><button class="btn sm ${range === 90 ? 'pri' : ''}" onclick="A.range=90;render()">90d</button></div></div>${accChart(range)}</div>
-  <div class="card" style="margin-top:20px"><h2>Course mastery</h2>${mastery}</div>`;
+  <section class="card" style="margin-top:20px" aria-labelledby="qa"><div class="row between wrap"><h2 id="qa">Questions answered</h2><div class="seg" role="group" aria-label="Chart type"><button class="${chartMode === 'heat' ? 'on' : ''}" aria-pressed="${chartMode === 'heat'}" onclick="A.chartMode='heat';render()">Calendar</button><button class="${chartMode === 'line' ? 'on' : ''}" aria-pressed="${chartMode === 'line'}" onclick="A.chartMode='line';render()">Line</button></div></div>
+    <p class="small muted">This week ${sum(7)} · Last 30 days ${sum(30)} · All time ${tot.a}</p>
+    ${chartMode === 'heat' ? heatmap() : countLine()}</section>
+  <section class="card" style="margin-top:20px" aria-labelledby="ao"><div class="row between wrap"><h2 id="ao">Accuracy over time</h2><div class="seg" role="group" aria-label="Range"><button class="${range === 30 ? 'on' : ''}" aria-pressed="${range === 30}" onclick="A.range=30;render()">30 days</button><button class="${range === 90 ? 'on' : ''}" aria-pressed="${range === 90}" onclick="A.range=90;render()">90 days</button></div></div>${accChart(range)}</section>`;
 };
 function heatmap() {
   let cells = ''; const start = addDays(day(), -(25 * 7 + new Date().getDay()));
@@ -214,24 +233,24 @@ R.practice = (args) => {
   const list = COURSES.filter(x => (f === 'All' || x.exam === f) && x.name.toLowerCase().includes(s));
   const avail = pool(c).length, isFav = S.favs.some(x => JSON.stringify(x) === JSON.stringify(c));
   const seg = (k, opts) => `<div class="seg" role="group" aria-labelledby="qt">${opts.map(([v, l]) => `<button aria-pressed="${c[k] == v}" class="${c[k] == v ? 'on' : ''}" onclick="A.set('${k}','${v}')">${l}</button>`).join('')}</div>`;
-  app.innerHTML = `<h1>Practice</h1><p class="muted">Pick an AP course or SAT section and configure your practice session.</p>
-  <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:20px">
-    <div class="card" style="padding:12px"><div class="row between" style="padding:6px 8px 12px"><b>Available courses</b><div class="row">${['All', 'AP', 'SAT'].map(x => `<button class="btn sm ${f === x ? 'pri' : ''}" onclick="A.filter='${x}';render()">${x}</button>`).join('')}</div></div>
-      <label class="sr-only" for="csearch">Search courses</label><input id="csearch" type="search" placeholder="Search courses…" value="${esc(A.search || '')}" oninput="A.search=this.value;render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(99,99)" style="margin-bottom:8px">
-      <div class="list" role="group" aria-label="Courses">${list.map(x => `<button class="item ${x.id === c.course ? 'on' : ''}" aria-pressed="${x.id === c.course}" onclick="A.pick('${x.id}')"><span>${x.name}</span><span class="row"><span class="tag">${x.cat}</span><span class="tag">${QUESTIONS.filter(q => q.c === x.id).length} qs</span></span></button>`).join('')}</div></div>
-    <div class="card"><div class="row between"><h2 style="margin:0">Test configuration</h2><div class="row"><button class="btn sm" aria-label="Copy share link" title="Copy share link" onclick="A.share()">🔗</button><button class="btn sm" aria-label="${isFav ? 'Remove from favorites' : 'Save to favorites'}" aria-pressed="${isFav}" title="Favorite" onclick="A.fav()">${isFav ? '❤️' : '♡'}</button></div></div>
-      <div class="muted small" style="margin-top:4px">${course.name}</div>
+  app.innerHTML = `<h1>Practice</h1><p class="muted">Choose a course, set up a session, then take a timed test or practice one question at a time.</p>
+  <div class="grid cgrid pgrid">
+    <div class="card"><div class="row between wrap" style="margin-bottom:12px"><h2 style="margin:0">Courses</h2><div class="seg" role="group" aria-label="Filter courses">${['All', 'AP', 'SAT'].map(x => `<button class="${f === x ? 'on' : ''}" aria-pressed="${f === x}" onclick="A.filter='${x}';render()">${x}</button>`).join('')}</div></div>
+      <label class="sr-only" for="csearch">Search courses</label><input id="csearch" type="search" placeholder="Search courses" value="${esc(A.search || '')}" oninput="A.csearch(this)" style="margin-bottom:8px">
+      <div class="list" role="group" aria-label="Courses">${list.map(x => `<button class="item ${x.id === c.course ? 'on' : ''}" aria-pressed="${x.id === c.course}" onclick="A.pick('${x.id}')"><span>${x.name}${x.status === 'ready' ? '' : ' <span class="muted small">(draft)</span>'}</span><span class="muted small">${QUESTIONS.filter(q => q.c === x.id).length} questions</span></button>`).join('') || '<p class="muted small">No courses match.</p>'}</div></div>
+    <div class="card"><h2 style="margin:0">${course.name}</h2><p class="muted small" style="margin:4px 0 0">Session settings</p>
       <div class="grid g2" style="gap:12px"><div><label class="f" for="cn">Number of questions</label><input id="cn" type="number" min="1" max="50" value="${c.n}" onchange="A.set('n',+this.value)"></div>
       <div><label class="f" for="ct">Time limit (minutes)</label><input id="ct" type="number" min="1" max="180" value="${c.time}" onchange="A.set('time',+this.value)"></div></div>
       <span class="f" id="qt">Question type</span>${seg('type', [['mcq', 'MCQ'], ['mix', 'MCQ + FRQ'], ['frq', 'FRQ']])}
       <div class="grid g2" style="gap:12px"><div><label class="f" for="cd">Difficulty</label><select id="cd" onchange="A.set('diff',this.value)">${[['all', 'All difficulties'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']].map(([v, l]) => `<option value="${v}" ${c.diff == v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div><span class="f" id="cu">Units</span><details class="dd"><summary class="ddsum" aria-labelledby="cu cus"><span id="cus">${c.units.length ? c.units.length + ' selected' : 'All units'}</span></summary><div>${course.units.map((u, i) => `<label><input type="checkbox" ${c.units.includes(i) ? 'checked' : ''} onchange="A.unit(${i},this.checked)">${u}</label>`).join('')}</div></details></div></div>
       <p class="small ${avail ? 'muted' : 'bad'}" role="status">${avail} matching question${avail === 1 ? '' : 's'} in the bank${avail && avail < c.n ? ` (the test will use all ${avail})` : ''}.</p>
-      <div class="grid g2" style="gap:12px"><button class="btn pri" ${avail ? '' : 'disabled'} onclick="A.generate()">Generate Test</button><button class="btn" ${avail ? '' : 'disabled'} onclick="A.unlimited()">Unlimited</button></div>
-      <a class="card row between" style="margin-top:14px;padding:12px" href="#/guides/${course.id}"><span>📖 <b>Read the study guide</b><div class="muted small">${course.name}: key ideas and worked examples</div></span>›</a>
+      <div class="grid g2" style="gap:12px"><button class="btn pri" ${avail ? '' : 'disabled'} onclick="A.generate()">Start timed test</button><button class="btn" ${avail ? '' : 'disabled'} onclick="A.unlimited()">One at a time</button></div>
+      <div class="row wrap" style="margin-top:14px;gap:16px"><button class="link-btn" aria-pressed="${isFav}" onclick="A.fav()">${isFav ? 'Remove saved preset' : 'Save as preset'}</button><button class="link-btn" onclick="A.share()">Copy share link</button><a class="link" href="#/guides/${course.id}">Read the study guide</a></div>
     </div></div>`;
 };
 A.pick = id => { A.cfg = defCfg(id); render(); };
+A.csearch = el => { const p = el.selectionStart; A.search = el.value; render(); const i = $('#csearch'); i.focus(); i.setSelectionRange(p, p); };
 A.set = (k, v) => { A.cfg[k] = v; A.cfg = validCfg(A.cfg) || defCfg(COURSES[0].id); render(); };
 A.unit = (i, on) => { const u = A.cfg.units; on ? u.push(i) : u.splice(u.indexOf(i), 1); u.sort(); render(); document.querySelector('details.dd').open = true; };
 A.fav = () => { const j = JSON.stringify(A.cfg), i = S.favs.findIndex(x => JSON.stringify(x) === j); if (i >= 0) S.favs.splice(i, 1); else { if (S.favs.length >= 4) S.favs.shift(); S.favs.push(structuredClone(A.cfg)); toast('Saved to favorites ❤️'); } save(); render(); };
@@ -257,13 +276,13 @@ R.test = () => {
   const T = A.test; if (!T) return (location.hash = '#/practice');
   clearInterval(timer);
   const qs = T.qids.map(qById);
-  const head = `<div class="row between"><div><h1>${esc(T.title)}</h1><a class="muted small" href="${T.back || '#/practice'}">← ${T.back ? 'Back to course' : 'Go back'}</a></div>${T.phase === 'answer' ? '<div class="pill" style="font-size:18px">⏱ <span id="clock"></span></div>' : ''}</div>`;
+  const head = `<div class="row between"><div><h1>${esc(T.title)}</h1><a class="link small" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'Back to practice'}</a></div>${T.phase === 'answer' ? '<div class="clock" aria-label="Time remaining"><span id="clock"></span></div>' : ''}</div>`;
   if (T.phase === 'done') return reviewTest(T, head);
   app.innerHTML = head + `<p class="muted">${T.phase === 'grade' ? 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.' : `${qs.length} questions · answer, then submit.`}</p>` +
     qs.map((q, i) => qCard(q, i, T)).join('') +
     `<button class="btn pri" style="width:100%" onclick="${T.phase === 'grade' ? 'A.finish()' : 'A.submit()'}">${T.phase === 'grade' ? 'Finish grading' : 'Submit test'}</button>`;
   if (T.phase === 'answer') {
-    const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("⏰ Time's up! Submitting."); A.submit(); } };
+    const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("Time is up. Your test was submitted."); A.submit(); } };
     tick(); timer = setInterval(tick, 1000);
   }
 };
@@ -271,13 +290,13 @@ function qTools(q) { const b = S.bookmarks.includes(q.id); return `<span><button
 function qCard(q, i, T) {
   const a = T.ans[q.id], c = courseById(q.c);
   let body = '';
-  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button aria-pressed="${a === k}" class="choice ${a === k ? 'sel' : ''}" ${T.phase !== 'answer' ? 'disabled' : ''} onclick="A.choose('${q.id}',${k})"><span class="dot"></span>${esc(ch)}</button>`).join('');
+  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button aria-pressed="${a === k}" class="choice ${a === k ? 'sel' : ''}" ${T.phase !== 'answer' ? 'disabled' : ''} onclick="A.choose('${q.id}',${k})"><span class="dot">${'ABCDEF'[k]}</span>${esc(ch)}</button>`).join('');
   else if (q.type === 'num') body = `<input aria-label="Your answer to question ${i + 1}" inputmode="decimal" placeholder="Enter a number or fraction" value="${esc(a ?? '')}" ${T.phase !== 'answer' ? 'disabled' : ''} oninput="A.test.ans['${q.id}']=this.value">`;
   else {
     body = `<textarea aria-label="Your response to question ${i + 1}" placeholder="Write your response…" ${T.phase !== 'answer' ? 'disabled' : ''} oninput="A.test.ans['${q.id}']=this.value">${esc(a ?? '')}</textarea>`;
     if (T.phase === 'grade') body += rubricBox(q, T.rub[q.id], `A.rub('${q.id}',`);
   }
-  return `<div class="q"><div class="row between"><b>Question ${i + 1} <span class="tag">${c.name.replace('AP ', '')} · ${c.units[q.u]}</span> <span class="tag">${q.type === 'frq' ? 'FRQ · ' + maxPts(q) + ' pts' : q.type === 'num' ? 'Grid-in' : 'MCQ'}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}</div>`;
+  return `<div class="q"><div class="row between"><div><b>Question ${i + 1}</b> <span class="muted small">${esc(c.units[q.u])}${q.type === 'frq' ? ' · Free response, ' + maxPts(q) + ' points' : q.type === 'num' ? ' · Grid-in' : ''}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}</div>`;
 }
 function rubricBox(q, checks, cb) {
   return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} onchange="${cb}${k},this.checked)"> <span><b>${r[0]} pt</b> · ${esc(r[1])}</span></label>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div></div>`;
@@ -309,14 +328,14 @@ A.finish = () => {
 };
 function reviewTest(T, head) {
   const qs = T.qids.map(qById);
-  app.innerHTML = head + `<div class="card row between" style="margin:16px 0"><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:20px">(${pct(T.score, T.max)}%)</span></div><div class="muted">+${T.got} ✦ earned · ${new Date(T.date).toLocaleString()}</div></div>
+  app.innerHTML = head + `<div class="card row between" style="margin:16px 0"><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:20px">(${pct(T.score, T.max)}%)</span></div><div class="muted">${T.got} Sparks earned · ${new Date(T.date).toLocaleString()}</div></div>
   <div class="row"><button class="btn" onclick="A.retake(${T.id})">Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` +
     qs.map((q, i) => {
       const a = T.ans[q.id], c = courseById(q.c); let body = '';
-      if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot"></span>${esc(ch)}</div>`).join('');
+      if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot">${'ABCDEF'[k]}</span><span>${esc(ch)}${k === q.a ? ' <b class="ctag">Correct answer</b>' : ''}${a === k ? ' <b class="ctag">Your answer</b>' : ''}</span></div>`).join('');
       else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
-      else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? '✅' : '⬜'} ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
-      return `<div class="q"><div class="row between"><b>${T.res[q.id] === maxPts(q) ? '✅' : '❌'} Question ${i + 1} <span class="tag">${c.name}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}${aiTools(q)}</div>`;
+      else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? 'Earned' : 'Missed'}: ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
+      return `<div class="q"><div class="row between"><div><b>Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${aiTools(q)}</div>`;
     }).join('');
 }
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash = '#/test'; render(); };
@@ -333,16 +352,16 @@ R.unlimited = () => {
   if (!U.q) nextQ();
   const q = U.q, c = courseById(q.c);
   let body = '';
-  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button class="choice ${U.done ? (k === q.a ? 'right' : U.sel === k ? 'wrong' : '') : ''} ${U.hidden.includes(k) ? 'gone' : ''}" ${U.done || U.hidden.includes(k) ? 'disabled' : ''} onclick="A.uPick(${k})"><span class="dot"></span><kbd>${k + 1}</kbd> ${esc(ch)}</button>`).join('');
+  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button class="choice ${U.done ? (k === q.a ? 'right' : U.sel === k ? 'wrong' : '') : ''} ${U.hidden.includes(k) ? 'gone' : ''}" ${U.done || U.hidden.includes(k) ? 'disabled' : ''} onclick="A.uPick(${k})"><span class="dot">${'ABCDEF'[k]}</span>${esc(ch)}</button>`).join('');
   else if (q.type === 'num') body = `<input id="uin" aria-label="Your answer" inputmode="decimal" placeholder="Enter a number" value="${esc(U.text)}" ${U.done ? 'disabled' : ''} oninput="A.U.text=this.value"><button class="btn pri" style="margin-top:10px" ${U.done ? 'disabled' : ''} onclick="A.uNum()">Check</button>`;
   else {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} oninput="A.U.text=this.value" placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, 'A.uRub(') + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrqDone()">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" onclick="A.uFrq()">Submit response</button>';
   }
   const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>${aiTools(q)}` : '';
-  app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between"><a class="muted small" href="#/practice">← Go back</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>6</kbd> answer · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" onclick="A.keys()">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
-  <div class="card" style="margin-top:14px"><p class="small" style="text-align:center;margin-top:0">🔥 ${S.run} correct in a row · next correct +${Math.min(S.run, 10) * 0.5} bonus ✦${S.doubleLeft ? ` · ✨ ×2 active (${S.doubleLeft} left)` : ''}</p>
-  <div class="q"><div class="row between"><b>Question <span class="tag">${c.units[q.u]}</span> <span class="tag">${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></b>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
+  app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" onclick="A.keys()">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
+  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks${S.doubleLeft ? ` · ✨ ×2 active (${S.doubleLeft} left)` : ''}</p>
+  <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
   <div class="row">${q.type === 'mcq' && !U.done ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} onclick="A.uHint()">✂️ 50/50 (${S.inv.hint})</button>` : ''}
   <button class="btn pri" style="flex:1" onclick="A.uNext()">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
 };
@@ -379,7 +398,7 @@ A.report = id => dialog({ title: 'Report a problem with this question', body: 'Y
 R.bookmarks = () => {
   const qs = S.bookmarks.map(qById).filter(Boolean);
   app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" onclick="A.bmTest()">Practice bookmarks as a test</button>' : ''}</div>` +
-    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp">${esc(q.exp)}</div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with ☆ during practice.</p>');
+    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with ☆ during practice.</p>');
 };
 A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
 
@@ -391,7 +410,7 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 // | tables |, > [!key|example|warn|tip] Title callouts, ??? question + ": answer" lines, **bold**, *italic*, `code`.
 function md(src, toc = [], depth = 0) {
   const lines = src.replace(/\r/g, '').split('\n'); let html = '', i = 0;
-  const CALL = { key: ['Key facts', '🔑'], example: ['Worked example', '✏️'], warn: ['Common pitfall', '⚠️'], tip: ['Exam tip', '🎯'], note: ['Note', '📝'] };
+  const CALL = { key: ['Key facts'], example: ['Worked example'], warn: ['Common pitfall'], tip: ['Exam tip'], note: ['Note'] };
   while (i < lines.length) {
     const raw = lines[i], l = raw.trim();
     if (!l) { i++; continue; }
@@ -406,8 +425,8 @@ function md(src, toc = [], depth = 0) {
       const head = l.match(/^> \[!(\w+)\]\s*(.*)$/); const inner = [];
       if (head) i++;
       while (i < lines.length && lines[i].trim().startsWith('>')) { inner.push(lines[i].trim().replace(/^>\s?/, '')); i++; }
-      const [def, ic] = CALL[head?.[1]] || CALL.note;
-      html += `<div class="callout ${head?.[1] || 'note'}"><div class="callout-title">${ic} ${inl(head?.[2] || def)}</div>${md(inner.join('\n'), toc, depth + 1).html}</div>`; continue;
+      const [def] = CALL[head?.[1]] || CALL.note;
+      html += `<div class="callout ${head?.[1] || 'note'}"><div class="callout-title">${inl((head?.[2] || def).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''))}</div>${md(inner.join('\n'), toc, depth + 1).html}</div>`; continue;
     }
     if ((m = l.match(/^!fig ([\w/.-]+\.(?:svg|jpg|png))\s*\|\s*(.+)$/))) { html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(m[2])}" loading="lazy"><figcaption>${inl(m[2])}</figcaption></figure>`; i++; continue; }
     if (l.startsWith('??? ')) {
@@ -439,25 +458,68 @@ function md(src, toc = [], depth = 0) {
   return { html, toc };
 }
 const loadGuide = id => GUIDES[id] ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/guides/${id}.js`; s.onload = ok; s.onerror = no; document.head.append(s); });
+// Guides render one unit per page (part 0 = overview, part k = unit k). A search index over ## / ### sections is built on first use.
+const gcache = {};
+function guideParts(id) {
+  if (gcache[id]) return gcache[id];
+  const src = GUIDES[id], units = [...src.matchAll(/^# Unit \d+\b.*$/gm)].map(m => m.index), last = units.at(-1);
+  const tm = last == null ? null : /^# (?!Unit \d).*$/m.exec(src.slice(last + 1)), cuts = tm ? [...units, last + 1 + tm.index] : units;
+  const parts = [src.slice(0, cuts[0] ?? src.length), ...cuts.map((st, k) => { const p = src.slice(st, cuts[k + 1] ?? src.length); return k < units.length ? p.replace(/^# .*\n/, '') : p; })];
+  const P = parts.map(p => { const g = md(p); return { html: g.html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)) }; });
+  P.nU = units.length; return (gcache[id] = P);
+}
+function guideIndex(id) {
+  const P = guideParts(id); if (P.idx) return P.idx;
+  const idx = [];
+  P.forEach((p, u) => { let cur = null; for (const el of new DOMParser().parseFromString(p.html, 'text/html').body.children) {
+    if (/^H[23]$/.test(el.tagName) && el.id) idx.push(cur = { u, id: el.id, t: el.textContent, x: '' }); else if (cur) cur.x += ' ' + el.textContent.replace(/\s+/g, ' '); } });
+  return (P.idx = idx);
+}
+// Part index -> URL and label (0 overview, 1..nU units, nU+1 exam review).
+const gHref = (id, P, i) => `#/guides/${id}${!i ? '' : i > P.nU ? '?x=1' : '?u=' + (i - 1)}`;
+const gLabel = (c, P, i) => !i ? 'Overview' : i > P.nU ? 'Exam review and sources' : `Unit ${i}: ${c.units[i - 1] || ''}`;
+A.gsearch = (id, v) => {
+  const box = $('#gres'), q = v.trim().toLowerCase(); if (!box) return;
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  const P = guideParts(id), c = courseById(id), terms = q.split(/\s+/), hits = guideIndex(id).map(e => { const t = e.t.toLowerCase(), all = t + e.x.toLowerCase(); return terms.every(w => all.includes(w)) ? [terms.every(w => t.includes(w)) ? 0 : 1, e] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]);
+  const top = hits.slice(0, 15), snip = e => { const x = e.x.trim(), i = x.toLowerCase().indexOf(terms[0]); return i < 0 ? x.slice(0, 150) : (i > 60 ? '…' : '') + x.slice(Math.max(0, i - 60), i + 110) + '…'; };
+  box.hidden = false;
+  box.innerHTML = top.length ? `<p class="small muted">${hits.length} section${hits.length === 1 ? '' : 's'} match${hits.length === 1 ? 'es' : ''}${hits.length > 15 ? '; showing the first 15' : ''}</p><ul class="plain">${top.map(([, e]) => `<li><a href="${gHref(id, P, e.u)}${e.u ? '&' : '?'}s=${e.id}"><b>${esc(e.t)}</b></a> <span class="muted small">${esc(gLabel(c, P, e.u).split(':')[0])}</span><p class="small muted">${esc(snip(e))}</p></li>`).join('')}</ul>` : '<p class="small muted">No sections match. Try a shorter or different term.</p>';
+};
 R.guides = (args, id) => {
   if (id) {
     const c = courseById(id); if (!c) return (location.hash = '#/guides');
     if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading guide…</p>'; loadGuide(id).then(() => R.guides(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
-    if (!S.guides[id]) { S.guides[id] = day(); commit(); }
-    const g = md(GUIDES[id]), words = GUIDES[id].split(/\s+/).length;
-    app.innerHTML = `<div class="guide"><nav class="toc" aria-label="Guide contents"><div class="muted" style="margin-bottom:6px">On this page</div>${g.toc.map(([i, t, lv]) => `<a style="padding-left:${(lv - 1) * 14}px" href="#${i}" onclick="event.preventDefault();A.goto('${i}')">${esc(t)}</a>`).join('')}</nav>
-    <article><a class="muted small" href="#/guides">← All guides</a><h1>${c.name}</h1><div class="muted small">${c.exam} · ${c.units.length} units · ~${Math.round(words / 230)} min read</div>
-    <button class="btn pri sm" style="margin:12px 0" onclick="A.pick('${id}');location.hash='#/practice'">Practice this course →</button>${g.html}</article></div>`;
-    if (args.u != null) setTimeout(() => document.getElementById('u' + args.u)?.scrollIntoView(), 30);
+    const P = guideParts(id), k = args.x && P.length > P.nU + 1 ? P.nU + 1 : args.u == null ? 0 : int(args.u, 0, P.nU - 1, 0) + 1, cur = P[k];
+    if (!S.guides[id]) S.guides[id] = day();
+    const rd = S.gread[id] ||= []; if (!rd.includes(k)) { rd.push(k); commit(); }
+    const href = i => gHref(id, P, i), lab = i => esc(gLabel(c, P, i));
+    const sub = cur.toc.filter(([, , lv]) => lv <= (k ? 2 : 1)).map(([i, t]) => `<li><a href="#${i}" onclick="event.preventDefault();A.goto('${i}')">${esc(t)}</a></li>`).join('');
+    const nav = P.map((_, i) => `<li${i === k ? ' class="cur"' : ''}><a href="${href(i)}"${i === k ? ' aria-current="page"' : ''}>${lab(i)}${rd.includes(i) && i !== k ? ' <span class="sr-only">(visited)</span><span class="seen" aria-hidden="true">✓</span>' : ''}</a>${i === k && sub ? `<ul>${sub}</ul>` : ''}</li>`).join('');
+    const units = c.units.map((u, i) => `<li><a href="${href(i + 1)}">Unit ${i + 1}: ${esc(u)}</a><span class="muted small">${c.weights ? c.weights[i] + ' of exam · ' : ''}${P[i + 1] ? P[i + 1].min + ' min read' : 'Not written yet'}${rd.includes(i + 1) ? ' · visited' : ''}</span></li>`).join('');
+    const pager = `<nav class="pager" aria-label="Units">${k ? `<a href="${href(k - 1)}"><span class="muted small">Previous</span>${lab(k - 1)}</a>` : '<span></span>'}${k < P.length - 1 ? `<a class="next" href="${href(k + 1)}"><span class="muted small">Next</span>${lab(k + 1)}</a>` : ''}</nav>`;
+    app.innerHTML = `<div class="guide"><nav class="toc" aria-label="${esc(c.name)} guide"><a class="small muted toc-back" href="#/course/${id}">${esc(c.name)} course page</a><ol class="plain gnav">${nav}</ol></nav>
+    <article><header class="ghead"><p class="small muted"><a class="link" href="#/guides">Study guides</a> / ${esc(c.name)}</p>
+      <h1>${k ? lab(k) : `${esc(c.name)} study guide`}</h1>
+      <p class="muted small">${k ? `${c.weights?.[k - 1] ? c.weights[k - 1] + ' of the exam · ' : ''}About ${cur.min} minutes to read` : `${c.units.length} units · About ${P.reduce((a, p) => a + p.min, 0)} minutes in total`}</p>
+      <div class="row wrap gtools"><label class="sr-only" for="gq">Search the ${esc(c.name)} guide</label><input id="gq" type="search" placeholder="Search the whole guide" autocomplete="off" oninput="A.gsearch('${id}',this.value)">
+      <label class="sr-only" for="gu">Go to unit</label><select id="gu" class="mobile-only" onchange="location.hash=this.value">${P.map((_, i) => `<option value="${href(i)}" ${i === k ? 'selected' : ''}>${lab(i)}</option>`).join('')}</select></div>
+      <div id="gres" class="gres" hidden></div>
+      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} onclick="A.quiz('${id}',${k - 1})">Quiz yourself on this unit</button></div>` : ''}</header>
+    ${k ? '' : `<section aria-labelledby="ul"><h2 id="ul">Units</h2><ol class="plain ulist">${units}${P.length > P.nU + 1 ? `<li><a href="${href(P.nU + 1)}">Exam review and sources</a><span class="muted small">FRQ strategy, worked FRQs, lab skills, mixed review</span></li>` : ''}</ol></section>`}
+    ${cur.html}${pager}</article></div>`;
+    if (args.s) setTimeout(() => { const el = document.getElementById(args.s); if (el) { el.scrollIntoView(); el.classList.add('hit'); } }, 30);
     return;
   }
-  const groups = ['AP', 'SAT'].map(ex => { const cs = COURSES.filter(c => c.exam === ex); return `<h2 style="margin-top:28px">${ex === 'AP' ? 'AP Courses' : 'SAT'} <span class="muted small">${cs.length} guides</span></h2><div class="grid g3" style="gap:10px">${cs.map(c => `<a class="card row between" style="padding:12px 14px" href="#/guides/${c.id}"><span>${c.name}</span><span class="small muted">${S.guides[c.id] ? '✓ read' : '● ' + c.cat}</span></a>`).join('')}</div>`; }).join('');
-  app.innerHTML = `<h1>Apexly Guides</h1><p class="muted">Free study guides organized by the course framework. AP Biology is complete; other guides are early drafts and should be checked against official College Board materials.</p>${groups}`;
+  const ap = COURSES.filter(c => c.exam === 'AP' && c.status !== 'ready'), sat = COURSES.filter(c => c.exam === 'SAT'), bio = courseById('ap-bio');
+  app.innerHTML = `<h1>Study guides</h1><p class="muted">Guides follow the official course framework, one unit per page, with diagrams, worked examples and self-checks.</p>
+  <section class="feature"><h2><a class="link" href="#/guides/ap-bio">AP Biology</a></h2><p>${esc(bio.blurb)}</p><ol class="plain ulist">${bio.units.map((u, i) => `<li><a href="#/guides/ap-bio?u=${i}">Unit ${i + 1}: ${esc(u)}</a>${S.gread['ap-bio']?.includes(i + 1) ? '<span class="muted small">visited</span>' : ''}</li>`).join('')}</ol></section>
+  <section><h2>In development</h2><p class="muted small">Early drafts that have not been reviewed yet. Check facts against official College Board materials.</p><ul class="plain cols">${[...ap, ...sat].map(c => `<li><a class="link" href="#/guides/${c.id}">${esc(c.name)}</a></li>`).join('')}</ul></section>`;
 };
 A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
 // ---------- Review in guide ----------
-function aiTools(q) { return `<div class="row wrap" style="margin-top:10px"><a class="btn sm" href="#/guides/${q.c}?u=${q.u}">📖 Review in guide</a></div>`; }
+function aiTools(q) { return `<div class="row wrap" style="margin-top:10px"><a class="link small" href="#/guides/${q.c}?u=${q.u}">Review this unit in the guide</a></div>`; }
 
 // ---------- archive ----------
 R.archive = (args, id) => {
@@ -504,7 +566,7 @@ R.achievements = () => {
 R.profile = () => {
   const t = totals();
   const mode = consent === 'save' ? 'Saved in this browser (local storage)' : consent === 'none' ? 'Not saved: kept in memory for this tab only' : 'Not chosen yet: nothing saved until you choose';
-  app.innerHTML = `<h1>Privacy &amp; your data</h1><p class="muted">Apexly has no accounts and sends nothing to a server. Everything below lives only in this browser.</p>
+  app.innerHTML = `<h1>Privacy &amp; your data</h1><p class="muted">${BRAND.name} has no accounts and sends nothing to a server. Everything below lives only in this browser.</p>
   <div class="grid g2" style="margin-top:16px"><div class="stack">
   <section class="card" aria-labelledby="st"><h2 id="st">Storage choice</h2><p><b>Current:</b> ${mode}</p>
   <div class="row wrap"><button class="btn ${consent === 'save' ? 'pri' : ''}" aria-pressed="${consent === 'save'}" onclick="A.consent('save')">Save on this device</button><button class="btn ${consent === 'none' ? 'pri' : ''}" aria-pressed="${consent === 'none'}" onclick="A.consent('none')">Don't save</button></div>
@@ -515,9 +577,9 @@ R.profile = () => {
   <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;
 };
 A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
-A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'apexly-progress.json'; a.click(); };
-A.importData = f => f && f.size < 5e6 && f.text().then(t => { const o = load(t); if (!Object.keys(o).length) return toast('That file is not valid.'); S = Object.assign(structuredClone(DEF), o); save(); render(); toast('Progress imported'); });
-A.reset = () => dialog({ title: 'Delete all your Apexly data?', body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
+A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'polyfive-progress.json'; a.click(); };
+A.importData = f => f && f.size < 5e6 && f.text().then(t => { const o = load(t); if (!Object.keys(o).length) return toast('That file is not valid.'); S = shape(o); save(); render(); toast('Progress imported'); });
+A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
 A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else ls.del(KEY); render(); };
 
 // ================= router =================
@@ -531,6 +593,6 @@ window.render = render;
 // Shared API for page modules (js/pages/*.js), which register renderers on R and actions on A.
 window.APX = { R, A, render, save, commit, esc, md, pct, pool, defCfg, shuffle, toast, loadGuide, get S() { return S; }, get consent() { return consent; } };
 window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); document.querySelector('details.more')?.removeAttribute('open'); app.focus({ preventScroll: true });
-  const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + 'Apexly'; });
+  const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + BRAND.name; });
 document.addEventListener('DOMContentLoaded', () => { checkAch(); render(); });
 })();
