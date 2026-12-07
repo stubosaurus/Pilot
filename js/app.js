@@ -2,7 +2,7 @@
 // ================= state =================
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
-  favs: [], bookmarks: [], reports: {}, tests: [], owned: ['theme-ocean', 'av-owl'], equipped: { theme: 'ocean', avatar: '🦉', title: '' },
+  favs: [], bookmarks: [], reports: {}, tests: [], owned: [], equipped: { theme: '', avatar: '', title: '' }, palette: '',
   inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -44,7 +44,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const qById = id => QUESTIONS.find(q => q.id === id);
 const toast = m => { const d = document.createElement('div'); d.innerHTML = m; $('#toast').append(d); setTimeout(() => d.remove(), 3500); };
 const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
-const ICONS = { book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
+const ICONS = { palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/>', star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>', flag: '<path d="M5 21V4h12l-2 4.5L17 13H5"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
 
 // ================= economy =================
@@ -119,22 +119,18 @@ const commit = () => { checkAch(); save(); };
 
 // ================= shop =================
 const SHOP = [
-  ['theme-ocean', 'Theme', 'Ocean', 0, { theme: 'ocean' }, '#2563eb'],
-  ['theme-emerald', 'Theme', 'Emerald', 400, { theme: 'emerald' }, '#059669'],
-  ['theme-violet', 'Theme', 'Violet', 500, { theme: 'violet' }, '#7c3aed'],
-  ['theme-sunset', 'Theme', 'Sunset', 600, { theme: 'sunset' }, '#ea580c'],
-  ['theme-rose', 'Theme', 'Rose', 600, { theme: 'rose' }, '#e11d48'],
-  ['theme-gold', 'Theme', 'Gold', 1500, { theme: 'gold' }, '#ca8a04'],
-  ['av-owl', 'Avatar', 'Owl', 0, { avatar: '🦉' }], ['av-fox', 'Avatar', 'Fox', 200, { avatar: '🦊' }], ['av-cat', 'Avatar', 'Cat', 200, { avatar: '🐱' }],
-  ['av-rocket', 'Avatar', 'Rocket', 400, { avatar: '🚀' }], ['av-brain', 'Avatar', 'Big Brain', 600, { avatar: '🧠' }], ['av-dragon', 'Avatar', 'Dragon', 1200, { avatar: '🐉' }], ['av-crown', 'Avatar', 'Crown', 3000, { avatar: '👑' }],
   ['ti-grinder', 'Title', 'Steady Learner', 300, { title: 'Steady Learner' }], ['ti-scholar', 'Title', 'Scholar', 800, { title: 'Scholar' }], ['ti-five', 'Title', '5 Club', 1500, { title: '5 Club' }], ['ti-1600', 'Title', '1600 Bound', 1500, { title: '1600 Bound' }],
 ];
 const POWER = [
   ['double', 'layers', 'Double Sparks', 'Doubles Sparks earned on your next 25 rewards.', 400],
   ['hint', 'target', '50/50 Hint', 'Removes two wrong choices in Unlimited mode.', 60],
 ];
+// Color themes: each palette is a hue and chroma; css/style.css derives every light and dark token from them.
+const PALETTES = [['teal', 'Teal', 185, .1], ['blue', 'Blue', 255, .13], ['indigo', 'Indigo', 275, .13], ['violet', 'Violet', 300, .13], ['plum', 'Plum', 335, .11], ['rose', 'Rose', 12, .13], ['coral', 'Coral', 40, .12], ['amber', 'Amber', 75, .1], ['olive', 'Olive', 115, .08], ['green', 'Green', 150, .1], ['slate', 'Slate', 245, .035], ['graphite', 'Graphite', 0, 0]];
+const OLD = { ocean: 'teal', emerald: 'green', violet: 'violet', sunset: 'coral', rose: 'rose', gold: 'amber' };
+const palette = () => PALETTES.some(p => p[0] === S.palette) ? S.palette : OLD[S.equipped.theme] || 'teal';
 function applyLook() {
-  document.documentElement.dataset.accent = S.equipped.theme;
+  document.documentElement.dataset.palette = palette();
   document.documentElement.dataset.theme = S.light ? 'light' : 'dark';
 }
 
@@ -142,12 +138,16 @@ function applyLook() {
 function chrome() {
   applyLook();
   const lg = $('#logo'); if (!lg.dataset.b) { lg.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; lg.setAttribute('aria-label', BRAND.name + ' home'); lg.dataset.b = 1; const fb = $('#fbrand'); if (fb) fb.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; }
-  $('#themeBtn').textContent = S.light ? 'Dark mode' : 'Light mode';
   document.querySelectorAll('[data-game]').forEach(a => { a.hidden = !S.game; });
   const r = (location.hash.split('/')[1] || '').split('?')[0], sec = { course: 'guides', test: 'practice', unlimited: 'practice' }[r] || r;
   document.querySelectorAll('nav .links>a').forEach(a => { const on = a.getAttribute('href') === '#/' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 }
-$('#themeBtn').onclick = () => { S.light = !S.light; save(); };
+$('#themeBtn').innerHTML = ic('palette') + '<span>Theme</span>';
+$('#themeBtn').onclick = () => A.look();
+const lookHTML = () => `<h2 id="lookT">Appearance</h2><p class="muted small">Changes apply right away and are saved in this browser.</p>
+  <span class="f" id="lookM">Mode</span><div class="seg" role="group" aria-labelledby="lookM">${[[true, 'Light'], [false, 'Dark']].map(([v, l]) => `<button type="button" aria-pressed="${S.light === v}" class="${S.light === v ? 'on' : ''}" ${on('click','mode',v)}>${l}</button>`).join('')}</div>
+  <span class="f" id="lookP">Color</span><div class="swgrid" role="group" aria-labelledby="lookP">${PALETTES.map(([id, n, h, c]) => `<button type="button" class="sw" style="--h:${h};--c:${c}" aria-pressed="${palette() === id}" ${on('click','palette',id)}><span class="swd" aria-hidden="true">${palette() === id ? ic('check') : ''}</span><span>${n}</span></button>`).join('')}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:24px"><button type="button" class="btn pri" data-click="lookClose">Done</button></div>`;
 const toTop = $('#toTop'); addEventListener('scroll', () => { toTop.hidden = scrollY < 1200; document.body.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
 
 // ================= question pool =================
@@ -163,6 +163,11 @@ const cfgLabel = c => `${c.n} qs · ${c.time} min · ${{ mcq: 'MCQ', mix: 'MCQ+F
 // ================= renderers =================
 const R = {};
 const A = window.A = {};
+A.look = () => { const d = document.createElement('dialog'); d.className = 'dlg look'; d.id = 'look'; d.setAttribute('aria-labelledby', 'lookT'); d.innerHTML = lookHTML(); const back = document.activeElement; document.body.append(d); d.showModal(); d.addEventListener('close', () => { d.remove(); back?.focus?.(); }); };
+const relook = sel => { const d = $('#look'); if (!d) return; d.innerHTML = lookHTML(); d.querySelector(sel)?.focus(); };
+A.palette = id => { S.palette = id; save(); relook(`[data-args='["${id}"]']`); };
+A.mode = v => { S.light = v; save(); relook(`[data-args='[${v}]']`); };
+A.lookClose = () => $('#look')?.close();
 // Delegated events (CSP without 'unsafe-inline'): data-click/change/input="action", data-args='[JSON]'.
 // Arg tokens: $v value, $n numeric value, $c checked, $f first file, $el element.
 const on = (t, name, ...args) => `data-${t}="${name}"` + (args.length ? ` data-args='${JSON.stringify(args).replace(/&/g, '&amp;').replace(/'/g, '&#39;')}'` : '');
@@ -244,7 +249,7 @@ R.test = () => {
     tick(); timer = setInterval(tick, 1000);
   }
 };
-function qTools(q) { const b = S.bookmarks.includes(q.id); return `<span><button class="icon ${b ? 'on' : ''}" title="Bookmark" aria-label="${b ? 'Remove bookmark' : 'Bookmark this question'}" aria-pressed="${b}" ${on('click','bm',q.id)}>${b ? '★' : '☆'}</button><button class="icon" title="Report a problem" aria-label="Report a problem with this question" ${on('click','report',q.id)}>⚠</button></span>`; }
+function qTools(q) { const b = S.bookmarks.includes(q.id); return `<span><button class="icon ${b ? 'on' : ''}" title="Bookmark" aria-label="${b ? 'Remove bookmark' : 'Bookmark this question'}" aria-pressed="${b}" ${on('click','bm',q.id)}>${ic('star')}</button><button class="icon" title="Report a problem" aria-label="Report a problem with this question" ${on('click','report',q.id)}>${ic('flag')}</button></span>`; }
 function qCard(q, i, T) {
   const a = T.ans[q.id], c = courseById(q.c);
   let body = '';
@@ -317,7 +322,7 @@ R.unlimited = () => {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, ['uRub']) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
+  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
   <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row${S.game ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
   <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
@@ -357,7 +362,7 @@ A.report = id => dialog({ title: 'Report a problem with this question', body: 'Y
 R.bookmarks = () => {
   const qs = S.bookmarks.map(qById).filter(Boolean);
   app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" data-click="bmTest">Practice bookmarks as a test</button>' : ''}</div>` +
-    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with ☆ during practice.</p>');
+    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with the star button during practice.</p>');
 };
 A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
 

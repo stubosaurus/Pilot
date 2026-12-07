@@ -30,12 +30,18 @@ const fails = [], log = m => console.log(m);
   const settle = p => p.waitForTimeout(300);
   for (const theme of ['default', 'toggled']) {
     const errs = [], p = await page(1280, errs);
-    const go = async r => { await p.goto('about:blank'); await p.goto(base + r); await settle(p); if (theme === 'toggled') { await p.click('#themeBtn'); await settle(p); } };
+    const go = async r => { await p.goto('about:blank'); await p.goto(base + r); await settle(p); if (theme === 'toggled') { await p.click('#themeBtn'); await p.click('#look [data-args="[false]"]'); await p.click('#look [data-click=lookClose]'); await settle(p); } };
     for (const r of routes) { await go(r); await axe(p, `${theme} ${r}`); }
     for (const [name, start, steps] of states) { await go(start); try { await steps(p); await settle(p); await axe(p, `${theme} ${name}`); } catch (e) { fails.push(`state ${name}: ${e.message.split('\n')[0]}`); } }
     if (errs.length) fails.push(`page errors (${theme}): ${errs.join(' | ')}`);
     log(`ok   axe ${theme}: ${routes.length} routes, ${states.length} states`);
   }
+  { const errs = [], p = await page(1280, errs), bad = []; await p.goto(base + '#/'); await settle(p); await p.addScriptTag({ content: axeSrc });
+    const pals = ['teal', 'blue', 'indigo', 'violet', 'plum', 'rose', 'coral', 'amber', 'olive', 'green', 'slate', 'graphite'];
+    for (const mode of [true, false]) for (const pal of pals) { await p.evaluate(([pl, m]) => { A.palette(pl); A.mode(m); }, [pal, mode]);
+      for (const r of ['#/', '#/course/ap-bio', '#/guides/ap-bio?u=2', '#/dashboard']) { await p.evaluate(h => { location.hash = h; }, r); await p.waitForTimeout(250);
+        const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['color-contrast'] })).violations.map(v => v.nodes.length)); if (v.length) bad.push(`${pal} ${mode ? 'light' : 'dark'} ${r}: ${v} nodes`); } }
+    if (bad.length || errs.length) fails.push(`palette contrast: ${bad.concat(errs).join(' | ')}`); log(`ok   contrast: ${pals.length} palettes x 2 modes x 4 routes`); }
   { const errs = [], p = await page(390, errs);
     for (const r of routes) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`overflow at 390: ${r}`); }
     if (errs.length) fails.push(`page errors (390): ${errs.join(' | ')}`); log(`ok   overflow 390: ${routes.length} routes`); }
