@@ -375,7 +375,7 @@ R.profile = () => {
   const t = totals();
   const mode = consent === 'save' ? 'Saved in this browser (local storage)' : consent === 'none' ? 'Not saved: kept in memory for this tab only' : 'Not chosen yet: nothing saved until you choose';
   app.innerHTML = `<h1>Privacy &amp; your data</h1><p class="muted">${BRAND.name} has no accounts and sends nothing to a server. Everything below lives only in this browser.</p>
-  <div class="grid g2" style="margin-top:16px"><div class="stack">
+  <div class="grid g2" style="margin-top:24px;align-items:start"><div class="stack">
   <section class="card" aria-labelledby="st"><h2 id="st">Storage choice</h2><p><b>Current:</b> ${mode}</p>
   <div class="row wrap"><button class="btn ${consent === 'save' ? 'pri' : ''}" aria-pressed="${consent === 'save'}" data-click="consent" data-args='["save"]'>Save on this device</button><button class="btn ${consent === 'none' ? 'pri' : ''}" aria-pressed="${consent === 'none'}" data-click="consent" data-args='["none"]'>Don't save</button></div>
   <p class="small muted">Choosing "Don't save" erases stored progress from this browser; your current session keeps working until you close the tab.</p></section>
