@@ -1,6 +1,6 @@
 # Gamification review for minors
 
-Reviewed 2026-12-07 against js/app.js (economy, ACH, SHOP, POWER, R.leaderboard, R.shop). Yardsticks: UK ICO Age Appropriate Design Code (standard 13, nudge techniques), FTC guidance on dark patterns, and the site's own rule that practice must serve learning.
+Status: defaults applied 2026-12-07 (see PROGRESS.md Decisions). Reviewed 2026-12-07 against js/app.js (economy, ACH, SHOP, POWER, R.leaderboard, R.shop). Yardsticks: UK ICO Age Appropriate Design Code (standard 13, nudge techniques), FTC guidance on dark patterns, and the site's own rule that practice must serve learning.
 
 ## What is already fine
 - No real money anywhere. Sparks can't be bought, and there are no ads, accounts or data sent off-device.

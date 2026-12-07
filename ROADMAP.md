@@ -11,13 +11,13 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
 - Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers. `node tools/check.js` (syntax, bank, guides) runs in CI; `tools/browser-check.js` (axe, overflow, import) runs locally. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
 - Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
-- Gamification reviewed (docs/gamification-review.md): no real money or random rewards; streak multiplier, Streak Freeze and bot leaderboard need owner decisions.
+- Gamification reviewed (docs/gamification-review.md): no real money or random rewards; defaults applied (no streak multiplier or freeze, study-based achievements, Game features toggle on by default, bots labeled).
 
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** Owner decisions on the gamification review (docs/gamification-review.md), then apply them.
-4. **Medium** Second-reader review of the 46 new AP Biology items.
+3. **High** Bring dashboard, practice, unlimited, archive, shop and achievements pages onto the new design system.
+4. **Medium** Review AP Biology released FRQs from 2019–2022.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -79,11 +79,11 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Test archive: AP Biology full-length practice exam (verified 2026-12-07: js/data/exams.js, 60 MCQ allocated by CED unit weight plus 6 FRQs, 180 min; started from course page and archive; Playwright run shows 66 questions, 180:00 clock, submit, FRQ grading, score saved to archive, 0 console errors, no overflow at 390px; axe 0 on course, archive and exam in both themes; `node tools/check.js` validates exam ids and section types). Other courses (blocked: on hold until instructed).
 - [x] **Medium** Real-length long FRQs for exam 1 (verified 2026-12-07: js/data/bank-bio-frq.js adds two 9-point long FRQs, bio5-ap-bio-0 (photosynthesis light-intensity data, error bars, limiting factors) and bio5-ap-bio-1 (lac operon mutants, catabolite repression); exam 1 now uses them as questions 1–2 plus four short FRQs; each sample answer pre-checks all 9 rubric rows; check and browser checks pass).
 - [x] **Medium** Second AP Biology full-length exam with no MCQ overlap (verified 2026-12-07: AP Bio MCQs per unit now [12, 14, 16, 14, 12, 18, 18, 16] = 120 via js/data/bank-bio3.js ("bio6-", 42 MCQs, each explanation names why every wrong choice is wrong); 2 more 9-point long FRQs (bio5-ap-bio-2 beach-mouse predation and Hardy-Weinberg, bio5-ap-bio-3 nitrogen addition and diversity), each sample pre-checks all rubric rows; exam 2 has 60 MCQs with 0 overlap with exam 1; check passes; browser check passes; Playwright run of exam 2: 66 questions, 180:00, scored and archived, 0 errors).
-- [ ] **Medium** Content review of the 46 new AP Bio items (bio5-, bio6-) by a second reader against the CED (criterion: each item checked, fixes logged in docs/ap-bio-coverage.md).
+- [x] **Medium** Content review of the 46 new AP Bio items (bio5-, bio6-) by a second reader against the CED (verified 2026-12-07: docs/content-review-2026-12-07.md, 0 errors, 3 explanation fixes and FRQ keyword fixes applied; tools/check.js passes; every sample still pre-checks all 9 rubric rows).
 - [ ] **High** Guide search across all courses (criterion: search finds a term in any guide, keyboard operable, axe 0).
 - [x] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (verified 2026-12-07: Playwright search "chemiosmosis" deep-links and highlights; all 8 units and exam review render; keyboard pass; axe 0 in both themes).
 - [x] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (verified 2026-12-07: test flow screenshots; lettered choices, "Your answer"/"Correct answer" labels, explanation blocks, saved presets, guide visit tracking; keyboard pass and axe 0 in both themes).
-- [ ] **Low** Replace emoji in achievement toasts and shop labels (criterion: no emoji in toast or shop text; review gamification for minors first).
+- [x] **Low** Replace emoji in achievement toasts and shop labels (verified 2026-12-07: toasts are text-only, achievements use ic() icons; avatar emoji kept on purpose as the avatar itself).
 - [x] **Low** Mobile header layout (verified 2026-12-07: at 390px the theme toggle sits on the first row beside the logo and the four links fill the second row; one row does not fit at 390 without dropping labels; axe 0, no overflow).
 - [x] **Medium** Label SAT while paused (verified 2026-12-07: SAT appears only under "More courses in development" on home, "In development" on guides and "(draft)" in the practice picker).
 - [ ] **Medium** Report-a-problem saves only to localStorage, so no maintainer receives reports (criterion: one path chosen and built, or the feature removed).
@@ -130,9 +130,9 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 **Legal/privacy**
 - [ ] **Critical** Close all Unresolved items in docs/LAUNCH_CHECKLIST.md (criterion: section fully checked).
 - [x] **High** Review gamification (Sparks, streak pressure, shop, daily challenge, bot leaderboard) for minors and dark patterns (verified 2026-12-07: docs/gamification-review.md lists 9 findings with fixes, read against js/app.js ACH, SHOP, POWER, earn and R.leaderboard; no real money or random rewards found).
-- [ ] **High** (blocked: owner decision, docs/gamification-review.md "Decisions needed") Remove the streak multiplier, the Streak Freeze and the streak achievements (criterion: rewards no longer depend on daily return; check passes; axe 0).
-- [ ] **Medium** (blocked: owner decision) Add a "Game features" setting, and choose its default (criterion: with it off, no Sparks, shop, leaderboard or reward toasts render).
-- [ ] **Medium** (blocked: owner decision) Make the bot leaderboard opt-in or remove it.
+- [x] **High** Remove the streak multiplier, the Streak Freeze and the streak achievements (verified 2026-12-07: default chosen per CLAUDE.md, logged in PROGRESS.md; browser-check axe 0; Playwright shows no freeze in shop).
+- [x] **Medium** Add a "Game features" setting, default on (verified 2026-12-07: Playwright with it off hides nav links, shop, leaderboard, achievements and toasts; toggling back restores them; 0 console errors).
+- [x] **Medium** Make the bot leaderboard opt-in or remove it (verified 2026-12-07: kept behind the Game features toggle, bots labeled "(practice bot)").
 - [x] **Low** Gamification findings 5–7 partly applied (verified 2026-12-07: "Treat Yourself", "Saver" and "Explorer" removed; "Renaissance" now means practicing every unit of a ready course; "Grinder" renamed "Steady Learner" with stored titles migrated; achievement count ignores retired keys; Playwright shows 0/16 and no retired names, 0 errors; axe 0 on 16 routes). The run bonus stays until the streak decision.
 
 **Security**
