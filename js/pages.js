@@ -1,6 +1,6 @@
 // Page modules: home, course dashboard, legal pages, storage notice. Uses the shared API from app.js.
 (() => {
-const { R, A, esc, md, pct, render, defCfg } = window.APX;
+const { R, A, on, esc, md, pct, render, defCfg } = window.APX;
 const S = () => window.APX.S, app = document.getElementById('app');
 const qCount = id => QUESTIONS.filter(q => q.c === id).length;
 
@@ -40,15 +40,15 @@ R.course = (args, id) => {
     return `<li class="unit"><div class="ubody">
       <h3><a href="#/guides/${c.id}?u=${i}">Unit ${i + 1}: ${esc(u)}</a></h3><p class="small muted">${c.weights ? c.weights[i] + ' of exam · ' : ''}${seen.includes(i + 1) ? 'Guide visited · ' : ''}${s ? `${s.c} of ${s.a} correct (${pct(s.c, s.a)}%) · <span class="${cls}">${lab}</span>` : 'No practice yet'}</p>
       ${s ? meter(pct(s.c, s.a), `Unit ${i + 1} accuracy`) : ''}</div>
-      <div class="uact"><a class="btn sm" href="#/guides/${c.id}?u=${i}">Read</a><button class="btn sm" ${qn ? '' : 'disabled'} onclick="A.quiz('${c.id}',${i})">Quiz${qn ? ` (${Math.min(10, qn)})` : ''}</button></div></li>`;
+      <div class="uact"><a class="btn sm" href="#/guides/${c.id}?u=${i}">Read</a><button class="btn sm" ${qn ? '' : 'disabled'} ${on('click','quiz',c.id,i)}>Quiz${qn ? ` (${Math.min(10, qn)})` : ''}</button></div></li>`;
   }).join('');
   app.innerHTML = `<h1>${esc(c.name)}</h1><p class="muted lead2">${esc(c.blurb)}</p>
   ${c.status !== 'ready' ? draftNote : ''}
   <div class="grid cgrid"><section aria-labelledby="units"><h2 id="units">Units</h2><ol class="units plain">${units}</ol></section>
   <aside class="stack"><div class="card"><h2>Your progress</h2>${cs ? `<p class="stat">${pct(cs.c, cs.a)}%</p><p class="muted small">${cs.c} of ${cs.a} answers correct</p>${meter(pct(cs.c, cs.a), 'Course accuracy')}` : '<p class="muted small">Take a unit quiz to start tracking.</p>'}</div>
-  <div class="card"><h2>Practice</h2><button class="btn pri wide" ${n ? '' : 'disabled'} onclick="A.fullTest('${c.id}')">Mixed test (20 questions)</button>
-  <button class="btn wide" ${QUESTIONS.some(q => q.c === c.id && q.type === 'frq') ? '' : 'disabled'} onclick="A.frqSet('${c.id}')">Free-response practice</button>
-  <button class="btn wide" onclick="A.pick('${c.id}');location.hash='#/practice'">Custom session</button><p class="small muted">${n} questions in the bank</p></div>
+  <div class="card"><h2>Practice</h2><button class="btn pri wide" ${n ? '' : 'disabled'} ${on('click','fullTest',c.id)}>Mixed test (20 questions)</button>
+  <button class="btn wide" ${QUESTIONS.some(q => q.c === c.id && q.type === 'frq') ? '' : 'disabled'} ${on('click','frqSet',c.id)}>Free-response practice</button>
+  <button class="btn wide" ${on('click','pickGo',c.id)}>Custom session</button><p class="small muted">${n} questions in the bank</p></div>
   <div class="card"><h2>Study guide</h2><p class="small muted">One page per unit, with search.</p><a class="btn wide" href="#/guides/${c.id}">Open the guide</a></div></aside></div>`;
 };
 const go = (c, cfg, title) => { A.cfg = Object.assign(defCfg(c), cfg); A.generate(); Object.assign(A.test, { title, back: '#/course/' + c }); };
@@ -71,7 +71,7 @@ window.APX.afterRender = () => {
   if (b) return;
   b = document.createElement('section'); b.id = 'consent'; b.setAttribute('aria-label', 'Storage choice');
   b.innerHTML = `<p><b>Save your progress on this device?</b> ${esc(BRAND.name)} can use your browser's local storage to remember your progress. No cookies or tracking, and nothing is sent to us. <a class="link" href="#/legal/cookies">Details</a></p>
-  <div class="row wrap"><button class="btn pri" onclick="A.consent('save')">Save on this device</button><button class="btn" onclick="A.consent('none')">Don't save</button></div>`;
+  <div class="row wrap"><button class="btn pri" data-click="consent" data-args='["save"]'>Save on this device</button><button class="btn" data-click="consent" data-args='["none"]'>Don't save</button></div>`;
   document.body.append(b);
 };
 })();

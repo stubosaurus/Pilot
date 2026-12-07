@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Free AP study guides and practice questions with progress tracking. No account, no tracking.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>PolyFive: AP study guides and practice</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2.2 21.6 9.1 18 20.4H6L2.4 9.1Z%27 fill=%27%230d6b5e%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Skip to main content</a>
+<a class="skip" href="#app" data-click="skip" data-prevent>Skip to main content</a>
 <header>
 <nav class="top" aria-label="Main">
   <a class="logo" href="#/" id="logo">PolyFive</a>
@@ -31,7 +31,7 @@
   <nav aria-label="Policies"><a href="#/legal/about">About &amp; sources</a><a href="#/legal/privacy">Privacy</a><a href="#/legal/terms">Terms</a><a href="#/legal/cookies">Cookies &amp; storage</a><a href="#/legal/refunds">Refunds</a><a href="#/legal/accessibility">Accessibility</a><a href="#/profile">Your data</a></nav>
   <p>AP, Advanced Placement, SAT, and College Board are trademarks registered by the College Board, which is not affiliated with, and does not endorse, this website. Some images are from OpenStax Biology 2e (CC BY 4.0). Practice results do not predict exam scores.</p>
 </footer>
-<button class="btn sm totop" id="toTop" hidden onclick="scrollTo(0,0);document.getElementById('app').focus({preventScroll:true})">Back to top</button>
+<button class="btn sm totop" id="toTop" hidden data-click="top">Back to top</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/brand.js"></script>
 <script src="js/data/courses.js"></script>
