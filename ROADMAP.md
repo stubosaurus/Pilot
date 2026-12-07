@@ -4,7 +4,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
-- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 149 questions (120 MCQ), every unit has ≥12 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md); two full-length practice exams with no MCQ overlap (js/data/exams.js).
+- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 225 questions (184 MCQ, 27 FRQ, 14 grid-in), every unit has ≥20 MCQ and at least 2 FRQs (docs/ap-bio-coverage.md); two full-length practice exams with no MCQ overlap (js/data/exams.js).
 - Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft" and are listed under "in development".
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md; theme system (12 palettes x light/dark, OKLCH tokens, Atkinson font) shipped 2026-12-07, contrast sweep passes.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px or 1280px; ≥44px touch targets on mobile; XSS share-link test.

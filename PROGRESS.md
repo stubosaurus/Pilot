@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-07: AP Bio bank 155 → 225: 64 MCQs (bank-bio4/5, 8 per unit) and 6 FRQs (bank-bio-frq2), written by agents, independently reviewed (all MCQ keys and math rechecked; 1 explanation error, 3 wording, 1 duplicate scenario and FRQ keyword fixes applied); per-unit released FRQ links (2023–2025); check.js now requires every FRQ sample to earn every rubric row and ≥20 MCQ, ≥2 FRQ per unit. Verified: check.js, browser-check.
 - 2026-12-07: Second-reader review b applied (2 keyword errors, keyword and wording fixes on bio5-ap-bio-4 to -8, guide mRNA line rewritten); guide renderer moved to js/guides.js. Verified: check.js, false-positive keyword tests, browser-check.
 - 2026-12-07: 2019–2022 released FRQ review; 6 guide gap fills; 2 new short FRQs (respiration vehicle-control, mitochondrial pedigree); 3 new figures (nucleic acid, membrane transport, Calvin cycle). Verified: check.js, browser-check, sample pre-check.
 - 2026-12-07: Question reports section on Privacy & your data (list, copy, delete); docs/DEPLOY.md (hosting recommendation); archive and dashboard design pass. Verified: browser-check, Playwright report flow with axe 0.
@@ -20,6 +21,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)
+- 2026-12-07: Kept the Asp→Glu prediction in FRQ bio9-ap-bio-1 despite the similar MCQ bio7-ap-bio-3: the FRQ tests a structural ionic bond away from the active site, the MCQ tests active-site catalysis.
 - 2026-12-07: Redesign: themes are free (12 OKLCH palettes x light/dark in an Appearance dialog); shop themes and emoji avatars removed (shop sells titles); self-hosted Atkinson Hyperlegible Next/Mono (OFL) replace the system stack. Verified: browser-check (axe 16 routes both modes, contrast sweep 12 palettes x 2 modes x 4 routes, 390px overflow, focus) passes.
 - 2026-12-07: Report-a-problem destination: reports stay on-device; students copy them from Privacy & your data and send them via the contact on the About page. No server, form service or email collection.
 - 2026-12-07: Recommended host: Cloudflare Pages (applies _headers). Deploying stays with the owner.
