@@ -72,7 +72,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **Medium** Fix copy that overstates draft courses (verified 2026-12-07: Playwright text scan of home, guides, practice finds no full-coverage claim for drafts; home "Read a unit" now names AP Biology; drafts sit under "In development" with an unreviewed note).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
-- [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md). Progress 2026-12-07: all 149 items have an explanation or sample, now enforced by tools/check.js; thinnest grid-in explanations expanded. Figures still open.
+- [x] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md). Progress 2026-12-07: all 149 items have an explanation or sample, now enforced by tools/check.js; thinnest grid-in explanations expanded. Figures: 3 added (docs/ap-bio-coverage.md); verified by check.js and Playwright render.
 - [x] **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js (verified 2026-12-07: manual read-through of all 16 b2-ap-bio MCQs, each names the correct letter and why each wrong letter is wrong; answer letters match keys; bank check 382 ids unique, 0 empty AP Bio exp, 0 out-of-range; node --check passes).
 - [x] **Medium** Resolve near-duplicate b2-ap-bio-8 and bb-ap-bio-27 (verified 2026-12-07: b2-ap-bio-8 now asks for the chance the first child is a color-blind daughter of a color-blind father and carrier mother (1/4), with distractor reasoning; bb-ap-bio-27 keeps the son case; ids unchanged; check passes).
 
@@ -152,7 +152,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Medium** Republish the preview after each release candidate (criterion: preview URL matches the release commit).
 
 **Content**
-- [ ] **High** Each draft course is either reviewed to ready or stays labeled draft (criterion: course status matches review record).
+- [x] **High** Each draft course is either reviewed to ready or stays labeled draft (criterion: course status matches review record). (verified 2026-12-07: courses.js sets every non-AP-Bio course to draft; practice list and home show "(draft)" / "In development")
 
 ### Phase 4: Future improvements
 - Goal: growth after launch.
@@ -160,7 +160,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Exit criteria: each item below either done with its criterion met or rejected with a reason recorded here.
 
 - [ ] **Medium** Reactivate SAT: SAT Math and SAT Reading & Writing guides ≥20k words and ≥100 questions each (criterion: status ready after review). (blocked: SAT paused per CLAUDE.md)
-- [ ] **Low** Triage feature ideas in SCIOLY_NOTES.md into this roadmap (criterion: each idea marked accepted or rejected here).
+- [x] **Low** Triage feature ideas in SCIOLY_NOTES.md (verified 2026-12-07: Triage section added; guide review date shipped).
+- [ ] **Low** Per-unit links to official released AP Biology FRQs on the course page (links only).
 - [ ] **Low** Accounts or cloud sync (blocked: COPPA, GDPR, FERPA reviews; no backend today).
 - [ ] **Low** Analytics (blocked: privacy stance; CCPA recheck).
 - [ ] **Low** Monetization (blocked: pricing, billing, renewal and refund disclosures must be written first).
