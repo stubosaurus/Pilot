@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
-4. **Medium** Review AP Biology released FRQs from 2019–2022.
+4. **Medium** Remaining FRQ skill gaps (docs/frq-review-2019-2022.md).
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -66,7 +66,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
 - [x] **High** Confirm every question has an explanation, since the home page promises one per answer (verified 2026-12-07: `node tools/check.js` reports 0 MCQ/grid-in questions with empty `exp` across all 382; FRQs carry rubrics and samples instead).
 - [x] **Medium** Expand AP Biology bank from 84 to ≥100 (verified 2026-12-07: 103 AP Bio questions; 382 ids unique, 0 out-of-range units/answers; node --check passes; Playwright load of home, course and practice gives 0 console errors).
-- [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
+- [x] **Medium** Review AP Biology released FRQs from 2019–2022 (verified 2026-12-07: docs/frq-review-2019-2022.md; 2021–2022 from College Board PDFs, 2019 unverified, 2020 not public; guide gaps 1–6 added; respiration and pedigree FRQs bio5-ap-bio-4/5 added, samples pre-check 4/4).
+- [ ] **Medium** Remaining FRQ skill gaps from docs/frq-review-2019-2022.md: signal-pathway data FRQ with controls and percent change (Unit 4), scatterplot/correlation graphing FRQ, complete-a-model FRQ (food web or cladogram), mRNA stability data FRQ (Unit 6), null-hypothesis rubric row (criterion: items added, samples pre-check all rows, second-reader review).
 - [x] **Medium** Fix copy that overstates draft courses (verified 2026-12-07: Playwright text scan of home, guides, practice finds no full-coverage claim for drafts; home "Read a unit" now names AP Biology; drafts sit under "In development" with an unreviewed note).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).

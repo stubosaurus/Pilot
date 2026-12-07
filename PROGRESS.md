@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-07: 2019–2022 released FRQ review; 6 guide gap fills; 2 new short FRQs (respiration vehicle-control, mitochondrial pedigree); 3 new figures (nucleic acid, membrane transport, Calvin cycle). Verified: check.js, browser-check, sample pre-check.
 - 2026-12-07: Question reports section on Privacy & your data (list, copy, delete); docs/DEPLOY.md (hosting recommendation); archive and dashboard design pass. Verified: browser-check, Playwright report flow with axe 0.
 - 2026-12-07: Second-reader content review of 46 AP Bio items applied (docs/content-review-2026-12-07.md). Gamification defaults applied with a Game features toggle. Verified: tools/check.js, sample keyword pre-check, Playwright toggle test.
 - 2026-12-07: Visual redesign (tokens, KPI strip, unit markers, rings, callout icons, sticky test bar) and fix for the guide header overlapping the site header. Verified: browser-check, screenshots at 390/900/1280 in both themes.
@@ -15,6 +16,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - See ROADMAP.md "Recommended next steps".
 
 ## Known issues
+- New items bio5-ap-bio-4 and -5 and the 6 guide additions await a second-reader review.
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)

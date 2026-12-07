@@ -68,6 +68,7 @@ Chi-square critical values at p = 0.05: df 1 = 3.84, 2 = 5.99, 3 = 7.81, 4 = 9.4
 > - **Dependent variable**: what is measured.
 > - **Negative control**: a group that is not expected to change. It shows what "no effect" looks like.
 > - **Positive control**: a group with a known effect. It shows the method can detect an effect.
+> - **Vehicle control**: if the treatment is dissolved in a solvent (the vehicle), the negative control gets the solvent alone, so any effect can be credited to the treatment and not the solvent.
 > - **Controlled (constant) variables**: kept the same in every group.
 > - **Null hypothesis**: there is no difference or no relationship.
 >
@@ -272,6 +273,7 @@ Carbon forms **four covalent bonds**, so it builds chains, branches, and rings: 
 
 ### Protein folding helpers
 - **Chaperone proteins** help newly made polypeptides fold correctly and refold misfolded ones; they don't determine the final shape (the amino acid sequence does).
+- **Heat-shock proteins** are chaperones whose genes are switched on by heat and other stresses; they refold proteins that stress has partly denatured, an example of a cell changing gene expression in response to its environment.
 - Misfolded proteins can aggregate and cause disease (prion diseases; amyloid plaques in Alzheimer's disease).
 
 ??? Why does a carboxyl group make a molecule acidic?
@@ -1129,6 +1131,7 @@ Meiosis produces **four haploid, genetically unique gametes** from one diploid c
 
 Sources of variation:
 - **Crossing over** (prophase I): non-sister chromatids of homologs exchange segments at **chiasmata**, creating recombinant chromosomes.
+- Chiasmata also hold each homologous pair together until anaphase I, so the two homologs attach to opposite spindle poles and separate correctly. A pair with no crossover is more likely to fail to separate (**nondisjunction**), producing n + 1 and n − 1 gametes.
 - **Independent assortment** (metaphase I): each homologous pair orients randomly, giving 2ⁿ combinations; for humans 2²³ ≈ 8.4 million.
 - **Random fertilization**: any sperm can fuse with any egg (about 70 trillion combinations before crossing over).
 - **Nondisjunction** (failure to separate) produces aneuploidy, such as trisomy 21 or Turner syndrome (XO).
@@ -1491,7 +1494,7 @@ The core sections above give the steps. Added detail:
    - Activators bind **enhancers** (distal control elements), which may be far away; DNA bends so activators contact the promoter complex.
    - **Combinatorial control**: each cell type has its own set of activators, so the same genome produces different cell types (**cell differentiation**).
 3. **RNA processing**: alternative splicing.
-4. **mRNA degradation**: lifespan varies; **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).
+4. **mRNA degradation**: lifespan varies. An mRNA with a longer **half-life** (protected by its 5′ cap and poly-A tail) is translated more times, so it yields more protein; dividing the protein made by the mRNA amount compares how much protein each message produces. **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).
 5. **Translation**: initiation factors can be regulated.
 6. **Protein processing and degradation**: cleavage, chemical modification, and **ubiquitin**-tagging for destruction by **proteasomes**.
 
@@ -1728,7 +1731,7 @@ If observed genotype frequencies differ significantly from p², 2pq, and q² (te
 !fig ap-bio/speciation.svg | Allopatric vs. sympatric speciation, and reproductive barriers. Original diagram.
 
 - **Biological species concept**: organisms that can interbreed and produce **fertile, viable offspring**.
-- **Allopatric speciation**: a geographic barrier (a river, a mountain range) splits a population, and the isolated groups diverge by selection and drift.
+- **Allopatric speciation**: a geographic barrier (a river, a mountain range) splits a population, and the isolated groups diverge by selection and drift. Geographic isolation is itself the barrier to gene flow; prezygotic and postzygotic barriers can evolve later.
 - **Sympatric speciation**: happens in the same place, through polyploidy (common in plants), habitat differentiation, or sexual selection.
 - **Prezygotic barriers** act before fertilization: habitat, temporal, behavioral, mechanical, gametic isolation.
 - **Postzygotic barriers** act after fertilization: reduced hybrid viability, reduced hybrid fertility (the mule), hybrid breakdown.
@@ -2318,7 +2321,7 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 : At 0.3 M, there's **no net water movement**, so the potato cells' water potential equals that of 0.3 M sucrose: their solute concentration is about **0.3 M**.
 
 ## Graphing rules that earn points
-1. Choose the right graph: **line graph** for continuous data over a range (time, temperature); **bar graph** for categories or treatment comparisons; **scatterplot** for correlations; **histogram** for distributions.
+1. Choose the right graph: **line graph** for continuous data over a range (time, temperature); **bar graph** for categories or treatment comparisons; **scatterplot** for correlations (then say whether the relationship is positive, negative or absent; a correlation alone does not show cause); **histogram** for distributions.
 2. Put the **independent variable on the x-axis**.
 3. Label both axes with **units**.
 4. Use an evenly spaced, linear **scale** that uses most of the grid.
