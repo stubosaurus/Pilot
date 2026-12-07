@@ -104,7 +104,6 @@ Organisms take these elements from the environment. Nitrogen and phosphorus cycl
 
 ## Carbohydrates
 - Monomers are **monosaccharides** (glucose, fructose, galactose, ribose). They are joined by **glycosidic** linkages.
-- **Disaccharides**: sucrose (glucose + fructose), lactose (glucose + galactose), maltose (glucose + glucose).
 - **Polysaccharides**:
   - **Starch** (plant energy storage): α-glucose; helical amylose and branched amylopectin.
   - **Glycogen** (animal energy storage in liver and muscle): α-glucose, highly branched.
@@ -208,9 +207,6 @@ Every special property of water traces back to two facts: the O–H bonds are **
 
 ### Lipids in detail
 - Lipids are not polymers; they're grouped because they're **hydrophobic**.
-- **Triglycerides (fats)**: glycerol + 3 fatty acids joined by **ester linkages**.
-  - **Saturated** fatty acids have no C=C double bonds; straight chains pack tightly, so they're solid at room temperature (butter).
-  - **Unsaturated** fatty acids have one or more **cis** double bonds that create kinks; they're liquid at room temperature (oils).
   - **Trans fats** (artificially hydrogenated) pack like saturated fats and are linked to heart disease.
 - **Phospholipids**: glycerol + 2 fatty acids + a phosphate group. The hydrophilic head faces water; the hydrophobic tails face inward.
 - **Steroids**: four fused carbon rings. **Cholesterol** sits in animal membranes and is the precursor of steroid hormones (testosterone, estrogen).
@@ -390,7 +386,6 @@ As a cell grows, its volume (∝ r³) increases faster than its surface area (�
 - **Glycoproteins and glycolipids** act in cell recognition.
 - **Selective permeability**:
   - Small nonpolar molecules (O₂, CO₂, N₂) and small amounts of water cross the bilayer directly.
-  - Ions and large polar molecules (glucose) need transport proteins.
   - Water crosses quickly through **aquaporins**.
 
 ## Transport across membranes
@@ -603,9 +598,7 @@ Net result: the inside of the cell becomes **negative** relative to the outside 
 Enzymes are biological catalysts, usually proteins. They **lower the activation energy** (Eₐ) of a reaction. They do **not** change ΔG or the equilibrium of the reaction. The substrate binds the **active site**, whose shape and charge complement the substrate's. Binding is **induced fit**: the enzyme changes shape slightly as the substrate binds.
 
 Factors that affect enzyme activity:
-- **Temperature**: the rate rises with temperature (more collisions) up to an **optimum**. Above it, the enzyme denatures and activity drops steeply.
 - **pH**: changes the charges on R groups and so the shape of the active site. Each enzyme has an optimum pH (pepsin about 2, trypsin about 8).
-- **Substrate concentration**: the rate rises until all active sites are occupied (**saturation**, Vmax).
 - **Enzyme concentration**: more enzyme gives a higher rate when substrate is in excess.
 - **Inhibitors**:
   - **Competitive** inhibitors bind the active site. Adding more substrate can outcompete them; Vmax is unchanged.
@@ -670,8 +663,6 @@ How the electron transport chain works:
 
 ## Fermentation
 Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentation **regenerates NAD⁺** so glycolysis can continue, yielding 2 ATP per glucose.
-- **Lactic acid fermentation**: pyruvate → lactate (muscle, some bacteria).
-- **Alcoholic fermentation**: pyruvate → ethanol + CO₂ (yeast).
 
 > [!example] Predicting the effect of a poison
 > Cyanide binds the last complex of the electron transport chain (cytochrome c oxidase). What happens to O₂ consumption, the proton gradient, and ATP production?
@@ -1195,7 +1186,6 @@ Sources of variation:
 | Purpose | Growth, repair, asexual reproduction | Gametes for sexual reproduction |
 
 ## Mendelian genetics
-- **Law of segregation**: the two alleles of a gene separate into different gametes (anaphase I).
 - **Law of independent assortment**: genes on **different chromosomes** (or far apart on the same one) assort independently.
 - Standard ratios:
   - Monohybrid cross Aa × Aa → 3:1 phenotype, 1:2:1 genotype.
@@ -1305,7 +1295,6 @@ Sources of variation:
 - **X-inactivation**: in female mammals one X condenses into a **Barr body**, making females mosaics (calico cats).
 
 ### Pedigree reasoning
-- **Autosomal recessive**: can skip generations; two unaffected parents can have an affected child.
 - **Autosomal dominant**: every affected individual has an affected parent; two affected parents can have an unaffected child.
 - **X-linked recessive**: mostly males; affected sons usually have carrier mothers.
 - **Mitochondrial**: passed only from the **mother** to all her children.
@@ -1752,8 +1741,6 @@ Selection acts on **phenotypes**, and populations evolve, not individuals. **Fit
 
 ## Other mechanisms of evolution
 - **Genetic drift** is random change in allele frequency. It is strongest in **small populations**.
-  - **Bottleneck effect**: a disaster sharply reduces the population (cheetahs, northern elephant seals).
-  - **Founder effect**: a few individuals colonize a new area (Amish polydactyly).
 - **Gene flow (migration)** moves alleles between populations and makes them more alike.
 - **Mutation** is the source of new alleles. It is slow but essential.
 - **Nonrandom mating**, such as inbreeding or assortative mating, changes genotype frequencies.
@@ -1809,7 +1796,6 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 
 ## Speciation
 - **Biological species concept**: organisms that can interbreed and produce **fertile, viable offspring**.
-- **Allopatric speciation**: geographic separation, then divergence by drift and selection.
 - **Sympatric speciation**: happens in the same place, through polyploidy (common in plants), habitat differentiation, or sexual selection.
 - **Prezygotic barriers** act before fertilization: habitat, temporal, behavioral, mechanical, gametic isolation.
 - **Postzygotic barriers** act after fertilization: reduced hybrid viability, reduced hybrid fertility (the mule), hybrid breakdown.
@@ -1857,7 +1843,6 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 | **Disruptive** | Both extremes | Splits into two peaks | Seedcracker finches with large or small beaks |
 | **Sexual selection** | Traits that improve mating success | Can produce **sexual dimorphism** | Peacock tails |
 
-- **Balancing selection** maintains multiple alleles: **heterozygote advantage** (sickle-cell heterozygotes resist malaria) and **frequency-dependent selection**.
 - **Artificial selection**: humans choose traits (dog breeds, crops from wild mustard).
 
 ### Hardy–Weinberg in depth
@@ -1880,19 +1865,15 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 - Drift can fix harmful alleles or eliminate beneficial ones, and it **reduces variation**.
 
 ### Speciation
-- **Biological species concept**: populations that can **interbreed** and produce **fertile offspring**.
 - **Allopatric speciation**: geographic isolation (a river, a mountain range), then divergence by selection and drift.
-- **Sympatric speciation**: in the same area, through **polyploidy**, habitat differentiation, or sexual selection.
 - **Reproductive barriers**:
   - **Prezygotic**: habitat, temporal (breeding seasons), behavioral (courtship), mechanical (incompatible structures), gametic (sperm can't fertilize the egg).
-  - **Postzygotic**: reduced hybrid viability, reduced hybrid fertility (the **mule**), hybrid breakdown.
 - **Tempo**: **gradualism** vs. **punctuated equilibrium** (long stasis, then rapid change).
 - **Adaptive radiation**: rapid diversification into many niches (Darwin's finches, Hawaiian honeycreepers, mammals after the dinosaurs).
 
 ### Phylogenetic trees and cladograms
 - **Nodes** represent common ancestors; **sister taxa** share an immediate common ancestor.
 - Trees are built from **shared derived characters** (synapomorphies), and increasingly from **molecular data** (DNA and protein sequences). More shared sequence means a more recent common ancestor.
-- **Parsimony**: the best tree requires the fewest evolutionary changes.
 - **Outgroup**: a lineage that diverged before the group studied; it helps determine which traits are ancestral.
 - Rotating branches around a node doesn't change relationships.
 
@@ -1942,6 +1923,8 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 ### Reading trees more carefully
 - **Shared ancestral characters** are present in the common ancestor of the whole group (backbones in mammals): they don't help sort relationships within the group. **Shared derived characters** arose within the group (hair in mammals) and define clades.
 - **Homologous** traits come from common ancestry; **analogous** traits arise by convergent evolution. Only homologous traits should be used to build trees.
+- **Taxonomy** ranks organisms in nested groups (domain, kingdom, phylum, class, order, family, genus, species). **Binomial nomenclature** gives each species a two-part name (*Homo sapiens*). Ranks are human conventions; only clades reflect evolutionary history.
+- A tree is a **hypothesis**: new data (especially DNA sequences) can change it.
 - A **polytomy** is a node with more than two branches, meaning the relationships aren't yet resolved.
 - **Horizontal gene transfer** among prokaryotes (and endosymbiosis) means the early "tree of life" is better described as a **web** at its base.
 
@@ -2025,9 +2008,6 @@ If any condition is violated, allele frequencies can change: the population is *
 ## Responses to the environment
 - **Behavior**:
   - Innate behavior: **taxis** (directed movement) and **kinesis** (random movement that changes with conditions).
-  - Learned behavior: imprinting, classical and operant conditioning.
-  - Communication: pheromones, visual and auditory signals (the honeybee waggle dance).
-  - Cooperative behavior: **altruism** is explained by **kin selection** (inclusive fitness).
 - **Timing**: **photoperiodism** (flowering) and **circadian rhythms**.
 - **Thermoregulation**:
   - **Endotherms** generate metabolic heat. Their metabolic rate is high, and a small endotherm loses heat faster because of its higher SA:V.
@@ -2060,11 +2040,8 @@ If any condition is violated, allele frequencies can change: the population is *
 - **Water**: evaporation, transpiration, condensation, precipitation, runoff, groundwater.
 
 ## Population ecology
-- **Exponential growth**: dN/dt = r_max·N, a J-shaped curve. It happens with unlimited resources.
 - **Logistic growth**: dN/dt = r_max·N·(K − N)/K, an S-shaped curve. Growth slows near the **carrying capacity K**. Growth is fastest at N = K/2.
 - **Density-dependent factors** have stronger effects at high density: competition, predation, disease, waste buildup.
-- **Density-independent factors** act regardless of density: weather, fires, floods.
-- **r-selected** species have many small offspring, little parental care, and early maturity (insects, weeds).
 - **K-selected** species have few offspring with large investment and live near K (elephants, humans).
 - **Survivorship curves**:
   - Type I: high survival until old age (humans).
@@ -2090,14 +2067,11 @@ If any condition is violated, allele frequencies can change: the population is *
   - A species' **fundamental niche** is what it could use; its **realized niche** is what it actually uses.
 - **Simpson's diversity index**: D = 1 − Σ(n/N)². Higher D means more diversity, which reflects both richness and evenness.
 - **Keystone species** have an effect far larger than their abundance suggests (sea otters keep sea urchins in check, which protects kelp forests). **Trophic cascades** follow when they are removed.
-- **Ecological succession**:
-  - **Primary** succession starts on bare rock, with lichens and mosses as pioneers.
-  - **Secondary** succession happens after a disturbance that leaves soil (fire, abandoned farmland).
+- **Ecological succession** (primary vs. secondary): see the deep dive below.
 - **Defenses**: camouflage, aposematic (warning) coloration, **Batesian mimicry** (a harmless species copies a harmful one), **Müllerian mimicry** (two harmful species converge on the same signal).
 
 ## Ecosystem disruption
 - **Biodiversity**: more diverse ecosystems are more resilient to disturbance.
-- **Invasive species** have no natural predators and outcompete natives (cane toads, zebra mussels).
 - **Human impacts**: habitat loss and fragmentation, overharvesting, pollution, climate change, and ocean acidification (which harms calcifying organisms).
 - **Adaptations and change**: rapid environmental change can outpace a population's ability to adapt, and extinction may follow.
 
@@ -2115,7 +2089,6 @@ If any condition is violated, allele frequencies can change: the population is *
 !fig ap-bio/population-growth.svg | Exponential (J-shaped) vs. logistic (S-shaped) growth; logistic growth levels off at carrying capacity K. Original diagram.
 
 - **Exponential growth**: dN/dt = r_max·N. A **J-shaped** curve with unlimited resources (bacteria in fresh media; invasive species).
-- **Logistic growth**: dN/dt = r_max·N·(K − N)/K. An **S-shaped** curve that levels at **carrying capacity (K)**; growth is fastest at **K/2**.
 - **Density-dependent** factors (their effect intensifies with crowding): competition, predation, disease, waste accumulation.
 - **Density-independent** factors (affect a population regardless of size): weather, fire, floods.
 - **r-selected** species: many small offspring, little care, early maturity (insects, weeds). **K-selected** species: few large offspring, much care, populations near K (elephants, humans).
@@ -2169,7 +2142,6 @@ If any condition is violated, allele frequencies can change: the population is *
   - **Ammonification** (decomposers return NH₄⁺).
   - **Denitrification** (NO₃⁻ → N₂).
 - **Phosphorus**: **no atmospheric component**; it cycles from rocks (weathering) to soil, organisms, and sediments. Needed for DNA, ATP, and phospholipids.
-- **Water**: evaporation, transpiration, condensation, precipitation, runoff.
 - **Eutrophication**: fertilizer runoff (N and P) causes **algal blooms**; when the algae die, decomposers use up O₂, creating **dead zones** (hypoxia) and fish kills.
 
 ### Disruptions to ecosystems
@@ -2202,6 +2174,59 @@ If any condition is violated, allele frequencies can change: the population is *
 
 ??? A shrew and an elephant are both endotherms. Which needs more food per gram of body mass, and why?
 : The **shrew**. Its higher surface-area-to-volume ratio loses heat faster, so it has a higher mass-specific metabolic rate.
+
+## Deep dive: population studies, life histories, and community patterns (supplementary)
+### Measuring populations
+- **Quadrat sampling**: count organisms in randomly placed squares, then scale up (for plants and slow-moving animals).
+- **Mark-recapture**: capture and mark M individuals; later capture n individuals, of which m are marked. Estimated population size **N = (M × n) ÷ m**. It assumes marked individuals mix randomly and marks aren't lost.
+
+> [!example] Mark-recapture estimate
+> 40 fish are tagged and released. Later 50 are caught, and 8 are tagged. N = (40 × 50) ÷ 8 = **250 fish**.
+
+- **Dispersion patterns**: **clumped** (around resources or in social groups; most common), **uniform** (territorial behavior or chemical competition), **random** (no strong interactions).
+- **Age structure diagrams**: a wide base means rapid future growth; a column shape means stable; a narrow base means decline. Human populations with many young people will keep growing for decades even if birth rates fall.
+- **Life tables** record survival and reproduction at each age; they produce **survivorship curves** (Types I, II, III).
+
+### Life history strategies
+- **Semelparity**: reproduce once, then die (Pacific salmon, many annual plants), usually when survival to breed again is unlikely.
+- **Iteroparity**: reproduce repeatedly over a lifetime (most mammals, trees).
+- **Trade-offs**: energy spent on reproduction can't go to growth or survival, so organisms balance offspring number against parental investment (connect to r- and K-selection).
+
+### Community patterns
+- **Species richness** is the number of species; **relative abundance** is how evenly individuals are spread among them. Simpson's index combines both.
+- **Island biogeography**: larger islands and islands closer to the mainland have more species, because they have higher immigration rates (closer) and lower extinction rates (larger, with more habitats). The same logic applies to habitat "islands" such as fragmented forests.
+- **Foundation species** physically create habitat (corals, kelp); **keystone species** have effects disproportionate to their abundance (sea otters).
+- **Defensive coloration and mimicry**:
+  - **Aposematic (warning) coloration** advertises toxicity (poison dart frogs).
+  - **Batesian mimicry**: a harmless species copies a harmful one (hoverflies resembling wasps).
+  - **Müllerian mimicry**: two harmful species resemble each other, reinforcing predators' learning (monarch and viceroy butterflies are now thought to fit this pattern).
+- **Disturbance and succession**: communities change after disturbances; intermediate levels of disturbance often maintain the highest diversity.
+
+### Ecosystem productivity and climate
+- **Ecological pyramids** can show energy, biomass, or numbers. **Energy pyramids are never inverted**; biomass and number pyramids sometimes are (a single tree supports many insects; phytoplankton turn over rapidly).
+- **Trophic level transfer efficiency** is usually 5–20% (about 10% is the rule of thumb).
+- **Greenhouse effect**: CO₂, methane, and water vapor absorb infrared radiation emitted by Earth, warming the planet. Rising CO₂ from fossil fuels and deforestation intensifies this, driving **global climate change**: warming, sea-level rise, ocean acidification, and shifts in species ranges and seasonal timing (**phenology**).
+
+### Biodiversity: why it matters and what threatens it
+- **Ecosystem services**: pollination, water purification, soil formation, climate regulation, food, and medicines (many drugs come from plant compounds).
+- **Threats**: habitat loss (the largest), invasive species, overharvesting, pollution, climate change, and disease (chytrid fungus in amphibians; white-nose syndrome in bats).
+- Five past **mass extinctions** (the end-Permian was the largest; the end-Cretaceous ended the non-avian dinosaurs) were each followed by **adaptive radiations**. Current extinction rates are far above the background rate.
+- **Biodiversity hotspots** are regions with many **endemic species** (found nowhere else) that are also under severe threat; protecting them saves many species per area.
+- **Conservation tools**: protected areas, **wildlife corridors** that connect fragmented habitats, and seed banks.
+
+### Animal behavior: proximate vs. ultimate causes
+- **Proximate causes** explain **how** a behavior happens (hormones, nerves, stimuli). **Ultimate causes** explain **why** it evolved (how it increases fitness).
+- **Optimal foraging**: animals tend to maximize energy gained per unit of time and risk.
+- Mating systems (monogamy, polygyny, polyandry) reflect parental care needs and sexual selection.
+
+??? Ten turtles are tagged. A later sample of 30 turtles includes 3 tagged ones. Estimate the population size.
+: N = (10 × 30) ÷ 3 = **100 turtles**.
+
+??? Why does a small, distant island usually have fewer species than a large, nearby island?
+: **Fewer immigrants** reach a distant island, and a **small** island supports smaller populations with fewer habitats, so extinction rates are higher.
+
+??? Explain the difference between a proximate and an ultimate cause of birdsong.
+: Proximate: hormones triggered by lengthening days stimulate brain regions controlling song. Ultimate: singing attracts mates and defends territory, increasing reproductive success.
 
 ## Unit 8 exam review: CED checklist, traps, and practice
 ### CED topic checklist
@@ -2268,58 +2293,6 @@ If any condition is violated, allele frequencies can change: the population is *
 
 ??? 5. A population is at N = 300 with K = 600 and r_max = 0.2. What is dN/dt? (A) 60 (B) 30 (C) 120 (D) 0
 : **(B)**. 0.2 × 300 × (600 − 300)/600 = 30.
-
-## Deep dive: population studies, life histories, and community patterns (supplementary)
-### Measuring populations
-- **Quadrat sampling**: count organisms in randomly placed squares, then scale up (for plants and slow-moving animals).
-- **Mark-recapture**: capture and mark M individuals; later capture n individuals, of which m are marked. Estimated population size **N = (M × n) ÷ m**. It assumes marked individuals mix randomly and marks aren't lost.
-
-> [!example] Mark-recapture estimate
-> 40 fish are tagged and released. Later 50 are caught, and 8 are tagged. N = (40 × 50) ÷ 8 = **250 fish**.
-
-- **Dispersion patterns**: **clumped** (around resources or in social groups; most common), **uniform** (territorial behavior or chemical competition), **random** (no strong interactions).
-- **Age structure diagrams**: a wide base means rapid future growth; a column shape means stable; a narrow base means decline. Human populations with many young people will keep growing for decades even if birth rates fall.
-- **Life tables** record survival and reproduction at each age; they produce **survivorship curves** (Types I, II, III).
-
-### Life history strategies
-- **Semelparity**: reproduce once, then die (Pacific salmon, many annual plants), usually when survival to breed again is unlikely.
-- **Iteroparity**: reproduce repeatedly over a lifetime (most mammals, trees).
-- **Trade-offs**: energy spent on reproduction can't go to growth or survival, so organisms balance offspring number against parental investment (connect to r- and K-selection).
-
-### Community patterns
-- **Species richness** is the number of species; **relative abundance** is how evenly individuals are spread among them. Simpson's index combines both.
-- **Island biogeography**: larger islands and islands closer to the mainland have more species, because they have higher immigration rates (closer) and lower extinction rates (larger, with more habitats). The same logic applies to habitat "islands" such as fragmented forests.
-- **Foundation species** physically create habitat (corals, kelp); **keystone species** have effects disproportionate to their abundance (sea otters).
-- **Defensive coloration and mimicry**:
-  - **Aposematic (warning) coloration** advertises toxicity (poison dart frogs).
-  - **Batesian mimicry**: a harmless species copies a harmful one (hoverflies resembling wasps).
-  - **Müllerian mimicry**: two harmful species resemble each other, reinforcing predators' learning (monarch and viceroy butterflies are now thought to fit this pattern).
-- **Disturbance and succession**: communities change after disturbances; intermediate levels of disturbance often maintain the highest diversity.
-
-### Ecosystem productivity and climate
-- **Ecological pyramids** can show energy, biomass, or numbers. **Energy pyramids are never inverted**; biomass and number pyramids sometimes are (a single tree supports many insects; phytoplankton turn over rapidly).
-- **Trophic level transfer efficiency** is usually 5–20% (about 10% is the rule of thumb).
-- **Greenhouse effect**: CO₂, methane, and water vapor absorb infrared radiation emitted by Earth, warming the planet. Rising CO₂ from fossil fuels and deforestation intensifies this, driving **global climate change**: warming, sea-level rise, ocean acidification, and shifts in species ranges and seasonal timing (**phenology**).
-
-### Biodiversity: why it matters and what threatens it
-- **Ecosystem services**: pollination, water purification, soil formation, climate regulation, food, and medicines (many drugs come from plant compounds).
-- **Threats**: habitat loss (the largest), invasive species, overharvesting, pollution, climate change, and disease (chytrid fungus in amphibians; white-nose syndrome in bats).
-- Five past **mass extinctions** (the end-Permian was the largest; the end-Cretaceous ended the non-avian dinosaurs) were each followed by **adaptive radiations**. Current extinction rates are far above the background rate.
-- **Conservation tools**: protected areas, **wildlife corridors** that connect fragmented habitats, and seed banks.
-
-### Animal behavior: proximate vs. ultimate causes
-- **Proximate causes** explain **how** a behavior happens (hormones, nerves, stimuli). **Ultimate causes** explain **why** it evolved (how it increases fitness).
-- **Optimal foraging**: animals tend to maximize energy gained per unit of time and risk.
-- Mating systems (monogamy, polygyny, polyandry) reflect parental care needs and sexual selection.
-
-??? Ten turtles are tagged. A later sample of 30 turtles includes 3 tagged ones. Estimate the population size.
-: N = (10 × 30) ÷ 3 = **100 turtles**.
-
-??? Why does a small, distant island usually have fewer species than a large, nearby island?
-: **Fewer immigrants** reach a distant island, and a **small** island supports smaller populations with fewer habitats, so extinction rates are higher.
-
-??? Explain the difference between a proximate and an ultimate cause of birdsong.
-: Proximate: hormones triggered by lengthening days stimulate brain regions controlling song. Ultimate: singing attracts mates and defends territory, increasing reproductive success.
 
 # Free-response strategy
 
@@ -2501,6 +2474,39 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 - Saying enzymes are "used up": they are **reused**.
 - Confusing **sister chromatids** with **homologous chromosomes**.
 - In data questions, claiming a significant difference when the ±2 SE error bars overlap.
+
+## Misconceptions that cost points, unit by unit
+| Unit | Misconception | What's actually true |
+|---|---|---|
+| 1 | Hydrogen bonds hold atoms together within a water molecule. | Covalent bonds hold H and O together **within** a molecule; hydrogen bonds form **between** molecules (or between parts of a large molecule). |
+| 1 | Breaking a bond releases energy. | **Breaking** bonds always **requires** energy; energy is released when new, more stable bonds **form**. "Energy in ATP's bonds" is shorthand for the energy released by the whole hydrolysis reaction. |
+| 1 | Denaturation breaks peptide bonds. | Denaturation disrupts the weak interactions of secondary, tertiary, and quaternary structure; the **primary sequence** (peptide bonds) stays intact. |
+| 1 | DNA and RNA differ only in T vs. U. | They also differ in sugar (deoxyribose vs. ribose) and usually in strandedness (double vs. single). |
+| 2 | Prokaryotes have no ribosomes or no organelles at all. | They have **ribosomes** (smaller, 70S) and a plasma membrane but lack **membrane-bound** organelles. |
+| 2 | Diffusion stops at equilibrium. | Molecules keep moving; only the **net** movement stops (dynamic equilibrium). |
+| 2 | Larger cells are more efficient. | Larger cells have a **lower** surface-area-to-volume ratio, so exchange per unit volume is slower; that limits cell size. |
+| 2 | Plant cells don't have mitochondria because they have chloroplasts. | Plant cells have **both**; they make ATP by respiration all the time. |
+| 3 | Enzymes make reactions happen that otherwise wouldn't. | Enzymes only **speed up** reactions that are already thermodynamically possible, by lowering activation energy. |
+| 3 | Cells store lots of ATP. | ATP is used and regenerated constantly; cells store energy as glycogen, starch, or fat instead. |
+| 3 | Fermentation makes ATP from pyruvate. | Fermentation's job is to **regenerate NAD⁺** so glycolysis can continue; the only ATP comes from glycolysis (2 net per glucose). |
+| 3 | Chlorophyll absorbs green light. | Chlorophyll **reflects** green light (that's why leaves look green) and absorbs mostly blue and red. |
+| 4 | The signal molecule enters the cell and causes the response. | Most ligands (peptides) bind **surface** receptors and never enter; only small or hydrophobic signals (steroids) cross the membrane. |
+| 4 | Cancer is caused by one mutation. | Cancer usually requires **several** mutations: activated oncogenes plus disabled tumor suppressors. |
+| 4 | Mitosis makes the DNA copies. | DNA is copied in **S phase** of interphase; mitosis **separates** the copies. |
+| 5 | Each gamete gets one copy of every chromosome from each parent. | Each gamete gets **one** member of each homologous pair, which may be maternal or paternal (independent assortment), often recombined. |
+| 5 | Recessive alleles are rare or will disappear. | Allele frequency depends on selection and history, not dominance; recessive alleles can be very common (type O blood). |
+| 5 | X-linked recessive traits can't appear in females. | They can, when a female inherits the allele from **both** parents (affected father and carrier or affected mother). |
+| 6 | Each gene makes exactly one protein. | **Alternative splicing** lets one gene produce several different polypeptides. |
+| 6 | A mutation always changes the protein. | **Silent** mutations don't; mutations in introns or noncoding regions often don't; regulatory mutations change **how much** protein, not its sequence. |
+| 6 | Operons are found in eukaryotes too. | Operons are typical of **prokaryotes**; eukaryotic genes are usually transcribed individually, each with its own promoter. |
+| 7 | Organisms adapt because they need to. | Variation arises **randomly** (mutation, recombination); selection only favors variants that already exist. |
+| 7 | Humans evolved from chimpanzees. | Humans and chimpanzees share a **common ancestor**; neither descends from the other. |
+| 7 | Taxa next to each other at the tips are most closely related. | Relatedness is read from the **most recent common ancestor (node)**, not from tip order; branches can rotate around nodes. |
+| 7 | "Survival of the fittest" means the strongest survive. | Fitness means **reproductive success**: passing on more alleles to the next generation. |
+| 8 | Energy is recycled in ecosystems. | Energy **flows** one way and leaves as heat; **matter** (C, N, P, water) cycles. |
+| 8 | Decomposers are at the top of the food chain. | Decomposers process dead matter from **every** trophic level and return nutrients to producers. |
+| 8 | Carrying capacity is a fixed number. | K changes with resources, climate, disease, and other species. |
+| 8 | Removing a predator always helps its prey. | Prey may overshoot K and crash, and removing a **keystone** predator can collapse diversity (sea otters and kelp). |
 
 # Condensed facts
 - Water has four H-bonds per molecule. Cohesion explains the xylem; specific heat explains climate buffering.

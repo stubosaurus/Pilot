@@ -4,8 +4,8 @@ const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
   favs: [], bookmarks: [], reports: {}, tests: [], owned: ['theme-ocean', 'av-owl'], equipped: { theme: 'ocean', avatar: '🦉', title: '' },
   inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: false, unlimitedRun: 0 };
-let S = Object.assign(structuredClone(DEF), JSON.parse(localStorage.getItem(KEY) || '{}'));
-const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); chrome(); };
+let S = Object.assign(structuredClone(DEF), (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} chrome(); };
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (d = new Date()) => d.toLocaleDateString('en-CA');
@@ -390,7 +390,7 @@ function md(src, toc = [], depth = 0) {
       const [def, ic] = CALL[head?.[1]] || CALL.note;
       html += `<div class="callout ${head?.[1] || 'note'}"><div class="callout-title">${ic} ${inl(head?.[2] || def)}</div>${md(inner.join('\n'), toc, depth + 1).html}</div>`; continue;
     }
-    if ((m = l.match(/^!fig ([\w/.-]+\.svg)\s*\|\s*(.+)$/))) { html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(m[2])}" loading="lazy"><figcaption>${inl(m[2])}</figcaption></figure>`; i++; continue; }
+    if ((m = l.match(/^!fig ([\w/.-]+\.(?:svg|jpg|png))\s*\|\s*(.+)$/))) { html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(m[2])}" loading="lazy"><figcaption>${inl(m[2])}</figcaption></figure>`; i++; continue; }
     if (l.startsWith('??? ')) {
       const q = l.slice(4), ans = []; i++;
       while (i < lines.length && lines[i].trim().startsWith(': ')) { ans.push(lines[i].trim().slice(2)); i++; }
