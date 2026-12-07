@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
-4. **Medium** Split remaining app.js renderers (dashboard, practice, test, game pages) into modules like js/guides.js.
+4. **High** Real screen-reader testing (owner or volunteer with NVDA/VoiceOver/TalkBack); meanwhile keyboard-only walkthrough of the test flow.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -113,7 +113,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 **Tech debt**
 - [x] **High** Repo-local check script and CI (verified 2026-12-07: `node tools/check.js` runs syntax, bank (ids, units, answers, difficulty, explanations, FRQ rubrics, AP Bio ≥100 and ≥8 MCQ + 1 FRQ per unit) and guide checks (unit headings match courses.js, no backtick or `${`); passes locally; negative test with a bad answer index, misnumbered unit and syntax error fails with exit 1; `.github/workflows/check.yml` runs it on push).
 - [x] **Medium** Browser checks script (verified 2026-12-07: `AXE=<path to axe.min.js> node tools/browser-check.js` serves the repo itself, runs axe WCAG 2.2 AA on 16 routes and 6 interactive states in both themes, 390px overflow on 16 routes, and a malformed import followed by every route; all pass in ~60 s. Dev-only: needs Playwright and axe-core, so not in CI).
-- [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines). Progress 2026-12-07: guide renderer and search moved to js/guides.js (app.js 626 → 510 lines; browser-check passes; guide search and all unit pages tested, 0 errors).
+- [x] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines). Done 2026-12-07: guides.js, progress.js and game.js split out; app.js 626 → 406 lines (state, economy, grading, practice, test, profile stay; they share private state). Verified: check.js, browser-check (axe 0 both themes), Playwright challenge → archive → review, game toggle, guide search; 0 console errors.
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
 - [x] **Low** Cache parsed guide HTML (verified 2026-12-07: `guideParts` already caches per guide in `gcache`; measured re-render 2 ms).
 - [x] **Low** Rename `aiTools()` to `guideLink()` (verified 2026-12-07: `grep aiTools` returns 0; quiz review shows "Review this unit in the guide" links, 0 page errors).

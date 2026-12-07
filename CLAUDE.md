@@ -14,8 +14,9 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - js/brand.js: brand name, tagline and logo (colors and fonts: tokens at the top of css/style.css)
 - js/pages.js: home, course, legal pages and the storage notice (uses window.APX from app.js)
 - css/style.css: themes and components
-- js/app.js: state, economy (Sparks), grading, achievements, shop, icons (`ic()`), router, most page renderers
+- js/app.js: state, economy (Sparks), grading, achievements, shop, icons (`ic()`), router, practice, test, unlimited, bookmarks and profile renderers
 - js/guides.js: guide markdown renderer (`md`), guide pages, guide search, `loadGuide` (uses window.APX)
+- js/progress.js: progress dashboard and test archive; js/game.js: leaderboard, shop, achievements (optional game features). Both use window.APX
 - js/data/courses.js: courses and units (unit order = guide `# Unit N —` order); COURSE_META (status, figures: must equal the guide's !fig count, checked by tools/check.js)
 - js/data/legal.js: policy pages (LEGAL)
 - js/data/questions.js, bank*.js: question banks. Helpers M (MCQ), N (grid-in), F (FRQ with rubric)
