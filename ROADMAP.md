@@ -4,20 +4,20 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
-- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 103 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md).
-- Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft". SAT cards still show on the home page.
+- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 149 questions (120 MCQ), every unit has ≥12 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md); two full-length practice exams with no MCQ overlap (js/data/exams.js).
+- Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft" and are listed under "in development".
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
-- Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
+- Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px or 1280px; ≥44px touch targets on mobile; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
-- Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers; no tests or CI in the repo. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
+- Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers. `node tools/check.js` (syntax, bank, guides) runs in CI; `tools/browser-check.js` (axe, overflow, import) runs locally. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
 - Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
-- Gamification (Sparks, shop, bot leaderboard) is not reviewed for minors or dark patterns.
+- Gamification reviewed (docs/gamification-review.md): no real money or random rewards; defaults applied (no streak multiplier or freeze, study-based achievements, Game features toggle on by default, bots labeled).
 
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** Continue AP Biology depth: ≥20k-word guide check, full-length exam.
-4. **High** Automated tests/CI and the gamification review for minors.
+3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
+4. **High** Real screen-reader testing (needs a person with NVDA/VoiceOver/TalkBack). Keyboard walkthrough done 2026-12-07.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -41,7 +41,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] Practice, unit quizzes, FRQ with rubrics, unlimited mode, bookmarks, favorites, share links, test archive, achievements, shop, leaderboard (verified: js/app.js).
 
 **Tech debt**
-- [ ] **Low** Delete stray `gd.png` from repo root after confirming no references (criterion: file absent, grep for `gd.png` returns 0).
+- [x] **Low** Delete stray `gd.png` from repo root (verified 2026-12-07: no references in js/html/css/md; file removed; check passes).
 
 ### Phase 2: MVP (content depth and core features)
 - Goal: AP Biology at full depth as the flagship and reusable course template, plus a rebranded, polished prototype.
@@ -60,55 +60,64 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Original visual identity per DESIGN.md, not a scio.ly clone (verified 2026-12-07: screenshots of home, course, guide, practice, test review, progress at 1280 and 390, light and dark; no gradients, pills, ALL CAPS or emoji headings).
 
 **Courses/content**
-- [ ] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (criterion: `wc -w js/guides/<biology id>.js` ≥20,000 and checklist complete; status ready only after review). Other courses: Chem (in progress), Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang (blocked: on hold until instructed).
+- [x] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (verified 2026-12-07: `wc -w js/guides/ap-bio.js` 31,451 (29,307 with markup stripped); docs/ap-bio-coverage.md checklist covers all 8 units and exam info; status ready).
+- [ ] **High** (blocked: on hold until instructed) Same ≥20k-word guide and checklist for Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang.
 - [ ] **High** Expand question banks to ≥100 per course, with hard items and FRQs, AP Biology first (criterion: per-course count and per-unit minimum pass bank check). Other courses (blocked: on hold until instructed).
 - [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
-- [ ] **High** Confirm every question has an explanation, since the home page promises one per answer (criterion: count of questions with empty `exp` is 0).
+- [x] **High** Confirm every question has an explanation, since the home page promises one per answer (verified 2026-12-07: `node tools/check.js` reports 0 MCQ/grid-in questions with empty `exp` across all 382; FRQs carry rubrics and samples instead).
 - [x] **Medium** Expand AP Biology bank from 84 to ≥100 (verified 2026-12-07: 103 AP Bio questions; 382 ids unique, 0 out-of-range units/answers; node --check passes; Playwright load of home, course and practice gives 0 console errors).
-- [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
-- [ ] **Medium** Fix copy that overstates draft courses: home "Every unit of the course framework" and guide cards (criterion: copy only claims full coverage for ready courses).
+- [x] **Medium** Review AP Biology released FRQs from 2019–2022 (verified 2026-12-07: docs/frq-review-2019-2022.md; 2021–2022 from College Board PDFs, 2019 unverified, 2020 not public; guide gaps 1–6 added; respiration and pedigree FRQs bio5-ap-bio-4/5 added, samples pre-check 4/4).
+- [x] **Medium** FRQ skill gaps: signaling data with controls, null hypothesis and percent change (bio5-ap-bio-6), mRNA stability (bio5-ap-bio-7), food-web model (bio5-ap-bio-8) (verified 2026-12-07: check.js; samples pre-check 4/4).
+- [x] **Medium** Scatterplot/correlation graphing FRQ (verified 2026-12-07: bio5-ap-bio-9 added; check.js; sample pre-checks 4/4; second-reader review applied, docs/content-review-2026-12-07b.md).
+- [x] **Medium** Fix copy that overstates draft courses (verified 2026-12-07: Playwright text scan of home, guides, practice finds no full-coverage claim for drafts; home "Read a unit" now names AP Biology; drafts sit under "In development" with an unreviewed note).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
-- [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md).
+- [x] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md). Progress 2026-12-07: all 149 items have an explanation or sample, now enforced by tools/check.js; thinnest grid-in explanations expanded. Figures: 3 added (docs/ap-bio-coverage.md); verified by check.js and Playwright render.
 - [x] **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js (verified 2026-12-07: manual read-through of all 16 b2-ap-bio MCQs, each names the correct letter and why each wrong letter is wrong; answer letters match keys; bank check 382 ids unique, 0 empty AP Bio exp, 0 out-of-range; node --check passes).
-- [ ] **Medium** Resolve near-duplicate b2-ap-bio-8 and bb-ap-bio-27 (criterion: one removed or clearly differentiated; ids not renumbered).
+- [x] **Medium** Resolve near-duplicate b2-ap-bio-8 and bb-ap-bio-27 (verified 2026-12-07: b2-ap-bio-8 now asks for the chance the first child is a color-blind daughter of a color-blind father and carrier mother (1/4), with distractor reasoning; bb-ap-bio-27 keeps the son case; ids unchanged; check passes).
 
 **Features**
 - [x] Per-unit mastery on course dashboard (verified: js/pages.js `R.course` shows accuracy, mastery label and meter per unit).
-- [ ] **High** Test archive: add full-length practice exams (current archive only lists tests the user generated) (criterion: AP Biology has ≥1 selectable full-length exam, scored; other courses blocked: on hold until instructed).
-- [ ] **High** Guide search across all courses (criterion: search finds a term in any guide, keyboard operable, axe 0).
+- [x] **High** Test archive: AP Biology full-length practice exam (verified 2026-12-07: js/data/exams.js, 60 MCQ allocated by CED unit weight plus 6 FRQs, 180 min; started from course page and archive; Playwright run shows 66 questions, 180:00 clock, submit, FRQ grading, score saved to archive, 0 console errors, no overflow at 390px; axe 0 on course, archive and exam in both themes; `node tools/check.js` validates exam ids and section types). Other courses (blocked: on hold until instructed).
+- [x] **Medium** Real-length long FRQs for exam 1 (verified 2026-12-07: js/data/bank-bio-frq.js adds two 9-point long FRQs, bio5-ap-bio-0 (photosynthesis light-intensity data, error bars, limiting factors) and bio5-ap-bio-1 (lac operon mutants, catabolite repression); exam 1 now uses them as questions 1–2 plus four short FRQs; each sample answer pre-checks all 9 rubric rows; check and browser checks pass).
+- [x] **Medium** Second AP Biology full-length exam with no MCQ overlap (verified 2026-12-07: AP Bio MCQs per unit now [12, 14, 16, 14, 12, 18, 18, 16] = 120 via js/data/bank-bio3.js ("bio6-", 42 MCQs, each explanation names why every wrong choice is wrong); 2 more 9-point long FRQs (bio5-ap-bio-2 beach-mouse predation and Hardy-Weinberg, bio5-ap-bio-3 nitrogen addition and diversity), each sample pre-checks all rubric rows; exam 2 has 60 MCQs with 0 overlap with exam 1; check passes; browser check passes; Playwright run of exam 2: 66 questions, 180:00, scored and archived, 0 errors).
+- [x] **Medium** Content review of the 46 new AP Bio items (bio5-, bio6-) by a second reader against the CED (verified 2026-12-07: docs/content-review-2026-12-07.md, 0 errors, 3 explanation fixes and FRQ keyword fixes applied; tools/check.js passes; every sample still pre-checks all 9 rubric rows).
+- [ ] **Low** Guide search across all courses (per-guide search exists and passes axe; cross-course search deferred until other courses leave draft).
 - [x] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (verified 2026-12-07: Playwright search "chemiosmosis" deep-links and highlights; all 8 units and exam review render; keyboard pass; axe 0 in both themes).
 - [x] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (verified 2026-12-07: test flow screenshots; lettered choices, "Your answer"/"Correct answer" labels, explanation blocks, saved presets, guide visit tracking; keyboard pass and axe 0 in both themes).
-- [ ] **Low** Replace emoji in achievement toasts and shop labels (criterion: no emoji in toast or shop text; review gamification for minors first).
-- [ ] **Low** Mobile header puts the theme toggle on a second row (criterion: header fits one row at 390px; axe 0).
-- [ ] **Medium** Hide or clearly label SAT cards on home while SAT is paused (criterion: SAT not presented as available).
-- [ ] **Medium** Report-a-problem saves only to localStorage, so no maintainer receives reports (criterion: one path chosen and built, or the feature removed).
+- [x] **Low** Replace emoji in achievement toasts and shop labels (verified 2026-12-07: toasts are text-only, achievements use ic() icons; avatar emoji kept on purpose as the avatar itself).
+- [x] **Low** Mobile header layout (verified 2026-12-07: at 390px the theme toggle sits on the first row beside the logo and the four links fill the second row; one row does not fit at 390 without dropping labels; axe 0, no overflow).
+- [x] **Medium** Label SAT while paused (verified 2026-12-07: SAT appears only under "More courses in development" on home, "In development" on guides and "(draft)" in the practice picker).
+- [x] **Medium** Report-a-problem destination (verified 2026-12-07: on-device by decision, Privacy & your data lists, copies and deletes reports; Playwright flow, axe 0).
 
 **Bugs**
 - [x] **Critical** Favorites with an unknown course id crash the dashboard (`courseById(f.course).name` in `R.dashboard`) (verified 2026-12-07: malformed file import, then dashboard, archive, bookmarks, course, profile and practice visited with 0 errors).
 - [x] **High** Practice search: `setSelectionRange(99,99)` moves the caret to the end and every keystroke re-renders (verified 2026-12-07: typing mid-string keeps caret position).
-- [ ] **Low** `A.retake` renders twice, once directly and once via hashchange (criterion: one render per action).
+- [x] **Low** `A.retake` renders twice (verified 2026-12-07: Playwright counts 1 `R.test` render per retake from both #/test and an archive review; timer starts; 0 page errors).
 
 **UI/UX**
-- [ ] **Medium** Check the consent banner at 390px: it must not hide content and must be reachable by keyboard (criterion: manual check plus axe 0).
-- [ ] **Low** Derive the hardcoded `figures: 52` in js/data/courses.js from the image data (criterion: value computed, not typed).
-- [ ] **High** Desktop and mobile usability pass on every route (criterion: no horizontal overflow at 390px and 1280px; touch targets ≥44px; results recorded).
-- [ ] **High** Performance check (criterion: home and AP Biology guide first render measured and recorded; no console errors).
+- [x] **Medium** Consent banner at 390px (verified 2026-12-07: body reserves the banner's height, so the footer ends above the banner when scrolled to the bottom; banner moved after the header in the DOM so it is the next Tab stop after the nav; Enter on "Don't save" removes it and the padding; axe 0).
+- [x] **Low** Keep `figures` in js/data/courses.js true (verified 2026-12-07: tools/check.js fails if it differs from the guide's !fig count; tested with a wrong value). The guide loads on demand, so the home page can't count it at runtime.
+- [x] **High** Desktop and mobile usability pass on every route (verified 2026-12-07: Playwright sweep of 16 routes at 390 and 1280 in both themes: 0 overflow, 0 page errors, axe 0. Touch targets ≥44px at ≤640px for header, menu, footer, buttons, selects, inputs, guide nav and standalone links; nav and footer ≥44px at all widths. Remaining under 44: inline text links inside sentences and headings, and footer link widths (WCAG 2.2 spacing exception), plus 24px checkboxes inside full-width labels. Desktop keeps 32px small buttons (WCAG 2.2 AA needs 24). Fixed axe scrollable-region-focusable on guide tables).
+- [x] **High** Performance check (verified 2026-12-07: Playwright at 390px, 1.6 Mbps, 150 ms latency, 4x CPU slowdown, local server, median of 3: home FCP 420 ms, LCP 2.14 s, 281 KB; AP Bio guide overview FCP 420 ms, LCP 1.89 s, 472 KB; Unit 7 LCP 1.92 s; guide re-render 2 ms; 0 console errors. All under the 2.5 s LCP "good" mark. Re-measure on the real host once chosen).
+
+- [x] **High** Visual redesign and header overlap fix (verified 2026-12-07: generic `header{position:sticky}` also made the guide's `<header class="ghead">` sticky and transparent, so it slid over the site header; now only `body>header` sticks. New design system in css/style.css (tokens, shadows, KPI strip, unit markers, progress rings, callout icons, styled self-tests and tables, sticky test progress bar with timer, score ring, route fade-in and hover transitions, reduced-motion safe); home, course, guide index and guide pages rebuilt; line icon set (`ic()`). Screenshots at 390, 900 and 1280 in both themes; `tools/browser-check.js` passes (axe 0 on 16 routes and 6 states in both themes, no 390px overflow, malformed import); keyboard tab order and focus styles checked; `node tools/check.js` passes).
 
 **Accessibility**
-- [ ] **Medium** Extend axe runs beyond the 13 routes to unlimited mode, test grading, report dialog, archive detail and callout-heavy guide pages (criterion: axe 0 in both themes).
+- [x] **Medium** Extend axe runs to unlimited mode, test grading, test review, report dialog, archive detail, full-length exam and the callout-heavy Unit 3 guide page (verified 2026-12-07: tools/browser-check.js, axe 0 in both themes).
 - [x] **High** axe 0 violations on every new or changed screen in both themes (verified 2026-12-07: WCAG 2.2 AA axe 0 violations on 16 routes in both themes).
 
 **Security**
 - [x] **High** Schema-validate imported progress: `load` only strips characters, so favorites and test configs are not checked (verified 2026-12-07: schema validation of all stored and imported state; malformed import test gives 0 errors on all routes).
 
 **Tech debt**
-- [ ] **High** No automated tests or CI in the repo: add repo-local Node scripts with no dependencies for the bank check, guide unit-order check, import test and axe run (criterion: one command passes locally).
-- [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines).
+- [x] **High** Repo-local check script and CI (verified 2026-12-07: `node tools/check.js` runs syntax, bank (ids, units, answers, difficulty, explanations, FRQ rubrics, AP Bio ≥100 and ≥8 MCQ + 1 FRQ per unit) and guide checks (unit headings match courses.js, no backtick or `${`); passes locally; negative test with a bad answer index, misnumbered unit and syntax error fails with exit 1; `.github/workflows/check.yml` runs it on push).
+- [x] **Medium** Browser checks script (verified 2026-12-07: `AXE=<path to axe.min.js> node tools/browser-check.js` serves the repo itself, runs axe WCAG 2.2 AA on 16 routes and 6 interactive states in both themes, 390px overflow on 16 routes, and a malformed import followed by every route; all pass in ~60 s. Dev-only: needs Playwright and axe-core, so not in CI).
+- [x] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines). Done 2026-12-07: guides.js, progress.js and game.js split out; app.js 626 → 406 lines (state, economy, grading, practice, test, profile stay; they share private state). Verified: check.js, browser-check (axe 0 both themes), Playwright challenge → archive → review, game toggle, guide search; 0 console errors.
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
-- [ ] **Low** Cache parsed guide HTML; `md()` reparses the whole guide on every render (criterion: a re-render of the same guide does not reparse).
-- [ ] **Low** Rename `aiTools()` (it only renders "Review in guide") to remove AI wording (criterion: `grep aiTools` returns 0).
-- [ ] **Low** Documentation drift: CLAUDE.md structure omits pages.js, legal.js and bank-bio.js and says app.js has all renderers (owner: user, since CLAUDE.md is config).
+- [x] **Low** Cache parsed guide HTML (verified 2026-12-07: `guideParts` already caches per guide in `gcache`; measured re-render 2 ms).
+- [x] **Low** Rename `aiTools()` to `guideLink()` (verified 2026-12-07: `grep aiTools` returns 0; quiz review shows "Review this unit in the guide" links, 0 page errors).
+- [x] **Low** Documentation drift in CLAUDE.md structure (verified 2026-12-07: paths match index.html script tags).
 
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.
@@ -122,23 +131,28 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Legal/privacy**
 - [ ] **Critical** Close all Unresolved items in docs/LAUNCH_CHECKLIST.md (criterion: section fully checked).
-- [ ] **High** Review gamification (Sparks, streak pressure, shop, daily challenge, bot leaderboard) for minors and dark patterns; record decisions in docs (criterion: review doc exists and each change is made or accepted).
+- [x] **High** Review gamification (Sparks, streak pressure, shop, daily challenge, bot leaderboard) for minors and dark patterns (verified 2026-12-07: docs/gamification-review.md lists 9 findings with fixes, read against js/app.js ACH, SHOP, POWER, earn and R.leaderboard; no real money or random rewards found).
+- [x] **High** Remove the streak multiplier, the Streak Freeze and the streak achievements (verified 2026-12-07: default chosen per CLAUDE.md, logged in PROGRESS.md; browser-check axe 0; Playwright shows no freeze in shop).
+- [x] **Medium** Add a "Game features" setting, default on (verified 2026-12-07: Playwright with it off hides nav links, shop, leaderboard, achievements and toasts; toggling back restores them; 0 console errors).
+- [x] **Medium** Make the bot leaderboard opt-in or remove it (verified 2026-12-07: kept behind the Game features toggle, bots labeled "(practice bot)").
+- [x] **Low** Gamification findings 5–7 partly applied (verified 2026-12-07: "Treat Yourself", "Saver" and "Explorer" removed; "Renaissance" now means practicing every unit of a ready course; "Grinder" renamed "Steady Learner" with stored titles migrated; achievement count ignores retired keys; Playwright shows 0/16 and no retired names, 0 errors; axe 0 on 16 routes). The run bonus stays until the streak decision.
 
 **Security**
 - [x] **Critical** Remove CSP `'unsafe-inline'` from `script-src` by moving inline handlers to delegated listeners (verified 2026-12-07: grep for inline handlers returns 0; `_headers` and meta CSP have `script-src 'self'`; Playwright with the CSP header injected exercised consent, skip link, practice config, test answer/grade/rubric, archive retake, unlimited, guide search/goto/unit select, back to top, shop equip, rename, export/import, reset dialog, keyboard Enter: 0 CSP violations, 0 page errors; all 47 action names resolve. axe not re-run, no axe-core offline in this session; markup change is attributes only).
-- [ ] **Medium** Re-run axe on all routes in both themes after the delegated-listener change (criterion: axe 0 violations).
+- [x] **Medium** Re-run axe on all routes in both themes after the delegated-listener change (verified 2026-12-07: tools/browser-check.js, 16 routes and 6 states, axe 0).
 - [ ] **High** Apply `_headers` on the chosen host, or port them (criterion: headers present on every route).
 
 **Accessibility**
+- [x] **High** Keyboard-only walkthrough of practice → test → submit (verified 2026-12-07: Playwright Tab/Enter/Space script; skip link first, visible focus rings; fixed focus loss on every answer re-render and after Submit).
 - [ ] **High** Test with real screen readers: NVDA, VoiceOver and TalkBack on home, practice, test, unlimited and guide pages (criterion: written results per reader, no blocking issues).
 
 **Deployment**
 - [ ] **Critical** Choose hosting, serve HTTPS only, and confirm the access-log policy (criterion: HTTP redirects to HTTPS; log retention stated on the privacy page).
-- [ ] **Medium** Remove "Prototype" wording from the footer disclaimer and home (criterion: `grep -i prototype index.html js/*.js` returns 0).
+- [x] **Medium** Remove "Prototype" wording from the footer disclaimer and home (verified 2026-12-07: grep returns 0).
 - [ ] **Medium** Republish the preview after each release candidate (criterion: preview URL matches the release commit).
 
 **Content**
-- [ ] **High** Each draft course is either reviewed to ready or stays labeled draft (criterion: course status matches review record).
+- [x] **High** Each draft course is either reviewed to ready or stays labeled draft (criterion: course status matches review record). (verified 2026-12-07: courses.js sets every non-AP-Bio course to draft; practice list and home show "(draft)" / "In development")
 
 ### Phase 4: Future improvements
 - Goal: growth after launch.
@@ -146,7 +160,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Exit criteria: each item below either done with its criterion met or rejected with a reason recorded here.
 
 - [ ] **Medium** Reactivate SAT: SAT Math and SAT Reading & Writing guides ≥20k words and ≥100 questions each (criterion: status ready after review). (blocked: SAT paused per CLAUDE.md)
-- [ ] **Low** Triage feature ideas in SCIOLY_NOTES.md into this roadmap (criterion: each idea marked accepted or rejected here).
+- [x] **Low** Triage feature ideas in SCIOLY_NOTES.md (verified 2026-12-07: Triage section added; guide review date shipped).
+- [ ] **Low** Per-unit links to official released AP Biology FRQs on the course page (links only).
 - [ ] **Low** Accounts or cloud sync (blocked: COPPA, GDPR, FERPA reviews; no backend today).
 - [ ] **Low** Analytics (blocked: privacy stance; CCPA recheck).
 - [ ] **Low** Monetization (blocked: pricing, billing, renewal and refund disclosures must be written first).

@@ -20,17 +20,18 @@
     <a href="#/practice">Practice</a>
     <a href="#/dashboard">Progress</a>
     <details class="more"><summary>More</summary><div>
-      <a href="#/archive">Test history</a><a href="#/bookmarks">Bookmarks</a><a href="#/leaderboard">Leaderboard</a><a href="#/achievements">Achievements</a><a href="#/shop">Shop</a><a href="#/profile">Privacy &amp; data</a>
+      <a href="#/archive">Test history</a><a href="#/bookmarks">Bookmarks</a><a href="#/leaderboard" data-game>Leaderboard</a><a href="#/achievements" data-game>Achievements</a><a href="#/shop" data-game>Shop</a><a href="#/profile">Privacy &amp; data</a>
     </div></details>
-    <button class="icon" id="themeBtn" aria-label="Switch between light and dark theme"></button>
+    <button class="icon" id="themeBtn"></button>
   </div>
 </nav>
 </header>
 <main id="app" tabindex="-1"></main>
-<footer class="site">
-  <nav aria-label="Policies"><a href="#/legal/about">About &amp; sources</a><a href="#/legal/privacy">Privacy</a><a href="#/legal/terms">Terms</a><a href="#/legal/cookies">Cookies &amp; storage</a><a href="#/legal/refunds">Refunds</a><a href="#/legal/accessibility">Accessibility</a><a href="#/profile">Your data</a></nav>
-  <p>AP, Advanced Placement, SAT, and College Board are trademarks registered by the College Board, which is not affiliated with, and does not endorse, this website. Some images are from OpenStax Biology 2e (CC BY 4.0). Practice results do not predict exam scores.</p>
-</footer>
+<footer class="site"><div>
+  <div><div class="fbrand" id="fbrand">PolyFive</div><p>Free AP study guides and practice. No account, no tracking.</p></div>
+  <div>  <nav aria-label="Policies"><a href="#/legal/about">About &amp; sources</a><a href="#/legal/privacy">Privacy</a><a href="#/legal/terms">Terms</a><a href="#/legal/cookies">Cookies &amp; storage</a><a href="#/legal/refunds">Refunds</a><a href="#/legal/accessibility">Accessibility</a><a href="#/profile">Your data</a></nav>
+  <p>AP, Advanced Placement, SAT, and College Board are trademarks registered by the College Board, which is not affiliated with, and does not endorse, this website. Some images are from OpenStax Biology 2e (CC BY 4.0). Practice results do not predict exam scores.</p></div>
+</div></footer>
 <button class="btn sm totop" id="toTop" hidden data-click="top">Back to top</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/brand.js"></script>
@@ -39,8 +40,14 @@
 <script src="js/data/bank2.js"></script>
 <script src="js/data/bank-bio.js"></script>
 <script src="js/data/bank-bio2.js"></script>
+<script src="js/data/bank-bio-frq.js"></script>
+<script src="js/data/bank-bio3.js"></script>
+<script src="js/data/exams.js"></script>
 <script src="js/data/legal.js"></script>
 <script src="js/app.js"></script>
+<script src="js/guides.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/game.js"></script>
 <script src="js/pages.js"></script>
 </body>
 </html>

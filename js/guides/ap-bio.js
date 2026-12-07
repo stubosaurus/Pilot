@@ -68,6 +68,7 @@ Chi-square critical values at p = 0.05: df 1 = 3.84, 2 = 5.99, 3 = 7.81, 4 = 9.4
 > - **Dependent variable**: what is measured.
 > - **Negative control**: a group that is not expected to change. It shows what "no effect" looks like.
 > - **Positive control**: a group with a known effect. It shows the method can detect an effect.
+> - **Vehicle control**: if the treatment is dissolved in a solvent (the vehicle), the negative control gets the solvent alone, so any effect can be credited to the treatment and not the solvent.
 > - **Controlled (constant) variables**: kept the same in every group.
 > - **Null hypothesis**: there is no difference or no relationship.
 >
@@ -153,6 +154,8 @@ Monomers are **nucleotides**: a five-carbon sugar, a phosphate, and a nitrogenou
 - Base pairing: A–T (2 H-bonds) and G–C (3 H-bonds), so GC-rich DNA needs more energy to separate (higher melting temperature).
 - Nucleotides are joined by **phosphodiester** bonds (3′ carbon of one sugar to the 5′ phosphate of the next), which make a sugar–phosphate backbone with a **5′ end** (phosphate) and a **3′ end** (–OH).
 - The strands are **antiparallel**: one runs 5′→3′ and the other 3′→5′.
+
+!fig ap-bio/nucleic-acid.svg | A nucleotide (phosphate, sugar with numbered carbons, base) and two antiparallel strands joined by A–T and G–C pairs. Original diagram.
 
 ??? Which macromolecule contains nitrogen but no phosphorus in its monomers, and which bond links those monomers?
 : Proteins. Amino acids contain N (in the amino group) and are linked by peptide bonds. Some contain S, but no phosphorus.
@@ -270,6 +273,7 @@ Carbon forms **four covalent bonds**, so it builds chains, branches, and rings: 
 
 ### Protein folding helpers
 - **Chaperone proteins** help newly made polypeptides fold correctly and refold misfolded ones; they don't determine the final shape (the amino acid sequence does).
+- **Heat-shock proteins** are chaperones whose genes are switched on by heat and other stresses; they refold proteins that stress has partly denatured, an example of a cell changing gene expression in response to its environment.
 - Misfolded proteins can aggregate and cause disease (prion diseases; amyloid plaques in Alzheimer's disease).
 
 ??? Why does a carboxyl group make a molecule acidic?
@@ -389,6 +393,8 @@ As a cell grows, its volume (∝ r³) increases faster than its surface area (�
 | **Secondary active transport (cotransport)** | Uses a gradient made by a pump | One substance down, one against | Cotransporter | Na⁺–glucose symport; H⁺–sucrose cotransport in plants |
 | **Endocytosis** | Yes | Into cell | Vesicles | **Phagocytosis** (solids), **pinocytosis** (fluids), **receptor-mediated** (LDL) |
 | **Exocytosis** | Yes | Out of cell | Vesicles | Neurotransmitter release, insulin secretion |
+
+!fig ap-bio/membrane-transport.svg | Passive transport (simple diffusion, channels, carriers) moves substances down their gradients; active transport (the Na⁺/K⁺ pump, cotransport) uses energy to move at least one substance against its gradient. Original diagram.
 
 The Na⁺/K⁺ pump moves **3 Na⁺ out and 2 K⁺ in per ATP**. It maintains the Na⁺ and K⁺ gradients that neurons and cotransporters use; together with K⁺ leaking out through channels, these gradients keep the inside of the cell negative (the membrane potential).
 
@@ -632,6 +638,8 @@ Cyclic electron flow uses PSI only. It makes extra ATP but no NADPH and no O₂.
 3. **Regeneration**: most of the G3P is rearranged, using ATP, to regenerate RuBP.
 
 Fixing 3 CO₂ costs 9 ATP and 6 NADPH and yields 1 net G3P. Two G3P make one glucose.
+
+!fig ap-bio/calvin-cycle.svg | The Calvin cycle per 3 CO₂: rubisco fixes carbon, ATP and NADPH reduce 3-PGA to G3P, and ATP regenerates RuBP. Original diagram.
 
 Rubisco also binds O₂, which wastes energy (photorespiration) in hot, dry conditions; C₄ and CAM plants reduce it (see the photosynthesis deep dive).
 
@@ -1123,6 +1131,7 @@ Meiosis produces **four haploid, genetically unique gametes** from one diploid c
 
 Sources of variation:
 - **Crossing over** (prophase I): non-sister chromatids of homologs exchange segments at **chiasmata**, creating recombinant chromosomes.
+- Chiasmata also hold each homologous pair together until anaphase I, so the two homologs attach to opposite spindle poles and separate correctly. A pair with no crossover is more likely to fail to separate (**nondisjunction**), producing n + 1 and n − 1 gametes.
 - **Independent assortment** (metaphase I): each homologous pair orients randomly, giving 2ⁿ combinations; for humans 2²³ ≈ 8.4 million.
 - **Random fertilization**: any sperm can fuse with any egg (about 70 trillion combinations before crossing over).
 - **Nondisjunction** (failure to separate) produces aneuploidy, such as trisomy 21 or Turner syndrome (XO).
@@ -1485,7 +1494,7 @@ The core sections above give the steps. Added detail:
    - Activators bind **enhancers** (distal control elements), which may be far away; DNA bends so activators contact the promoter complex.
    - **Combinatorial control**: each cell type has its own set of activators, so the same genome produces different cell types (**cell differentiation**).
 3. **RNA processing**: alternative splicing.
-4. **mRNA degradation**: lifespan varies; **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).
+4. **mRNA degradation**: lifespan varies. An mRNA with a longer **half-life** is translated more times before it is broken down, so it yields more protein. The 5′ cap and poly-A tail protect every mRNA from degradation; a longer poly-A tail and sequences in the 3′ untranslated region can lengthen half-life. In data questions, dividing the protein made by the mRNA half-life tests whether lifespan explains the difference: equal values mean the mRNAs are translated equally well while they last, and a lower value means translation itself is reduced (for example, without the 5′ cap ribosomes bind poorly). **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).
 5. **Translation**: initiation factors can be regulated.
 6. **Protein processing and degradation**: cleavage, chemical modification, and **ubiquitin**-tagging for destruction by **proteasomes**.
 
@@ -1722,7 +1731,7 @@ If observed genotype frequencies differ significantly from p², 2pq, and q² (te
 !fig ap-bio/speciation.svg | Allopatric vs. sympatric speciation, and reproductive barriers. Original diagram.
 
 - **Biological species concept**: organisms that can interbreed and produce **fertile, viable offspring**.
-- **Allopatric speciation**: a geographic barrier (a river, a mountain range) splits a population, and the isolated groups diverge by selection and drift.
+- **Allopatric speciation**: a geographic barrier (a river, a mountain range) splits a population, and the isolated groups diverge by selection and drift. Geographic isolation is itself the barrier to gene flow; prezygotic and postzygotic barriers can evolve as the separated groups diverge, and they decide whether the groups stay separate species if they meet again.
 - **Sympatric speciation**: happens in the same place, through polyploidy (common in plants), habitat differentiation, or sexual selection.
 - **Prezygotic barriers** act before fertilization: habitat, temporal, behavioral, mechanical, gametic isolation.
 - **Postzygotic barriers** act after fertilization: reduced hybrid viability, reduced hybrid fertility (the mule), hybrid breakdown.
@@ -2312,7 +2321,7 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 : At 0.3 M, there's **no net water movement**, so the potato cells' water potential equals that of 0.3 M sucrose: their solute concentration is about **0.3 M**.
 
 ## Graphing rules that earn points
-1. Choose the right graph: **line graph** for continuous data over a range (time, temperature); **bar graph** for categories or treatment comparisons; **scatterplot** for correlations; **histogram** for distributions.
+1. Choose the right graph: **line graph** for continuous data over a range (time, temperature); **bar graph** for categories or treatment comparisons; **scatterplot** for correlations (then say whether the relationship is positive, negative or absent; a correlation alone does not show cause); **histogram** for distributions.
 2. Put the **independent variable on the x-axis**.
 3. Label both axes with **units**.
 4. Use an evenly spaced, linear **scale** that uses most of the grid.

@@ -1,5 +1,5 @@
-# Apexly: AP/SAT study site (scio.ly-style)
-ROADMAP.md is the single source of truth for progress. At session start, read its Current state, Recommended next steps and the active phase (not the whole file). Current focus: see ROADMAP.md (SAT paused).
+# PolyFive: AP/SAT study site (scio.ly-style; storage keys keep the old name "apexly")
+Session start: read HANDOFF.md, then ROADMAP.md (Current state, Recommended next steps, active phase only). ROADMAP.md is the single source of truth for the backlog; PROGRESS.md logs completed work and known issues. Current focus: see ROADMAP.md (SAT paused).
 - Mark a task [x] only after verifying it (tests, axe, manual check), and note how it was verified.
 - Add newly found work as prioritized checkboxes in the right phase; update the Current state summary when it changes.
 
@@ -11,20 +11,27 @@ Focus: website prototype and AP Biology only. Do not develop other courses until
 Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, hash router, localStorage ('apexly-state-v1'). No AI or API keys anywhere.
 
 ## Structure
-- index.html: shell; loads brand.js, data files, legal.js, app.js, pages.js
+- index.html: shell; loads brand.js, js/data/*.js (courses, question banks, exams, legal), app.js, pages.js
 - js/brand.js: brand name, tagline and logo (colors and fonts: tokens at the top of css/style.css)
 - js/pages.js: home, course, legal pages and the storage notice (uses window.APX from app.js)
 - css/style.css: themes and components
-- js/app.js: state, economy (Sparks), grading, achievements, shop, all page renderers
-- js/data/courses.js: courses and units (unit order = guide `# Unit N —` order)
+- js/app.js: state, economy (Sparks), grading, achievements, shop, icons (`ic()`), router, practice, test, unlimited, bookmarks and profile renderers
+- js/guides.js: guide markdown renderer (`md`), guide pages, guide search, `loadGuide` (uses window.APX)
+- js/progress.js: progress dashboard and test archive; js/game.js: leaderboard, shop, achievements (optional game features). Both use window.APX
+- js/data/courses.js: courses and units (unit order = guide `# Unit N —` order); COURSE_META (status, figures: must equal the guide's !fig count, checked by tools/check.js)
+- js/data/legal.js: policy pages (LEGAL)
 - js/data/questions.js, bank*.js: question banks. Helpers M (MCQ), N (grid-in), F (FRQ with rubric)
+- js/data/exams.js: fixed full-length exams (MCQ and FRQ id lists)
+- tools/: check.js and browser-check.js; .claude/: project agents, skills, commands
+- docs/: LAUNCH_CHECKLIST.md, ap-bio-coverage.md, gamification-review.md
 - js/guides/<courseId>.js: `GUIDES[id] = String.raw\`...\`` markdown, loaded on demand
 - SCIOLY_NOTES.md: feature analysis of scio.ly
 
 ## Run / test
 - Serve: `python3 -m http.server 8000`, open http://localhost:8000
 - Syntax: `node --check js/app.js`
-- Bank check: load the data files in node with `global.window={}`; ids must be unique, and unit indices must be in range
+- Repo checks (syntax, bank, exams, guides; runs in CI): `node tools/check.js`
+- Browser checks (axe both themes, 390px overflow, malformed import): `AXE=<path to axe.min.js> node tools/browser-check.js` (needs Playwright; `npm i axe-core` in a scratch dir, never in the repo)
 
 ## Coding rules
 - Guides: no backticks or `${` inside guide text. Headings: `# Unit N — Title`, `##` topics.
@@ -33,3 +40,13 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - Content must be accurate and aligned to the College Board CED.
 - Keep edits minimal; don't touch unrelated code.
 - After each task: commit, then `git push -u origin <branch>`. If the push gets a 403, GitHub access was lost: reconnect at claude.ai/connect-github.
+
+## Autonomous operation (standing directive from the owner; applies to every session and every delegated agent)
+You are technical lead and project manager. Work without asking on routine, reversible decisions: edit, refactor, test, fix bugs, make design/UX/architecture calls, delegate to agents (.claude/agents), add free reputable dev-only tools (never runtime dependencies), research docs and standards.
+- Loop: assess → pick the highest-impact item (impact, urgency, cost) → implement → test (function, accuracy, responsiveness, axe, visuals) → fix → update ROADMAP.md and PROGRESS.md → next. Don't stop when one task ends; keep working the backlog while limits allow.
+- Delegation: give agents a narrow task, the files they may touch and the context they need. Never let two agents edit the same file; content reviewers report findings, the lead applies edits. Review agent output before marking anything done. Agents must follow this file.
+- Priorities: AP Biology as an accurate, comprehensive flagship; a distinctive, polished design (scio.ly for usability and information architecture only, never its branding or content); reusable course infrastructure; real learning value over features; accessibility, student privacy, age-appropriate design.
+- Quality: mark done only after testing; never fabricate test results, citations or content checks. Keep the prototype working; commit before risky changes.
+- Ask the owner only for: spending money or paid services, public publishing or deployment, credentials or personal/student data, destructive changes outside the repo, legal agreements, or a change of the project's purpose. Otherwise pick a sensible default, record it in PROGRESS.md (Decisions), and continue; if blocked, switch tasks.
+- Memory: before stopping or at milestones, update PROGRESS.md (done, in progress, known issues, decisions) and HANDOFF.md (what the next session needs). Keep both short.
+- Reports to the owner: brief, at milestones: done, test results, blockers, next.

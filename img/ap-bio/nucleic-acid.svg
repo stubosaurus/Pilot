@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937"><title>A nucleotide (phosphate, five-carbon sugar, base) and two antiparallel DNA strands with A–T and G–C base pairs</title><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4f46e5"/></marker></defs><rect width="720" height="430" fill="#ffffff"/>
+<text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold">Nucleotides and the DNA double helix</text>
+<text x="140" y="62" text-anchor="middle" font-weight="bold">One nucleotide</text>
+<polygon points="150.0,164.0 184.2,188.9 171.2,229.1 128.8,229.1 115.8,188.9" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<line x1="115.76196541337447" y1="188.87538820250188" x2="96" y2="170" stroke="#374151" stroke-width="2" />
+<text x="100" y="160" font-size="11">5′ C</text>
+<line x1="96" y1="170" x2="74" y2="170" stroke="#374151" stroke-width="2" />
+<circle cx="56" cy="170" r="18" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="56" y="174" text-anchor="middle" font-size="13" font-weight="bold">P</text>
+<text x="56" y="210" text-anchor="middle" font-size="12">phosphate</text>
+<line x1="184.23803458662553" y1="188.87538820250188" x2="206" y2="188.87538820250188" stroke="#374151" stroke-width="2" />
+<rect x="206" y="170.87538820250188" width="52" height="36" rx="6" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="232" y="193.87538820250188" text-anchor="middle" font-size="12" font-weight="bold">base</text>
+<text x="150" y="206" text-anchor="middle" font-size="12" font-weight="bold">sugar</text>
+<text x="150" y="180" text-anchor="middle" font-size="11">O</text>
+<text x="187.23803458662553" y="204.87538820250188" font-size="11">1′</text>
+<text x="167.16026908252903" y="245.12461179749812" font-size="11">2′</text>
+<text x="116.83973091747097" y="245.12461179749812" font-size="11">3′</text>
+<text x="97.76196541337447" y="192.87538820250188" font-size="11">4′</text>
+<line x1="128.83973091747097" y1="229.12461179749812" x2="118.83973091747097" y2="259.1246117974981" stroke="#374151" stroke-width="2" />
+<text x="88.83973091747097" y="275.1246117974981" font-size="12" font-weight="bold">3′ –OH</text>
+<line x1="171.16026908252903" y1="229.12461179749812" x2="181.16026908252903" y2="259.1246117974981" stroke="#374151" stroke-width="2" />
+<text x="167.16026908252903" y="275.1246117974981" font-size="12">2′: –H in DNA,</text>
+<text x="167.16026908252903" y="291.1246117974981" font-size="12">–OH in RNA</text>
+<text x="30" y="340" font-size="12">Phosphodiester bonds link the</text>
+<text x="30" y="356" font-size="12">3′ carbon of one sugar to the</text>
+<text x="30" y="372" font-size="12">5′ phosphate of the next.</text>
+<line x1="290" y1="44" x2="290" y2="390" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="500" y="62" text-anchor="middle" font-weight="bold">Two antiparallel strands</text>
+<line x1="340" y1="84" x2="340" y2="334" stroke="#374151" stroke-width="2" />
+<line x1="660" y1="84" x2="660" y2="334" stroke="#374151" stroke-width="2" />
+<circle cx="340" cy="88" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="340" y="92" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<circle cx="660" cy="148" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="660" y="152" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<polygon points="372.0,104.0 385.3,113.7 380.2,129.3 363.8,129.3 358.7,113.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<polygon points="628.0,104.0 641.3,113.7 636.2,129.3 619.8,129.3 614.7,113.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<line x1="340" y1="118" x2="358" y2="118" stroke="#374151" stroke-width="2" />
+<line x1="642" y1="118" x2="660" y2="118" stroke="#374151" stroke-width="2" />
+<rect x="388" y="104" width="104" height="28" rx="4" fill="#fca5a5" stroke="#4b5563"/>
+<text x="440" y="123" text-anchor="middle" font-weight="bold">A</text>
+<rect x="542" y="104" width="70" height="28" rx="4" fill="#fde68a" stroke="#4b5563"/>
+<text x="577" y="123" text-anchor="middle" font-weight="bold">T</text>
+<line x1="494" y1="110" x2="540" y2="110" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<line x1="494" y1="126" x2="540" y2="126" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<circle cx="340" cy="148" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="340" y="152" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<circle cx="660" cy="208" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="660" y="212" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<polygon points="372.0,164.0 385.3,173.7 380.2,189.3 363.8,189.3 358.7,173.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<polygon points="628.0,164.0 641.3,173.7 636.2,189.3 619.8,189.3 614.7,173.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<line x1="340" y1="178" x2="358" y2="178" stroke="#374151" stroke-width="2" />
+<line x1="642" y1="178" x2="660" y2="178" stroke="#374151" stroke-width="2" />
+<rect x="388" y="164" width="104" height="28" rx="4" fill="#86efac" stroke="#4b5563"/>
+<text x="440" y="183" text-anchor="middle" font-weight="bold">G</text>
+<rect x="542" y="164" width="70" height="28" rx="4" fill="#93c5fd" stroke="#4b5563"/>
+<text x="577" y="183" text-anchor="middle" font-weight="bold">C</text>
+<line x1="494" y1="170" x2="540" y2="170" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<line x1="494" y1="178" x2="540" y2="178" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<line x1="494" y1="186" x2="540" y2="186" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<circle cx="340" cy="208" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="340" y="212" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<circle cx="660" cy="268" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="660" y="272" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<polygon points="372.0,224.0 385.3,233.7 380.2,249.3 363.8,249.3 358.7,233.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<polygon points="628.0,224.0 641.3,233.7 636.2,249.3 619.8,249.3 614.7,233.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<line x1="340" y1="238" x2="358" y2="238" stroke="#374151" stroke-width="2" />
+<line x1="642" y1="238" x2="660" y2="238" stroke="#374151" stroke-width="2" />
+<rect x="388" y="224" width="70" height="28" rx="4" fill="#93c5fd" stroke="#4b5563"/>
+<text x="423" y="243" text-anchor="middle" font-weight="bold">C</text>
+<rect x="508" y="224" width="104" height="28" rx="4" fill="#86efac" stroke="#4b5563"/>
+<text x="560" y="243" text-anchor="middle" font-weight="bold">G</text>
+<line x1="460" y1="230" x2="506" y2="230" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<line x1="460" y1="238" x2="506" y2="238" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<line x1="460" y1="246" x2="506" y2="246" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<circle cx="340" cy="268" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="340" y="272" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<circle cx="660" cy="328" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="660" y="332" text-anchor="middle" font-size="11" font-weight="bold">P</text>
+<polygon points="372.0,284.0 385.3,293.7 380.2,309.3 363.8,309.3 358.7,293.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<polygon points="628.0,284.0 641.3,293.7 636.2,309.3 619.8,309.3 614.7,293.7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<line x1="340" y1="298" x2="358" y2="298" stroke="#374151" stroke-width="2" />
+<line x1="642" y1="298" x2="660" y2="298" stroke="#374151" stroke-width="2" />
+<rect x="388" y="284" width="70" height="28" rx="4" fill="#fde68a" stroke="#4b5563"/>
+<text x="423" y="303" text-anchor="middle" font-weight="bold">T</text>
+<rect x="508" y="284" width="104" height="28" rx="4" fill="#fca5a5" stroke="#4b5563"/>
+<text x="560" y="303" text-anchor="middle" font-weight="bold">A</text>
+<line x1="460" y1="290" x2="506" y2="290" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<line x1="460" y1="306" x2="506" y2="306" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="340" y="66" text-anchor="middle" font-weight="bold">5′</text>
+<text x="340" y="362" text-anchor="middle" font-weight="bold">3′</text>
+<text x="660" y="66" text-anchor="middle" font-weight="bold">3′</text>
+<text x="660" y="362" text-anchor="middle" font-weight="bold">5′</text>
+<line x1="318" y1="110" x2="318" y2="300" stroke="#4f46e5" stroke-width="2" marker-end="url(#m)"/><line x1="682" y1="300" x2="682" y2="110" stroke="#4f46e5" stroke-width="2" marker-end="url(#m)"/>
+<text x="500" y="384" text-anchor="middle" font-size="12">Purines (A, G) have two rings; pyrimidines (C, T) have one.</text>
+<text x="500" y="400" text-anchor="middle" font-size="12">Each pair has one of each, so the helix is a constant width.</text>
+<text x="500" y="416" text-anchor="middle" font-size="12">A–T: 2 hydrogen bonds (dashed). G–C: 3 hydrogen bonds.</text>
+</svg>

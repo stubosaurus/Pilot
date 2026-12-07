@@ -26,8 +26,8 @@ Status of the static prototype (AP Biology baseline). This is not legal advice a
 - [ ] **GDPR / UK GDPR**: localStorage under ePrivacy is arguably "strictly necessary"; a consent prompt is shown anyway. Confirm the lawful basis and whether the hosting provider's access logs (IP addresses) need disclosure and a processor agreement.
 - [ ] **CCPA/CPRA**: likely below thresholds and no sale or sharing; recheck if analytics or monetization are added.
 - [ ] **FERPA**: not applicable while no school contracts or student records exist; schools adopting the site would need a review and possibly a data-privacy agreement.
-- [ ] **Hosting**: serve over HTTPS only; confirm the host applies `_headers` (or port them); check what access logs it keeps and for how long.
-- [ ] **CSP needs `'unsafe-inline'` for scripts** because of inline event handlers; move to delegated listeners to drop it.
+- [ ] **Hosting**: serve over HTTPS only; confirm the host applies `_headers` (or port them); check what access logs it keeps and for how long. Recommendation and steps: docs/DEPLOY.md (Cloudflare Pages; owner deploys).
+- [x] **CSP without `'unsafe-inline'` for scripts** (verified 2026-12-07: index.html meta and `_headers` use `script-src 'self'`; no inline handlers in index.html; browser-check runs with 0 CSP errors).
 - [ ] **Assistive technology**: test with real screen readers (NVDA, VoiceOver, TalkBack); automated checks do not cover this.
 - [ ] **Content accuracy**: AP Biology reviewed against the CED and OpenStax; draft courses are not yet reviewed and should stay labeled as drafts.
 - [ ] **Monetization**: none. If added, disclose pricing, billing, renewal, cancellation and refund terms before purchase, and update the Refunds page.

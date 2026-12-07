@@ -1,0 +1,70 @@
+# Content review 2026-12-07b (second reader)
+
+Scope: `git diff HEAD~6 -- js/guides/ap-bio.js js/data img/ap-bio` on claude/peaceful-gauss-c2oy8d. IDs checked by loading the banks in Node: bio5-ap-bio-4 (unit index 2, energetics), bio5-ap-bio-5 (unit index 4, heredity), b2-ap-bio-16 (Hardy–Weinberg), b2-ap-bio-17 (chi-square df), bb-ap-bio-22 (onion root tip). autoCheck (js/app.js line 87-88) lowercases and collapses whitespace, then uses plain `includes`, so keywords are substring matches with no word boundaries.
+
+## Findings
+
+| Item | Severity | Problem | Exact replacement text |
+|---|---|---|---|
+| bio5-ap-bio-5, rubric row 2 keywords | error | `'ii-1'` is a substring of `'iii-1'`, so any response that mentions III-1 (for example "II-2 has unaffected children III-1 and III-2") gets the point. A wrong answer such as "II-1, II-2 and II-3" also gets it. | `['only ii-1', 'ii-1 only', 'just ii-1', 'only the daughter', 'only the affected daughter', 'only the female', 'only she', 'only her']` |
+| bio5-ap-bio-5, rubric row 1 keywords | fix | `'mother'` and `'egg'` are too broad. Part (d) of the stem says "unaffected mother", so any answer that restates (d) gets the point, and so does the wrong answer "inherited from both the mother and the father". | `['only from the mother', 'from the mother only', 'only the mother', 'mother only', 'only from mothers', 'maternal', 'egg cytoplasm', 'through the egg', 'from the egg', "mother's egg"]` |
+| bio5-ap-bio-5, rubric row 4 keywords | fix | `'sperm'`, `'father'` and `'paternal'` turn up in a typical correct answer to (a) ("sperm mitochondria are not passed on", "not from the father"), and part (d) of the stem says "affected father". So row 4 gets the point without (d) being answered. | `['contradict', 'does not support', 'not consistent', 'inconsistent', 'cannot have inherited', 'could not have inherited', 'not inherited from the father', 'father cannot pass', 'fathers cannot pass', 'father does not pass', 'fathers do not pass', 'not passed by the father']` |
+| bio5-ap-bio-5, rubric row 3 keywords | fix | `'all children'`, `'every child'` and `'all of the children'` turn up in typical answers to (a) and (d) ("a mother passes mtDNA to all children", "every child receives mitochondria from the mother"). | `['all affected', 'all will be affected', 'all would be affected', 'all are affected', 'all be affected', 'all of them would be affected', 'all of her children would be affected', 'sons and daughters', '100%']` |
+| bio5-ap-bio-5, stem | nit | Generation III is numbered so that II-1's children (the leftmost sibling's) are III-3 and III-4, while II-2's are III-1 and III-2. This is unconventional and, with no figure, easy to misread. The rows are consistent as written, so this is optional. | Optional: swap the labels so that II-1's children are III-1 and III-2 and II-2's are III-3 and III-4. Then update (c) ("III-1"), the sample (c) and the keyword lists to match. |
+| bio5-ap-bio-4, rubric row 3 keywords | fix | `'gradient'` is in the sample answer to (d) ("With the gradient gone...") and in the common wrong answer to (c) "X blocks the ETC so no gradient is made". So row 3 gets the point from (d) or from a wrong mechanism. | `['leak', 'bypass', 'without passing through atp synthase', 'not through atp synthase', 'instead of through atp synthase', 'gradient is lost', 'loses the gradient', 'dissipat', 'collapse']` |
+| bio5-ap-bio-4, rubric row 4 keywords | nit | `'faster'` is generic: it matches "H⁺ leaks back faster" in (c). | `['runs faster', 'flow faster', 'flows faster', 'pump faster', 'pumping faster', 'speeds up', 'no longer opposed', 'not opposed', 'less resistance', 'heat']` |
+| bio5-ap-bio-4, stem | nit | ATP production by isolated mitochondria needs ADP and Pᵢ, but the stem supplies only pyruvate. | Replace "added it to isolated mitochondria supplied with pyruvate." with "added it to isolated mitochondria supplied with pyruvate, ADP and phosphate." |
+| Guide, mRNA degradation (line 1497) | fix | (1) Every mRNA has a 5′ cap and a poly-A tail, so "protected by its 5′ cap and poly-A tail" wrongly suggests that the cap and tail explain differences in half-life. The real differences come from poly-A tail length, 3′ UTR sequences and miRNA binding. (2) Protein ÷ mRNA measures protein made per message (translation efficiency). It does not measure mRNA half-life: a longer half-life raises the mRNA amount itself. Putting the two ideas in one sentence implies the ratio reveals half-life. (3) The guide divides by mRNA amount, but its companion FRQ bio5-ap-bio-7 divides protein by half-life, so the guide does not prepare students for that FRQ. | `4. **mRNA degradation**: lifespan varies. An mRNA with a longer **half-life** is translated more times before it is broken down, so it yields more protein. The 5′ cap and poly-A tail protect every mRNA from degradation; a longer poly-A tail and sequences in the 3′ untranslated region can lengthen half-life. In data questions, dividing the protein made by the mRNA half-life tests whether lifespan explains the difference: equal values mean the mRNAs are translated equally well while they last, and a lower value means translation itself is reduced (for example, without the 5′ cap ribosomes bind poorly). **microRNAs (miRNAs)** and **siRNAs** bind complementary mRNA to block translation or trigger degradation (**RNA interference**).` |
+| Guide, allopatric speciation note (line 1734) | nit | "can evolve later" suggests the barriers come after isolation ends. They evolve during the separation, as the groups diverge. | `Geographic isolation is itself the barrier to gene flow; prezygotic and postzygotic barriers can evolve as the separated groups diverge, and they decide whether the groups stay separate species if they meet again.` |
+| Guide, membrane-transport figure caption (line 397) | nit | In cotransport, Na⁺ moves down its gradient. Only the co-transported solute moves against its gradient. | `!fig ap-bio/membrane-transport.svg \| Passive transport (simple diffusion, channels, carriers) moves substances down their gradients; active transport (the Na⁺/K⁺ pump, cotransport) uses energy to move at least one substance against its gradient. Original diagram.` |
+| img/ap-bio/nucleic-acid.svg | nit | The ring oxygen (top vertex of the pentagon, 150,164) has no label. Carbons 1′ to 4′ and 5′ are labeled and placed correctly. | Add after the `4′` text element: `<text x="146" y="158" text-anchor="end" font-size="11">O</text>` (adjust position if it overlaps the "5′ C" label at 100,160) |
+
+## No change needed
+
+- **bio5-ap-bio-4 science**: the data fit a classic uncoupler (O₂ use 120 to 180, ATP 100 to 20). The sample answers for (a) to (d) are accurate, including respiratory control (a steep gradient slows the pumps) and the energy being released as heat (CED 3.6, decoupling). The row 1 and row 2 keywords are acceptable.
+- **bio5-ap-bio-5 science**: the pedigree is consistent with mitochondrial inheritance (all children of affected females affected, no children of affected males affected). The answers to (b) (II-1 only), (c) (all affected) and (d) are correct.
+- **Guide, vehicle control**: correct.
+- **Guide, heat-shock proteins**: correct. They are stress-induced chaperones and a valid example of environment-driven gene expression.
+- **Guide, chiasmata**: correct. Chiasmata, with arm cohesion, hold homologs together until anaphase I and ensure bipolar attachment. Achiasmate pairs are prone to nondisjunction, giving n + 1 and n − 1 gametes.
+- **Guide, scatterplot note**: correct.
+- **membrane-transport.svg**: correct.
+  - Outside is on top.
+  - Simple diffusion, channel and carrier arrows all point from high to low concentration.
+  - The pump arrow points outward for 3 Na⁺ and inward for 2 K⁺. Na⁺ is high outside and K⁺ is high inside, so both move against their gradients.
+  - In cotransport, Na⁺ moves in down its gradient and glucose moves in against its gradient (high inside).
+  - Legend colors match the dots.
+- **calvin-cycle.svg**: correct.
+  - The arrows run RuBP → 3-PGA → G3P → back to RuBP.
+  - The stoichiometry is right: 3 RuBP + 3 CO₂ → 6 3-PGA, 6 ATP and 6 NADPH → 6 G3P, 5 G3P + 3 ATP → 3 RuBP, 1 G3P exported, 9 ATP and 6 NADPH in total.
+  - The figure matches the guide text.
+- **nucleic-acid.svg** (apart from the O label nit): correct.
+  - The base is on 1′, 5′ C hangs off 4′, and the 3′ –OH and the 2′ –H/–OH note are right.
+  - The left strand runs 5′ (phosphate end) at the top to 3′ (free sugar) at the bottom, and the right strand is reversed (its bottom phosphate is the 5′ end). The arrows match.
+  - Purines are drawn 104 wide and pyrimidines 70, every pair spans the same total width, A–T has 2 dashed bonds and G–C has 3.
+- **b2-ap-bio-16**: correct (q = 0.3, 2pq = 0.42, and it addresses the pq pitfall).
+- **b2-ap-bio-17**: correct (df = 3; critical value 7.81 at p = 0.05 matches the guide table).
+- **bb-ap-bio-22**: correct (0.15 × 20 = 3 h; the asynchrony rationale fits the stated assumption).
+
+## Addendum: bio5-ap-bio-6 to -9 (IDs confirmed by loading the bank)
+
+| Item | Severity | Problem | Exact replacement text |
+|---|---|---|---|
+| bio5-ap-bio-7, rubric row 4 keywords | error | `'40'` is a substring of `'400'`, so every correct answer to (c) ("400 / 8 = 50") gets the (d) point. `'ribosome'` also turns up in typical answers to (b) ("translated by ribosomes for longer"). | `['= 40', '=40', '40 units', '40 per hour', 'not supported', 'not fully supported', 'also helps translation', 'ribosome binding', 'ribosomes bind', 'translation initiation', 'initiat']` |
+| bio5-ap-bio-7, rubric row 3 keywords | fix | `'50'` matches 500, 150 and 0.50, and the expected answer to (d) ("lower than 50") contains it, so (c) gets the point from (d). | `['= 50', '=50', '50 units', '50 per hour', 'both 50', 'both are 50', 'both equal 50', '50 and 50']` |
+| bio5-ap-bio-7, rubric row 1 keywords | fix | `'cap'` and `'tail'` appear in the stem and in every answer to (d) ("the cap helps ribosomes bind"), so row 1 gets the point without (a) being answered. `'cap'` also matches words like "capacity". | `['splic', 'intron', 'guanine', 'capping', 'cap is added', 'add a 5', 'adding a 5', 'add a poly-a', 'adding a poly-a', 'poly-a tail is added', 'tail is added']` |
+| bio5-ap-bio-7, sample (c) and (d) wording | fix | (1) "The tail changes output only through mRNA lifespan" overgeneralizes: the poly-A tail, through poly-A-binding protein, also promotes translation. The data only show that the effect in this experiment is explained by lifespan. (2) Rubric row 4 says "not fully supported" but sample (d) says "The claim is not supported". | In sample (c), replace "The tail changes output only through mRNA lifespan." with "In these data, the shorter tail lowers output only by shortening mRNA lifespan." In sample (d), replace "The claim is not supported." with "The claim is not fully supported: the cap protects the mRNA and also promotes translation." |
+| bio5-ap-bio-6, rubric row 1 keywords | fix | `'no epinephrine'` is in the stem ("forskolin ... with no epinephrine") and in typical (d) answers. It also matches the wrong answer "forskolin with no epinephrine is the negative control". `'no hormone'` turns up in (d) answers as well. | `['buffer only', 'buffer alone', 'buffer-only', 'only buffer', 'baseline']` |
+| bio5-ap-bio-6, rubric row 4 keywords | fix | `'camp'` and `'adenylyl cyclase'` are in the stem and in the claim. Any answer to (d), including one that only restates the claim, gets the point without the necessary-and-sufficient reasoning. | `['necessary', 'sufficient', 'needed for', 'is needed', 'required', 'is enough', 'enough on its own', 'same response', 'same effect', 'mimic']` |
+| bio5-ap-bio-6, rubric row 2 keywords | nit | `'no difference'` can come from (d) ("no difference between forskolin and epinephrine"). Acceptable. | No change, or replace with `'no difference between the buffer'` alongside the other keywords. |
+| bio5-ap-bio-8, rubric row 2 keywords | fix | The common phrasings "grasshopper to the spider" and "->" are not matched, so correct answers miss the point. | `['grasshopper to spider', 'grasshopper to the spider', 'grasshoppers to spider', 'grasshoppers to the spider', 'spider to sparrow', 'spider to the sparrow', 'spiders to sparrow', 'grasshopper → spider', 'spider → sparrow', 'grasshopper -> spider', 'spider -> sparrow']` |
+| bio5-ap-bio-8, rubric row 3 keywords | nit | `'increase'` matches the wrong answer "hawk predation on mice increases, so mice decrease". | `['mice increase', 'mouse population increase', 'mouse population would increase', 'mouse population will increase', 'more mice', 'less predation', 'fewer predators']` |
+| bio5-ap-bio-9, rubric row 1 keywords | nit | `'scatter'` gives the point even when the axes are reversed. That is acceptable for a keyword check, because the self-grader sees the row text. | No change needed. |
+
+No change needed (science):
+- **bio5-ap-bio-6**: correct.
+  - The percent change is right: (25 − 5)/5 = 400 percent.
+  - The ±2 SE intervals are interpreted correctly: buffer 4–6 and epinephrine 22–28 do not overlap; inhibitor 5–7 overlaps buffer.
+  - The forskolin and inhibitor logic (cAMP necessary and sufficient) is right and fits CED 4.2/4.3.
+- **bio5-ap-bio-7**: the arithmetic is right (50, 50, 40), and it is accurate that the cap aids both stability and translation initiation. The per-hour-of-half-life metric is a simplification of exponential decay, but it is defined in the stem and is acceptable for AP.
+- **bio5-ap-bio-8**: correct. Snakes are secondary consumers at the third trophic level, the arrows point toward the eater, the mouse population increases in the short term, and 10,000 → 1,000 → 100 kJ per m² per year is right. Row 1 and row 4 keywords are fine.
+- **bio5-ap-bio-9**: correct. Scatterplot with area on the x-axis, positive correlation, the habitat and niche reasons and lower extinction on larger islands, and correlation is not causation. The row 2 to row 4 keywords are adequate.
