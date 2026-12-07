@@ -9,7 +9,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
-- Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers; no tests or CI in the repo. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
+- Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers. `node tools/check.js` (syntax, bank, guides) runs in CI; no browser tests yet. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
 - Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
 - Gamification (Sparks, shop, bot leaderboard) is not reviewed for minors or dark patterns.
 
@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Continue AP Biology depth: ≥20k-word guide check, full-length exam.
-4. **High** Automated tests/CI and the gamification review for minors.
+4. **High** Gamification review for minors; browser tests (import, axe).
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -63,7 +63,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (criterion: `wc -w js/guides/<biology id>.js` ≥20,000 and checklist complete; status ready only after review). Other courses: Chem (in progress), Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang (blocked: on hold until instructed).
 - [ ] **High** Expand question banks to ≥100 per course, with hard items and FRQs, AP Biology first (criterion: per-course count and per-unit minimum pass bank check). Other courses (blocked: on hold until instructed).
 - [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
-- [ ] **High** Confirm every question has an explanation, since the home page promises one per answer (criterion: count of questions with empty `exp` is 0).
+- [x] **High** Confirm every question has an explanation, since the home page promises one per answer (verified 2026-12-07: `node tools/check.js` reports 0 MCQ/grid-in questions with empty `exp` across all 382; FRQs carry rubrics and samples instead).
 - [x] **Medium** Expand AP Biology bank from 84 to ≥100 (verified 2026-12-07: 103 AP Bio questions; 382 ids unique, 0 out-of-range units/answers; node --check passes; Playwright load of home, course and practice gives 0 console errors).
 - [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
 - [ ] **Medium** Fix copy that overstates draft courses: home "Every unit of the course framework" and guide cards (criterion: copy only claims full coverage for ready courses).
@@ -103,7 +103,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Schema-validate imported progress: `load` only strips characters, so favorites and test configs are not checked (verified 2026-12-07: schema validation of all stored and imported state; malformed import test gives 0 errors on all routes).
 
 **Tech debt**
-- [ ] **High** No automated tests or CI in the repo: add repo-local Node scripts with no dependencies for the bank check, guide unit-order check, import test and axe run (criterion: one command passes locally).
+- [x] **High** Repo-local check script and CI (verified 2026-12-07: `node tools/check.js` runs syntax, bank (ids, units, answers, difficulty, explanations, FRQ rubrics, AP Bio ≥100 and ≥8 MCQ + 1 FRQ per unit) and guide checks (unit headings match courses.js, no backtick or `${`); passes locally; negative test with a bad answer index, misnumbered unit and syntax error fails with exit 1; `.github/workflows/check.yml` runs it on push).
+- [ ] **Medium** Add the import test and axe run as Playwright scripts (need axe-core, so dev-only, not in CI unless vendored) (criterion: one command runs both locally).
 - [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines).
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
 - [ ] **Low** Cache parsed guide HTML; `md()` reparses the whole guide on every render (criterion: a re-render of the same guide does not reparse).
