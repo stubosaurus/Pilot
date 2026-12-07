@@ -16,6 +16,8 @@ window.courseById = id => COURSES.find(c => c.id === id);
 // Course status drives catalog badges and placeholders: 'ready' (reviewed against the CED), 'draft' (early content), 'planned'.
 window.COURSE_META = {
   'ap-bio': { status: 'ready', reviewed: 'December 2026', figures: 55, blurb: 'All 8 units of the 2025 Course and Exam Description, with diagrams, micrographs, worked FRQs, and unit quizzes.',
-    weights: ['8–11%', '10–13%', '12–16%', '10–15%', '8–11%', '12–16%', '13–20%', '10–15%'] },
+    weights: ['8–11%', '10–13%', '12–16%', '10–15%', '8–11%', '12–16%', '13–20%', '10–15%'],
+    // Released FRQs on AP Central (it keeps the last three years), mapped by unit: [year, question]
+    released: { url: 'https://apcentral.collegeboard.org/media/pdf/ap{y}-frq-biology.pdf', units: [[[23, 1], [24, 2]], [[24, 3], [25, 1]], [[23, 2], [23, 4], [24, 2], [25, 5]], [[23, 1], [25, 2]], [[24, 1], [25, 6]], [[23, 6], [24, 6], [25, 1]], [[23, 5], [24, 5], [25, 4]], [[23, 3], [24, 4], [25, 3]]] } },
 };
 COURSES.forEach(c => Object.assign(c, { status: 'draft', blurb: 'Early draft guide and a small question set. Full course coming later.' }, COURSE_META[c.id] || {}));

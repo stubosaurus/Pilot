@@ -41,7 +41,7 @@ R.course = (args, id) => {
     const s = us[i], [lab, cls] = mastery(s), qn = QUESTIONS.filter(q => q.c === c.id && q.u === i && q.type === 'mcq').length;
     return `<li class="unit"><span class="mk${cls === 'good' ? ' done' : ''}" aria-hidden="true">${i + 1}</span><div class="ubody">
       <h3><a href="#/guides/${c.id}?u=${i}">Unit ${i + 1}: ${esc(u)}</a></h3><p class="small muted">${c.weights ? c.weights[i] + ' of exam · ' : ''}${seen.includes(i + 1) ? 'Guide visited · ' : ''}${s ? `${s.c} of ${s.a} correct (${pct(s.c, s.a)}%) · <span class="${cls}">${lab}</span>` : 'No practice yet'}</p>
-      ${s ? meter(pct(s.c, s.a), `Unit ${i + 1} accuracy`) : ''}</div>
+      ${s ? meter(pct(s.c, s.a), `Unit ${i + 1} accuracy`) : ''}${c.released ? `<p class="small muted rel">Released FRQs: ${c.released.units[i].map(([y, q]) => `<a class="link" href="${c.released.url.replace('{y}', y)}" target="_blank" rel="noopener">20${y} Q${q}<span class="sr-only"> (College Board PDF, opens in a new tab)</span></a>`).join(', ')}</p>` : ''}</div>
       <div class="uact"><a class="btn sm" href="#/guides/${c.id}?u=${i}">Read</a><button class="btn sm" ${qn ? '' : 'disabled'} ${on('click','quiz',c.id,i)}>Quiz${qn ? ` (${Math.min(10, qn)})` : ''}</button></div></li>`;
   }).join('');
   const acc = cs ? pct(cs.c, cs.a) : 0, ex = exams(c.id);

@@ -161,7 +161,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 - [ ] **Medium** Reactivate SAT: SAT Math and SAT Reading & Writing guides ≥20k words and ≥100 questions each (criterion: status ready after review). (blocked: SAT paused per CLAUDE.md)
 - [x] **Low** Triage feature ideas in SCIOLY_NOTES.md (verified 2026-12-07: Triage section added; guide review date shipped).
-- [ ] **Low** Per-unit links to official released AP Biology FRQs on the course page (links only).
+- [x] **Low** Per-unit links to official released AP Biology FRQs on the course page (2023–2025 PDFs on AP Central, mapped by reading each question; verified 2026-12-07: PDFs return 200, axe passes). Update the map when AP Central drops 2023.
 - [ ] **Low** Accounts or cloud sync (blocked: COPPA, GDPR, FERPA reviews; no backend today).
 - [ ] **Low** Analytics (blocked: privacy stance; CCPA recheck).
 - [ ] **Low** Monetization (blocked: pricing, billing, renewal and refund disclosures must be written first).

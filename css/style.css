@@ -194,6 +194,7 @@ a.card.ccard,.ccard{display:flex;justify-content:space-between;align-items:cente
 .unit{display:flex;gap:20px;align-items:center;padding:20px 24px;background:var(--surface);border:1px solid var(--card-line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .2s var(--ease)}
 .unit:hover{border-color:var(--acc-line);box-shadow:var(--shadow-md)}
 .ubody{flex:1;min-width:0}.ubody h3{margin:0;font-size:1.0625rem}.ubody h3 a:hover{color:var(--acc)}.ubody p{margin:3px 0 0}.ubody .meter{margin-top:10px;max-width:320px;height:6px}.uact{display:flex;gap:8px;flex:none}
+.ubody .rel{margin-top:6px}
 .side li+li{margin-top:16px}.side h2{display:flex;align-items:center;gap:8px}.side h2 .i{color:var(--acc)}
 
 /* ===== Progress page ===== */
