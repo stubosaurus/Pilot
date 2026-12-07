@@ -1,5 +1,7 @@
 # Apexly: AP/SAT study site (scio.ly-style)
-Read ROADMAP.md at session start. Current focus: AP guides at scio.ly depth (SAT paused).
+ROADMAP.md is the single source of truth for progress. At session start, read its Current state, Recommended next steps and the active phase (not the whole file). Current focus: see ROADMAP.md (SAT paused).
+- Mark a task [x] only after verifying it (tests, axe, manual check), and note how it was verified.
+- Add newly found work as prioritized checkboxes in the right phase; update the Current state summary when it changes.
 
 ## Stack
 Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, hash router, localStorage ('apexly-state-v1'). No AI or API keys anywhere.
