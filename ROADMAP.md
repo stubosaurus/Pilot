@@ -16,8 +16,9 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** AP Biology polish: performance check, long-format FRQs.
-4. **High** Gamification review for minors; browser tests (import, axe).
+3. **High** Gamification review for minors (Sparks, shop, bot leaderboard).
+4. **Medium** AP Biology long-format FRQs and a second exam.
+5. **Medium** Browser tests (import, axe) as a repo script.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -95,7 +96,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **Medium** Consent banner at 390px (verified 2026-12-07: body reserves the banner's height, so the footer ends above the banner when scrolled to the bottom; banner moved after the header in the DOM so it is the next Tab stop after the nav; Enter on "Don't save" removes it and the padding; axe 0).
 - [ ] **Low** Derive the hardcoded `figures: 52` in js/data/courses.js from the image data (criterion: value computed, not typed).
 - [x] **High** Desktop and mobile usability pass on every route (verified 2026-12-07: Playwright sweep of 16 routes at 390 and 1280 in both themes: 0 overflow, 0 page errors, axe 0. Touch targets ≥44px at ≤640px for header, menu, footer, buttons, selects, inputs, guide nav and standalone links; nav and footer ≥44px at all widths. Remaining under 44: inline text links inside sentences and headings, and footer link widths (WCAG 2.2 spacing exception), plus 24px checkboxes inside full-width labels. Desktop keeps 32px small buttons (WCAG 2.2 AA needs 24). Fixed axe scrollable-region-focusable on guide tables).
-- [ ] **High** Performance check (criterion: home and AP Biology guide first render measured and recorded; no console errors).
+- [x] **High** Performance check (verified 2026-12-07: Playwright at 390px, 1.6 Mbps, 150 ms latency, 4x CPU slowdown, local server, median of 3: home FCP 420 ms, LCP 2.14 s, 281 KB; AP Bio guide overview FCP 420 ms, LCP 1.89 s, 472 KB; Unit 7 LCP 1.92 s; guide re-render 2 ms; 0 console errors. All under the 2.5 s LCP "good" mark. Re-measure on the real host once chosen).
 
 **Accessibility**
 - [ ] **Medium** Extend axe runs beyond the 13 routes to unlimited mode, test grading, report dialog, archive detail and callout-heavy guide pages (criterion: axe 0 in both themes).
@@ -109,7 +110,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Medium** Add the import test and axe run as Playwright scripts (need axe-core, so dev-only, not in CI unless vendored) (criterion: one command runs both locally).
 - [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines).
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
-- [ ] **Low** Cache parsed guide HTML; `md()` reparses the whole guide on every render (criterion: a re-render of the same guide does not reparse).
+- [x] **Low** Cache parsed guide HTML (verified 2026-12-07: `guideParts` already caches per guide in `gcache`; measured re-render 2 ms).
 - [x] **Low** Rename `aiTools()` to `guideLink()` (verified 2026-12-07: `grep aiTools` returns 0; quiz review shows "Review this unit in the guide" links, 0 page errors).
 - [ ] **Low** Documentation drift: CLAUDE.md structure omits pages.js, legal.js and bank-bio.js and says app.js has all renderers (owner: user, since CLAUDE.md is config).
 
