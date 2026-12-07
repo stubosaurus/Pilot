@@ -89,7 +89,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 **Bugs**
 - [x] **Critical** Favorites with an unknown course id crash the dashboard (`courseById(f.course).name` in `R.dashboard`) (verified 2026-12-07: malformed file import, then dashboard, archive, bookmarks, course, profile and practice visited with 0 errors).
 - [x] **High** Practice search: `setSelectionRange(99,99)` moves the caret to the end and every keystroke re-renders (verified 2026-12-07: typing mid-string keeps caret position).
-- [ ] **Low** `A.retake` renders twice, once directly and once via hashchange (criterion: one render per action).
+- [x] **Low** `A.retake` renders twice (verified 2026-12-07: Playwright counts 1 `R.test` render per retake from both #/test and an archive review; timer starts; 0 page errors).
 
 **UI/UX**
 - [ ] **Medium** Check the consent banner at 390px: it must not hide content and must be reachable by keyboard (criterion: manual check plus axe 0).
