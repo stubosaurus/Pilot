@@ -1,5 +1,14 @@
 # Roadmap (top = highest priority)
 
+## Now: Website prototype (AP Bio baseline)
+1. Site shell: landing homepage, course catalog with placeholders for unfinished courses, course dashboard with unit navigation (reusable components, config-driven courses)
+2. Practice + quizzes: unit quizzes from AP Bio bank, progress tracking per unit
+3. Legal pages: privacy, terms, cookies, refunds (no monetization), accessibility statement, trademark/non-affiliation; footer; cookie/consent banner (essential-only storage); data export/delete
+4. Accessibility pass (WCAG 2.2 AA): semantics, alt text, focus, contrast, keyboard, reduced motion; automated axe check
+5. Security pass: CSP + security headers config, XSS review of renderers, no secrets, dependency audit
+6. Remove misleading content (fake leaderboard players, unsupported claims); pre-launch compliance and security checklist (docs/LAUNCH_CHECKLIST.md)
+7. Verify desktop/mobile, publish preview
+
 ## Done
 - Static SPA: dashboard, practice, tests, unlimited mode, bookmarks, profile
 - Sparks economy, streaks, power-ups, shop cosmetics, 19 achievements, leaderboard

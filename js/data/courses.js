@@ -13,3 +13,9 @@ window.COURSES = [
   { id: 'sat-rw', name: 'SAT Reading & Writing', cat: 'SAT', exam: 'SAT', units: ['Craft & Structure', 'Information & Ideas', 'Standard English Conventions', 'Expression of Ideas'] },
 ];
 window.courseById = id => COURSES.find(c => c.id === id);
+// Course status drives catalog badges and placeholders: 'ready' (reviewed against the CED), 'draft' (early content), 'planned'.
+window.COURSE_META = {
+  'ap-bio': { status: 'ready', figures: 52, blurb: 'All 8 units of the 2025 Course and Exam Description, with diagrams, micrographs, worked FRQs, and unit quizzes.',
+    weights: ['8–11%', '10–13%', '12–16%', '10–15%', '8–11%', '12–16%', '13–20%', '10–15%'] },
+};
+COURSES.forEach(c => Object.assign(c, { status: 'draft', blurb: 'Early draft guide and a small question set. Full course coming later.' }, COURSE_META[c.id] || {}));

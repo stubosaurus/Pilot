@@ -3,9 +3,16 @@
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
   favs: [], bookmarks: [], reports: {}, tests: [], owned: ['theme-ocean', 'av-owl'], equipped: { theme: 'ocean', avatar: '🦉', title: '' },
-  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: false, unlimitedRun: 0 };
-let S = Object.assign(structuredClone(DEF), (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} chrome(); };
+  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: false, unlimitedRun: 0, units: {} };
+// Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
+const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
+let consent = ls.get(CKEY);
+// Strip characters that could break out of HTML/attribute/JS contexts from any stored or imported data.
+const clean = v => typeof v === 'string' ? v.replace(/[<>"`\\]/g, '').slice(0, 5000) : typeof v === 'number' ? (Number.isFinite(v) ? v : 0) : Array.isArray(v) ? v.slice(0, 5000).map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).slice(0, 5000).map(([k, x]) => [clean(k), clean(x)])) : typeof v === 'boolean' || v === null ? v : null;
+const load = t => { try { const o = clean(JSON.parse(t || '{}')); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+let S = Object.assign(structuredClone(DEF), consent === 'none' ? {} : load(ls.get(KEY)));
+const persist = () => { if (consent === 'save') ls.set(KEY, JSON.stringify(S)); };
+const save = () => { persist(); chrome(); };
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (d = new Date()) => d.toLocaleDateString('en-CA');
@@ -39,7 +46,8 @@ function record(q, frac) {
   const d = S.daily[day()] ||= { a: 0, c: 0, s: 0 };
   const cs = S.courses[q.c] ||= { a: 0, c: 0 };
   const ok = frac >= 0.999;
-  d.a++; cs.a++; if (ok) { d.c++; cs.c++; }
+  const us = (S.units[q.c] ||= {})[q.u] ||= { a: 0, c: 0 };
+  d.a++; cs.a++; us.a++; if (ok) { d.c++; cs.c++; us.c++; }
   if (q.type === 'frq') S.frq++;
   let got = 0;
   if (frac > 0) {
@@ -127,6 +135,8 @@ function pool(cfg) {
     (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')));
 }
 const defCfg = c => ({ course: c, n: 10, time: 15, type: 'mcq', diff: 'all', units: [] });
+const int = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+function validCfg(x) { const c = courseById(x?.course); if (!c) return null; return { course: c.id, n: int(x.n, 1, 50, 10), time: int(x.time, 1, 180, 15), type: ['mcq', 'mix', 'frq'].includes(x.type) ? x.type : 'mcq', diff: ['all', '1', '2', '3'].includes(String(x.diff)) ? String(x.diff) : 'all', units: Array.isArray(x.units) ? [...new Set(x.units.map(u => int(u, 0, c.units.length - 1, 0)))] : [] }; }
 const cfgLabel = c => `${c.n} qs · ${c.time} min · ${{ mcq: 'MCQ', mix: 'MCQ+FRQ', frq: 'FRQ' }[c.type]}`;
 
 // ================= renderers =================
@@ -198,7 +208,7 @@ function accChart(n) {
 
 // ---------- practice ----------
 R.practice = (args) => {
-  if (args.c) { try { A.cfg = JSON.parse(atob(args.c)); } catch { } history.replaceState(null, '', '#/practice'); }
+  if (args.c) { try { A.cfg = validCfg(JSON.parse(atob(args.c))); } catch { } history.replaceState(null, '', '#/practice'); }
   A.cfg ||= defCfg(COURSES[0].id);
   const c = A.cfg, course = courseById(c.course), f = A.filter || 'All', s = (A.search || '').toLowerCase();
   const list = COURSES.filter(x => (f === 'All' || x.exam === f) && x.name.toLowerCase().includes(s));
@@ -222,7 +232,7 @@ R.practice = (args) => {
     </div></div>`;
 };
 A.pick = id => { A.cfg = defCfg(id); render(); };
-A.set = (k, v) => { A.cfg[k] = v; render(); };
+A.set = (k, v) => { A.cfg[k] = v; A.cfg = validCfg(A.cfg) || defCfg(COURSES[0].id); render(); };
 A.unit = (i, on) => { const u = A.cfg.units; on ? u.push(i) : u.splice(u.indexOf(i), 1); u.sort(); render(); document.querySelector('details.dd').open = true; };
 A.fav = () => { const j = JSON.stringify(A.cfg), i = S.favs.findIndex(x => JSON.stringify(x) === j); if (i >= 0) S.favs.splice(i, 1); else { if (S.favs.length >= 4) S.favs.shift(); S.favs.push(structuredClone(A.cfg)); toast('Saved to favorites ❤️'); } save(); render(); };
 A.share = () => { const u = location.href.split('#')[0] + '#/practice?c=' + btoa(JSON.stringify(A.cfg)); navigator.clipboard?.writeText(u); toast('Share link copied'); };
@@ -247,7 +257,7 @@ R.test = () => {
   const T = A.test; if (!T) return (location.hash = '#/practice');
   clearInterval(timer);
   const qs = T.qids.map(qById);
-  const head = `<div class="row between"><div><h1>${esc(T.title)}</h1><a class="muted small" href="#/practice">← Go back</a></div>${T.phase === 'answer' ? '<div class="pill" style="font-size:18px">⏱ <span id="clock"></span></div>' : ''}</div>`;
+  const head = `<div class="row between"><div><h1>${esc(T.title)}</h1><a class="muted small" href="${T.back || '#/practice'}">← ${T.back ? 'Back to course' : 'Go back'}</a></div>${T.phase === 'answer' ? '<div class="pill" style="font-size:18px">⏱ <span id="clock"></span></div>' : ''}</div>`;
   if (T.phase === 'done') return reviewTest(T, head);
   app.innerHTML = head + `<p class="muted">${T.phase === 'grade' ? 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.' : `${qs.length} questions · answer, then submit.`}</p>` +
     qs.map((q, i) => qCard(q, i, T)).join('') +
@@ -300,7 +310,7 @@ A.finish = () => {
 function reviewTest(T, head) {
   const qs = T.qids.map(qById);
   app.innerHTML = head + `<div class="card row between" style="margin:16px 0"><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:20px">(${pct(T.score, T.max)}%)</span></div><div class="muted">+${T.got} ✦ earned · ${new Date(T.date).toLocaleString()}</div></div>
-  <div class="row"><button class="btn" onclick="A.retake(${T.id})">Retake</button><a class="btn pri" href="#/practice">New test</a></div></div>` +
+  <div class="row"><button class="btn" onclick="A.retake(${T.id})">Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` +
     qs.map((q, i) => {
       const a = T.ans[q.id], c = courseById(q.c); let body = '';
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot"></span>${esc(ch)}</div>`).join('');
@@ -435,7 +445,7 @@ R.guides = (args, id) => {
   const groups = ['AP', 'SAT'].map(ex => { const cs = COURSES.filter(c => c.exam === ex); return `<h2 style="margin-top:28px">${ex === 'AP' ? 'AP Courses' : 'SAT'} <span class="muted small">${cs.length} guides</span></h2><div class="grid g3" style="gap:10px">${cs.map(c => `<a class="card row between" style="padding:12px 14px" href="#/guides/${c.id}"><span>${c.name}</span><span class="small muted">${S.guides[c.id] ? '✓ read' : '● ' + c.cat}</span></a>`).join('')}</div>`; }).join('');
   app.innerHTML = `<h1>Apexly Guides</h1><p class="muted">Free, in-depth study guides for every AP course and SAT section: every unit of the course framework, with key facts, worked examples, common pitfalls, and self-tests.</p>${groups}`;
 };
-A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
 // ---------- Review in guide ----------
 function aiTools(q) { return `<div class="row wrap" style="margin-top:10px"><a class="btn sm" href="#/guides/${q.c}?u=${q.u}">📖 Review in guide</a></div>`; }
@@ -490,17 +500,21 @@ R.profile = () => {
 };
 A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
 A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'apexly-progress.json'; a.click(); };
-A.importData = f => f && f.text().then(t => { try { S = Object.assign(structuredClone(DEF), JSON.parse(t)); save(); render(); toast('Progress imported'); } catch { toast('That file is not valid.'); } });
-A.reset = () => { if (confirm('Erase all progress, Sparks and purchases?')) { S = structuredClone(DEF); save(); render(); } };
+A.importData = f => f && f.size < 5e6 && f.text().then(t => { const o = load(t); if (!Object.keys(o).length) return toast('That file is not valid.'); S = Object.assign(structuredClone(DEF), o); save(); render(); toast('Progress imported'); });
+A.reset = () => { if (confirm('Delete all Apexly data from this browser? This erases progress, test history, bookmarks, and your storage choice. It cannot be undone.')) { ls.del(KEY); ls.del(CKEY); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); } };
+A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else ls.del(KEY); render(); };
 
 // ================= router =================
 function render() {
-  const [path, qs] = location.hash.slice(2).split('?'), [r, id] = (path || 'dashboard').split('/');
+  const [path, qs] = location.hash.slice(2).split('?'), [r, id] = (path || 'home').split('/');
   const args = Object.fromEntries(new URLSearchParams(qs || ''));
-  (R[r] || R.dashboard)(args, id);
-  chrome();
+  (R[r] || R.home || R.dashboard)(args, id);
+  chrome(); window.APX.afterRender?.();
 }
 window.render = render;
-window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
-checkAch(); render();
+// Shared API for page modules (js/pages/*.js), which register renderers on R and actions on A.
+window.APX = { R, A, render, save, commit, esc, md, pct, pool, defCfg, shuffle, toast, loadGuide, get S() { return S; }, get consent() { return consent; } };
+window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); document.querySelector('details.more')?.removeAttribute('open'); app.focus({ preventScroll: true });
+  const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + 'Apexly'; });
+document.addEventListener('DOMContentLoaded', () => { checkAch(); render(); });
 })();
