@@ -452,7 +452,7 @@ R.guides = (args, id) => {
     return;
   }
   const groups = ['AP', 'SAT'].map(ex => { const cs = COURSES.filter(c => c.exam === ex); return `<h2 style="margin-top:28px">${ex === 'AP' ? 'AP Courses' : 'SAT'} <span class="muted small">${cs.length} guides</span></h2><div class="grid g3" style="gap:10px">${cs.map(c => `<a class="card row between" style="padding:12px 14px" href="#/guides/${c.id}"><span>${c.name}</span><span class="small muted">${S.guides[c.id] ? '✓ read' : '● ' + c.cat}</span></a>`).join('')}</div>`; }).join('');
-  app.innerHTML = `<h1>Apexly Guides</h1><p class="muted">Free, in-depth study guides for every AP course and SAT section: every unit of the course framework, with key facts, worked examples, common pitfalls, and self-tests.</p>${groups}`;
+  app.innerHTML = `<h1>Apexly Guides</h1><p class="muted">Free study guides organized by the course framework. AP Biology is complete; other guides are early drafts and should be checked against official College Board materials.</p>${groups}`;
 };
 A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
