@@ -1,0 +1,123 @@
+// Study guides: markdown renderer, guide pages, search. Uses the shared API from app.js.
+(() => {
+const { R, A, on, ic, esc, pct, commit, day, int } = window.APX;
+const st = () => window.APX.S, $ = s => document.querySelector(s), app = $('#app');
+// ---------- guides ----------
+window.GUIDES = window.GUIDES || {};
+const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(>"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?'’<]|$)/g, '$1<i>$2</i>');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+// Markdown subset: # unit/section (TOC), ## subsection (TOC), ### heading, - / 1. lists (2-space nesting),
+// | tables |, > [!key|example|warn|tip] Title callouts, ??? question + ": answer" lines, **bold**, *italic*, `code`.
+function md(src, toc = [], depth = 0) {
+  const lines = src.replace(/\r/g, '').split('\n'); let html = '', i = 0;
+  const CALL = { key: ['Key facts'], example: ['Worked example'], warn: ['Common pitfall'], tip: ['Exam tip'], note: ['Note'] };
+  while (i < lines.length) {
+    const raw = lines[i], l = raw.trim();
+    if (!l) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,3}) (.+)$/))) {
+      const lvl = m[1].length, txt = m[2], um = txt.match(/^Unit (\d+)\b/);
+      const id = um ? 'u' + (um[1] - 1) : slug(txt) + '-' + toc.length;
+      if (lvl < 3 && !depth) toc.push([id, txt, lvl]);
+      html += `<h${lvl + 1} id="${id}">${inl(txt)}</h${lvl + 1}>`; i++; continue;
+    }
+    if (l.startsWith('> ')) {
+      const head = l.match(/^> \[!(\w+)\]\s*(.*)$/); const inner = [];
+      if (head) i++;
+      while (i < lines.length && lines[i].trim().startsWith('>')) { inner.push(lines[i].trim().replace(/^>\s?/, '')); i++; }
+      const [def] = CALL[head?.[1]] || CALL.note;
+      html += `<div class="callout ${head?.[1] || 'note'}"><div class="callout-title">${inl((head?.[2] || def).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''))}</div>${md(inner.join('\n'), toc, depth + 1).html}</div>`; continue;
+    }
+    if ((m = l.match(/^!fig ([\w/.-]+\.(?:svg|jpg|png))\s*\|\s*(.+)$/))) { html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(m[2])}" loading="lazy"><figcaption>${inl(m[2])}</figcaption></figure>`; i++; continue; }
+    if (l.startsWith('??? ')) {
+      const q = l.slice(4), ans = []; i++;
+      while (i < lines.length && lines[i].trim().startsWith(': ')) { ans.push(lines[i].trim().slice(2)); i++; }
+      html += `<details class="ty"><summary>${inl(q)}</summary><div>${md(ans.join('\n'), toc, depth + 1).html}</div></details>`; continue;
+    }
+    if (l.startsWith('|')) {
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) { const r = lines[i].trim(); if (!/^\|[\s:|-]+\|$/.test(r)) rows.push(r.slice(1, -1).split('|').map(s => s.trim())); i++; }
+      html += '<div class="tw" tabindex="0" role="region" aria-label="Table"><table>' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('') + '</tr>').join('') + '</table></div>'; continue;
+    }
+    if (/^(\s*)([-*]|\d+\.) /.test(raw)) {
+      const items = [];
+      while (i < lines.length && /^(\s*)([-*]|\d+\.) /.test(lines[i])) { const mm = lines[i].match(/^(\s*)([-*]|\d+\.) (.*)$/); items.push([mm[1].length >= 2 ? 1 : 0, /\d/.test(mm[2]), mm[3]]); i++; }
+      const ord = items[0][1]; let out = ord ? '<ol>' : '<ul>', open = false;
+      items.forEach(([lv, , t], k) => {
+        if (lv && !open) { out = out.replace(/<\/li>$/, ''); out += '<ul>'; open = true; }
+        if (!lv && open) { out += '</ul></li>'; open = false; }
+        out += `<li>${inl(t)}</li>`;
+      });
+      if (open) out += '</ul></li>';
+      html += out + (ord ? '</ol>' : '</ul>'); continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |> |\?\?\? |!fig |\||\s*([-*]|\d+\.) )/.test(lines[i].trim())) { para.push(lines[i].trim()); i++; }
+    html += `<p>${inl(para.join(' '))}</p>`;
+  }
+  return { html, toc };
+}
+const loadGuide = id => GUIDES[id] ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/guides/${id}.js`; s.onload = ok; s.onerror = no; document.head.append(s); });
+// Guides render one unit per page (part 0 = overview, part k = unit k). A search index over ## / ### sections is built on first use.
+const gcache = {};
+function guideParts(id) {
+  if (gcache[id]) return gcache[id];
+  const src = GUIDES[id], units = [...src.matchAll(/^# Unit \d+\b.*$/gm)].map(m => m.index), last = units.at(-1);
+  const tm = last == null ? null : /^# (?!Unit \d).*$/m.exec(src.slice(last + 1)), cuts = tm ? [...units, last + 1 + tm.index] : units;
+  const parts = [src.slice(0, cuts[0] ?? src.length), ...cuts.map((st, k) => { const p = src.slice(st, cuts[k + 1] ?? src.length); return k < units.length ? p.replace(/^# .*\n/, '') : p; })];
+  const P = parts.map(p => { const g = md(p); return { html: g.html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)) }; });
+  P.nU = units.length; return (gcache[id] = P);
+}
+function guideIndex(id) {
+  const P = guideParts(id); if (P.idx) return P.idx;
+  const idx = [];
+  P.forEach((p, u) => { let cur = null; for (const el of new DOMParser().parseFromString(p.html, 'text/html').body.children) {
+    if (/^H[23]$/.test(el.tagName) && el.id) idx.push(cur = { u, id: el.id, t: el.textContent, x: '' }); else if (cur) cur.x += ' ' + el.textContent.replace(/\s+/g, ' '); } });
+  return (P.idx = idx);
+}
+// Part index -> URL and label (0 overview, 1..nU units, nU+1 exam review).
+const gHref = (id, P, i) => `#/guides/${id}${!i ? '' : i > P.nU ? '?x=1' : '?u=' + (i - 1)}`;
+const gLabel = (c, P, i) => !i ? 'Overview' : i > P.nU ? 'Exam review and sources' : `Unit ${i}: ${c.units[i - 1] || ''}`;
+A.gsearch = (id, v) => {
+  const box = $('#gres'), q = v.trim().toLowerCase(); if (!box) return;
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  const P = guideParts(id), c = courseById(id), terms = q.split(/\s+/), hits = guideIndex(id).map(e => { const t = e.t.toLowerCase(), all = t + e.x.toLowerCase(); return terms.every(w => all.includes(w)) ? [terms.every(w => t.includes(w)) ? 0 : 1, e] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]);
+  const top = hits.slice(0, 15), snip = e => { const x = e.x.trim(), i = x.toLowerCase().indexOf(terms[0]); return i < 0 ? x.slice(0, 150) : (i > 60 ? '…' : '') + x.slice(Math.max(0, i - 60), i + 110) + '…'; };
+  box.hidden = false;
+  box.innerHTML = top.length ? `<p class="small muted">${hits.length} section${hits.length === 1 ? '' : 's'} match${hits.length === 1 ? 'es' : ''}${hits.length > 15 ? '; showing the first 15' : ''}</p><ul class="plain">${top.map(([, e]) => `<li><a href="${gHref(id, P, e.u)}${e.u ? '&' : '?'}s=${e.id}"><b>${esc(e.t)}</b></a> <span class="muted small">${esc(gLabel(c, P, e.u).split(':')[0])}</span><p class="small muted">${esc(snip(e))}</p></li>`).join('')}</ul>` : '<p class="small muted">No sections match. Try a shorter or different term.</p>';
+};
+R.guides = (args, id) => {
+  if (id) {
+    const c = courseById(id); if (!c) return (location.hash = '#/guides');
+    if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading guide…</p>'; loadGuide(id).then(() => R.guides(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
+    const P = guideParts(id), k = args.x && P.length > P.nU + 1 ? P.nU + 1 : args.u == null ? 0 : int(args.u, 0, P.nU - 1, 0) + 1, cur = P[k];
+    if (!st().guides[id]) st().guides[id] = day();
+    const rd = st().gread[id] ||= []; if (!rd.includes(k)) { rd.push(k); commit(); }
+    const href = i => gHref(id, P, i), lab = i => esc(gLabel(c, P, i));
+    const sub = cur.toc.filter(([, , lv]) => lv <= (k ? 2 : 1)).map(([i, t]) => `<li><a href="#${i}" ${on('click','goto',String(i))} data-prevent>${esc(t)}</a></li>`).join('');
+    const nav = P.map((_, i) => `<li${i === k ? ' class="cur"' : ''}><a href="${href(i)}"${i === k ? ' aria-current="page"' : ''}>${lab(i)}${rd.includes(i) && i !== k ? ' <span class="sr-only">(visited)</span><span class="seen" aria-hidden="true">✓</span>' : ''}</a>${i === k && sub ? `<ul>${sub}</ul>` : ''}</li>`).join('');
+    const units = c.units.map((u, i) => `<li><a class="card" href="${href(i + 1)}"><span class="mk${rd.includes(i + 1) ? ' done' : ''}" aria-hidden="true">${i + 1}</span><span><b>Unit ${i + 1}: ${esc(u)}</b><span class="small">${c.weights ? c.weights[i] + ' of exam · ' : ''}${P[i + 1] ? P[i + 1].min + ' min read' : 'Not written yet'}${rd.includes(i + 1) ? ' · visited' : ''}</span></span></a></li>`).join('');
+    const nRead = c.units.filter((_, i) => rd.includes(i + 1)).length;
+    const pager = `<nav class="pager" aria-label="Units">${k ? `<a href="${href(k - 1)}"><span class="muted small">Previous</span>${lab(k - 1)}</a>` : '<span></span>'}${k < P.length - 1 ? `<a class="next" href="${href(k + 1)}"><span class="muted small">Next</span>${lab(k + 1)}</a>` : ''}</nav>`;
+    app.innerHTML = `<div class="guide"><nav class="toc" aria-label="${esc(c.name)} guide"><a class="small toc-back" href="#/course/${id}">${ic('back')} ${esc(c.name)} course page</a><div class="tprog small"><div class="row between"><span>Units visited</span><b class="num">${nRead} of ${c.units.length}</b></div><div class="meter" role="progressbar" aria-label="Units visited" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(nRead, c.units.length)}"><i style="width:${pct(nRead, c.units.length)}%"></i></div></div><ol class="plain gnav">${nav}</ol></nav>
+    <article><header class="ghead"><p class="crumb"><a href="#/guides">Study guides</a> / <a href="#/course/${id}">${esc(c.name)}</a></p>
+      <h1>${k ? lab(k) : `${esc(c.name)} study guide`}</h1>
+      <p class="muted small">${k ? `${c.weights?.[k - 1] ? c.weights[k - 1] + ' of the exam · ' : ''}About ${cur.min} minutes to read` : `${c.units.length} units · About ${P.reduce((a, p) => a + p.min, 0)} minutes in total`}</p>
+      <div class="row wrap gtools"><label class="sr-only" for="gq">Search the ${esc(c.name)} guide</label><input id="gq" type="search" placeholder="Search the whole guide" autocomplete="off" ${on('input','gsearch',id,'$v')}>
+      <label class="sr-only" for="gu">Go to unit</label><select id="gu" class="mobile-only" ${on('change','hash','$v')}>${P.map((_, i) => `<option value="${href(i)}" ${i === k ? 'selected' : ''}>${lab(i)}</option>`).join('')}</select></div>
+      <div id="gres" class="gres" hidden></div>
+      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button></div>` : ''}</header>
+    ${k ? '' : `<section aria-labelledby="ul"><h2 id="ul">Units</h2><ol class="plain gcards">${units}${P.length > P.nU + 1 ? `<li><a class="card" href="${href(P.nU + 1)}"><span class="mk" aria-hidden="true">${ic('file')}</span><span><b>Exam review and sources</b><span class="small">FRQ strategy, worked FRQs, lab skills, mixed review</span></span></a></li>` : ''}</ol></section>`}
+    ${cur.html}${pager}</article></div>`;
+    if (args.s) setTimeout(() => { const el = document.getElementById(args.s); if (el) { el.scrollIntoView(); el.classList.add('hit'); } }, 30);
+    return;
+  }
+  const ap = COURSES.filter(c => c.exam === 'AP' && c.status !== 'ready'), sat = COURSES.filter(c => c.exam === 'SAT'), bio = courseById('ap-bio');
+  app.innerHTML = `<div class="pagehead"><h1>Study guides</h1><p class="muted">Guides follow the official course framework, one unit per page, with diagrams, worked examples and self-checks.</p></div>
+  <section class="feature"><div class="shead"><h2><a class="link" href="#/guides/ap-bio">AP Biology</a></h2><a class="link small" href="#/course/ap-bio">Course overview</a></div><p class="muted">${esc(bio.blurb)}</p><ol class="plain gcards">${bio.units.map((u, i) => { const v = st().gread['ap-bio']?.includes(i + 1); return `<li><a class="card" href="#/guides/ap-bio?u=${i}"><span class="mk${v ? ' done' : ''}" aria-hidden="true">${i + 1}</span><span><b>${esc(u)}</b><span class="small">${bio.weights[i]} of exam${v ? ' · visited' : ''}</span></span></a></li>`; }).join('')}</ol></section>
+  <section style="margin-top:56px"><h2>In development</h2><p class="muted small">Early drafts that have not been reviewed yet. Check facts against official College Board materials.</p><ul class="plain cgrid2">${[...ap, ...sat].map(c => `<li><a class="card ccard" href="#/guides/${c.id}"><b>${esc(c.name)}</b><span class="small muted">Early draft</span></a></li>`).join('')}</ul></section>`;
+};
+A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+Object.assign(window.APX, { md, loadGuide });
+})();
