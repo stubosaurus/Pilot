@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-07: Question reports section on Privacy & your data (list, copy, delete); docs/DEPLOY.md (hosting recommendation); archive and dashboard design pass. Verified: browser-check, Playwright report flow with axe 0.
 - 2026-12-07: Second-reader content review of 46 AP Bio items applied (docs/content-review-2026-12-07.md). Gamification defaults applied with a Game features toggle. Verified: tools/check.js, sample keyword pre-check, Playwright toggle test.
 - 2026-12-07: Visual redesign (tokens, KPI strip, unit markers, rings, callout icons, sticky test bar) and fix for the guide header overlapping the site header. Verified: browser-check, screenshots at 390/900/1280 in both themes.
 - 2026-12-07: AP Biology bank to 149 questions (120 MCQ, ≥2× exam allocation per unit); 4 long 9-point FRQs; full-length exams 1 and 2 (no MCQ overlap). Verified: tools/check.js, Playwright exam runs.
@@ -17,5 +18,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)
+- 2026-12-07: Report-a-problem destination: reports stay on-device; students copy them from Privacy & your data and send them via the contact on the About page. No server, form service or email collection.
+- 2026-12-07: Recommended host: Cloudflare Pages (applies _headers). Deploying stays with the owner.
 - 2026-12-07: Gamification: streak multiplier, Streak Freeze and streak achievements removed; Game features toggle (default on) hides Sparks, shop, leaderboard, achievements and toasts; bot leaderboard kept behind it; avatar emoji kept as avatars.
 - 2026-12-07: Skills, agents and commands from worldflowai/everything-claude-code live in .claude/ and in the Pilot environment's setup script. Hooks, rules and MCP configs from that repo were not installed.
