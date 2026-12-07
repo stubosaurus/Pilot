@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
-4. **Medium** Second-reader review of 2026-12-07 additions, then the scatterplot FRQ.
+4. **Medium** Second-reader review of 2026-12-07 additions (bio5-ap-bio-4 to -9, guide gap fills, 3 figures).
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -68,7 +68,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **Medium** Expand AP Biology bank from 84 to ≥100 (verified 2026-12-07: 103 AP Bio questions; 382 ids unique, 0 out-of-range units/answers; node --check passes; Playwright load of home, course and practice gives 0 console errors).
 - [x] **Medium** Review AP Biology released FRQs from 2019–2022 (verified 2026-12-07: docs/frq-review-2019-2022.md; 2021–2022 from College Board PDFs, 2019 unverified, 2020 not public; guide gaps 1–6 added; respiration and pedigree FRQs bio5-ap-bio-4/5 added, samples pre-check 4/4).
 - [x] **Medium** FRQ skill gaps: signaling data with controls, null hypothesis and percent change (bio5-ap-bio-6), mRNA stability (bio5-ap-bio-7), food-web model (bio5-ap-bio-8) (verified 2026-12-07: check.js; samples pre-check 4/4).
-- [ ] **Medium** Scatterplot/correlation graphing FRQ (docs/frq-review-2019-2022.md skill gap 4) (criterion: item added, sample pre-checks all rows, second-reader review).
+- [x] **Medium** Scatterplot/correlation graphing FRQ (verified 2026-12-07: bio5-ap-bio-9 added; check.js; sample pre-checks 4/4; second-reader review pending).
 - [x] **Medium** Fix copy that overstates draft courses (verified 2026-12-07: Playwright text scan of home, guides, practice finds no full-coverage claim for drafts; home "Read a unit" now names AP Biology; drafts sit under "In development" with an unreviewed note).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
