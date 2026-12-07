@@ -4,7 +4,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
-- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 103 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md).
+- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 103 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md); one full-length practice exam (js/data/exams.js).
 - Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft". SAT cards still show on the home page.
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
@@ -16,7 +16,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** Continue AP Biology depth: ≥20k-word guide check, full-length exam.
+3. **High** AP Biology polish: desktop/mobile usability pass, performance check, long-format FRQs.
 4. **High** Gamification review for minors; browser tests (import, axe).
 
 ## 3. Legend
@@ -60,7 +60,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Original visual identity per DESIGN.md, not a scio.ly clone (verified 2026-12-07: screenshots of home, course, guide, practice, test review, progress at 1280 and 390, light and dark; no gradients, pills, ALL CAPS or emoji headings).
 
 **Courses/content**
-- [ ] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (criterion: `wc -w js/guides/<biology id>.js` ≥20,000 and checklist complete; status ready only after review). Other courses: Chem (in progress), Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang (blocked: on hold until instructed).
+- [x] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (verified 2026-12-07: `wc -w js/guides/ap-bio.js` 31,451 (29,307 with markup stripped); docs/ap-bio-coverage.md checklist covers all 8 units and exam info; status ready).
+- [ ] **High** (blocked: on hold until instructed) Same ≥20k-word guide and checklist for Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang.
 - [ ] **High** Expand question banks to ≥100 per course, with hard items and FRQs, AP Biology first (criterion: per-course count and per-unit minimum pass bank check). Other courses (blocked: on hold until instructed).
 - [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
 - [x] **High** Confirm every question has an explanation, since the home page promises one per answer (verified 2026-12-07: `node tools/check.js` reports 0 MCQ/grid-in questions with empty `exp` across all 382; FRQs carry rubrics and samples instead).
@@ -75,7 +76,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Features**
 - [x] Per-unit mastery on course dashboard (verified: js/pages.js `R.course` shows accuracy, mastery label and meter per unit).
-- [ ] **High** Test archive: add full-length practice exams (current archive only lists tests the user generated) (criterion: AP Biology has ≥1 selectable full-length exam, scored; other courses blocked: on hold until instructed).
+- [x] **High** Test archive: AP Biology full-length practice exam (verified 2026-12-07: js/data/exams.js, 60 MCQ allocated by CED unit weight plus 6 FRQs, 180 min; started from course page and archive; Playwright run shows 66 questions, 180:00 clock, submit, FRQ grading, score saved to archive, 0 console errors, no overflow at 390px; axe 0 on course, archive and exam in both themes; `node tools/check.js` validates exam ids and section types). Other courses (blocked: on hold until instructed).
+- [ ] **Medium** Second AP Biology exam and real FRQ format: bank FRQs are 3–4 points, while the exam's long FRQs are 8–10 and short 4; add 2 long FRQs (interpreting an experiment, analyzing data) with full rubrics (criterion: exam 1 uses real-length long FRQs; exam 2 has no MCQ overlap with exam 1, which needs ≥120 AP Bio MCQs).
 - [ ] **High** Guide search across all courses (criterion: search finds a term in any guide, keyboard operable, axe 0).
 - [x] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (verified 2026-12-07: Playwright search "chemiosmosis" deep-links and highlights; all 8 units and exam review render; keyboard pass; axe 0 in both themes).
 - [x] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (verified 2026-12-07: test flow screenshots; lettered choices, "Your answer"/"Correct answer" labels, explanation blocks, saved presets, guide visit tracking; keyboard pass and axe 0 in both themes).

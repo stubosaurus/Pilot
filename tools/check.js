@@ -34,6 +34,13 @@ const bio = QUESTIONS.filter(q => q.c === 'ap-bio'), bioUnits = byId.get('ap-bio
 if (bio.length < 100) bad(`ap-bio has ${bio.length} questions (<100)`);
 bioUnits.forEach((_, u) => { const n = bio.filter(q => q.u === u && q.type === 'mcq').length, f = bio.filter(q => q.u === u && q.type === 'frq').length; if (n < 8 || f < 1) bad(`ap-bio unit ${u + 1}: ${n} MCQ, ${f} FRQ`); });
 ok(`ap-bio: ${bio.length} questions`);
+for (const x of ctx.EXAMS || []) {
+  const qs = [...x.mcq, ...x.frq].map(id => QUESTIONS.find(q => q.id === id));
+  if (qs.some(q => !q || q.c !== x.course)) bad(`exam ${x.id}: unknown or wrong-course question id`);
+  else if (x.mcq.some(id => QUESTIONS.find(q => q.id === id).type !== 'mcq') || x.frq.some(id => QUESTIONS.find(q => q.id === id).type !== 'frq')) bad(`exam ${x.id}: section type mismatch`);
+  if (new Set([...x.mcq, ...x.frq]).size !== qs.length) bad(`exam ${x.id}: repeated question`);
+}
+ok(`exams: ${(ctx.EXAMS || []).length}`);
 
 // 4. Guides: unit headings match courses.js, no backticks or ${ inside text
 for (const c of COURSES) {

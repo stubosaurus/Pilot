@@ -49,12 +49,15 @@ R.course = (args, id) => {
   <div class="card"><h2>Practice</h2><button class="btn pri wide" ${n ? '' : 'disabled'} ${on('click','fullTest',c.id)}>Mixed test (20 questions)</button>
   <button class="btn wide" ${QUESTIONS.some(q => q.c === c.id && q.type === 'frq') ? '' : 'disabled'} ${on('click','frqSet',c.id)}>Free-response practice</button>
   <button class="btn wide" ${on('click','pickGo',c.id)}>Custom session</button><p class="small muted">${n} questions in the bank</p></div>
+  ${examList(c.id) ? `<div class="card"><h2>Full-length exams</h2><ul class="plain">${examList(c.id)}</ul><p class="small muted">Exam format and timing; raw score, not a scaled AP score.</p></div>` : ''}
   <div class="card"><h2>Study guide</h2><p class="small muted">One page per unit, with search.</p><a class="btn wide" href="#/guides/${c.id}">Open the guide</a></div></aside></div>`;
 };
 const go = (c, cfg, title) => { A.cfg = Object.assign(defCfg(c), cfg); A.generate(); Object.assign(A.test, { title, back: '#/course/' + c }); };
 A.quiz = (c, u) => go(c, { units: [u], n: 10, time: 15 }, `${courseById(c).name}: Unit ${u + 1} quiz`);
 A.fullTest = c => go(c, { n: 20, time: 30, type: 'mix' }, `${courseById(c).name}: mixed practice`);
 A.frqSet = c => go(c, { n: 2, time: 25, type: 'frq' }, `${courseById(c).name}: free response`);
+A.exam = id => { const x = EXAMS.find(e => e.id === id), qids = [...x.mcq, ...x.frq]; A.test = { cfg: { course: x.course, n: qids.length, time: x.time, type: 'mix' }, qids, ans: {}, phase: 'answer', end: Date.now() + x.time * 60000, title: x.title, back: '#/course/' + x.course }; location.hash = '#/test'; };
+window.examList = c => EXAMS.filter(x => !c || x.course === c).map(x => `<li><button class="link-btn" ${on('click','exam',x.id)}>${esc(x.title)}</button> <span class="muted small">${x.mcq.length} multiple choice, ${x.frq.length} free response, ${x.time / 60} hours</span></li>`).join('');
 
 // ---------- legal pages ----------
 R.legal = (args, id) => {
