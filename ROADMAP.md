@@ -65,25 +65,29 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **High** Expand question banks to ≥100 per course, with hard items and FRQs, AP Biology first (criterion: per-course count and per-unit minimum pass bank check). Other courses (blocked: on hold until instructed).
 - [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
 - [ ] **High** Confirm every question has an explanation, since the home page promises one per answer (criterion: count of questions with empty `exp` is 0).
-- [ ] **Medium** Expand AP Biology bank from 78 to ≥100 (criterion: count ≥100).
+- [ ] **Medium** Expand AP Biology bank from 84 to ≥100 (criterion: count ≥100).
 - [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
 - [ ] **Medium** Fix copy that overstates draft courses: home "Every unit of the course framework" and guide cards (criterion: copy only claims full coverage for ready courses).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
 - [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md).
+- [ ] **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js (criterion: each explanation states why every wrong choice is wrong).
+- [ ] **Medium** Resolve near-duplicate b2-ap-bio-8 and bb-ap-bio-27 (criterion: one removed or clearly differentiated; ids not renumbered).
 
 **Features**
 - [x] Per-unit mastery on course dashboard (verified: js/pages.js `R.course` shows accuracy, mastery label and meter per unit).
 - [ ] **High** Test archive: add full-length practice exams (current archive only lists tests the user generated) (criterion: AP Biology has ≥1 selectable full-length exam, scored; other courses blocked: on hold until instructed).
 - [ ] **High** Guide search across all courses (criterion: search finds a term in any guide, keyboard operable, axe 0).
-- [ ] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (criterion: all three work by keyboard on the AP Biology guide, axe 0).
-- [ ] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (criterion: each flow completes by keyboard with explanation shown and progress updated; axe 0 in both themes).
+- [x] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (verified 2026-12-07: Playwright search "chemiosmosis" deep-links and highlights; all 8 units and exam review render; keyboard pass; axe 0 in both themes).
+- [x] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (verified 2026-12-07: test flow screenshots; lettered choices, "Your answer"/"Correct answer" labels, explanation blocks, saved presets, guide visit tracking; keyboard pass and axe 0 in both themes).
+- [ ] **Low** Replace emoji in achievement toasts and shop labels (criterion: no emoji in toast or shop text; review gamification for minors first).
+- [ ] **Low** Mobile header puts the theme toggle on a second row (criterion: header fits one row at 390px; axe 0).
 - [ ] **Medium** Hide or clearly label SAT cards on home while SAT is paused (criterion: SAT not presented as available).
 - [ ] **Medium** Report-a-problem saves only to localStorage, so no maintainer receives reports (criterion: one path chosen and built, or the feature removed).
 
 **Bugs**
-- [ ] **Critical** Favorites with an unknown course id crash the dashboard (`courseById(f.course).name` in `R.dashboard`) (criterion: crafted import file produces no uncaught errors on any route).
-- [ ] **High** Practice search: `setSelectionRange(99,99)` moves the caret to the end and every keystroke re-renders (criterion: typing mid-string keeps caret and focus).
+- [x] **Critical** Favorites with an unknown course id crash the dashboard (`courseById(f.course).name` in `R.dashboard`) (verified 2026-12-07: malformed file import, then dashboard, archive, bookmarks, course, profile and practice visited with 0 errors).
+- [x] **High** Practice search: `setSelectionRange(99,99)` moves the caret to the end and every keystroke re-renders (verified 2026-12-07: typing mid-string keeps caret position).
 - [ ] **Low** `A.retake` renders twice, once directly and once via hashchange (criterion: one render per action).
 
 **UI/UX**
@@ -94,14 +98,15 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Accessibility**
 - [ ] **Medium** Extend axe runs beyond the 13 routes to unlimited mode, test grading, report dialog, archive detail and callout-heavy guide pages (criterion: axe 0 in both themes).
-- [ ] **High** axe 0 violations on every new or changed screen in both themes (criterion: axe run recorded per change).
+- [x] **High** axe 0 violations on every new or changed screen in both themes (verified 2026-12-07: WCAG 2.2 AA axe 0 violations on 16 routes in both themes).
 
 **Security**
-- [ ] **High** Schema-validate imported progress: `load` only strips characters, so favorites and test configs are not checked (criterion: crafted-import test rejects or sanitizes unknown course ids and wrong types).
+- [x] **High** Schema-validate imported progress: `load` only strips characters, so favorites and test configs are not checked (verified 2026-12-07: schema validation of all stored and imported state; malformed import test gives 0 errors on all routes).
 
 **Tech debt**
 - [ ] **High** No automated tests or CI in the repo: add repo-local Node scripts with no dependencies for the bank check, guide unit-order check, import test and axe run (criterion: one command passes locally).
 - [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines).
+- [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
 - [ ] **Low** Cache parsed guide HTML; `md()` reparses the whole guide on every render (criterion: a re-render of the same guide does not reparse).
 - [ ] **Low** Rename `aiTools()` (it only renders "Review in guide") to remove AI wording (criterion: `grep aiTools` returns 0).
 - [ ] **Low** Documentation drift: CLAUDE.md structure omits pages.js, legal.js and bank-bio.js and says app.js has all renderers (owner: user, since CLAUDE.md is config).
@@ -156,6 +161,10 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 7. Others: TBD
 
 ## 5. Done
+- 2026-12-07: PolyFive rebrand and DESIGN.md visual identity (verified by screenshots and browser scan).
+- 2026-12-07: Import crash, practice search caret and schema validation of imported state fixed (verified by malformed import and caret tests).
+- 2026-12-07: AP Biology audit of 8 units (accuracy fixes, duplicate merges, 6 MCQs added; bank check passes).
+- 2026-12-07: Guide navigation (unit pages, overview, exam review, search with deep links, back to top) and practice/quiz UX (verified by Playwright flows).
 - Website prototype tasks 1–7 (c2cbc41, preview 1796621894-700c): shell, landing, catalog, course dashboard with unit nav; AP Bio unit quizzes and per-unit progress; legal pages, footer, consent banner (essential-only storage), data export and delete; WCAG 2.2 AA pass (axe 0 on 13 routes, both themes); misleading content removed and docs/LAUNCH_CHECKLIST.md added; security pass (`_headers`, secrets grep, XSS tests, no runtime deps); smoke tests and republish.
 - Static SPA: dashboard, practice, tests, unlimited mode, bookmarks, profile.
 - Sparks economy, streaks, power-ups, shop cosmetics, 19 achievements, leaderboard (practice bots).
