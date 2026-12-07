@@ -16,7 +16,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** Design pass on remaining pages (practice, profile, shop, achievements, leaderboard, guides index at 1280 and 390 in the new system): archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
+3. **High** [x] Design pass on remaining pages (practice, profile, shop, achievements, leaderboard, guides index) in the new system, verified 2026-12-07 by screenshots at 1280/390 and browser-check. Earlier: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
 4. **High** Real screen-reader testing (needs a person with NVDA/VoiceOver/TalkBack). Keyboard walkthrough done 2026-12-07.
 
 ## 3. Legend
