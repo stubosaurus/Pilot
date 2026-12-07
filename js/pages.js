@@ -22,9 +22,9 @@ R.home = () => {
     <figure class="hero-fig"><img src="img/ap-bio/cell-compare.svg" alt="Labeled diagram comparing a prokaryotic cell with a eukaryotic animal cell" width="720" height="440"><figcaption class="small muted">One of ${bio.figures} diagrams and micrographs in the AP Biology guide.</figcaption></figure>
   </section>
   <section aria-labelledby="how"><h2 id="how" class="sr-only">What you get</h2><ul class="features">
-    <li class="card"><h3>📖 Study guides</h3><p class="muted">Every unit of the course framework, with labeled diagrams, worked examples, common mistakes, and self-check questions.</p></li>
-    <li class="card"><h3>✎ Practice and quizzes</h3><p class="muted">Unit quizzes, custom tests, free-response questions with scoring rubrics, and explanations for every answer.</p></li>
-    <li class="card"><h3>📈 Progress tracking</h3><p class="muted">See accuracy by unit so you know what to review next. Your data stays in your browser.</p></li>
+    <li class="card"><h3><span aria-hidden="true">📖</span> Study guides</h3><p class="muted">Every unit of the course framework, with labeled diagrams, worked examples, common mistakes, and self-check questions.</p></li>
+    <li class="card"><h3><span aria-hidden="true">✎</span> Practice and quizzes</h3><p class="muted">Unit quizzes, custom tests, free-response questions with scoring rubrics, and explanations for every answer.</p></li>
+    <li class="card"><h3><span aria-hidden="true">📈</span> Progress tracking</h3><p class="muted">See accuracy by unit so you know what to review next. Your data stays in your browser.</p></li>
   </ul></section>
   <section aria-labelledby="courses"><h2 id="courses">Courses</h2>
     <p class="muted">AP Biology is the first complete course. Other courses are early drafts and will be expanded one at a time.</p>
