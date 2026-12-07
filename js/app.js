@@ -28,7 +28,7 @@ function shape(o, d = DEF) {
   r.bookmarks = r.bookmarks.filter(known);
   r.tests = r.tests.filter(t => isObj(t) && Number.isFinite(t.id) && Array.isArray(t.qids) && t.qids.every(known) && isObj(t.cfg) && (t.cfg.course === 'mixed' || validCfg(t.cfg)))
     .map(t => Object.assign({ title: 'Practice test', date: '', ans: {}, rub: {}, res: {}, score: 0, max: 0, got: 0 }, t)).slice(0, 100);
-  r.owned = r.owned.filter(x => typeof x === 'string'); r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
+  r.owned = r.owned.filter(x => typeof x === 'string'); if (r.equipped.title === 'Grinder') r.equipped.title = 'Steady Learner'; r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
   r.gread = Object.fromEntries(Object.entries(r.gread).filter(([, v]) => Array.isArray(v)).map(([c, v]) => [c, v.filter(Number.isInteger)]));
   for (const k of ['sparks', 'earned', 'doubleLeft', 'run', 'bestRun']) r[k] = Math.max(0, r[k]);
   return r;
@@ -106,11 +106,8 @@ const ACH = [
   ['test10', '🗂️', 'Exam Veteran', 'Finish 10 tests', () => S.tests.length >= 10, 300],
   ['perfect', '💯', 'Flawless', 'Score 100% on a test with 5+ questions', () => S.perfect >= 1, 200],
   ['frq5', '✍️', 'Free Responder', 'Complete 5 FRQs', () => S.frq >= 5, 100],
-  ['wide', '🧭', 'Explorer', 'Practice 5 different courses', () => Object.keys(S.courses).length >= 5, 100],
-  ['all', '🌐', 'Renaissance', 'Practice every course', () => Object.keys(S.courses).length >= COURSES.length, 500],
+  ['all', '🌐', 'Renaissance', 'Practice every unit of a finished course', () => COURSES.some(c => c.status === 'ready' && c.units.every((_, i) => S.units[c.id]?.[i])), 500],
   ['guide', '📖', 'Reader', 'Open 3 study guides', () => Object.keys(S.guides).length >= 3, 50],
-  ['shop', '🛍️', 'Treat Yourself', 'Buy something from the shop', () => S.owned.length > 2 || Object.values(S.inv).some(Boolean), 25],
-  ['rich', '💰', 'Saver', 'Earn 5,000 Sparks total', () => S.earned >= 5000, 250],
   ['challenge', '⚡', 'Daily Challenger', 'Complete a daily challenge', () => !!S.challenge, 50],
 ];
 function checkAch() {
@@ -130,7 +127,7 @@ const SHOP = [
   ['theme-gold', 'Theme', 'Gold', 1500, { theme: 'gold' }, '#ca8a04'],
   ['av-owl', 'Avatar', 'Owl', 0, { avatar: '🦉' }], ['av-fox', 'Avatar', 'Fox', 200, { avatar: '🦊' }], ['av-cat', 'Avatar', 'Cat', 200, { avatar: '🐱' }],
   ['av-rocket', 'Avatar', 'Rocket', 400, { avatar: '🚀' }], ['av-brain', 'Avatar', 'Big Brain', 600, { avatar: '🧠' }], ['av-dragon', 'Avatar', 'Dragon', 1200, { avatar: '🐉' }], ['av-crown', 'Avatar', 'Crown', 3000, { avatar: '👑' }],
-  ['ti-grinder', 'Title', 'Grinder', 300, { title: 'Grinder' }], ['ti-scholar', 'Title', 'Scholar', 800, { title: 'Scholar' }], ['ti-five', 'Title', '5 Club', 1500, { title: '5 Club' }], ['ti-1600', 'Title', '1600 Bound', 1500, { title: '1600 Bound' }],
+  ['ti-grinder', 'Title', 'Steady Learner', 300, { title: 'Steady Learner' }], ['ti-scholar', 'Title', 'Scholar', 800, { title: 'Scholar' }], ['ti-five', 'Title', '5 Club', 1500, { title: '5 Club' }], ['ti-1600', 'Title', '1600 Bound', 1500, { title: '1600 Bound' }],
 ];
 const POWER = [
   ['freeze', '🧊', 'Streak Freeze', 'Saves your daily streak if you miss one day.', 250],
@@ -574,7 +571,7 @@ A.useDouble = () => { S.inv.double--; S.doubleLeft += 25; toast('✨ Double Spar
 
 // ---------- achievements ----------
 R.achievements = () => {
-  const n = Object.keys(S.ach).length;
+  const n = ACH.filter(a => S.ach[a[0]]).length;
   app.innerHTML = `<h1>Achievements</h1><p class="muted">${n} / ${ACH.length} unlocked</p><div class="bar" style="margin-bottom:20px"><i style="width:${100 * n / ACH.length}%"></i></div>
   <div class="grid g2" style="gap:12px">${ACH.map(([id, ic, name, desc, , rew]) => `<div class="card ach ${S.ach[id] ? '' : 'locked'}"><div class="ic">${S.ach[id] ? ic : '🔒'}</div><div style="flex:1"><b>${name}</b><div class="muted small">${desc}</div></div><div class="small">${S.ach[id] ? `<span class="good">✓ ${S.ach[id]}</span>` : `<span class="spark">+${rew} ✦</span>`}</div></div>`).join('')}</div>`;
 };

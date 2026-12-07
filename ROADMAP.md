@@ -73,7 +73,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
 - [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md).
 - [x] **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js (verified 2026-12-07: manual read-through of all 16 b2-ap-bio MCQs, each names the correct letter and why each wrong letter is wrong; answer letters match keys; bank check 382 ids unique, 0 empty AP Bio exp, 0 out-of-range; node --check passes).
-- [ ] **Medium** Resolve near-duplicate b2-ap-bio-8 and bb-ap-bio-27 (criterion: one removed or clearly differentiated; ids not renumbered).
+- [x] **Medium** Resolve near-duplicate b2-ap-bio-8 and bb-ap-bio-27 (verified 2026-12-07: b2-ap-bio-8 now asks for the chance the first child is a color-blind daughter of a color-blind father and carrier mother (1/4), with distractor reasoning; bb-ap-bio-27 keeps the son case; ids unchanged; check passes).
 
 **Features**
 - [x] Per-unit mastery on course dashboard (verified: js/pages.js `R.course` shows accuracy, mastery label and meter per unit).
@@ -130,7 +130,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **High** (blocked: owner decision, docs/gamification-review.md "Decisions needed") Remove the streak multiplier, the Streak Freeze and the streak achievements (criterion: rewards no longer depend on daily return; check passes; axe 0).
 - [ ] **Medium** (blocked: owner decision) Add a "Game features" setting, and choose its default (criterion: with it off, no Sparks, shop, leaderboard or reward toasts render).
 - [ ] **Medium** (blocked: owner decision) Make the bot leaderboard opt-in or remove it.
-- [ ] **Low** Remove the "Treat Yourself" and "Saver" achievements; limit "Explorer"/"Renaissance" to ready courses; rename the "Grinder" title (criterion: docs/gamification-review.md findings 5–7 closed).
+- [x] **Low** Gamification findings 5–7 partly applied (verified 2026-12-07: "Treat Yourself", "Saver" and "Explorer" removed; "Renaissance" now means practicing every unit of a ready course; "Grinder" renamed "Steady Learner" with stored titles migrated; achievement count ignores retired keys; Playwright shows 0/16 and no retired names, 0 errors; axe 0 on 16 routes). The run bonus stays until the streak decision.
 
 **Security**
 - [x] **Critical** Remove CSP `'unsafe-inline'` from `script-src` by moving inline handlers to delegated listeners (verified 2026-12-07: grep for inline handlers returns 0; `_headers` and meta CSP have `script-src 'self'`; Playwright with the CSP header injected exercised consent, skip link, practice config, test answer/grade/rubric, archive retake, unlimited, guide search/goto/unit select, back to top, shop equip, rename, export/import, reset dialog, keyboard Enter: 0 CSP violations, 0 page errors; all 47 action names resolve. axe not re-run, no axe-core offline in this session; markup change is attributes only).
