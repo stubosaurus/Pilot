@@ -9,13 +9,13 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
-- Debt: js/app.js (537 lines, ~46 KB) mixes state, economy, grading and renderers; inline `on*` handlers force CSP `'unsafe-inline'`; no tests or CI in the repo.
+- Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers; no tests or CI in the repo. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
 - Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
 - Gamification (Sparks, shop, bot leaderboard) is not reviewed for minors or dark patterns.
 
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
-2. **Critical** Remove CSP `'unsafe-inline'` (delegated listeners) and choose HTTPS-only hosting.
+2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js.
 4. **High** Continue AP Biology depth: ≥20k-word guide check, full-length exam.
 5. **High** Automated tests/CI and the gamification review for minors.
@@ -126,7 +126,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **High** Review gamification (Sparks, streak pressure, shop, daily challenge, bot leaderboard) for minors and dark patterns; record decisions in docs (criterion: review doc exists and each change is made or accepted).
 
 **Security**
-- [ ] **Critical** Remove CSP `'unsafe-inline'` by moving inline `onclick`, `onchange` and `oninput` handlers in index.html, js/app.js and js/pages.js to delegated listeners (criterion: `grep -E ' on[a-z]+=' index.html js/*.js` returns 0 and no CSP violations).
+- [x] **Critical** Remove CSP `'unsafe-inline'` from `script-src` by moving inline handlers to delegated listeners (verified 2026-12-07: grep for inline handlers returns 0; `_headers` and meta CSP have `script-src 'self'`; Playwright with the CSP header injected exercised consent, skip link, practice config, test answer/grade/rubric, archive retake, unlimited, guide search/goto/unit select, back to top, shop equip, rename, export/import, reset dialog, keyboard Enter: 0 CSP violations, 0 page errors; all 47 action names resolve. axe not re-run, no axe-core offline in this session; markup change is attributes only).
+- [ ] **Medium** Re-run axe on all routes in both themes after the delegated-listener change (criterion: axe 0 violations).
 - [ ] **High** Apply `_headers` on the chosen host, or port them (criterion: headers present on every route).
 
 **Accessibility**
@@ -161,6 +162,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 7. Others: TBD
 
 ## 5. Done
+- 2026-12-07: CSP `script-src` without `'unsafe-inline'` via delegated listeners (verified by Playwright flows under injected CSP).
+- 2026-12-07: AP Biology bank expanded to 103 (js/data/bank-bio2.js).
 - 2026-12-07: PolyFive rebrand and DESIGN.md visual identity (verified by screenshots and browser scan).
 - 2026-12-07: Import crash, practice search caret and schema validation of imported state fixed (verified by malformed import and caret tests).
 - 2026-12-07: AP Biology audit of 8 units (accuracy fixes, duplicate merges, 6 MCQs added; bank check passes).
