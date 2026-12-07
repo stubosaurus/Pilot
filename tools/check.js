@@ -14,7 +14,7 @@ ok(`syntax checked ${js.length} files`);
 const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
 const data = [...read('index.html').matchAll(/<script src="(js\/data\/[^"]+)"/g)].map(m => m[1]);
 for (const f of data) vm.runInContext(read(f), ctx, { filename: f });
-const { COURSES, QUESTIONS } = ctx;
+const { COURSES, QUESTIONS, COURSE_META } = ctx;
 
 // 3. Bank check
 const byId = new Map(COURSES.map(c => [c.id, c])), seen = new Set();
@@ -49,6 +49,8 @@ for (const c of COURSES) {
   if (!m) { bad(`${f}: unexpected wrapper`); continue; }
   if (/[`]|\$\{/.test(m[1])) bad(`${f}: backtick or \${ in guide text`);
   const nums = [...m[1].matchAll(/^# Unit (\d+) — /gm)].map(x => +x[1]);
+  const figs = (m[1].match(/^!fig /gm) || []).length, meta = (COURSE_META || {})[c.id];
+  if (meta && meta.figures !== undefined && meta.figures !== figs) bad(`${f}: courses.js figures ${meta.figures} but guide has ${figs} !fig lines`);
   if (nums.length !== c.units.length || nums.some((n, i) => n !== i + 1)) bad(`${f}: unit headings [${nums}] vs ${c.units.length} units`);
 }
 ok(`guides: ${COURSES.length} checked`);

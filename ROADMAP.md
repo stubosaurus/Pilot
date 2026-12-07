@@ -86,7 +86,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **Low** Replace emoji in achievement toasts and shop labels (verified 2026-12-07: toasts are text-only, achievements use ic() icons; avatar emoji kept on purpose as the avatar itself).
 - [x] **Low** Mobile header layout (verified 2026-12-07: at 390px the theme toggle sits on the first row beside the logo and the four links fill the second row; one row does not fit at 390 without dropping labels; axe 0, no overflow).
 - [x] **Medium** Label SAT while paused (verified 2026-12-07: SAT appears only under "More courses in development" on home, "In development" on guides and "(draft)" in the practice picker).
-- [ ] **Medium** Report-a-problem saves only to localStorage, so no maintainer receives reports (criterion: one path chosen and built, or the feature removed).
+- [x] **Medium** Report-a-problem destination (verified 2026-12-07: on-device by decision, Privacy & your data lists, copies and deletes reports; Playwright flow, axe 0).
 
 **Bugs**
 - [x] **Critical** Favorites with an unknown course id crash the dashboard (`courseById(f.course).name` in `R.dashboard`) (verified 2026-12-07: malformed file import, then dashboard, archive, bookmarks, course, profile and practice visited with 0 errors).
@@ -95,7 +95,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **UI/UX**
 - [x] **Medium** Consent banner at 390px (verified 2026-12-07: body reserves the banner's height, so the footer ends above the banner when scrolled to the bottom; banner moved after the header in the DOM so it is the next Tab stop after the nav; Enter on "Don't save" removes it and the padding; axe 0).
-- [ ] **Low** Derive the hardcoded `figures: 52` in js/data/courses.js from the image data (criterion: value computed, not typed).
+- [x] **Low** Keep `figures` in js/data/courses.js true (verified 2026-12-07: tools/check.js fails if it differs from the guide's !fig count; tested with a wrong value). The guide loads on demand, so the home page can't count it at runtime.
 - [x] **High** Desktop and mobile usability pass on every route (verified 2026-12-07: Playwright sweep of 16 routes at 390 and 1280 in both themes: 0 overflow, 0 page errors, axe 0. Touch targets ≥44px at ≤640px for header, menu, footer, buttons, selects, inputs, guide nav and standalone links; nav and footer ≥44px at all widths. Remaining under 44: inline text links inside sentences and headings, and footer link widths (WCAG 2.2 spacing exception), plus 24px checkboxes inside full-width labels. Desktop keeps 32px small buttons (WCAG 2.2 AA needs 24). Fixed axe scrollable-region-focusable on guide tables).
 - [x] **High** Performance check (verified 2026-12-07: Playwright at 390px, 1.6 Mbps, 150 ms latency, 4x CPU slowdown, local server, median of 3: home FCP 420 ms, LCP 2.14 s, 281 KB; AP Bio guide overview FCP 420 ms, LCP 1.89 s, 472 KB; Unit 7 LCP 1.92 s; guide re-render 2 ms; 0 console errors. All under the 2.5 s LCP "good" mark. Re-measure on the real host once chosen).
 
@@ -115,7 +115,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
 - [x] **Low** Cache parsed guide HTML (verified 2026-12-07: `guideParts` already caches per guide in `gcache`; measured re-render 2 ms).
 - [x] **Low** Rename `aiTools()` to `guideLink()` (verified 2026-12-07: `grep aiTools` returns 0; quiz review shows "Review this unit in the guide" links, 0 page errors).
-- [ ] **Low** Documentation drift: CLAUDE.md structure omits pages.js, legal.js and bank-bio.js and says app.js has all renderers (owner: user, since CLAUDE.md is config).
+- [x] **Low** Documentation drift in CLAUDE.md structure (verified 2026-12-07: paths match index.html script tags).
 
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.
@@ -137,7 +137,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Security**
 - [x] **Critical** Remove CSP `'unsafe-inline'` from `script-src` by moving inline handlers to delegated listeners (verified 2026-12-07: grep for inline handlers returns 0; `_headers` and meta CSP have `script-src 'self'`; Playwright with the CSP header injected exercised consent, skip link, practice config, test answer/grade/rubric, archive retake, unlimited, guide search/goto/unit select, back to top, shop equip, rename, export/import, reset dialog, keyboard Enter: 0 CSP violations, 0 page errors; all 47 action names resolve. axe not re-run, no axe-core offline in this session; markup change is attributes only).
-- [ ] **Medium** Re-run axe on all routes in both themes after the delegated-listener change (criterion: axe 0 violations).
+- [x] **Medium** Re-run axe on all routes in both themes after the delegated-listener change (verified 2026-12-07: tools/browser-check.js, 16 routes and 6 states, axe 0).
 - [ ] **High** Apply `_headers` on the chosen host, or port them (criterion: headers present on every route).
 
 **Accessibility**
@@ -145,7 +145,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Deployment**
 - [ ] **Critical** Choose hosting, serve HTTPS only, and confirm the access-log policy (criterion: HTTP redirects to HTTPS; log retention stated on the privacy page).
-- [ ] **Medium** Remove "Prototype" wording from the footer disclaimer and home (criterion: `grep -i prototype index.html js/*.js` returns 0).
+- [x] **Medium** Remove "Prototype" wording from the footer disclaimer and home (verified 2026-12-07: grep returns 0).
 - [ ] **Medium** Republish the preview after each release candidate (criterion: preview URL matches the release commit).
 
 **Content**

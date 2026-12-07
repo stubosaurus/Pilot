@@ -10,12 +10,13 @@ Focus: website prototype and AP Biology only. Do not develop other courses until
 Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, hash router, localStorage ('apexly-state-v1'). No AI or API keys anywhere.
 
 ## Structure
-- index.html: shell; loads brand.js, data files, legal.js, app.js, pages.js
+- index.html: shell; loads brand.js, js/data/*.js (courses, question banks, exams, legal), app.js, pages.js
 - js/brand.js: brand name, tagline and logo (colors and fonts: tokens at the top of css/style.css)
 - js/pages.js: home, course, legal pages and the storage notice (uses window.APX from app.js)
 - css/style.css: themes and components
 - js/app.js: state, economy (Sparks), grading, achievements, shop, icons (`ic()`), most page renderers
-- js/data/courses.js: courses and units (unit order = guide `# Unit N —` order)
+- js/data/courses.js: courses and units (unit order = guide `# Unit N —` order); COURSE_META (status, figures: must equal the guide's !fig count, checked by tools/check.js)
+- js/data/legal.js: policy pages (LEGAL)
 - js/data/questions.js, bank*.js: question banks. Helpers M (MCQ), N (grid-in), F (FRQ with rubric)
 - js/data/exams.js: fixed full-length exams (MCQ and FRQ id lists)
 - tools/: check.js and browser-check.js; .claude/: project agents, skills, commands
