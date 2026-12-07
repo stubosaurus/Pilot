@@ -16,7 +16,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - See ROADMAP.md "Recommended next steps".
 
 ## Known issues
-- New items bio5-ap-bio-4 and -5 and the 6 guide additions await a second-reader review.
+- New items bio5-ap-bio-4 to -8 and the 6 guide additions await a second-reader review.
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)
