@@ -11,7 +11,7 @@ R.leaderboard = () => {
   let mine = 0; for (let i = 0; i < 7; i++) mine += (st().daily[addDays(mon, i)] || {}).s || 0;
   const frac = ((now.getDay() + 6) % 7 + now.getHours() / 24) / 7;
   const bots = [['NewtonBot', 2600], ['CurieBot', 2100], ['DarwinBot', 1650], ['LovelaceBot', 1200], ['TuringBot', 800], ['KeynesBot', 450], ['AustenBot', 200]];
-  const rows = bots.map(([n, w]) => ({ n: n + ' <span class="muted small">(practice bot)</span>', v: Math.round(w * frac) })).concat({ n: `${esc(st().name)} (you)`, v: mine, me: 1 }).sort((a, b) => b.v - a.v);
+  const rows = bots.map(([n, w]) => ({ n: n + ' <span class="muted small">(practice bot)</span>', v: Math.round(w * frac) })).concat({ n: `${esc(st().name)} (you)${st().equipped.title ? ` <span class="tag">${esc(st().equipped.title)}</span>` : ''}`, v: mine, me: 1 }).sort((a, b) => b.v - a.v);
   app.innerHTML = `<h1>Leaderboard</h1><p class="muted">Sparks earned this week (since Monday) against pace-setting practice bots. Bots earn at a steady rate through the week; beat them all to top the board.</p>
   <div class="card"><table class="t"><tr><th style="width:48px">#</th><th>Player</th><th class="r">Weekly ✦</th></tr>${rows.map((r, i) => `<tr class="${r.me ? 'me' : ''}"><td class="num">${i + 1}</td><td>${r.n}</td><td class="spark r">${r.v.toLocaleString()}</td></tr>`).join('')}</table></div>`;
 };

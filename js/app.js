@@ -2,7 +2,7 @@
 // ================= state =================
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
-  favs: [], bookmarks: [], miss: [], reports: {}, tests: [], owned: [], equipped: { theme: '', avatar: '', title: '' }, palette: '',
+  favs: [], bookmarks: [], miss: [], reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '',
   inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -25,7 +25,7 @@ function shape(o, d = DEF) {
   r.courses = statMap(r.courses); r.daily = statMap(r.daily);
   r.units = Object.fromEntries(Object.entries(r.units).filter(([c, v]) => courseById(c) && isObj(v)).map(([c, v]) => [c, statMap(v)]));
   r.favs = r.favs.map(validCfg).filter(Boolean).slice(0, 4);
-  r.bookmarks = r.bookmarks.filter(known); r.miss = r.miss.filter(known).slice(-200);
+  r.bookmarks = [...new Set(r.bookmarks.filter(known))]; r.miss = [...new Set(r.miss.filter(id => known(id) && QUESTIONS.find(q => q.id === id).type !== 'frq'))].slice(-200);
   r.tests = r.tests.filter(t => isObj(t) && Number.isFinite(t.id) && Array.isArray(t.qids) && t.qids.every(known) && isObj(t.cfg) && (t.cfg.course === 'mixed' || validCfg(t.cfg)))
     .map(t => Object.assign({ title: 'Practice test', date: '', ans: {}, rub: {}, res: {}, score: 0, max: 0, got: 0 }, t)).slice(0, 100);
   r.owned = r.owned.filter(x => typeof x === 'string'); if (r.equipped.title === 'Grinder') r.equipped.title = 'Steady Learner'; r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
@@ -281,7 +281,8 @@ A.finish = () => {
     else if (q.type === 'num') p = numOk(q, T.ans[id]) ? 1 : 0;
     else p = q.rubric.reduce((s, r, k) => s + (T.rub[id][k] ? r[0] : 0), 0);
     T.res[id] = p; score += p; max += m;
-    got += record(q, p / m);
+    const had = S.miss.includes(id); got += record(q, p / m);
+    if (T.ans[id] == null && !had && q.type !== 'frq') S.miss.splice(S.miss.indexOf(id), 1);
   }
   if (T.challenge && S.challenge !== day()) { S.challenge = day(); got += earn(100); }
   if (score === max && T.qids.length >= 5) S.perfect++;
