@@ -83,3 +83,5 @@ footer.site{border-top:1px solid var(--line);padding:24px;color:var(--muted);fon
 @media(max-width:860px){.hero,.cgrid{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
 @media(max-width:600px){.unit{flex-wrap:wrap}.uact{width:100%}.uact>*{flex:1}main{padding:20px 14px 60px}.g2,.g3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.dlg{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(520px,92vw)}.dlg::backdrop{background:rgba(0,0,0,.55)}.dlg h2{margin-top:0}

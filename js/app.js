@@ -366,7 +366,15 @@ document.addEventListener('keydown', e => {
 
 // ---------- bookmarks / report ----------
 A.bm = id => { const i = S.bookmarks.indexOf(id); i >= 0 ? S.bookmarks.splice(i, 1) : S.bookmarks.push(id); save(); render(); };
-A.report = id => { const r = prompt('What is wrong with this question? (saved locally for review)'); if (r) { S.reports[id] = r; save(); toast('Thanks — report saved.'); } };
+// Accessible in-page dialog (native confirm/prompt are blocked in some embeds).
+function dialog({ title, body = '', input = false, ok = 'OK', danger = false }, cb) {
+  const d = document.createElement('dialog'); d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dlgT');
+  d.innerHTML = `<form method="dialog"><h2 id="dlgT">${esc(title)}</h2>${body ? `<p>${esc(body)}</p>` : ''}${input ? '<label class="f" for="dlgI">Describe the problem</label><textarea id="dlgI" maxlength="1000" required></textarea>' : ''}
+  <div class="row wrap" style="margin-top:14px;justify-content:flex-end"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn ${danger ? 'danger' : 'pri'}" value="ok">${esc(ok)}</button></div></form>`;
+  const back = document.activeElement; document.body.append(d); d.showModal();
+  d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? (input ? d.querySelector('textarea').value.trim() : true) : null; d.remove(); back?.focus?.(); if (v) cb(v); });
+}
+A.report = id => dialog({ title: 'Report a problem with this question', body: 'Your report is saved only in this browser (nothing is sent anywhere).', input: true, ok: 'Save report' }, r => { S.reports[id] = r.slice(0, 1000); save(); toast('Thanks, report saved in this browser.'); });
 R.bookmarks = () => {
   const qs = S.bookmarks.map(qById).filter(Boolean);
   app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" onclick="A.bmTest()">Practice bookmarks as a test</button>' : ''}</div>` +
@@ -494,14 +502,21 @@ R.achievements = () => {
 // ---------- profile ----------
 R.profile = () => {
   const t = totals();
-  app.innerHTML = `<h1>Profile &amp; data</h1><div class="grid g2" style="margin-top:16px"><div class="card"><label class="f">Display name</label><input value="${esc(S.name)}" onchange="A.rename(this.value)">
-  <p class="muted small">Progress is stored in this browser only (localStorage).</p><div class="row wrap"><button class="btn" onclick="A.exportData()">Export progress</button><label class="btn">Import progress<input type="file" accept=".json" hidden onchange="A.importData(this.files[0])"></label><button class="btn" style="border-color:var(--bad)" onclick="A.reset()">Reset everything</button></div></div>
-  <div class="card"><h2>Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></div></div>`;
+  const mode = consent === 'save' ? 'Saved in this browser (local storage)' : consent === 'none' ? 'Not saved: kept in memory for this tab only' : 'Not chosen yet: nothing saved until you choose';
+  app.innerHTML = `<h1>Privacy &amp; your data</h1><p class="muted">Apexly has no accounts and sends nothing to a server. Everything below lives only in this browser.</p>
+  <div class="grid g2" style="margin-top:16px"><div class="stack">
+  <section class="card" aria-labelledby="st"><h2 id="st">Storage choice</h2><p><b>Current:</b> ${mode}</p>
+  <div class="row wrap"><button class="btn ${consent === 'save' ? 'pri' : ''}" aria-pressed="${consent === 'save'}" onclick="A.consent('save')">Save on this device</button><button class="btn ${consent === 'none' ? 'pri' : ''}" aria-pressed="${consent === 'none'}" onclick="A.consent('none')">Don't save</button></div>
+  <p class="small muted">Choosing "Don't save" erases stored progress from this browser; your current session keeps working until you close the tab.</p></section>
+  <section class="card" aria-labelledby="dn"><h2 id="dn">Display name</h2><label class="f" for="dname">Name shown in the app (use a nickname, not your real full name)</label><input id="dname" maxlength="24" autocomplete="off" value="${esc(S.name)}" onchange="A.rename(this.value)"></section>
+  <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" onclick="A.exportData()">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" onchange="A.importData(this.files[0])"></label><button class="btn danger" onclick="A.reset()">Delete all my data</button></div>
+  <p class="small muted">See the <a class="link" href="#/legal/privacy">privacy policy</a> and <a class="link" href="#/legal/cookies">storage policy</a>.</p></section></div>
+  <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;
 };
 A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
 A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'apexly-progress.json'; a.click(); };
 A.importData = f => f && f.size < 5e6 && f.text().then(t => { const o = load(t); if (!Object.keys(o).length) return toast('That file is not valid.'); S = Object.assign(structuredClone(DEF), o); save(); render(); toast('Progress imported'); });
-A.reset = () => { if (confirm('Delete all Apexly data from this browser? This erases progress, test history, bookmarks, and your storage choice. It cannot be undone.')) { ls.del(KEY); ls.del(CKEY); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); } };
+A.reset = () => dialog({ title: 'Delete all your Apexly data?', body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
 A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else ls.del(KEY); render(); };
 
 // ================= router =================
