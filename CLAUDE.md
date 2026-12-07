@@ -4,6 +4,7 @@ ROADMAP.md is the single source of truth for progress. At session start, read it
 - Add newly found work as prioritized checkboxes in the right phase; update the Current state summary when it changes.
 
 Design conventions and the course template are in DESIGN.md; follow them for any UI change.
+For UI polish or redesign of any screen, use the project skill unslop (`/unslop`, or read `.claude/skills/unslop/SKILL.md` if an agent lacks the Skill tool). Use it on demand only, never for content or logic work; DESIGN.md wins on any conflict.
 Focus: website prototype and AP Biology only. Do not develop other courses until the user says so (order is in ROADMAP.md).
 
 ## Stack
