@@ -454,7 +454,7 @@ function md(src, toc = [], depth = 0) {
     if (l.startsWith('|')) {
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) { const r = lines[i].trim(); if (!/^\|[\s:|-]+\|$/.test(r)) rows.push(r.slice(1, -1).split('|').map(s => s.trim())); i++; }
-      html += '<div class="tw"><table>' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('') + '</tr>').join('') + '</table></div>'; continue;
+      html += '<div class="tw" tabindex="0" role="region" aria-label="Table"><table>' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('') + '</tr>').join('') + '</table></div>'; continue;
     }
     if (/^(\s*)([-*]|\d+\.) /.test(raw)) {
       const items = [];

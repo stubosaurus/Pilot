@@ -70,11 +70,12 @@ R.legal = (args, id) => {
 // ---------- storage notice (shown until the user chooses) ----------
 window.APX.afterRender = () => {
   let b = document.getElementById('consent');
-  if (window.APX.consent) { b?.remove(); return; }
+  if (window.APX.consent) { b?.remove(); document.body.style.paddingBottom = ''; return; }
   if (b) return;
   b = document.createElement('section'); b.id = 'consent'; b.setAttribute('aria-label', 'Storage choice');
   b.innerHTML = `<p><b>Save your progress on this device?</b> ${esc(BRAND.name)} can use your browser's local storage to remember your progress. No cookies or tracking, and nothing is sent to us. <a class="link" href="#/legal/cookies">Details</a></p>
   <div class="row wrap"><button class="btn pri" data-click="consent" data-args='["save"]'>Save on this device</button><button class="btn" data-click="consent" data-args='["none"]'>Don't save</button></div>`;
-  document.body.append(b);
+  document.querySelector('header').after(b);
+  document.body.style.paddingBottom = b.offsetHeight + 32 + 'px';
 };
 })();

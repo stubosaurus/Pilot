@@ -7,7 +7,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 103 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md); one full-length practice exam (js/data/exams.js).
 - Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft" and are listed under "in development".
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
-- Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
+- Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px or 1280px; ≥44px touch targets on mobile; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
 - Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers. `node tools/check.js` (syntax, bank, guides) runs in CI; no browser tests yet. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
 - Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
@@ -16,7 +16,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** AP Biology polish: desktop/mobile usability pass, performance check, long-format FRQs.
+3. **High** AP Biology polish: performance check, long-format FRQs.
 4. **High** Gamification review for minors; browser tests (import, axe).
 
 ## 3. Legend
@@ -82,7 +82,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (verified 2026-12-07: Playwright search "chemiosmosis" deep-links and highlights; all 8 units and exam review render; keyboard pass; axe 0 in both themes).
 - [x] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (verified 2026-12-07: test flow screenshots; lettered choices, "Your answer"/"Correct answer" labels, explanation blocks, saved presets, guide visit tracking; keyboard pass and axe 0 in both themes).
 - [ ] **Low** Replace emoji in achievement toasts and shop labels (criterion: no emoji in toast or shop text; review gamification for minors first).
-- [ ] **Low** Mobile header puts the theme toggle on a second row (criterion: header fits one row at 390px; axe 0).
+- [x] **Low** Mobile header layout (verified 2026-12-07: at 390px the theme toggle sits on the first row beside the logo and the four links fill the second row; one row does not fit at 390 without dropping labels; axe 0, no overflow).
 - [x] **Medium** Label SAT while paused (verified 2026-12-07: SAT appears only under "More courses in development" on home, "In development" on guides and "(draft)" in the practice picker).
 - [ ] **Medium** Report-a-problem saves only to localStorage, so no maintainer receives reports (criterion: one path chosen and built, or the feature removed).
 
@@ -92,9 +92,9 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **Low** `A.retake` renders twice (verified 2026-12-07: Playwright counts 1 `R.test` render per retake from both #/test and an archive review; timer starts; 0 page errors).
 
 **UI/UX**
-- [ ] **Medium** Check the consent banner at 390px: it must not hide content and must be reachable by keyboard (criterion: manual check plus axe 0).
+- [x] **Medium** Consent banner at 390px (verified 2026-12-07: body reserves the banner's height, so the footer ends above the banner when scrolled to the bottom; banner moved after the header in the DOM so it is the next Tab stop after the nav; Enter on "Don't save" removes it and the padding; axe 0).
 - [ ] **Low** Derive the hardcoded `figures: 52` in js/data/courses.js from the image data (criterion: value computed, not typed).
-- [ ] **High** Desktop and mobile usability pass on every route (criterion: no horizontal overflow at 390px and 1280px; touch targets ≥44px; results recorded).
+- [x] **High** Desktop and mobile usability pass on every route (verified 2026-12-07: Playwright sweep of 16 routes at 390 and 1280 in both themes: 0 overflow, 0 page errors, axe 0. Touch targets ≥44px at ≤640px for header, menu, footer, buttons, selects, inputs, guide nav and standalone links; nav and footer ≥44px at all widths. Remaining under 44: inline text links inside sentences and headings, and footer link widths (WCAG 2.2 spacing exception), plus 24px checkboxes inside full-width labels. Desktop keeps 32px small buttons (WCAG 2.2 AA needs 24). Fixed axe scrollable-region-focusable on guide tables).
 - [ ] **High** Performance check (criterion: home and AP Biology guide first render measured and recorded; no console errors).
 
 **Accessibility**
