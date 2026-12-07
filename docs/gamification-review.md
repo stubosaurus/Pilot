@@ -27,3 +27,6 @@ Reviewed 2026-12-07 against js/app.js (economy, ACH, SHOP, POWER, R.leaderboard,
 3. Keep the bot leaderboard, make it opt-in, or remove it (finding 3)?
 
 Findings 5–9 are small and can follow whichever direction is chosen.
+
+## Status
+- 2026-12-07: Findings 5 and 6 applied ("Treat Yourself", "Saver" and "Explorer" removed; "Renaissance" limited to ready courses). Finding 7: "Grinder" renamed "Steady Learner"; run bonus kept pending decision 1.

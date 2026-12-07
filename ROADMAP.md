@@ -9,7 +9,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px or 1280px; ≥44px touch targets on mobile; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
-- Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers. `node tools/check.js` (syntax, bank, guides) runs in CI; no browser tests yet. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
+- Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers. `node tools/check.js` (syntax, bank, guides) runs in CI; `tools/browser-check.js` (axe, overflow, import) runs locally. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
 - Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
 - Gamification reviewed (docs/gamification-review.md): no real money or random rewards; streak multiplier, Streak Freeze and bot leaderboard need owner decisions.
 
@@ -18,7 +18,6 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Owner decisions on the gamification review (docs/gamification-review.md), then apply them.
 4. **Medium** AP Biology long-format FRQs and a second exam.
-5. **Medium** Browser tests (import, axe) as a repo script.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -99,7 +98,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Performance check (verified 2026-12-07: Playwright at 390px, 1.6 Mbps, 150 ms latency, 4x CPU slowdown, local server, median of 3: home FCP 420 ms, LCP 2.14 s, 281 KB; AP Bio guide overview FCP 420 ms, LCP 1.89 s, 472 KB; Unit 7 LCP 1.92 s; guide re-render 2 ms; 0 console errors. All under the 2.5 s LCP "good" mark. Re-measure on the real host once chosen).
 
 **Accessibility**
-- [ ] **Medium** Extend axe runs beyond the 13 routes to unlimited mode, test grading, report dialog, archive detail and callout-heavy guide pages (criterion: axe 0 in both themes).
+- [x] **Medium** Extend axe runs to unlimited mode, test grading, test review, report dialog, archive detail, full-length exam and the callout-heavy Unit 3 guide page (verified 2026-12-07: tools/browser-check.js, axe 0 in both themes).
 - [x] **High** axe 0 violations on every new or changed screen in both themes (verified 2026-12-07: WCAG 2.2 AA axe 0 violations on 16 routes in both themes).
 
 **Security**
@@ -107,7 +106,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Tech debt**
 - [x] **High** Repo-local check script and CI (verified 2026-12-07: `node tools/check.js` runs syntax, bank (ids, units, answers, difficulty, explanations, FRQ rubrics, AP Bio ≥100 and ≥8 MCQ + 1 FRQ per unit) and guide checks (unit headings match courses.js, no backtick or `${`); passes locally; negative test with a bad answer index, misnumbered unit and syntax error fails with exit 1; `.github/workflows/check.yml` runs it on push).
-- [ ] **Medium** Add the import test and axe run as Playwright scripts (need axe-core, so dev-only, not in CI unless vendored) (criterion: one command runs both locally).
+- [x] **Medium** Browser checks script (verified 2026-12-07: `AXE=<path to axe.min.js> node tools/browser-check.js` serves the repo itself, runs axe WCAG 2.2 AA on 16 routes and 6 interactive states in both themes, 390px overflow on 16 routes, and a malformed import followed by every route; all pass in ~60 s. Dev-only: needs Playwright and axe-core, so not in CI).
 - [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines).
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
 - [x] **Low** Cache parsed guide HTML (verified 2026-12-07: `guideParts` already caches per guide in `gcache`; measured re-render 2 ms).
