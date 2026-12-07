@@ -4,7 +4,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
-- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 103 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md); one full-length practice exam (js/data/exams.js).
+- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 105 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md); one full-length practice exam (js/data/exams.js).
 - Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft" and are listed under "in development".
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px or 1280px; ≥44px touch targets on mobile; XSS share-link test.
@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Owner decisions on the gamification review (docs/gamification-review.md), then apply them.
-4. **Medium** AP Biology long-format FRQs and a second exam.
+4. **Medium** AP Biology: bank to ≥120 MCQs for a second exam.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -77,7 +77,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 **Features**
 - [x] Per-unit mastery on course dashboard (verified: js/pages.js `R.course` shows accuracy, mastery label and meter per unit).
 - [x] **High** Test archive: AP Biology full-length practice exam (verified 2026-12-07: js/data/exams.js, 60 MCQ allocated by CED unit weight plus 6 FRQs, 180 min; started from course page and archive; Playwright run shows 66 questions, 180:00 clock, submit, FRQ grading, score saved to archive, 0 console errors, no overflow at 390px; axe 0 on course, archive and exam in both themes; `node tools/check.js` validates exam ids and section types). Other courses (blocked: on hold until instructed).
-- [ ] **Medium** Second AP Biology exam and real FRQ format: bank FRQs are 3–4 points, while the exam's long FRQs are 8–10 and short 4; add 2 long FRQs (interpreting an experiment, analyzing data) with full rubrics (criterion: exam 1 uses real-length long FRQs; exam 2 has no MCQ overlap with exam 1, which needs ≥120 AP Bio MCQs).
+- [x] **Medium** Real-length long FRQs for exam 1 (verified 2026-12-07: js/data/bank-bio-frq.js adds two 9-point long FRQs, bio5-ap-bio-0 (photosynthesis light-intensity data, error bars, limiting factors) and bio5-ap-bio-1 (lac operon mutants, catabolite repression); exam 1 now uses them as questions 1–2 plus four short FRQs; each sample answer pre-checks all 9 rubric rows; check and browser checks pass).
+- [ ] **Medium** Second AP Biology full-length exam with no MCQ overlap (criterion: ≥120 AP Bio MCQs so 60 are new; 2 more long FRQs).
 - [ ] **High** Guide search across all courses (criterion: search finds a term in any guide, keyboard operable, axe 0).
 - [x] **High** Guide navigation for long guides: unit jump, in-guide search, back to top (verified 2026-12-07: Playwright search "chemiosmosis" deep-links and highlights; all 8 units and exam review render; keyboard pass; axe 0 in both themes).
 - [x] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (verified 2026-12-07: test flow screenshots; lettered choices, "Your answer"/"Correct answer" labels, explanation blocks, saved presets, guide visit tracking; keyboard pass and axe 0 in both themes).

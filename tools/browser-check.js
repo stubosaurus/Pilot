@@ -13,7 +13,7 @@ const server = http.createServer((req, res) => {
 const routes = ['#/', '#/guides', '#/guides/ap-bio', '#/guides/ap-bio?u=2', '#/course/ap-bio', '#/practice', '#/unlimited', '#/bookmarks', '#/dashboard', '#/archive', '#/leaderboard', '#/shop', '#/achievements', '#/profile', '#/legal/privacy', '#/course/ap-chem'];
 // Interactive states: [name, start route, steps]
 const states = [
-  ['unlimited answered', '#/practice', async p => { await p.getByRole('button', { name: 'One at a time' }).click(); await p.locator('.choice').first().click(); }],
+  ['unlimited answered', '#/practice', async p => { await p.getByRole('button', { name: 'One at a time' }).click(); await p.waitForSelector('.q'); const c = p.locator('.choice'); if (await c.count()) await c.first().click(); else { await p.locator('#uin').fill('1'); await p.getByRole('button', { name: 'Check' }).click(); } }],
   ['test grading', '#/course/ap-bio', async p => { await p.getByRole('button', { name: 'Free-response practice' }).click(); await p.getByRole('button', { name: 'Submit test' }).click(); }],
   ['test review', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.locator('.q .choice').first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); }],
   ['report dialog', '#/practice', async p => { await p.getByRole('button', { name: 'One at a time' }).click(); await p.getByRole('button', { name: 'Report a problem with this question' }).first().click(); }],
