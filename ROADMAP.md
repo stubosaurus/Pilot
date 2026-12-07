@@ -11,12 +11,12 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
 - Debt: js/app.js (~555 lines) mixes state, economy, grading and renderers. `node tools/check.js` (syntax, bank, guides) runs in CI; no browser tests yet. Inline handlers are gone (delegated `data-click/change/input` listeners in js/app.js); `script-src` no longer allows `'unsafe-inline'` (`style-src` still does, for inline style attributes).
 - Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
-- Gamification (Sparks, shop, bot leaderboard) is not reviewed for minors or dark patterns.
+- Gamification reviewed (docs/gamification-review.md): no real money or random rewards; streak multiplier, Streak Freeze and bot leaderboard need owner decisions.
 
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** Gamification review for minors (Sparks, shop, bot leaderboard).
+3. **High** Owner decisions on the gamification review (docs/gamification-review.md), then apply them.
 4. **Medium** AP Biology long-format FRQs and a second exam.
 5. **Medium** Browser tests (import, axe) as a repo script.
 
@@ -126,7 +126,11 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Legal/privacy**
 - [ ] **Critical** Close all Unresolved items in docs/LAUNCH_CHECKLIST.md (criterion: section fully checked).
-- [ ] **High** Review gamification (Sparks, streak pressure, shop, daily challenge, bot leaderboard) for minors and dark patterns; record decisions in docs (criterion: review doc exists and each change is made or accepted).
+- [x] **High** Review gamification (Sparks, streak pressure, shop, daily challenge, bot leaderboard) for minors and dark patterns (verified 2026-12-07: docs/gamification-review.md lists 9 findings with fixes, read against js/app.js ACH, SHOP, POWER, earn and R.leaderboard; no real money or random rewards found).
+- [ ] **High** (blocked: owner decision, docs/gamification-review.md "Decisions needed") Remove the streak multiplier, the Streak Freeze and the streak achievements (criterion: rewards no longer depend on daily return; check passes; axe 0).
+- [ ] **Medium** (blocked: owner decision) Add a "Game features" setting, and choose its default (criterion: with it off, no Sparks, shop, leaderboard or reward toasts render).
+- [ ] **Medium** (blocked: owner decision) Make the bot leaderboard opt-in or remove it.
+- [ ] **Low** Remove the "Treat Yourself" and "Saver" achievements; limit "Explorer"/"Renaissance" to ready courses; rename the "Grinder" title (criterion: docs/gamification-review.md findings 5–7 closed).
 
 **Security**
 - [x] **Critical** Remove CSP `'unsafe-inline'` from `script-src` by moving inline handlers to delegated listeners (verified 2026-12-07: grep for inline handlers returns 0; `_headers` and meta CSP have `script-src 'self'`; Playwright with the CSP header injected exercised consent, skip link, practice config, test answer/grade/rubric, archive retake, unlimited, guide search/goto/unit select, back to top, shop equip, rename, export/import, reset dialog, keyboard Enter: 0 CSP violations, 0 page errors; all 47 action names resolve. axe not re-run, no axe-core offline in this session; markup change is attributes only).
