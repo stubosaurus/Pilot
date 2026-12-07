@@ -352,7 +352,7 @@ function reviewTest(T, head) {
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot">${'ABCDEF'[k]}</span><span>${esc(ch)}${k === q.a ? ' <b class="ctag">Correct answer</b>' : ''}${a === k ? ' <b class="ctag">Your answer</b>' : ''}</span></div>`).join('');
       else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
       else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? 'Earned' : 'Missed'}: ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
-      return `<div class="q"><div class="row between"><div><b>Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${aiTools(q)}</div>`;
+      return `<div class="q"><div class="row between"><div><b>Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${guideLink(q)}</div>`;
     }).join('');
 }
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash = '#/test'; render(); };
@@ -375,7 +375,7 @@ R.unlimited = () => {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, ['uRub']) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>${aiTools(q)}` : '';
+  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got ? `+${U.got} ✦` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
   <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks${S.doubleLeft ? ` · ✨ ×2 active (${S.doubleLeft} left)` : ''}</p>
   <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
@@ -536,7 +536,7 @@ R.guides = (args, id) => {
 A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
 // ---------- Review in guide ----------
-function aiTools(q) { return `<div class="row wrap" style="margin-top:10px"><a class="link small" href="#/guides/${q.c}?u=${q.u}">Review this unit in the guide</a></div>`; }
+function guideLink(q) { return `<div class="row wrap" style="margin-top:10px"><a class="link small" href="#/guides/${q.c}?u=${q.u}">Review this unit in the guide</a></div>`; }
 
 // ---------- archive ----------
 R.archive = (args, id) => {

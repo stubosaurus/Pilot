@@ -22,7 +22,7 @@ R.home = () => {
     <p class="muted">${esc(bio.blurb)} ${qCount('ap-bio')} practice questions.</p>
     <ol class="plain ulist two">${bio.units.map((u, i) => { const s = us[i]; return `<li><a href="#/guides/ap-bio?u=${i}">Unit ${i + 1}: ${esc(u)}</a><span class="muted small">${bio.weights[i]} of exam${s ? ` · ${pct(s.c, s.a)}% correct` : ''}</span></li>`; }).join('')}</ol></section>
   <section class="how" aria-labelledby="hw"><h2 id="hw">How it works</h2><div class="cols3">
-    <div><h3>Read a unit</h3><p class="muted">Each unit page covers every topic in the framework with labeled diagrams, worked examples, common mistakes, and self-check questions.</p></div>
+    <div><h3>Read a unit</h3><p class="muted">Each AP Biology unit page covers every topic in the framework with labeled diagrams, worked examples, common mistakes, and self-check questions.</p></div>
     <div><h3>Practice</h3><p class="muted">Take a unit quiz, build a timed test, or answer one question at a time. Every answer comes with an explanation, and free-response questions come with scoring rubrics.</p></div>
     <div><h3>Track progress</h3><p class="muted">See accuracy for each unit so you know what to review next. Your progress stays in your browser.</p></div></div></section>
   <section aria-labelledby="dv"><h2 id="dv">More courses in development</h2><p class="muted">These are early drafts. They will be finished one course at a time, starting with AP United States History.</p>

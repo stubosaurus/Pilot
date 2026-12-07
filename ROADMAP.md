@@ -5,7 +5,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
 - AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 103 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md); one full-length practice exam (js/data/exams.js).
-- Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft". SAT cards still show on the home page.
+- Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft" and are listed under "in development".
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
@@ -41,7 +41,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] Practice, unit quizzes, FRQ with rubrics, unlimited mode, bookmarks, favorites, share links, test archive, achievements, shop, leaderboard (verified: js/app.js).
 
 **Tech debt**
-- [ ] **Low** Delete stray `gd.png` from repo root after confirming no references (criterion: file absent, grep for `gd.png` returns 0).
+- [x] **Low** Delete stray `gd.png` from repo root (verified 2026-12-07: no references in js/html/css/md; file removed; check passes).
 
 ### Phase 2: MVP (content depth and core features)
 - Goal: AP Biology at full depth as the flagship and reusable course template, plus a rebranded, polished prototype.
@@ -67,7 +67,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Confirm every question has an explanation, since the home page promises one per answer (verified 2026-12-07: `node tools/check.js` reports 0 MCQ/grid-in questions with empty `exp` across all 382; FRQs carry rubrics and samples instead).
 - [x] **Medium** Expand AP Biology bank from 84 to ≥100 (verified 2026-12-07: 103 AP Bio questions; 382 ids unique, 0 out-of-range units/answers; node --check passes; Playwright load of home, course and practice gives 0 console errors).
 - [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
-- [ ] **Medium** Fix copy that overstates draft courses: home "Every unit of the course framework" and guide cards (criterion: copy only claims full coverage for ready courses).
+- [x] **Medium** Fix copy that overstates draft courses (verified 2026-12-07: Playwright text scan of home, guides, practice finds no full-coverage claim for drafts; home "Read a unit" now names AP Biology; drafts sit under "In development" with an unreviewed note).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
 - [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md).
@@ -83,7 +83,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **High** Practice search, sessions, quizzes, explanations and progress tracking UX (verified 2026-12-07: test flow screenshots; lettered choices, "Your answer"/"Correct answer" labels, explanation blocks, saved presets, guide visit tracking; keyboard pass and axe 0 in both themes).
 - [ ] **Low** Replace emoji in achievement toasts and shop labels (criterion: no emoji in toast or shop text; review gamification for minors first).
 - [ ] **Low** Mobile header puts the theme toggle on a second row (criterion: header fits one row at 390px; axe 0).
-- [ ] **Medium** Hide or clearly label SAT cards on home while SAT is paused (criterion: SAT not presented as available).
+- [x] **Medium** Label SAT while paused (verified 2026-12-07: SAT appears only under "More courses in development" on home, "In development" on guides and "(draft)" in the practice picker).
 - [ ] **Medium** Report-a-problem saves only to localStorage, so no maintainer receives reports (criterion: one path chosen and built, or the feature removed).
 
 **Bugs**
@@ -110,7 +110,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Medium** Split js/app.js into state, economy, grading and renderer modules (criterion: behavior unchanged, smoke and axe pass, no file over ~400 lines).
 - [ ] **Medium** Republish the preview after each verified change (criterion: preview URL matches the latest commit).
 - [ ] **Low** Cache parsed guide HTML; `md()` reparses the whole guide on every render (criterion: a re-render of the same guide does not reparse).
-- [ ] **Low** Rename `aiTools()` (it only renders "Review in guide") to remove AI wording (criterion: `grep aiTools` returns 0).
+- [x] **Low** Rename `aiTools()` to `guideLink()` (verified 2026-12-07: `grep aiTools` returns 0; quiz review shows "Review this unit in the guide" links, 0 page errors).
 - [ ] **Low** Documentation drift: CLAUDE.md structure omits pages.js, legal.js and bank-bio.js and says app.js has all renderers (owner: user, since CLAUDE.md is config).
 
 ### Phase 3: Pre-launch
