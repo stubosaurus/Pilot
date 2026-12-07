@@ -17,7 +17,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** Design pass on remaining pages: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
-4. **High** Real screen-reader testing (owner or volunteer with NVDA/VoiceOver/TalkBack); meanwhile keyboard-only walkthrough of the test flow.
+4. **High** Real screen-reader testing (needs a person with NVDA/VoiceOver/TalkBack). Keyboard walkthrough done 2026-12-07.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -143,6 +143,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **High** Apply `_headers` on the chosen host, or port them (criterion: headers present on every route).
 
 **Accessibility**
+- [x] **High** Keyboard-only walkthrough of practice → test → submit (verified 2026-12-07: Playwright Tab/Enter/Space script; skip link first, visible focus rings; fixed focus loss on every answer re-render and after Submit).
 - [ ] **High** Test with real screen readers: NVDA, VoiceOver and TalkBack on home, practice, test, unlimited and guide pages (criterion: written results per reader, no blocking issues).
 
 **Deployment**

@@ -391,10 +391,14 @@ A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); el
 
 // ================= router =================
 function render() {
+  // Keep keyboard focus across re-renders: refocus the same control, or main if it is gone.
+  const ae = document.activeElement, inApp = ae && ae !== app && app.contains(ae);
+  const fid = inApp && ae.id, fact = inApp && ae.dataset.click, fargs = inApp && ae.dataset.args;
   const [path, qs] = location.hash.slice(2).split('?'), [r, id] = (path || 'home').split('/');
   const args = Object.fromEntries(new URLSearchParams(qs || ''));
   (R[r] || R.home || R.dashboard)(args, id);
   chrome(); window.APX.afterRender?.();
+  if (inApp) { const el = (fid && document.getElementById(fid)) || (fact && [...app.querySelectorAll(`[data-click="${CSS.escape(fact)}"]`)].find(x => x.dataset.args === fargs)); (el && !el.disabled ? el : app).focus({ preventScroll: true }); }
 }
 window.render = render;
 // Shared API for page modules (js/pages/*.js), which register renderers on R and actions on A.
