@@ -45,6 +45,11 @@ const fails = [], log = m => console.log(m);
     await p.locator('input[type=file]').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(bad)) }); await settle(p);
     for (const r of routes) { await p.goto(base + r); await settle(p); }
     if (errs.length) fails.push(`malformed import: ${errs.join(' | ')}`); log('ok   malformed import, then all routes'); }
+  { const errs = [], p = await page(1280, errs);
+    await p.goto(base + '#/practice'); await settle(p); await p.getByRole('button', { name: 'Start timed test' }).click(); await settle(p);
+    const c = p.locator('.q .choice').first(); await c.focus(); await p.keyboard.press('Space');
+    const kept = await p.evaluate(() => document.activeElement.matches('.choice[aria-pressed=true]'));
+    if (!kept || errs.length) fails.push(`keyboard focus lost after choosing an answer ${errs.join(' | ')}`); log('ok   keyboard focus kept after answer'); }
   await b.close(); server.close();
   if (fails.length) { console.error(fails.map(f => 'FAIL ' + f).join('\n')); process.exit(1); }
   log('All browser checks passed');
