@@ -168,6 +168,8 @@ Monomers are **nucleotides**: a five-carbon sugar, a phosphate, and a nitrogenou
 : Secondary, tertiary, and quaternary structure, which depend on H-bonds and other weak interactions. Primary structure (the peptide bonds) stays intact.
 
 ## Deep dive: properties of water in living systems
+
+!fig ap-bio/photo/water-strider.jpg | Cohesion and surface tension let a water strider stand on water. Source: OpenStax Biology 2e, Fig. 2.18, CC BY 4.0 (credit: Tim Vickers).
 Every special property of water traces back to two facts: the O–H bonds are **polar covalent** (oxygen is far more electronegative than hydrogen), and the molecule is **bent** (about 104.5°). The bent shape means the partial charges don't cancel, so each water molecule is a **dipole** that can form up to **four hydrogen bonds** with neighbors.
 
 | Property | Molecular cause | Biological consequence |
@@ -378,6 +380,8 @@ Mitochondria and chloroplasts came from free-living prokaryotes that were engulf
 - Their inner-membrane proteins resemble bacterial ones.
 
 ## Surface area to volume ratio
+
+!fig ap-bio/photo/microvilli.jpg | Microvilli on intestinal cells (electron micrograph) increase surface area for absorption. Source: OpenStax Biology 2e, Fig. 4.10, CC BY 4.0 (credit "micrograph": modification of work by Louisa Howard).
 As a cell grows, its volume (∝ r³) increases faster than its surface area (∝ r²). The SA:V ratio falls, so the membrane cannot exchange nutrients, wastes, and heat fast enough to supply the volume. That is why cells stay small. Organisms increase surface area with root hairs, microvilli, alveoli, and flattened shapes.
 
 > [!example] Comparing SA:V
@@ -413,6 +417,8 @@ The Na⁺/K⁺ pump makes the membrane potential (inside negative) and keeps up 
 
 ## Tonicity and osmosis
 
+!fig ap-bio/photo/contractile-vacuole.jpg | Contractile vacuoles in a freshwater Paramecium pump out excess water (light micrograph). Source: OpenStax Biology 2e, Fig. 5.15, CC BY 4.0 (credit: modification of work by NIH; scale-bar data from Matt Russell).
+
 !fig ap-bio/tonicity.svg | Animal and plant cells in hypotonic, isotonic, and hypertonic solutions. Original diagram.
 
 **Osmosis** is the diffusion of water across a selectively permeable membrane, from **low solute (high Ψ)** to **high solute (low Ψ)**.
@@ -426,6 +432,8 @@ The Na⁺/K⁺ pump makes the membrane potential (inside negative) and keeps up 
 Freshwater protists pump out excess water with a **contractile vacuole**.
 
 ## Water potential
+
+!fig ap-bio/photo/wilted-plant.jpg | A plant that has lost turgor pressure wilts (left); after watering, turgor returns (right). Source: OpenStax Biology 2e, Fig. 5.14, CC BY 4.0 (credit: Victor M. Vicente Selvas).
 Ψ = Ψs + Ψp. Pure water at atmospheric pressure has Ψ = 0. Adding solute makes Ψs negative; pressure (turgor) makes Ψp positive. **Water moves from higher Ψ to lower Ψ.**
 
 > [!example] Calculating solute potential
@@ -539,6 +547,8 @@ Net result: the inside of the cell becomes **negative** relative to the outside 
 
 ## Deep dive: studying cells, and transport protein vocabulary (supplementary)
 ### Cell theory and microscopy
+
+!fig ap-bio/photo/microscopy-salmonella.jpg | Salmonella bacteria under (a) a light microscope and (b) a scanning electron microscope, invading human cells. Source: OpenStax Biology 2e, Fig. 4.3, CC BY 4.0 (credit a: modification of work by CDC/Armed Forces Institute of Pathology, Charles N. Farmer, Rocky Mountain Laboratories; credit b: modification of work by NIAID, NIH; scale-bar data from Matt Russell).
 - **Cell theory**: all living things are made of one or more cells; the cell is the basic unit of life; all cells arise from pre-existing cells.
 - **Light microscopes** view living cells in color but are limited to about 0.2 μm resolution (bacteria, nuclei, chloroplasts).
 - **Electron microscopes** (transmission for internal structure, scanning for surfaces) resolve much finer detail (ribosomes, membranes) but require dead, specially prepared samples.
@@ -773,6 +783,8 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 : Noncyclic electron flow stops, so NADPH production stops and ATP production falls (only some cyclic flow can continue). Without NADPH, the Calvin cycle **stops** at the reduction step and RuBP isn't regenerated.
 
 ## Deep dive: cellular respiration in detail
+
+!fig ap-bio/photo/mitochondrion-tem.jpg | Transmission electron micrograph of a mitochondrion: outer and inner membranes, cristae, and matrix. Source: OpenStax Biology 2e, Fig. 4.14, CC BY 4.0 (credit: modification of work by Matthew Britton; scale-bar data from Matt Russell).
 ### Glycolysis (cytoplasm, no O₂ required)
 - **Energy investment phase**: 2 ATP are used to phosphorylate glucose; the 6C molecule splits into two 3C G3P.
 - **Payoff phase**: each G3P is oxidized, making **NADH**, and **substrate-level phosphorylation** makes ATP.
@@ -1380,6 +1392,10 @@ Sources of variation:
 - **Alfred Sturtevant** used recombination frequencies to build the first **genetic map**: 1% recombination = 1 map unit (centimorgan).
 
 ### Chromosome-level analysis
+
+!fig ap-bio/photo/karyotype.jpg | A human female karyotype: 22 pairs of autosomes plus two X chromosomes, arranged by size. Source: OpenStax Biology 2e, Fig. 10.3, CC BY 4.0 (credit: National Human Genome Project/NIH).
+
+!fig ap-bio/photo/calico-cat.jpg | A tortoiseshell cat: random X inactivation in females produces patches expressing different coat-color alleles. Source: OpenStax Biology 2e, Fig. 13.9, CC BY 4.0 (credit: Michael Bodega).
 - A **karyotype** is an image of a cell's chromosomes arranged in pairs by size and banding pattern; it reveals **aneuploidy** (trisomy 21) and large structural changes.
 - **Autosomes** are all chromosomes except the sex chromosomes.
 - **Structural changes**: **deletion**, **duplication**, **inversion** (a segment reversed), **translocation** (a segment moved to a nonhomologous chromosome).
@@ -1515,6 +1531,8 @@ In prokaryotes, transcription and translation happen **together** in the cytopla
 Mutations arise from replication errors, mutagens (UV makes thymine dimers; chemicals; radiation), and transposons. They are the **ultimate source of new alleles**. In bacteria, **horizontal gene transfer** (transformation, transduction, conjugation) spreads genes such as antibiotic resistance. Viruses mutate fast; RNA viruses lack proofreading.
 
 ## Biotechnology
+
+!fig ap-bio/photo/gel.jpg | (a) DNA fragments from seven samples on a gel, stained and viewed under UV light; (b) a researcher reviewing DNA profiles. Source: OpenStax Biology 2e, Fig. 17.4, CC BY 4.0 (credit: a: James Jacob, Tompkins Cortland Community College b: International Rice Research Institute).
 
 !fig ap-bio/pcr-gel.svg | PCR amplifies DNA; gel electrophoresis separates fragments by size. Original diagram.
 
@@ -1975,6 +1993,8 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 - **Geographic variation**: allele frequencies differ among populations in different places, sometimes forming a **cline** (gradual change along a geographic gradient).
 
 ### Sexual selection
+
+!fig ap-bio/photo/sexual-dimorphism.jpg | Sexual dimorphism in (a) peafowl, (b) Argiope spiders (the female is larger), and (c) wood ducks. Source: OpenStax Biology 2e, Fig. 19.10, CC BY 4.0 (credit “spiders”: modification of work by “Sanba38”/Wikimedia Commons; credit “duck”: modification of work by Kevin Cole).
 - **Intrasexual selection**: competition **within** one sex for mates (male elk fighting with antlers).
 - **Intersexual selection**: one sex **chooses** mates of the other based on traits (peahens choosing males with elaborate tails).
 - The **good genes hypothesis** proposes that elaborate traits are **honest signals** of genetic quality: only healthy individuals can afford costly displays (the **handicap principle**).
@@ -1987,6 +2007,8 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 - **Polyploidy** can produce instant speciation in plants: **autopolyploids** have extra sets from one species; **allopolyploids** result from hybridization of two species (wheat).
 
 ### Reading trees more carefully
+
+!fig ap-bio/photo/analogous-wings.jpg | Analogous structures: bat (a), bird (b), and honeybee (c) wings serve the same function, but the insect wing has a different structure and origin. Source: OpenStax Biology 2e, Fig. 20.8, CC BY 4.0 (credit a: modification of work by U.S. DOI BLM; credit b: modification of work by Steve Hillebrand, USFWS; credit c: modification of work by Jon Sullivan).
 - **Shared ancestral characters** are present in the common ancestor of the whole group (backbones in mammals): they don't help sort relationships within the group. **Shared derived characters** arose within the group (hair in mammals) and define clades.
 - **Homologous** traits come from common ancestry; **analogous** traits arise by convergent evolution. Only homologous traits should be used to build trees.
 - **Taxonomy** ranks organisms in nested groups (domain, kingdom, phylum, class, order, family, genus, species). **Binomial nomenclature** gives each species a two-part name (*Homo sapiens*). Ranks are human conventions; only clades reflect evolutionary history.
@@ -2179,6 +2201,8 @@ If any condition is violated, allele frequencies can change: the population is *
 : As N approaches K, **density-dependent factors** (limited food, space, more disease) reduce birth rates and raise death rates until births equal deaths.
 
 ## Deep dive: community interactions and ecosystem energetics
+
+!fig ap-bio/photo/primary-succession.jpg | Primary succession on lava in Hawaii: succulent plants are the pioneer species. Source: OpenStax Biology 2e, Fig. 45.32, CC BY 4.0 (credit: Forest and Kim Starr).
 ### Species interactions
 | Interaction | Effect on species 1 / 2 | Example |
 |---|---|---|
@@ -2238,6 +2262,8 @@ If any condition is violated, allele frequencies can change: the population is *
 : 50,000 → 5,000 → 500 → **50 kcal**.
 
 ## Deep dive: plant and animal responses (behavior and timing)
+
+!fig ap-bio/photo/imprinting.jpg | Ducklings following their mother: imprinting, a form of learned behavior. Source: OpenStax Biology 2e, Fig. 45.39, CC BY 4.0 (credit: modification of work by Mark Harkin).
 - **Tropisms**: **phototropism** (auxin accumulates on the shaded side, elongating those cells so the shoot bends toward light), **gravitropism**, **thigmotropism**.
 - **Photoperiodism**: flowering responds to night length via **phytochrome** (short-day plants flower when nights are long).
 - **Animal behavior**:
@@ -2270,6 +2296,12 @@ If any condition is violated, allele frequencies can change: the population is *
 - **Trade-offs**: energy spent on reproduction can't go to growth or survival, so organisms balance offspring number against parental investment (connect to r- and K-selection).
 
 ### Community patterns
+
+!fig ap-bio/photo/coral-reef.jpg | Corals are the foundation species of reef ecosystems. Source: OpenStax Biology 2e, Fig. 45.28, CC BY 4.0 (credit: Jim E. Maragos, USFWS).
+
+!fig ap-bio/photo/keystone-seastar.jpg | The sea star Pisaster ochraceus is a keystone species: removing it lets mussels take over the rocky shore. Source: OpenStax Biology 2e, Fig. 45.30, CC BY 4.0 (credit: Jerry Kirkhart).
+
+!fig ap-bio/photo/batesian-mimicry.jpg | Batesian mimicry: a harmless robber fly (b) resembles a stinging bumblebee (a). Source: OpenStax Biology 2e, Fig. 45.22, CC BY 4.0 (credit a, b: modification of work by Cory Zanker).
 - **Species richness** is the number of species; **relative abundance** is how evenly individuals are spread among them. Simpson's index combines both.
 - **Island biogeography**: larger islands and islands closer to the mainland have more species, because they have higher immigration rates (closer) and lower extinction rates (larger, with more habitats). The same logic applies to habitat "islands" such as fragmented forests.
 - **Foundation species** physically create habitat (corals, kelp); **keystone species** have effects disproportionate to their abundance (sea otters).
@@ -2629,6 +2661,6 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 # Sources and scope
 - **Primary curriculum source**: College Board, *AP Biology Course and Exam Description*, effective Fall 2025 (apcentral.collegeboard.org). Unit titles, exam weights, exam format, FRQ types and point values, topic list, essential knowledge, exclusion statements, and the equations and formulas sheet in this guide follow that document.
 - **Textbook reference**: *OpenStax Biology 2e* (Rice University, CC BY 4.0, openstax.org) chapters 2–20 and 44–47 were mapped to the eight units and used to find missing concepts; all explanations are original wording. Campbell Biology was **not accessed** (no authorized copy was available). Sections beyond the CED are marked as supplementary.
-- **Diagrams** are original SVGs drawn for this guide.
+- **Diagrams** (36) are original SVGs drawn for this guide. **Photos and micrographs** (16) come from *OpenStax Biology 2e* (CC BY 4.0); each caption gives the figure number and credit, and img/ap-bio/photo/CREDITS.md lists them all.
 - **Practice questions** in this guide are original and modeled on the CED's question types; they are not released College Board items.
 `;
