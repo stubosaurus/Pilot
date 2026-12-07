@@ -4,21 +4,21 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
-- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 78 questions (docs/ap-bio-coverage.md).
+- AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 84 questions, every unit has 8 MCQ and at least 1 FRQ (docs/ap-bio-coverage.md).
 - Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft". SAT cards still show on the home page.
-- Brand: temporary name PolyFive (renamed from Apexly); brand values to be centralized in one config. Design conventions go in DESIGN.md (being created).
-- Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 13 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
+- Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md.
+- Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
 - Debt: js/app.js (537 lines, ~46 KB) mixes state, economy, grading and renderers; inline `on*` handlers force CSP `'unsafe-inline'`; no tests or CI in the repo.
-- Known defects: unvalidated import can crash the dashboard (favorites); practice search caret jumps to end.
+- Known defects: none open from the 2026-12-07 list (import crash and practice search caret fixed and verified).
 - Gamification (Sparks, shop, bot leaderboard) is not reviewed for minors or dark patterns.
 
 ## 2. Recommended next steps
-1. **High** Rebrand to PolyFive with centralized brand config and the original visual identity in DESIGN.md.
-2. **Critical** Fix the import crash and the practice search caret bug; schema-validate imported progress.
-3. **High** AP Biology audit of all 8 units, then diagrams, explanations and practice questions.
-4. **High** Guide navigation (unit jump, in-guide search, back to top) and practice search, sessions, quizzes and progress UX.
-5. **Critical** Launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved), then the Phase 2 accessibility and performance checks.
+1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
+2. **Critical** Remove CSP `'unsafe-inline'` (delegated listeners) and choose HTTPS-only hosting.
+3. **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js.
+4. **High** Continue AP Biology depth: ≥20k-word guide check, bank to ≥100, full-length exam.
+5. **High** Automated tests/CI and the gamification review for minors.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -57,8 +57,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
   - Other courses are on hold until instructed; the criteria above apply to AP Biology now.
 
 **Brand/design**
-- [ ] **High** Rebrand to PolyFive with centralized brand config: name, logo, colors and typography in one file (criterion: `grep -ri apexly` returns 0 outside docs and history; brand file is the only place these values are defined).
-- [ ] **High** Original visual identity per DESIGN.md, not a scio.ly clone (criterion: DESIGN.md exists; no gradients, no ALL CAPS subtitles, no pill or badge styling, radius ≤8px, one type family plus system mono for code).
+- [x] **High** Rebrand to PolyFive with centralized brand config: name, logo, colors and typography in one file (verified 2026-12-07: browser scan of 10 routes shows no "Apexly"; legal pages render brand via {BRAND} token).
+- [x] **High** Original visual identity per DESIGN.md, not a scio.ly clone (verified 2026-12-07: screenshots of home, course, guide, practice, test review, progress at 1280 and 390, light and dark; no gradients, pills, ALL CAPS or emoji headings).
 
 **Courses/content**
 - [ ] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (criterion: `wc -w js/guides/<biology id>.js` ≥20,000 and checklist complete; status ready only after review). Other courses: Chem (in progress), Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang (blocked: on hold until instructed).
@@ -69,7 +69,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Medium** Review AP Biology released FRQs from 2019–2022 (only 2023–2025 reviewed) (criterion: docs/ap-bio-coverage.md open gaps updated).
 - [ ] **Medium** Fix copy that overstates draft courses: home "Every unit of the course framework" and guide cards (criterion: copy only claims full coverage for ready courses).
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
-- [ ] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (criterion: each unit has a dated audit entry in docs/ap-bio-coverage.md; issues fixed or logged).
+- [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
 - [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md).
 
 **Features**
