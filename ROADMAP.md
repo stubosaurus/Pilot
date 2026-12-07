@@ -16,9 +16,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 2. Recommended next steps
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
-3. **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js.
-4. **High** Continue AP Biology depth: ≥20k-word guide check, full-length exam.
-5. **High** Automated tests/CI and the gamification review for minors.
+3. **High** Continue AP Biology depth: ≥20k-word guide check, full-length exam.
+4. **High** Automated tests/CI and the gamification review for minors.
 
 ## 3. Legend
 - `[x]` completed and verified (verification noted on the line). `[ ]` pending.
@@ -71,7 +70,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] **Low** (blocked: no authorized copy of Campbell) Check AP Biology guide against Campbell.
 - [x] **High** AP Biology audit of all 8 units for accuracy, coverage, readability and redundancy (verified 2026-12-07: 14 guide accuracy fixes, 4 question fixes, ~35 duplicate merges, 21 explanations improved, 6 MCQs added; bank check 363 ids unique, 0 out-of-range units/answers; node --check passes).
 - [ ] **High** Improve AP Biology diagrams, photos, explanations and practice questions (criterion: every AP Bio question has a non-empty `exp`; new or revised figures listed in docs/ap-bio-coverage.md).
-- [ ] **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js (criterion: each explanation states why every wrong choice is wrong).
+- [x] **High** Add distractor reasoning to b2-ap-bio-* explanations in js/data/bank2.js (verified 2026-12-07: manual read-through of all 16 b2-ap-bio MCQs, each names the correct letter and why each wrong letter is wrong; answer letters match keys; bank check 382 ids unique, 0 empty AP Bio exp, 0 out-of-range; node --check passes).
 - [ ] **Medium** Resolve near-duplicate b2-ap-bio-8 and bb-ap-bio-27 (criterion: one removed or clearly differentiated; ids not renumbered).
 
 **Features**
@@ -162,6 +161,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 7. Others: TBD
 
 ## 5. Done
+- 2026-12-07: Distractor reasoning for all b2-ap-bio MCQ explanations.
 - 2026-12-07: CSP `script-src` without `'unsafe-inline'` via delegated listeners (verified by Playwright flows under injected CSP).
 - 2026-12-07: AP Biology bank expanded to 103 (js/data/bank-bio2.js).
 - 2026-12-07: PolyFive rebrand and DESIGN.md visual identity (verified by screenshots and browser scan).
