@@ -76,6 +76,9 @@ Chi-square critical values at p = 0.05: df 1 = 3.84, 2 = 5.99, 3 = 7.81, 4 = 9.4
 # Unit 1 — Chemistry of Life
 
 ## Water and hydrogen bonding
+
+!fig ap-bio/water-hbonds.svg | Polar water molecules joined by hydrogen bonds, and the properties that result. Original diagram.
+
 Water is **polar**: oxygen is more electronegative than hydrogen, so oxygen carries a partial negative charge (δ−) and each hydrogen a partial positive charge (δ+). The δ+ hydrogen of one molecule is attracted to the δ− oxygen of another. That attraction is a **hydrogen bond**. Each water molecule can form up to four hydrogen bonds. Almost every property the exam asks about follows from this.
 
 | Property | Cause | Biological consequence |
@@ -99,6 +102,9 @@ Living matter is mostly C, H, O, N, P, and S. Know where each element ends up:
 Organisms take these elements from the environment. Nitrogen and phosphorus cycle through ecosystems (see Unit 8).
 
 ## Building and breaking polymers
+
+!fig ap-bio/dehydration-hydrolysis.svg | Dehydration synthesis removes water to build a polymer; hydrolysis adds water to break it. Original diagram.
+
 - **Dehydration synthesis (condensation)**: monomers join and a water molecule is **released**, which builds a polymer.
 - **Hydrolysis**: water is **added** to break the bond between monomers. Digestion is hydrolysis.
 
@@ -119,6 +125,9 @@ Lipids are hydrophobic and are **not true polymers**.
 - **Steroids** have four fused rings. Examples are cholesterol (it buffers membrane fluidity) and the sex hormones.
 
 ## Proteins
+
+!fig ap-bio/protein-structure.svg | The four levels of protein structure. Original diagram.
+
 Monomers are **amino acids**. Each has a central carbon bonded to an amino group, a carboxyl group, a hydrogen, and an **R group** (side chain). The R group determines the amino acid's chemistry: nonpolar, polar, acidic (negatively charged), or basic (positively charged). Amino acids are joined by **peptide bonds**, formed by dehydration between the carboxyl group of one and the amino group of the next. A chain has **directionality**, running from the N-terminus to the C-terminus.
 
 | Level | What holds it | Description |
@@ -341,6 +350,9 @@ Carbon forms **four covalent bonds**, so it builds chains, branches, and rings: 
 # Unit 2 — Cells
 
 ## Organelles and their jobs
+
+!fig ap-bio/cell-compare.svg | Prokaryotic vs. eukaryotic cells, with structures unique to plant cells. Original diagram.
+
 | Structure | Function | Found in |
 |---|---|---|
 | Ribosome (rRNA + protein) | Protein synthesis. Free ribosomes make cytosolic proteins; bound ribosomes on the rough ER make secreted, membrane, and lysosomal proteins | All cells |
@@ -400,6 +412,9 @@ As a cell grows, its volume (∝ r³) increases faster than its surface area (�
 The Na⁺/K⁺ pump makes the membrane potential (inside negative) and keeps up the gradients that neurons use.
 
 ## Tonicity and osmosis
+
+!fig ap-bio/tonicity.svg | Animal and plant cells in hypotonic, isotonic, and hypertonic solutions. Original diagram.
+
 **Osmosis** is the diffusion of water across a selectively permeable membrane, from **low solute (high Ψ)** to **high solute (low Ψ)**.
 
 | Outside solution | Animal cell | Plant cell |
@@ -447,6 +462,9 @@ Membranes let cells keep separate chemical environments and increase the area fo
 | **Intermediate filaments** | Various fibrous proteins (keratin) | Tension-bearing; anchor the nucleus; nuclear lamina |
 
 ### The endomembrane system in sequence
+
+!fig ap-bio/endomembrane.svg | The secretory pathway: rough ER → transport vesicle → Golgi → secretory vesicle → exocytosis. Original diagram.
+
 Follow a secreted protein (e.g., insulin) from gene to exit:
 1. **Nucleus**: the gene is transcribed; mRNA exits through nuclear pores.
 2. A **ribosome** begins translation; a **signal peptide** directs it to the **rough ER**.
@@ -595,6 +613,9 @@ Net result: the inside of the cell becomes **negative** relative to the outside 
 # Unit 3 — Cellular Energetics
 
 ## Enzymes
+
+!fig ap-bio/enzyme-energy.svg | An enzyme lowers activation energy but does not change ΔG. Original diagram.
+
 Enzymes are biological catalysts, usually proteins. They **lower the activation energy** (Eₐ) of a reaction. They do **not** change ΔG or the equilibrium of the reaction. The substrate binds the **active site**, whose shape and charge complement the substrate's. Binding is **induced fit**: the enzyme changes shape slightly as the substrate binds.
 
 Factors that affect enzyme activity:
@@ -644,6 +665,9 @@ Fixing 3 CO₂ costs 9 ATP and 6 NADPH and yields 1 net G3P. Two G3P make one gl
 > - **CAM plants** (cacti) open their stomata at night and store CO₂ as organic acids. This is a *temporal* separation.
 
 ## Cellular respiration
+
+!fig ap-bio/respiration-overview.svg | Overview of cellular respiration and fermentation: where each stage happens and what it makes. Original diagram.
+
 C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy (about 30–32 ATP).
 
 | Stage | Location | Inputs | Outputs per glucose |
@@ -690,6 +714,9 @@ Without O₂, the electron transport chain stops and NAD⁺ runs out. Fermentati
 : Increase the substrate concentration, so that substrate outcompetes the inhibitor for the active site.
 
 ## Deep dive: enzyme kinetics and regulation
+
+!fig ap-bio/enzyme-graphs.svg | Enzyme activity vs. temperature, pH, and substrate concentration, and the effects of inhibitors. Original diagram.
+
 ### How enzymes work
 - Enzymes lower the **activation energy (Ea)** by stabilizing the **transition state**, straining substrate bonds, orienting substrates, or providing a favorable microenvironment (such as an acidic pocket).
 - They don't change **ΔG**, the equilibrium, or whether a reaction is spontaneous; they only change the **rate**.
@@ -932,6 +959,9 @@ Glucose isn't the only fuel. Other macromolecules feed into respiration at diffe
 **Mutations in pathway proteins** cause disease. A receptor stuck in the "on" state, or a Ras protein that cannot hydrolyze GTP, signals continuously. That can drive uncontrolled division (cancer).
 
 ## Feedback
+
+!fig ap-bio/feedback-loops.svg | Negative feedback (blood glucose) returns to a set point; positive feedback (childbirth) amplifies change. Original diagram.
+
 - **Negative feedback** returns a variable to its set point, which keeps **homeostasis**. Examples: blood glucose (insulin lowers it, glucagon raises it); body temperature; blood osmolarity (ADH).
 - **Positive feedback** amplifies a change until some end point. Examples: oxytocin during childbirth contractions; fruit ripening (ethylene); blood clotting.
 
@@ -1031,6 +1061,9 @@ Glucose isn't the only fuel. Other macromolecules feed into respiration at diffe
 
 ## Deep dive: mitosis and its regulation
 ### Phases of mitosis
+
+!fig ap-bio/mitosis-phases.svg | The phases of mitosis in a cell with 2n = 4. Original diagram.
+
 | Phase | Key events |
 |---|---|
 | **Prophase** | Chromatin condenses into visible chromosomes (sister chromatids joined at the centromere); spindle forms from centrosomes |
@@ -1223,6 +1256,9 @@ Sources of variation:
 > 8 + 3 = 11, so B is in the middle: **A—B—C**.
 
 ## Pedigrees
+
+!fig ap-bio/pedigree-patterns.svg | Pedigree symbols with autosomal recessive and X-linked recessive examples. Original diagram.
+
 - **Autosomal recessive**: skips generations; two unaffected parents can have an affected child; males and females are affected equally.
 - **Autosomal dominant**: every affected person has an affected parent; it does not skip generations.
 - **X-linked recessive**: mostly males are affected. An affected father passes the allele to *all* daughters (carriers) and to *no* sons. Carrier mothers pass it to half their sons.
@@ -1259,6 +1295,9 @@ Sources of variation:
 3. **Random fertilization**: any sperm can fuse with any egg (≈ 70 trillion zygote combinations before crossing over).
 
 ### Errors in meiosis
+
+!fig ap-bio/nondisjunction.svg | Nondisjunction in meiosis I vs. meiosis II and the gametes that result. Original diagram.
+
 - **Nondisjunction**: homologs (meiosis I) or sister chromatids (meiosis II) fail to separate, producing **aneuploid** gametes (n + 1 or n − 1).
   - **Trisomy 21** (Down syndrome); **Klinefelter syndrome** (XXY); **Turner syndrome** (XO, the only viable monosomy).
   - Nondisjunction in **meiosis I** affects all four gametes; in **meiosis II**, only two.
@@ -1426,6 +1465,9 @@ Replication enzymes:
 - **Telomeres** cap linear chromosomes. **Telomerase** extends them in stem cells and germ cells.
 
 ## Transcription (DNA → RNA)
+
+!fig ap-bio/central-dogma.svg | From gene to protein: transcription, RNA processing, and translation in eukaryotes vs. prokaryotes. Original diagram.
+
 - **RNA polymerase** binds the **promoter** (in eukaryotes, with transcription factors at the TATA box) and reads the **template (antisense) strand** 3′→5′.
 - mRNA is built 5′→3′. Its sequence matches the **coding (sense) strand**, with U in place of T.
 
@@ -1435,6 +1477,9 @@ Eukaryotic **RNA processing** (in the nucleus):
 - **Alternative splicing** lets one gene encode several proteins.
 
 ## Translation (mRNA → protein)
+
+!fig ap-bio/translation.svg | Translation at the ribosome: E, P, and A sites, codon–anticodon pairing, and termination. Original diagram.
+
 - **Codons** are triplets. There are 64: 61 code for amino acids and 3 are stops (UAA, UAG, UGA). The start codon is **AUG** (methionine).
 - The code is **redundant**: several codons per amino acid, with the wobble position third. It is nearly **universal**, which is evidence of common ancestry.
 - tRNA **anticodons** pair with codons. **Aminoacyl-tRNA synthetases** attach the correct amino acid to each tRNA.
@@ -1470,6 +1515,9 @@ In prokaryotes, transcription and translation happen **together** in the cytopla
 Mutations arise from replication errors, mutagens (UV makes thymine dimers; chemicals; radiation), and transposons. They are the **ultimate source of new alleles**. In bacteria, **horizontal gene transfer** (transformation, transduction, conjugation) spreads genes such as antibiotic resistance. Viruses mutate fast; RNA viruses lack proofreading.
 
 ## Biotechnology
+
+!fig ap-bio/pcr-gel.svg | PCR amplifies DNA; gel electrophoresis separates fragments by size. Original diagram.
+
 - **Gel electrophoresis**: DNA is negatively charged and runs toward the **+ electrode**. Smaller fragments run farther.
 - **PCR**: denature (95 °C), anneal primers (about 55 °C), extend with heat-stable Taq polymerase (72 °C). Each cycle **doubles** the target, so 2ⁿ copies after n cycles.
 - **Restriction enzymes** cut at specific palindromic sites and leave sticky ends. **Ligase** joins fragments, which makes recombinant DNA.
@@ -1569,6 +1617,9 @@ Mutations arise from replication errors, mutagens (UV makes thymine dimers; chem
 - **Positive control of lac**: when glucose is low, **cAMP** rises and binds **CAP**, which helps RNA polymerase bind the promoter. Lac genes are strongly expressed only when **lactose is present AND glucose is absent**.
 
 ### Eukaryotes: many control points
+
+!fig ap-bio/gene-regulation-euk.svg | Enhancers, activators, and chromatin state control eukaryotic transcription. Original diagram.
+
 1. **Chromatin structure**:
    - **Histone acetylation** loosens chromatin, **increasing** transcription.
    - **DNA methylation** (cytosines) usually **silences** genes. Methylation patterns can be inherited: **epigenetics** (genomic imprinting, X-inactivation).
@@ -1733,6 +1784,9 @@ Selection acts on **phenotypes**, and populations evolve, not individuals. **Fit
 **Artificial selection** (dog breeds, crops) shows the same mechanism under human control. The environment, both biotic and abiotic, is what does the selecting. When the environment changes, the "best" phenotype changes: the peppered moth, antibiotic resistance, Galápagos finch beaks in drought years.
 
 ## Modes of selection
+
+!fig ap-bio/selection-modes.svg | Directional, stabilizing, and disruptive selection. Original diagram.
+
 - **Directional**: one extreme is favored, so the mean shifts (giraffe necks, pesticide resistance).
 - **Stabilizing**: intermediate values are favored, so variation shrinks (human birth weight).
 - **Disruptive**: both extremes are favored and the middle is selected against. This can lead to speciation.
@@ -1746,6 +1800,9 @@ Selection acts on **phenotypes**, and populations evolve, not individuals. **Fit
 - **Nonrandom mating**, such as inbreeding or assortative mating, changes genotype frequencies.
 
 ## Hardy–Weinberg equilibrium
+
+!fig ap-bio/hardy-weinberg.svg | Hardy–Weinberg equations, conditions, and a worked example. Original diagram.
+
 A population is **not evolving** only if all five conditions hold:
 1. No mutation.
 2. Random mating.
@@ -1769,6 +1826,9 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 > Always start from **q²**, the homozygous recessive frequency, which is the only genotype you can see directly. Never take the dominant phenotype frequency as p²; it includes the heterozygotes.
 
 ## Evidence for evolution
+
+!fig ap-bio/phylogeny-evidence.svg | Homologous forelimbs: the same bones modified for different functions. Original diagram.
+
 - **Fossil record**: transitional forms (Tiktaalik, whale ancestors); dating by strata and radiometric decay.
 - **Homologous structures**: the same ancestral structure, different function (the vertebrate forelimb). These show **divergent** evolution.
 - **Analogous structures**: similar function, different origin (bird and insect wings). These show **convergent** evolution and are *not* evidence of close relatedness.
@@ -1779,6 +1839,9 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 - **Direct observation**: antibiotic resistance, HIV drug resistance, the Grants' finch studies.
 
 ## Phylogeny
+
+!fig ap-bio/cladogram.svg | A vertebrate cladogram with shared derived characters. Original diagram.
+
 - In **cladograms and phylogenetic trees**, nodes are common ancestors, the **root** is the oldest ancestor, and **sister taxa** share an immediate common ancestor.
 - An **outgroup** lacks the shared derived characters. A **shared derived character** defines a clade.
 - **Parsimony**: the simplest tree, with the fewest evolutionary changes, is preferred.
@@ -1795,6 +1858,9 @@ If observed genotype frequencies differ from p², 2pq, and q², the population i
 > Each new trait marks a branch point: the lamprey (outgroup) branches first, then the frog, then the lizard, then the rat.
 
 ## Speciation
+
+!fig ap-bio/speciation.svg | Allopatric vs. sympatric speciation, and reproductive barriers. Original diagram.
+
 - **Biological species concept**: organisms that can interbreed and produce **fertile, viable offspring**.
 - **Sympatric speciation**: happens in the same place, through polyploidy (common in plants), habitat differentiation, or sexual selection.
 - **Prezygotic barriers** act before fertilization: habitat, temporal, behavioral, mechanical, gametic isolation.
@@ -2029,6 +2095,11 @@ If any condition is violated, allele frequencies can change: the population is *
 > 20,000 → 2,000 (grasshopper) → 200 (mouse) → **20 kJ** (hawk).
 
 ## Biogeochemical cycles
+
+!fig ap-bio/carbon-cycle.svg | The carbon cycle. Original diagram.
+
+!fig ap-bio/nitrogen-cycle.svg | The nitrogen cycle: fixation, nitrification, assimilation, ammonification, and denitrification. Original diagram.
+
 - **Carbon**: photosynthesis removes CO₂; respiration, decomposition, and combustion return it. Fossil fuels are carbon stored long-term. Rising CO₂ drives climate change and ocean acidification.
 - **Nitrogen**:
   - **Fixation**: N₂ → NH₃ by *Rhizobium* in legume root nodules, by cyanobacteria, and by lightning.
@@ -2040,6 +2111,9 @@ If any condition is violated, allele frequencies can change: the population is *
 - **Water**: evaporation, transpiration, condensation, precipitation, runoff, groundwater.
 
 ## Population ecology
+
+!fig ap-bio/survivorship.svg | Type I, II, and III survivorship curves. Original diagram.
+
 - **Logistic growth**: dN/dt = r_max·N·(K − N)/K, an S-shaped curve. Growth slows near the **carrying capacity K**. Growth is fastest at N = K/2.
 - **Density-dependent factors** have stronger effects at high density: competition, predation, disease, waste buildup.
 - **K-selected** species have few offspring with large investment and live near K (elephants, humans).
@@ -2054,6 +2128,9 @@ If any condition is violated, allele frequencies can change: the population is *
 > dN/dt = 0.1 × 400 × (600/1000) = **24 individuals per year**.
 
 ## Community ecology
+
+!fig ap-bio/food-web.svg | A grassland food web: arrows show the direction of energy flow. Original diagram.
+
 | Interaction | Effect on species A / B | Example |
 |---|---|---|
 | Competition | − / − | Two species of barnacle |
