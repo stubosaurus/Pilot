@@ -68,5 +68,5 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - Reports: brief, at milestones (done, test results, blockers, next). Keep CLAUDE.md under 200 lines; detail belongs in docs.
 
 ## Doc index (load only when relevant)
-- APUSH content/schemas/sources/rules: docs/apush-plan.md; coverage + exam format: docs/apush-coverage.md; drafts: docs/apush-drafts/
+- APUSH content/schemas/sources/rules: docs/apush-plan.md; coverage + exam format: docs/apush-coverage.md; quotes awaiting verification: docs/apush-unverified-quotes.md; drafts: docs/apush-drafts/
 - UI: DESIGN.md (+ /unslop on demand); AP Bio: docs/ap-bio-coverage.md; launch/legal/accounts: docs/LAUNCH_CHECKLIST.md; backlog: ROADMAP.md; state: HANDOFF.md, PROGRESS.md
