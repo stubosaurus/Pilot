@@ -1,10 +1,11 @@
-# Handoff
+# Handoff (temporary state; permanent rules are in CLAUDE.md)
 
-Read this first, then ROADMAP.md (Current state, Recommended next steps). Rules: CLAUDE.md (single agent, no subagents, token-efficient). Design: DESIGN.md.
-
-- Canonical branch: claude/determined-pascal-32w6xk (contains all earlier branches, merged 2026-12-08; peaceful-gauss and others are ancestors). Follow CLAUDE.md Session startup.
-- Focus (owner, 2026-12-08): AP US History primary; accounts ON HOLD (code kept, `js/config.js` backend null); AP Bio maintained.
-- APUSH status: `node tools/apush-status.js` (guide topics, data counts). Guides: all 9 units drafted in docs/apush-drafts/ (build: `node tools/build-guide.js apush`; check: `node tools/check.js`). Unaudited for accuracy.
-- Done: 9 guides (105/105 topics), 500 evidence, 424 MCQs, 54 SAQs (6/unit, 2 each of type 1/2/3; files js/data/apush/u{N}-frq.js, stim ids ush{N}-fs##, ids ush{N}-s##). Done since: 33 LEQs (leq-a..d.js), 14 DBQs (u4-dbq, u7-dbq, u8-dbq added), 3 full exams apush-1..3 (tools/build-apush-exams.js). Left: accuracy review (owner/subject expert), more MCQs toward ~455, visuals/images, deeper guide expansion, republish preview.
-- Next task: DBQs. Docs must be quotations I am certain of (loc.gov/archives.gov unreachable); attribute exactly; then LEQs.
-- Owner-only: deploy, Supabase project, legal review, paid services.
+- Branch: claude/determined-pascal-32w6xk (canonical). Follow CLAUDE.md Session startup.
+- Status source of truth: `node tools/apush-status.js` (per-unit counts vs docs/apush-plan.md targets) and `node tools/apush-quality.js` (answer-length bias).
+- Open APUSH work, in priority order:
+  1. MCQ answer-length bias: correct choice is the longest in 94% of 424 MCQs (2026-12-08). Rewrite distractors/keys unit by unit until each unit is under ~40% and none is >1.5x the next longest. In progress: see PROGRESS.md for units done.
+  2. MCQs short of per-unit targets: U3 +9, U5 +3, U6 +3, U7 +9, U8 +9 (33 total).
+  3. Extra flashcards: U3, U5, U7, U8 have 0 (target 10 each).
+  4. Verify quotations (docs/apush-unverified-quotes.md) when source sites are reachable; accuracy audit vs CED/OpenStax.
+  5. Images, guide depth, preview republish.
+- Owner-only: deploy, Supabase project, legal review, paid services, fast-forwarding main.

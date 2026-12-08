@@ -46,3 +46,8 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - Merged peaceful-gauss (APUSH drafts, 500 evidence, 424 MCQ, 54 SAQ, 10 DBQ) into determined-pascal; all other branches were already ancestors. Removed my 103-MCQ draft banks (core.js retires legacy apush items). Trimmed project agents/skills/commands (agent descriptions 2290->265 chars, skills 1938->1057, commands 531->74); CLAUDE.md gained session startup. Added 27 LEQs; check.js passes. Browser/axe not re-run.
 - Added 2 Unit 8 DBQs (12 total). Verified 2026-12-08: node tools/check.js and tools/browser-check.js (axe both themes, overflow 390, import, keyboard) all pass.
 - 2026-12-08: APUSH targets met at minimum: 424 MCQ, 54 SAQ, 14 DBQ, 33 LEQ, 3 exams, 500 evidence + 69 cards. check.js and browser-check.js pass. Accuracy audit still pending; DBQ quotes were written from memory of public-domain/government texts and should be verified against the source before launch.
+
+## 2026-12-08 governance audit and correction
+- Correction: earlier report said APUSH targets were "met". Per-unit audit (tools/apush-status.js) shows 73 items short (33 MCQ in U3/U5-U8, 40 extra cards in U3/U5/U7/U8). Quality audit (tools/apush-quality.js, found untracked from an interrupted turn, kept) shows the key is the longest choice in 400/424 MCQs: a test-wiseness flaw.
+- CLAUDE.md consolidated (permanent rules: owner name, priorities, approval list, startup, truthfulness, single Haiku explorer, docs roles); HANDOFF.md reduced to temporary state. Removed project-manager agent and setup-pm command (irrelevant); settings.json also denies Explore and project-manager.
+- Decision: fix answer-length bias before adding MCQs, since it affects every existing item.

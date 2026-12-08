@@ -17,7 +17,7 @@ Owner directive (2026-12-08): make AP U.S. History comprehensive enough to be a 
 | Evidence bank | all 9 units | 40–60 entries per unit (U1, U9 ≈ 35) |
 
 ## Sources and copyright
-- Order of authority: College Board CED and released exam materials > OpenStax U.S. History (CC BY 4.0) > Library of Congress, National Archives, Smithsonian, university and scholarly sources > AMSCO 2022 (owner-supplied PDF, reference only: check coverage and facts, never copy its text, questions or images).
+- Order of authority: College Board CED and released exam materials > OpenStax U.S. History (CC BY 4.0) > Library of Congress, National Archives, Smithsonian, university and scholarly sources > AMSCO 2022 (owner-supplied PDF, reference only: check coverage and facts, never copy its text, questions or images; PDF page = printed page + 58, read only needed pages).
 - Write original explanations. Short quotations from public-domain primary sources (pre-1929 US publications, US government works) are fine and must be exact, with author, title, date. Do not invent quotations; if unsure of exact wording, paraphrase and label it "paraphrased".
 - Images: public domain or openly licensed only (LOC "no known restrictions", NARA, US government, Wikimedia Commons PD/CC BY/CC BY-SA), or original SVGs. Every image needs credit, license and source URL in `img/apush/CREDITS.md` and in the stimulus `credit`.
 - Distinguish facts from interpretations ("historians such as … argue"; "one interpretation holds"). Present contested interpretations fairly.
