@@ -17,8 +17,13 @@
   // Stimulus: { id, kind: 'text'|'image'|'table'|'data', title, text, img, alt, credit, lic, url }
   H.stim = o => { H.stims[o.id] = o; };
   // MCQ: { id, u, t, sk, th, d, s (stimulus id), q, ch[4], a, why[4] (why each choice is right or wrong), src[] }
-  H.mcq = o => Q.push(Object.assign(un(o), { id: o.id, type: 'mcq', s: o.s, q: o.q, ch: o.ch, a: o.a, why: o.why,
-    exp: `(${L[o.a]}) is correct: ${o.why[o.a]} ` + o.why.map((w, k) => k === o.a ? '' : `(${L[k]}) ${w}`).filter(Boolean).join(' ') }));
+  // Authors list the correct choice anywhere; the answer is moved to a position fixed by the id so keys stay balanced and stable.
+  H.mcq = o => {
+    const to = (parseInt(String(o.id).replace(/\D+/g, '').slice(-3), 10) + o.u) % 4, ch = o.ch.filter((_, i) => i !== o.a), why = o.why.filter((_, i) => i !== o.a);
+    ch.splice(to, 0, o.ch[o.a]); why.splice(to, 0, o.why[o.a]); o = Object.assign({}, o, { ch, why, a: to });
+    Q.push(Object.assign(un(o), { id: o.id, type: 'mcq', s: o.s, q: o.q, ch: o.ch, a: o.a, why: o.why,
+      exp: `(${L[o.a]}) is correct: ${o.why[o.a]} ` + o.why.map((w, k) => k === o.a ? '' : `(${L[k]}) ${w}`).filter(Boolean).join(' ') }));
+  };
   // FRQ: { id, kind: 'saq'|'dbq'|'leq', u, t, sk, th, d, s (stimulus id), docs[] (stimulus ids, DBQ), q, rubric: [[pts, criterion, guidance]], sample, notes }
   // rubric guidance replaces keyword matching: nothing is pre-checked; students self-assess against it.
   H.frq = o => Q.push(Object.assign(un(o), { id: o.id, type: 'frq', kind: o.kind, s: o.s, docs: o.docs, q: o.q, rubric: o.rubric.map(r => [r[0], r[1], [], r[2] || '']), sample: o.sample, notes: o.notes }));
