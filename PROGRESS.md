@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-08: Accounts (dev only): Supabase schema with RLS, js/account.js (sign up/in/out, recovery, profile, sync with merge, migration, export, delete), dev backend stand-in, tools/account-check.js 20/20 passing; browser-check passes with accounts off.
 - 2026-12-08: Independent guide accuracy review, all 8 units (7 findings applied: stable vs radioactive tracers, ETC water count, positive-feedback stimulus, missing Investigation 12 fruit fly behavior, uncut plasmid bands, Turner wording, diagram count 39); all guide calculations rechecked correct. Preview republished at commit with these fixes (fonts via Google Fonts in the preview copy only). Verified: check.js; published guide sha matches repo.
 - 2026-12-07: Flashcards per guide unit (#/cards/<id>?u=N) from the 136 self-check Q&As; code-review fixes (import dedupe for miss/bookmarks, FRQ ids dropped from miss, unanswered test items not added to miss, released-links guard + check, dead CSS and equipped.avatar removed, equipped title now shown on the leaderboard). Verified: Playwright (deck run 15 cards, focus moves to Got it; import dedupe; blank quiz adds 0), check.js, browser-check (17 routes).
 - 2026-12-07: Review mistakes: auto-graded misses are kept (max 200) until answered correctly; Progress page card retries up to 20; privacy/storage pages list it (and the shop/appearance wording now matches the redesign). Verified: Playwright (10 wrong → 10 listed → retry all correct → 0, no page errors), check.js, browser-check.
@@ -25,6 +26,10 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)
+- 2026-12-08: Accounts use Supabase (free tier, established auth, Postgres RLS) via plain fetch to its REST APIs; no SDK, so no runtime dependency. The whole state blob syncs as one jsonb row with a revision number; conflicts merge (max for numbers, union for lists, local wins for settings).
+- 2026-12-08: The dev backend is a self-written Node stand-in on real Postgres, because the official Supabase containers and binaries could not be used in this environment. Hosted Supabase verification is pending the owner.
+- 2026-12-08: Age screen asks birth month and year, stores only `age_band = 13plus`, and declines under-13 without storing anything. Parental consent is deferred.
+- 2026-12-08: Signing out clears the local copy (shared-device privacy); the session token is stored only if the user allowed saving on the device.
 - 2026-12-07: Kept the Asp→Glu prediction in FRQ bio9-ap-bio-1 despite the similar MCQ bio7-ap-bio-3: the FRQ tests a structural ionic bond away from the active site, the MCQ tests active-site catalysis.
 - 2026-12-07: Redesign: themes are free (12 OKLCH palettes x light/dark in an Appearance dialog); shop themes and emoji avatars removed (shop sells titles); self-hosted Atkinson Hyperlegible Next/Mono (OFL) replace the system stack. Verified: browser-check (axe 16 routes both modes, contrast sweep 12 palettes x 2 modes x 4 routes, 390px overflow, focus) passes.
 - 2026-12-07: Report-a-problem destination: reports stay on-device; students copy them from Privacy & your data and send them via the contact on the About page. No server, form service or email collection.

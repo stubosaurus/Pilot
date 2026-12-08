@@ -20,6 +20,20 @@ Status of the static prototype (AP Biology baseline). This is not legal advice a
 - [x] Responsive: no horizontal overflow at 390px; quiz flow and progress tracking verified on desktop and mobile.
 
 ## Unresolved (before public launch)
+### Accounts (built for development only; off in the repo)
+None of this is a compliance claim. Each item needs the owner and, where noted, a lawyer.
+- [ ] **Owner approval** to enable real registration. Until then `js/config.js` keeps `backend: null` and only synthetic accounts exist (tools/dev-backend).
+- [ ] **Supabase project** (owner): account, region choice, data processing agreement, plan limits; then set `PF_CONFIG.backend` and add the project URL to `connect-src` in index.html and `_headers`. Verify account-check.js against it.
+- [ ] **Email**: Supabase's default sender is rate-limited; a custom SMTP provider means another processor and agreement.
+- [ ] **COPPA**: a neutral age screen declines under-13 sign-ups and stores only an age band. Accounts for under-13 users need verifiable parental consent, which is not built (the `age_band` check leaves room for it). Review whether the site is "directed to children".
+- [ ] **GDPR / UK GDPR**: lawful basis for account data, digital age of consent per member state (13–16), retention periods, data subject rights (export and delete exist in the app), international transfers.
+- [ ] **State laws**: CCPA/CPRA, state student-privacy laws (e.g. SOPIPA-style) and age-appropriate design codes.
+- [ ] **FERPA**: only if schools adopt the site under contract.
+- [ ] **Policies**: rewrite Privacy, Terms and Children's Privacy pages for accounts (they currently say there are no accounts, which is accurate for the shipped build).
+- [ ] **Security**: tokens are kept in localStorage only when the user allows saving; XSS remains the main risk (strict CSP in place). Confirm Supabase rate limits, password policy (≥10 characters in the client), leaked-password protection, breach-response plan and a deletion SLA.
+- [ ] **Accessibility**: account forms pass axe (account-check.js); a real screen-reader pass is still needed.
+
+### General
 - [ ] **Operator details missing**: legal name, contact email, mailing address, governing law and venue, hosting provider. Marked `[MISSING: …]` in the policies.
 - [ ] **Legal review** of all policy pages by a qualified attorney.
 - [ ] **COPPA**: the site targets teens and some users may be under 13. No personal data is collected today, but any future accounts, email or analytics need a COPPA review (age gate or verifiable parental consent).

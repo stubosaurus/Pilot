@@ -5,7 +5,8 @@ Session start: read HANDOFF.md, then ROADMAP.md (Current state, Recommended next
 
 Design conventions and the course template are in DESIGN.md; follow them for any UI change.
 For UI polish or redesign of any screen, use the project skill unslop (`/unslop`, or read `.claude/skills/unslop/SKILL.md` if an agent lacks the Skill tool). Use it on demand only, never for content or logic work; DESIGN.md wins on any conflict.
-Focus: website prototype and AP Biology only. Do not develop other courses until the user says so (order is in ROADMAP.md).
+Priorities (owner, 2026-12-08): 1) account infrastructure (dev only), 2) legal/privacy/security baseline, 3) AP US History (9 units, AP Bio as the quality bar), 4) platform polish. Maintain AP Biology; no other courses until the owner says so.
+Owner approval required for: public deployment, real account registration or student data collection, paid services, binding agreements, production databases with personal data, irreversible external actions. Dev uses synthetic accounts only; `js/config.js` keeps `backend: null` in the repo. Never claim legal compliance without verification.
 
 ## Stack
 Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, hash router, localStorage ('apexly-state-v1'). No AI or API keys anywhere.
@@ -22,7 +23,9 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - js/data/legal.js: policy pages (LEGAL)
 - js/data/questions.js, bank*.js: question banks. Helpers M (MCQ), N (grid-in), F (FRQ with rubric)
 - js/data/exams.js: fixed full-length exams (MCQ and FRQ id lists)
-- tools/: check.js and browser-check.js; .claude/: project agents, skills, commands
+- js/account.js: optional accounts (Supabase Auth + PostgREST over fetch, no SDK); off while js/config.js `backend` is null
+- supabase/migrations/: schema and RLS; tools/dev-backend/: dev-only Supabase stand-in (see its README)
+- tools/: check.js, browser-check.js, account-check.js; .claude/: project agents, skills, commands
 - docs/: LAUNCH_CHECKLIST.md, ap-bio-coverage.md, gamification-review.md
 - js/guides/<courseId>.js: `GUIDES[id] = String.raw\`...\`` markdown, loaded on demand
 - SCIOLY_NOTES.md: feature analysis of scio.ly
@@ -31,6 +34,7 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - Serve: `python3 -m http.server 8000`, open http://localhost:8000
 - Syntax: `node --check js/app.js`
 - Repo checks (syntax, bank, exams, guides; runs in CI): `node tools/check.js`
+- Account e2e (dev backend running, see tools/dev-backend/README.md): `AXE=<axe path> node tools/account-check.js`
 - Browser checks (axe both themes, 390px overflow, malformed import): `AXE=<path to axe.min.js> node tools/browser-check.js` (needs Playwright; `npm i axe-core` in a scratch dir, never in the repo)
 
 ## Coding rules

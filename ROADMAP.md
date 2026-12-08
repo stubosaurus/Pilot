@@ -5,7 +5,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ## 1. Current state
 - Static SPA: vanilla JS, no build, no runtime dependencies, no backend, no AI or API keys. Hash router; progress in localStorage `apexly-state-v1`.
 - AP Biology complete: 8 units aligned to the 2025 CED, 36 original SVGs + 16 OpenStax CC BY photos, misconceptions table, 227 questions (186 MCQ, 27 FRQ, 14 grid-in), every unit has ≥20 MCQ and at least 2 FRQs (docs/ap-bio-coverage.md); three full-length practice exams with no MCQ overlap (js/data/exams.js; check.js enforces it).
-- Focus: website prototype and AP Biology only (flagship and reusable course template). SAT and the 11 other courses are on hold until instructed; their drafts stay labeled "Early draft" and are listed under "in development".
+- Focus (owner, 2026-12-08): 1) account infrastructure in development, 2) legal/privacy/security baseline, 3) AP US History, 4) platform polish. AP Biology is maintained, not extended. SAT and other courses stay on hold as "Early draft".
+- Accounts (dev only, 2026-12-08): Supabase design (Auth + Postgres RLS, REST over fetch, no SDK) in supabase/migrations/0001_accounts.sql and js/account.js; off in the repo (`js/config.js` backend null). Verified against the local stand-in (tools/dev-backend) by tools/account-check.js, 20 checks. Not yet verified on hosted Supabase (owner must create the project).
 - Brand: PolyFive (renamed from Apexly, verified 2026-12-07); brand config in js/brand.js, tokens in css/style.css, legal pages use {BRAND}. Design conventions in DESIGN.md; theme system (12 palettes x light/dark, OKLCH tokens, Atkinson font) shipped 2026-12-07, contrast sweep passes.
 - Prototype verified: home, catalog, course dashboard with per-unit mastery, guides, practice/quizzes/FRQ, progress, consent banner, export/import/delete, legal pages, `_headers`; axe 0 violations on 16 routes (both themes); keyboard pass; no overflow at 390px or 1280px; ≥44px touch targets on mobile; XSS share-link test.
 - Launch gating items live in docs/LAUNCH_CHECKLIST.md (Unresolved section). They are not repeated here.
@@ -14,6 +15,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Gamification reviewed (docs/gamification-review.md): no real money or random rewards; defaults applied (no streak multiplier or freeze, study-based achievements, Game features toggle on by default, bots labeled).
 
 ## 2. Recommended next steps
+0. **High** Accounts, remaining dev work: (a) [ ] synced accessibility preferences (text size, reduced motion) in state; (b) [ ] security review of js/account.js and the migration; (c) (blocked: owner creates a Supabase project) verify against hosted Supabase. Then start Phase 2b: AP US History.
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** [x] Design pass on remaining pages (practice, profile, shop, achievements, leaderboard, guides index) in the new system, verified 2026-12-07 by screenshots at 1280/390 and browser-check. Earlier: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
@@ -118,6 +120,19 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] **Low** Cache parsed guide HTML (verified 2026-12-07: `guideParts` already caches per guide in `gcache`; measured re-render 2 ms).
 - [x] **Low** Rename `aiTools()` to `guideLink()` (verified 2026-12-07: `grep aiTools` returns 0; quiz review shows "Review this unit in the guide" links, 0 page errors).
 - [x] **Low** Documentation drift in CLAUDE.md structure (verified 2026-12-07: paths match index.html script tags).
+
+### Phase 2a: Accounts (development only; real registration needs owner approval)
+- [x] Schema and RLS: profiles and user_state, own-row policies, age_band gate, delete_my_account RPC (verified 2026-12-08: RLS curl tests and account-check.js).
+- [x] Client: sign up with neutral age screen (under-13 declined, nothing stored), sign in/out, password recovery, profile name, sync with rev-guarded merge, guest migration prompt, export, delete (verified 2026-12-08: account-check.js 20/20; browser-check unchanged with accounts off).
+- [ ] Synced accessibility preferences (text size, reduced motion).
+- [ ] Security review (security-reviewer agent) of account.js, migration and dev server.
+- [ ] (blocked: owner) Hosted Supabase project, email sender, connect-src update, policy rewrite for accounts.
+
+### Phase 2b: AP US History (after accounts dev work; AP Bio is the quality bar)
+- [ ] 9 units per the current CED: topic-by-topic guide with context, people, legislation, vocabulary, timelines, maps, comparison tables (public-domain or licensed sources only).
+- [ ] Historical thinking skills and primary-source analysis guidance.
+- [ ] Original stimulus MCQs with explanations; SAQ, DBQ, LEQ with rubrics, model responses and strategies.
+- [ ] Flashcards, unit quizzes, cumulative assessments, full-length exams; links to official College Board resources.
 
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.
