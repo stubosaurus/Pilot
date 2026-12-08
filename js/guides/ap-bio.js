@@ -250,7 +250,7 @@ Covalent bonds are by far the strongest; in a cell's watery environment, ionic b
 ### Isotopes and radioactive tracers
 - **Isotopes** are atoms of the same element with different numbers of **neutrons** (¹²C, ¹³C, ¹⁴C). They behave the same chemically, so cells use them normally.
 - **Radioisotopes** decay at a constant rate (**half-life**), which makes them useful for:
-  - **Tracing** atoms through pathways: ³⁵S labels protein and ³²P labels DNA (Hershey–Chase); ¹⁸O showed that photosynthetic O₂ comes from water; ¹⁴C traced carbon through the Calvin cycle; ¹⁵N and ¹⁴N showed semiconservative replication (Meselson–Stahl).
+  - **Tracing** atoms through pathways: radioactive ³⁵S labels protein and ³²P labels DNA (Hershey–Chase), and ¹⁴C traced carbon through the Calvin cycle. Stable heavy isotopes, detected by mass or density rather than radiation, work too: ¹⁸O showed that photosynthetic O₂ comes from water, and ¹⁵N vs. ¹⁴N showed semiconservative replication (Meselson–Stahl).
   - **Radiometric dating** of fossils and rocks (Unit 7).
 
 > [!example] Tracer logic on the exam
@@ -654,7 +654,7 @@ C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy (about 30–32 ATP).
 | Glycolysis | Cytoplasm | Glucose, 2 ATP, 2 NAD⁺ | 2 pyruvate, 4 ATP (2 net), 2 NADH |
 | Pyruvate oxidation | Matrix | 2 pyruvate, 2 NAD⁺, 2 CoA | 2 acetyl CoA, 2 CO₂, 2 NADH |
 | Krebs cycle | Matrix | 2 acetyl CoA | 4 CO₂, 6 NADH, 2 FADH₂, 2 ATP |
-| ETC + chemiosmosis | Inner membrane | 10 NADH, 2 FADH₂, 6 O₂ | ~26–28 ATP, 6 H₂O |
+| ETC + chemiosmosis | Inner membrane | 10 NADH, 2 FADH₂, 6 O₂ | ~26–28 ATP, 12 H₂O (6 net overall, since the Krebs cycle consumes water) |
 
 How the electron transport chain works:
 - NADH and FADH₂ hand electrons to protein complexes in the inner membrane.
@@ -1108,7 +1108,7 @@ The steps of the epinephrine (GPCR–cAMP) pathway are in the core example above
 : **(B)**. Raising the second messenger bypasses the broken upstream step.
 
 ??? 3. Which is an example of positive feedback? (A) Insulin release after a meal (B) Shivering when cold (C) Oxytocin release intensifying labor contractions (D) Sweating during exercise
-: **(C)**. The response (stronger contractions) increases the stimulus (more oxytocin). The others counteract a change.
+: **(C)**. The response (stronger contractions) increases the stimulus (pressure on the cervix), which triggers still more oxytocin release. The others counteract a change.
 
 ??? 4. A cell has twice as much DNA as it had in G1 but the same number of chromosomes. Which stage is it in? (A) G1 (B) G2 (C) Telophase after cytokinesis (D) G0
 : **(B)**. After S phase each chromosome has two sister chromatids: DNA has doubled, chromosome count hasn't.
