@@ -28,7 +28,11 @@ function md(src, toc = [], depth = 0) {
       const [def] = CALL[head?.[1]] || CALL.note;
       html += `<div class="callout ${head?.[1] || 'note'}"><div class="callout-title">${inl((head?.[2] || def).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''))}</div>${md(inner.join('\n'), toc, depth + 1).html}</div>`; continue;
     }
-    if ((m = l.match(/^!fig ([\w/.-]+\.(?:svg|jpg|png))\s*\|\s*(.+)$/))) { html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(m[2])}" loading="lazy"><figcaption>${inl(m[2])}</figcaption></figure>`; i++; continue; }
+    if ((m = l.match(/^!fig ([\w/.-]+\.(?:svg|jpg|png))\s*\|\s*(.+)$/))) {
+      const [cap, alt, size, credit, url] = m[2].split(' || '), wh = /^(\d+)x(\d+)$/.exec(size || '');
+      const src = credit ? `<span class="fig-credit">${esc(credit)}${/^https:\/\//.test(url || '') ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Source</a>` : ''}</span>` : '';
+      html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(alt || cap)}" loading="lazy" decoding="async"${wh ? ` width="${wh[1]}" height="${wh[2]}"` : ''}><figcaption>${inl(cap)}${src}</figcaption></figure>`; i++; continue;
+    }
     if (l.startsWith('??? ')) {
       const q = l.slice(4), ans = []; i++;
       while (i < lines.length && lines[i].trim().startsWith(': ')) { ans.push(lines[i].trim().slice(2)); i++; }
