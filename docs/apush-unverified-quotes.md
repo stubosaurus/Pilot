@@ -12,6 +12,7 @@ Primary archives (loc.gov, archives.gov, avalon, presidency.ucsb.edu, wikisource
 
 - Earlier stimuli: Washington to Henry Lee, Oct. 31, 1786 (founders.archives.gov); John Ross 1836 protest (cptl.asu.edu); Leonard corrected to "no possible medium" (Adams Papers). Las Casas replaced with paraphrase (prior text matched a copyrighted modern translation). Seven copyrighted modern stimuli converted to paraphrase (see PROGRESS Decisions).
 - Batch 3: Hoover 1928 (presidency.ucsb.edu) ok; Sumner fixed ("not-liberty"; source is "The Challenge of Facts", not What Social Classes Owe); Finney fixed ("is not a miracle, or dependent on a miracle"); Plunkitt trimmed to the uncontested part.
+- Batch 4 (searched, match): Calhoun 1837, Strong, Henry George, Douglass 1865, Grimké, FDR 1936, Grant 1871, Free Soil 1848, Field Order 15, Mississippi vagrancy 1865, FDR Commonwealth Club (first clause). Addams: unconfirmed second sentence removed; credit now names the 1892 essay.
 
 ## Still unverified
 - u4-dbq vote count: Removal Bill Senate 28-19.
