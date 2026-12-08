@@ -1,8 +1,10 @@
 # Handoff
 
-Read this first, then ROADMAP.md (Current state, Recommended next steps). Operating rules are in CLAUDE.md; design rules in DESIGN.md.
+Read this first, then ROADMAP.md (Current state, Recommended next steps). Rules: CLAUDE.md (single agent, no subagents, token-efficient). Design: DESIGN.md.
 
-- Branch: claude/peaceful-gauss-c2oy8d (not merged to main yet). Commit and push after each task.
-- Verify with `node tools/check.js` and `tools/browser-check.js` (see CLAUDE.md for the axe path). Serve with `python3 -m http.server`.
-- Owner-only steps pending: deploy (docs/DEPLOY.md), operator details and legal review (docs/LAUNCH_CHECKLIST.md).
-- Next: see ROADMAP.md "Recommended next steps"; log results in PROGRESS.md.
+- Branch claude/peaceful-gauss-c2oy8d; commit and push after each task.
+- Focus (owner, 2026-12-08): AP US History primary; accounts ON HOLD (code kept, `js/config.js` backend null); AP Bio maintained.
+- APUSH status: `node tools/apush-status.js` (guide topics, data counts). Guides: all 9 units drafted in docs/apush-drafts/ (build: `node tools/build-guide.js apush`; check: `node tools/check.js`). Unaudited for accuracy.
+- Done: 9 guides (105/105 topics), 500 evidence, 424 MCQs, 54 SAQs (6/unit, 2 each of type 1/2/3; files js/data/apush/u{N}-frq.js, stim ids ush{N}-fs##, ids ush{N}-s##). Left: DBQs (12-18, units 3-8, 7 public-domain docs each; docs appended to the same u{N}-frq.js, ids ush{N}-d##, 7 pts rubric rows; sample >=1500 chars), LEQs (27-36), extra flashcards (check 400-600), 3-5 exams, visuals, accuracy review, coverage matrix, browser/axe check, republish preview artifact.
+- Next task: DBQs. Docs must be quotations I am certain of (loc.gov/archives.gov unreachable); attribute exactly; then LEQs.
+- Owner-only: deploy, Supabase project, legal review, paid services.

@@ -5,7 +5,8 @@ Session start: read HANDOFF.md, then ROADMAP.md (Current state, Recommended next
 
 Design conventions and the course template are in DESIGN.md; follow them for any UI change.
 For UI polish or redesign of any screen, use the project skill unslop (`/unslop`, or read `.claude/skills/unslop/SKILL.md` if an agent lacks the Skill tool). Use it on demand only, never for content or logic work; DESIGN.md wins on any conflict.
-Focus: website prototype and AP Biology only. Do not develop other courses until the user says so (order is in ROADMAP.md).
+Priorities (owner, 2026-12-08, latest): AP US History is the primary focus: make it comprehensive enough to be a student's primary prep resource (AP Bio is the minimum bar). Requirements, targets, schemas, sources and file ownership: docs/apush-plan.md (all agents read it); coverage matrix and verified exam format: docs/apush-coverage.md. Accounts are on hold (code kept, off). Maintain AP Biology; no other courses until the owner says so. Early development: build the platform, not a launch.
+Owner approval required for: public deployment, real account registration or student data collection, paid services, binding agreements, production databases with personal data, irreversible external actions. Dev uses synthetic accounts only; `js/config.js` keeps `backend: null` in the repo. Never claim legal compliance without verification.
 
 ## Stack
 Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, hash router, localStorage ('apexly-state-v1'). No AI or API keys anywhere.
@@ -22,7 +23,10 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - js/data/legal.js: policy pages (LEGAL)
 - js/data/questions.js, bank*.js: question banks. Helpers M (MCQ), N (grid-in), F (FRQ with rubric)
 - js/data/exams.js: fixed full-length exams (MCQ and FRQ id lists)
-- tools/: check.js and browser-check.js; .claude/: project agents, skills, commands
+- js/data/apush/: APUSH data (core.js helpers; u{N}-evidence/mcq/frq.js), loaded on demand via COURSE_META.files; js/history.js: evidence bank and timelines
+- js/account.js: optional accounts (Supabase Auth + PostgREST over fetch, no SDK); off while js/config.js `backend` is null
+- supabase/migrations/: schema and RLS; tools/dev-backend/: dev-only Supabase stand-in (see its README)
+- tools/: check.js, browser-check.js, account-check.js; .claude/: project agents, skills, commands
 - docs/: LAUNCH_CHECKLIST.md, ap-bio-coverage.md, gamification-review.md
 - js/guides/<courseId>.js: `GUIDES[id] = String.raw\`...\`` markdown, loaded on demand
 - SCIOLY_NOTES.md: feature analysis of scio.ly
@@ -31,6 +35,7 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - Serve: `python3 -m http.server 8000`, open http://localhost:8000
 - Syntax: `node --check js/app.js`
 - Repo checks (syntax, bank, exams, guides; runs in CI): `node tools/check.js`
+- Account e2e (dev backend running, see tools/dev-backend/README.md): `AXE=<axe path> node tools/account-check.js`
 - Browser checks (axe both themes, 390px overflow, malformed import): `AXE=<path to axe.min.js> node tools/browser-check.js` (needs Playwright; `npm i axe-core` in a scratch dir, never in the repo)
 
 ## Coding rules
@@ -41,12 +46,15 @@ Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, h
 - Keep edits minimal; don't touch unrelated code.
 - After each task: commit, then `git push -u origin <branch>`. If the push gets a 403, GitHub access was lost: reconnect at claude.ai/connect-github.
 
-## Autonomous operation (standing directive from the owner; applies to every session and every delegated agent)
-You are technical lead and project manager. Work without asking on routine, reversible decisions: edit, refactor, test, fix bugs, make design/UX/architecture calls, delegate to agents (.claude/agents), add free reputable dev-only tools (never runtime dependencies), research docs and standards.
-- Loop: assess → pick the highest-impact item (impact, urgency, cost) → implement → test (function, accuracy, responsiveness, axe, visuals) → fix → update ROADMAP.md and PROGRESS.md → next. Don't stop when one task ends; keep working the backlog while limits allow.
-- Delegation: give agents a narrow task, the files they may touch and the context they need. Never let two agents edit the same file; content reviewers report findings, the lead applies edits. Review agent output before marking anything done. Agents must follow this file.
-- Priorities: AP Biology as an accurate, comprehensive flagship; a distinctive, polished design (scio.ly for usability and information architecture only, never its branding or content); reusable course infrastructure; real learning value over features; accessibility, student privacy, age-appropriate design.
-- Quality: mark done only after testing; never fabricate test results, citations or content checks. Keep the prototype working; commit before risky changes.
-- Ask the owner only for: spending money or paid services, public publishing or deployment, credentials or personal/student data, destructive changes outside the repo, legal agreements, or a change of the project's purpose. Otherwise pick a sensible default, record it in PROGRESS.md (Decisions), and continue; if blocked, switch tasks.
-- Memory: before stopping or at milestones, update PROGRESS.md (done, in progress, known issues, decisions) and HANDOFF.md (what the next session needs). Keep both short.
-- Reports to the owner: brief, at milestones: done, test results, blockers, next.
+## Operating rules (owner, 2026-12-08; supersede earlier agent/parallel directives; apply to every session)
+- Single-agent, sequential. NO subagents, background/team agents or delegated AI tasks unless the owner explicitly authorizes them. Never delegate units, banks or large tasks. `.claude/settings.json` denies all agent types except Haiku `explorer` and built-in Explore (max 8 turns, 300-word output); use them only if Grep/Glob/Read would cost more. Recover partial work (git, docs/apush-drafts) before regenerating.
+- Models: Sonnet (medium effort) default for everything. Haiku for read-only lookup, formatting, simple checks. Opus only for hard architecture/debugging or critical reviews: recommend, never auto-invoke (owner switches with `/model`). Never enable paid usage credits or paid services.
+- Tokens: search before reading; read line ranges; targeted Edit, not rewrites; no re-reading unchanged files or whole textbooks (PDF page = printed + 58, read only needed pages); no verbose progress; screenshots only when informative. Use scripts (tools/*.js) for counts, duplicates, coverage, schema, links, references; never AI for mechanical checks. Reuse verified content across guides, MCQs, FRQs, timelines, flashcards, evidence (js/data/apush/*-evidence.js is the shared knowledge base: research a fact once).
+- Cycle: highest-priority unfinished task, minimal context, implement, targeted validation (full suite at milestones), fix, commit and push, next. Mark done only after verification; never fabricate results.
+- Context: <50% continue; 50-70% compact at a checkpoint; 70-85% save progress then compact; >85% compact or restart from HANDOFF.md. Compaction is manual (`/compact`): tell the owner when due. Before compacting update HANDOFF.md/PROGRESS.md: progress, unfinished tasks, paths, decisions, targets, verification status, bugs, test results, exact next task. Drop logs, superseded decisions, anything already in the repo.
+- Autonomy: technical lead and PM. Decide routine reversible matters without asking; record decisions in PROGRESS.md. Ask only for money, public deployment, credentials or real student data, destructive off-repo actions, legal agreements, or a change of purpose.
+- Reports: brief, at milestones (done, test results, blockers, next). Keep CLAUDE.md under 200 lines; detail belongs in docs.
+
+## Doc index (load only when relevant)
+- APUSH content/schemas/sources/rules: docs/apush-plan.md; coverage + exam format: docs/apush-coverage.md; drafts: docs/apush-drafts/
+- UI: DESIGN.md (+ /unslop on demand); AP Bio: docs/ap-bio-coverage.md; launch/legal/accounts: docs/LAUNCH_CHECKLIST.md; backlog: ROADMAP.md; state: HANDOFF.md, PROGRESS.md

@@ -4,7 +4,7 @@ const { R, A, on, ic, esc, pct, commit, day, int } = window.APX;
 const st = () => window.APX.S, $ = s => document.querySelector(s), app = $('#app');
 // ---------- guides ----------
 window.GUIDES = window.GUIDES || {};
-const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(>"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?'’<]|$)/g, '$1<i>$2</i>');
+const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[\[(ev-[a-z0-9-]+)\]\]/g, (_, e) => `<a class="evl" href="#/evidence/apush?e=${e}">${esc(window.HIST?.evidence.find(x => x.id === e)?.name || e)}</a>`).replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(>"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?'’<]|$)/g, '$1<i>$2</i>');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 // Markdown subset: # unit/section (TOC), ## subsection (TOC), ### heading, - / 1. lists (2-space nesting),
 // | tables |, > [!key|example|warn|tip] Title callouts, ??? question + ": answer" lines, **bold**, *italic*, `code`.
@@ -17,7 +17,7 @@ function md(src, toc = [], depth = 0) {
     let m;
     if ((m = l.match(/^(#{1,3}) (.+)$/))) {
       const lvl = m[1].length, txt = m[2], um = txt.match(/^Unit (\d+)\b/);
-      const id = um ? 'u' + (um[1] - 1) : slug(txt) + '-' + toc.length;
+      const tm = txt.match(/^(\d+)\.(\d+) /), id = um ? 'u' + (um[1] - 1) : tm ? `t${tm[1]}-${tm[2]}` : slug(txt) + '-' + toc.length;
       if (lvl < 3 && !depth) toc.push([id, txt, lvl]);
       html += `<h${lvl + 1} id="${id}">${inl(txt)}</h${lvl + 1}>`; i++; continue;
     }
@@ -65,7 +65,8 @@ function guideParts(id) {
   const src = GUIDES[id], units = [...src.matchAll(/^# Unit \d+\b.*$/gm)].map(m => m.index), last = units.at(-1);
   const tm = last == null ? null : /^# (?!Unit \d).*$/m.exec(src.slice(last + 1)), cuts = tm ? [...units, last + 1 + tm.index] : units;
   const parts = [src.slice(0, cuts[0] ?? src.length), ...cuts.map((st, k) => { const p = src.slice(st, cuts[k + 1] ?? src.length); return k < units.length ? p.replace(/^# .*\n/, '') : p; })];
-  const P = parts.map(p => { const g = md(p); return { html: g.html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)) }; });
+  const P = parts.map(p => { const g = md(p); return { html: g.html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)),
+    cards: [...p.matchAll(/^\?\?\? (.+)\n((?:[ \t]*: .*(?:\n|$))+)/gm)].map(m => ({ q: inl(m[1]), a: md(m[2].split('\n').map(x => x.trim().replace(/^: /, '')).join('\n')).html })) }; });
   P.nU = units.length; return (gcache[id] = P);
 }
 function guideIndex(id) {
@@ -95,7 +96,7 @@ R.guides = (args, id) => {
     const rd = st().gread[id] ||= []; if (!rd.includes(k)) { rd.push(k); commit(); }
     const href = i => gHref(id, P, i), lab = i => esc(gLabel(c, P, i));
     const sub = cur.toc.filter(([, , lv]) => lv <= (k ? 2 : 1)).map(([i, t]) => `<li><a href="#${i}" ${on('click','goto',String(i))} data-prevent>${esc(t)}</a></li>`).join('');
-    const nav = P.map((_, i) => `<li${i === k ? ' class="cur"' : ''}><a href="${href(i)}"${i === k ? ' aria-current="page"' : ''}>${lab(i)}${rd.includes(i) && i !== k ? ' <span class="sr-only">(visited)</span><span class="seen" aria-hidden="true">✓</span>' : ''}</a>${i === k && sub ? `<ul>${sub}</ul>` : ''}</li>`).join('');
+    const nav = P.map((_, i) => `<li${i === k ? ' class="cur"' : ''}><a href="${href(i)}"${i === k ? ' aria-current="page"' : ''}>${lab(i)}${rd.includes(i) && i !== k ? ' <span class="sr-only">(visited)</span><span class="seen">' + ic('check') + '</span>' : ''}</a>${i === k && sub ? `<ul>${sub}</ul>` : ''}</li>`).join('');
     const units = c.units.map((u, i) => `<li><a class="card" href="${href(i + 1)}"><span class="mk${rd.includes(i + 1) ? ' done' : ''}" aria-hidden="true">${i + 1}</span><span><b>Unit ${i + 1}: ${esc(u)}</b><span class="small">${c.weights ? c.weights[i] + ' of exam · ' : ''}${P[i + 1] ? P[i + 1].min + ' min read' : 'Not written yet'}${rd.includes(i + 1) ? ' · visited' : ''}</span></span></a></li>`).join('');
     const nRead = c.units.filter((_, i) => rd.includes(i + 1)).length;
     const pager = `<nav class="pager" aria-label="Units">${k ? `<a href="${href(k - 1)}"><span class="muted small">Previous</span>${lab(k - 1)}</a>` : '<span></span>'}${k < P.length - 1 ? `<a class="next" href="${href(k + 1)}"><span class="muted small">Next</span>${lab(k + 1)}</a>` : ''}</nav>`;
@@ -106,9 +107,10 @@ R.guides = (args, id) => {
       <div class="row wrap gtools"><label class="sr-only" for="gq">Search the ${esc(c.name)} guide</label><input id="gq" type="search" placeholder="Search the whole guide" autocomplete="off" ${on('input','gsearch',id,'$v')}>
       <label class="sr-only" for="gu">Go to unit</label><select id="gu" class="mobile-only" ${on('change','hash','$v')}>${P.map((_, i) => `<option value="${href(i)}" ${i === k ? 'selected' : ''}>${lab(i)}</option>`).join('')}</select></div>
       <div id="gres" class="gres" hidden></div>
-      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button></div>` : ''}</header>
+      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button>${cur.cards.length || histCards(id, k - 1).length ? `<a class="btn" href="#/cards/${id}?u=${k - 1}">${ic('layers')} Flashcards (${cur.cards.length + histCards(id, k - 1).length})</a>` : ''}${histCards(id, k - 1).length ? `<a class="btn" href="#/timeline/${id}?u=${k - 1}">${ic('clock')} Timeline</a><a class="btn" href="#/evidence/${id}?u=${k - 1}">${ic('book')} Evidence bank</a>` : ''}</div>` : ''}</header>
     ${k ? '' : `<section aria-labelledby="ul"><h2 id="ul">Units</h2><ol class="plain gcards">${units}${P.length > P.nU + 1 ? `<li><a class="card" href="${href(P.nU + 1)}"><span class="mk" aria-hidden="true">${ic('file')}</span><span><b>Exam review and sources</b><span class="small">FRQ strategy, worked FRQs, lab skills, mixed review</span></span></a></li>` : ''}</ol></section>`}
     ${cur.html}${pager}</article></div>`;
+    if (args.s) document.getElementById(args.s)?.scrollIntoView();
     if (args.s) setTimeout(() => { const el = document.getElementById(args.s); if (el) { el.scrollIntoView(); el.classList.add('hit'); } }, 30);
     return;
   }
@@ -119,5 +121,30 @@ R.guides = (args, id) => {
 };
 A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
+// ---------- flashcards from the guide's self-check questions, plus history evidence entries and extra cards ----------
+const histCards = (id, u) => { const H = window.HIST; if (!H) return [];
+  return [...H.evidence.filter(e => e.c === id && e.u === u).map(e => ({ q: `${esc(e.name)} <span class="muted">(${esc(e.date)})</span>`, a: `${esc(e.def)}<p class="small"><b>Significance:</b> ${esc(e.sig)}</p>` })),
+    ...H.cards.filter(x => x.c === id && x.u === u).map(x => ({ q: esc(x.f), a: esc(x.b) }))]; };
+R.cards = (args, id) => {
+  const c = courseById(id); if (!c) return (location.hash = '#/guides');
+  if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading cards…</p>'; loadGuide(id).then(() => R.cards(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
+  const P = guideParts(id), u = int(args.u, 0, P.nU - 1, 0), cards = [...P[u + 1].cards, ...histCards(id, u)];
+  let d = A.deck; if (!d || d.id !== id || d.u !== u) d = A.deck = { id, u, left: cards.map((_, i) => i).sort(() => Math.random() - 0.5), shown: false, again: new Set(), done: 0 };
+  const back = `<a class="small toc-back" href="#/guides/${id}?u=${u}">${ic('back')} Unit ${u + 1}: ${esc(c.units[u])}</a>`;
+  if (!d.left.length) {
+    app.innerHTML = `${back}<h1>Flashcards done</h1><p class="muted">${cards.length} card${cards.length === 1 ? '' : 's'}; ${d.again.size} needed another look.</p>
+    <div class="row wrap"><button class="btn pri" id="crestart" data-click="cardsRestart">Go again</button><button class="btn" ${on('click','quiz',id,u)}>Quiz yourself on this unit</button></div>`;
+    return;
+  }
+  const x = cards[d.left[0]];
+  app.innerHTML = `${back}<h1>Unit ${u + 1} flashcards</h1><p class="muted small" aria-live="polite">${d.left.length} left · ${d.done} cleared</p>
+  <div class="card fcard"><div class="fq">${x.q}</div>${d.shown ? `<div class="fa">${x.a}</div>` : ''}</div>
+  <div class="row wrap fbtns">${d.shown ? `<button class="btn" id="cagain" data-click="cardAgain">Again</button><button class="btn pri" id="cgot" data-click="cardGot">Got it</button>` : `<button class="btn pri" id="cshow" data-click="cardShow">Show answer</button>`}</div>`;
+};
+const cardGo = f => { const d = A.deck; if (!d) return; f(d); window.APX.render(); const b = $(d.shown ? '#cgot' : '#cshow') || $('#crestart'); b?.focus(); };
+A.cardShow = () => cardGo(d => (d.shown = true));
+A.cardGot = () => cardGo(d => { d.left.shift(); d.done++; d.shown = false; });
+A.cardAgain = () => cardGo(d => { const i = d.left.shift(); d.again.add(i); d.left.push(i); d.shown = false; });
+A.cardsRestart = () => { const d = A.deck; A.deck = null; if (d) { window.APX.render(); $('#cshow')?.focus(); } };
 Object.assign(window.APX, { md, loadGuide });
 })();

@@ -2,8 +2,8 @@
 // ================= state =================
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
-  favs: [], bookmarks: [], reports: {}, tests: [], owned: ['theme-ocean', 'av-owl'], equipped: { theme: 'ocean', avatar: '🦉', title: '' },
-  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, game: true, unlimitedRun: 0, units: {}, gread: {} };
+  favs: [], bookmarks: [], miss: [], evs: [], evcol: {}, reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '',
+  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, text: 'md', motion: 'auto', game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
 let consent = ls.get(CKEY);
@@ -21,11 +21,14 @@ function shape(o, d = DEF) {
     else if (t === null) { if (v === null || typeof v === 'string') r[k] = v; }
     else if (typeof v === typeof t) r[k] = v; }
   if (d !== DEF) return r;
-  const known = id => typeof id === 'string' && QUESTIONS.some(q => q.id === id);
+  const known = id => typeof id === 'string' && (QUESTIONS.some(q => q.id === id) || /^ush\d/.test(id));
+  if (!['md', 'lg', 'xl'].includes(r.text)) r.text = 'md'; if (!['auto', 'reduce'].includes(r.motion)) r.motion = 'auto';
+  const evId = x => typeof x === 'string' && /^ev-[a-z0-9-]{1,80}$/.test(x); r.evs = [...new Set(r.evs.filter(evId))];
+  r.evcol = Object.fromEntries(Object.entries(r.evcol).filter(([k, v]) => k.length <= 40 && Array.isArray(v)).slice(0, 30).map(([k, v]) => [k, [...new Set(v.filter(evId))]]));
   r.courses = statMap(r.courses); r.daily = statMap(r.daily);
   r.units = Object.fromEntries(Object.entries(r.units).filter(([c, v]) => courseById(c) && isObj(v)).map(([c, v]) => [c, statMap(v)]));
   r.favs = r.favs.map(validCfg).filter(Boolean).slice(0, 4);
-  r.bookmarks = r.bookmarks.filter(known);
+  r.bookmarks = [...new Set(r.bookmarks.filter(known))]; r.miss = [...new Set(r.miss.filter(id => known(id) && QUESTIONS.find(q => q.id === id)?.type !== 'frq'))].slice(-200);
   r.tests = r.tests.filter(t => isObj(t) && Number.isFinite(t.id) && Array.isArray(t.qids) && t.qids.every(known) && isObj(t.cfg) && (t.cfg.course === 'mixed' || validCfg(t.cfg)))
     .map(t => Object.assign({ title: 'Practice test', date: '', ans: {}, rub: {}, res: {}, score: 0, max: 0, got: 0 }, t)).slice(0, 100);
   r.owned = r.owned.filter(x => typeof x === 'string'); if (r.equipped.title === 'Grinder') r.equipped.title = 'Steady Learner'; r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
@@ -35,7 +38,7 @@ function shape(o, d = DEF) {
 }
 let S = shape(consent === 'none' ? {} : load(ls.get(KEY)));
 const persist = () => { if (consent === 'save') ls.set(KEY, JSON.stringify(S)); };
-const save = () => { persist(); chrome(); };
+const save = () => { persist(); chrome(); window.APX?.onSave?.(); };
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (d = new Date()) => d.toLocaleDateString('en-CA');
@@ -44,7 +47,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const qById = id => QUESTIONS.find(q => q.id === id);
 const toast = m => { const d = document.createElement('div'); d.innerHTML = m; $('#toast').append(d); setTimeout(() => d.remove(), 3500); };
 const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
-const ICONS = { book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
+const ICONS = { user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/>', star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>', flag: '<path d="M5 21V4h12l-2 4.5L17 13H5"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
 
 // ================= economy =================
@@ -72,6 +75,7 @@ function record(q, frac) {
   const us = (S.units[q.c] ||= {})[q.u] ||= { a: 0, c: 0 };
   d.a++; cs.a++; us.a++; if (ok) { d.c++; cs.c++; us.c++; }
   if (q.type === 'frq') S.frq++;
+  else { const i = S.miss.indexOf(q.id); if (i >= 0) S.miss.splice(i, 1); if (!ok) { S.miss.push(q.id); if (S.miss.length > 200) S.miss.shift(); } }
   let got = 0;
   if (frac > 0) {
     const base = q.type === 'frq' ? 6 * q.rubric.reduce((s, r) => s + r[0], 0) * frac : [0, 8, 10, 14][q.d];
@@ -119,41 +123,44 @@ const commit = () => { checkAch(); save(); };
 
 // ================= shop =================
 const SHOP = [
-  ['theme-ocean', 'Theme', 'Ocean', 0, { theme: 'ocean' }, '#2563eb'],
-  ['theme-emerald', 'Theme', 'Emerald', 400, { theme: 'emerald' }, '#059669'],
-  ['theme-violet', 'Theme', 'Violet', 500, { theme: 'violet' }, '#7c3aed'],
-  ['theme-sunset', 'Theme', 'Sunset', 600, { theme: 'sunset' }, '#ea580c'],
-  ['theme-rose', 'Theme', 'Rose', 600, { theme: 'rose' }, '#e11d48'],
-  ['theme-gold', 'Theme', 'Gold', 1500, { theme: 'gold' }, '#ca8a04'],
-  ['av-owl', 'Avatar', 'Owl', 0, { avatar: '🦉' }], ['av-fox', 'Avatar', 'Fox', 200, { avatar: '🦊' }], ['av-cat', 'Avatar', 'Cat', 200, { avatar: '🐱' }],
-  ['av-rocket', 'Avatar', 'Rocket', 400, { avatar: '🚀' }], ['av-brain', 'Avatar', 'Big Brain', 600, { avatar: '🧠' }], ['av-dragon', 'Avatar', 'Dragon', 1200, { avatar: '🐉' }], ['av-crown', 'Avatar', 'Crown', 3000, { avatar: '👑' }],
   ['ti-grinder', 'Title', 'Steady Learner', 300, { title: 'Steady Learner' }], ['ti-scholar', 'Title', 'Scholar', 800, { title: 'Scholar' }], ['ti-five', 'Title', '5 Club', 1500, { title: '5 Club' }], ['ti-1600', 'Title', '1600 Bound', 1500, { title: '1600 Bound' }],
 ];
 const POWER = [
   ['double', 'layers', 'Double Sparks', 'Doubles Sparks earned on your next 25 rewards.', 400],
   ['hint', 'target', '50/50 Hint', 'Removes two wrong choices in Unlimited mode.', 60],
 ];
+// Color themes: each palette is a hue and chroma; css/style.css derives every light and dark token from them.
+const PALETTES = [['teal', 'Teal', 185, .1], ['blue', 'Blue', 255, .13], ['indigo', 'Indigo', 275, .13], ['violet', 'Violet', 300, .13], ['plum', 'Plum', 335, .11], ['rose', 'Rose', 12, .13], ['coral', 'Coral', 40, .12], ['amber', 'Amber', 75, .1], ['olive', 'Olive', 115, .08], ['green', 'Green', 150, .1], ['slate', 'Slate', 245, .035], ['graphite', 'Graphite', 0, 0]];
+const OLD = { ocean: 'teal', emerald: 'green', violet: 'violet', sunset: 'coral', rose: 'rose', gold: 'amber' };
+const palette = () => PALETTES.some(p => p[0] === S.palette) ? S.palette : OLD[S.equipped.theme] || 'teal';
 function applyLook() {
-  document.documentElement.dataset.accent = S.equipped.theme;
+  document.documentElement.dataset.palette = palette();
   document.documentElement.dataset.theme = S.light ? 'light' : 'dark';
+  document.documentElement.dataset.text = S.text; document.documentElement.dataset.motion = S.motion;
 }
 
 // ================= chrome =================
 function chrome() {
   applyLook();
   const lg = $('#logo'); if (!lg.dataset.b) { lg.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; lg.setAttribute('aria-label', BRAND.name + ' home'); lg.dataset.b = 1; const fb = $('#fbrand'); if (fb) fb.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; }
-  $('#themeBtn').textContent = S.light ? 'Dark mode' : 'Light mode';
   document.querySelectorAll('[data-game]').forEach(a => { a.hidden = !S.game; });
   const r = (location.hash.split('/')[1] || '').split('?')[0], sec = { course: 'guides', test: 'practice', unlimited: 'practice' }[r] || r;
   document.querySelectorAll('nav .links>a').forEach(a => { const on = a.getAttribute('href') === '#/' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 }
-$('#themeBtn').onclick = () => { S.light = !S.light; save(); };
+$('#themeBtn').innerHTML = ic('palette') + '<span>Theme</span>';
+$('#themeBtn').onclick = () => A.look();
+const lookHTML = () => `<h2 id="lookT">Appearance</h2><p class="muted small">Changes apply right away and are saved in this browser, and to your account if you sign in.</p>
+  <span class="f" id="lookM">Mode</span><div class="seg" role="group" aria-labelledby="lookM">${[[true, 'Light'], [false, 'Dark']].map(([v, l]) => `<button type="button" aria-pressed="${S.light === v}" class="${S.light === v ? 'on' : ''}" ${on('click','mode',v)}>${l}</button>`).join('')}</div>
+  <span class="f" id="lookP">Color</span><div class="swgrid" role="group" aria-labelledby="lookP">${PALETTES.map(([id, n, h, c]) => `<button type="button" class="sw" style="--h:${h};--c:${c}" aria-pressed="${palette() === id}" ${on('click','palette',id)}><span class="swd" aria-hidden="true">${palette() === id ? ic('check') : ''}</span><span>${n}</span></button>`).join('')}</div>
+  <span class="f" id="lookS">Text size</span><div class="seg" role="group" aria-labelledby="lookS">${[['md', 'Standard'], ['lg', 'Large'], ['xl', 'Larger']].map(([v, l]) => `<button type="button" aria-pressed="${S.text === v}" class="${S.text === v ? 'on' : ''}" ${on('click','textSize',v)}>${l}</button>`).join('')}</div>
+  <span class="f" id="lookA">Motion</span><div class="seg" role="group" aria-labelledby="lookA">${[['auto', 'Device setting'], ['reduce', 'Reduce']].map(([v, l]) => `<button type="button" aria-pressed="${S.motion === v}" class="${S.motion === v ? 'on' : ''}" ${on('click','motion',v)}>${l}</button>`).join('')}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:24px"><button type="button" class="btn pri" data-click="lookClose">Done</button></div>`;
 const toTop = $('#toTop'); addEventListener('scroll', () => { toTop.hidden = scrollY < 1200; document.body.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
 
 // ================= question pool =================
 function pool(cfg) {
-  return QUESTIONS.filter(q => q.c === cfg.course && (!cfg.units?.length || cfg.units.includes(q.u)) && (cfg.diff === 'all' || q.d === +cfg.diff) &&
-    (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')));
+  return QUESTIONS.filter(q => q.c === cfg.course && !q.retired && (!cfg.units?.length || cfg.units.includes(q.u)) && (cfg.diff === 'all' || q.d === +cfg.diff) &&
+    (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')) && (!cfg.kind || q.kind === cfg.kind));
 }
 const defCfg = c => ({ course: c, n: 10, time: 15, type: 'mcq', diff: 'all', units: [] });
 function int(v, lo, hi, d) { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
@@ -163,6 +170,13 @@ const cfgLabel = c => `${c.n} qs · ${c.time} min · ${{ mcq: 'MCQ', mix: 'MCQ+F
 // ================= renderers =================
 const R = {};
 const A = window.A = {};
+A.look = () => { const d = document.createElement('dialog'); d.className = 'dlg look'; d.id = 'look'; d.setAttribute('aria-labelledby', 'lookT'); d.innerHTML = lookHTML(); const back = document.activeElement; document.body.append(d); d.showModal(); d.addEventListener('close', () => { d.remove(); back?.focus?.(); }); };
+const relook = sel => { const d = $('#look'); if (!d) return; d.innerHTML = lookHTML(); d.querySelector(sel)?.focus(); };
+A.palette = id => { S.palette = id; save(); relook(`[data-args='["${id}"]']`); };
+A.mode = v => { S.light = v; save(); relook(`[data-args='[${v}]']`); };
+A.textSize = v => { S.text = v; save(); relook(`[data-args='["${v}"]']`); };
+A.motion = v => { S.motion = v; save(); relook(`[data-args='["${v}"]']`); };
+A.lookClose = () => $('#look')?.close();
 // Delegated events (CSP without 'unsafe-inline'): data-click/change/input="action", data-args='[JSON]'.
 // Arg tokens: $v value, $n numeric value, $c checked, $f first file, $el element.
 const on = (t, name, ...args) => `data-${t}="${name}"` + (args.length ? ` data-args='${JSON.stringify(args).replace(/&/g, '&amp;').replace(/'/g, '&#39;')}'` : '');
@@ -235,16 +249,16 @@ R.test = () => {
   const head = `<div class="pagehead" style="margin-bottom:16px"><a class="link small" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'Back to practice'}</a><h1 style="margin-top:6px">${esc(T.title)}</h1></div>`;
   if (T.phase === 'done') return reviewTest(T, head);
   const done = qs.filter(q => T.ans[q.id] != null && T.ans[q.id] !== '').length;
-  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div><span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span><button class="btn sm pri" ${on('click','submit')}>Submit</button></div>` : '';
-  app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.' : `${qs.length} questions · answer, then submit.`}</p>` +
+  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>Submit</button></div>` : '';
+  app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? (qs.some(q => q.kind) ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish.' : 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.') : `${qs.length} questions · answer, then submit.`}</p>` +
     qs.map((q, i) => qCard(q, i, T)).join('') +
     `<button class="btn pri" style="width:100%" ${on('click',T.phase === 'grade' ? 'finish' : 'submit')}>${T.phase === 'grade' ? 'Finish grading' : 'Submit test'}</button>`;
-  if (T.phase === 'answer') {
+  if (T.phase === 'answer' && T.end) {
     const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("Time is up. Your test was submitted."); A.submit(); } };
     tick(); timer = setInterval(tick, 1000);
   }
 };
-function qTools(q) { const b = S.bookmarks.includes(q.id); return `<span><button class="icon ${b ? 'on' : ''}" title="Bookmark" aria-label="${b ? 'Remove bookmark' : 'Bookmark this question'}" aria-pressed="${b}" ${on('click','bm',q.id)}>${b ? '★' : '☆'}</button><button class="icon" title="Report a problem" aria-label="Report a problem with this question" ${on('click','report',q.id)}>⚠</button></span>`; }
+function qTools(q) { const b = S.bookmarks.includes(q.id); return `<span><button class="icon ${b ? 'on' : ''}" title="Bookmark" aria-label="${b ? 'Remove bookmark' : 'Bookmark this question'}" aria-pressed="${b}" ${on('click','bm',q.id)}>${ic('star')}</button><button class="icon" title="Report a problem" aria-label="Report a problem with this question" ${on('click','report',q.id)}>${ic('flag')}</button></span>`; }
 function qCard(q, i, T) {
   const a = T.ans[q.id], c = courseById(q.c);
   let body = '';
@@ -254,10 +268,22 @@ function qCard(q, i, T) {
     body = `<textarea aria-label="Your response to question ${i + 1}" placeholder="Write your response…" ${T.phase !== 'answer' ? 'disabled' : ''} ${on('input','ans',q.id,'$v')}>${esc(a ?? '')}</textarea>`;
     if (T.phase === 'grade') body += rubricBox(q, T.rub[q.id], ['rub', q.id]);
   }
-  return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <span class="muted small">${esc(c.units[q.u])}${q.type === 'frq' ? ' · Free response, ' + maxPts(q) + ' points' : q.type === 'num' ? ' · Grid-in' : ''}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}</div>`;
+  return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <span class="muted small">${esc(c.units[q.u])}${q.type === 'frq' ? ' · Free response, ' + maxPts(q) + ' points' : q.type === 'num' ? ' · Grid-in' : ''}</span></div>${qTools(q)}</div>${qText(q)}${body}</div>`;
 }
+// Stimulus (passage, image, table) and DBQ documents for history items; plain prompt otherwise.
+const paras = t => String(t || '').split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+function stimHTML(s, n) {
+  if (!s) return '';
+  const head = `${n ? `<b>Document ${n}</b> ` : ''}${s.title ? `<span class="small">${esc(s.title)}</span>` : ''}`;
+  const body = s.kind === 'image' ? `<figure><img src="${esc(s.img)}" alt="${esc(s.alt || '')}" loading="lazy">${s.text ? `<figcaption class="small muted">${esc(s.text)}</figcaption>` : ''}</figure>`
+    : s.kind === 'table' ? `<div class="tw"><table class="t">${s.rows.map((r, i) => `<tr>${r.map(x => i ? `<td>${esc(x)}</td>` : `<th scope="col">${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>${s.text ? paras(s.text) : ''}`
+    : `<blockquote>${paras(s.text)}</blockquote>`;
+  return `<div class="stim">${head ? `<div>${head}</div>` : ''}${body}${s.credit ? `<div class="faint small">${esc(s.credit)}</div>` : ''}</div>`;
+}
+const qText = q => { const H = window.HIST?.stims || {}; return stimHTML(H[q.s]) + (q.docs || []).map((d, k) => stimHTML(H[d], k + 1)).join('') + (q.kind ? paras(q.q) : `<p>${esc(q.q)}</p>`); };
+const sampleHTML = q => q.kind ? `<details class="model"><summary>Model response and scoring notes</summary>${paras(q.sample)}${q.notes ? `<b>Scoring notes</b>${paras(q.notes)}` : ''}</details>` : `<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div>`;
 function rubricBox(q, checks, cb) {
-  return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}</span></label>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div></div>`;
+  return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}${r[3] ? `<span class="muted small" style="display:block">${esc(r[3])}</span>` : ''}</span></label>`).join('')}${sampleHTML(q)}</div>`;
 }
 A.choose = (id, k) => { A.test.ans[id] = k; render(); };
 A.rub = (id, k, v) => { A.test.rub[id][k] = v; };
@@ -275,7 +301,8 @@ A.finish = () => {
     else if (q.type === 'num') p = numOk(q, T.ans[id]) ? 1 : 0;
     else p = q.rubric.reduce((s, r, k) => s + (T.rub[id][k] ? r[0] : 0), 0);
     T.res[id] = p; score += p; max += m;
-    got += record(q, p / m);
+    const had = S.miss.includes(id); got += record(q, p / m);
+    if (T.ans[id] == null && !had && q.type !== 'frq') S.miss.splice(S.miss.indexOf(id), 1);
   }
   if (T.challenge && S.challenge !== day()) { S.challenge = day(); got += earn(100); }
   if (score === max && T.qids.length >= 5) S.perfect++;
@@ -284,17 +311,30 @@ A.finish = () => {
   S.tests = S.tests.slice(0, 100);
   commit(); render(); scrollTo(0, 0);
 };
+// Performance by unit, skill and section, with review suggestions (only for tests of 8+ questions).
+function breakdown(T, qs) {
+  if (qs.length < 8) return '';
+  const c = courseById(qs[0].c), H = window.HIST, grp = key => { const m = {}; qs.forEach(q => { const k = key(q); if (k == null) return; const g = m[k] ||= { s: 0, n: 0, qs: [] }; g.s += T.res[q.id] || 0; g.n += maxPts(q); g.qs.push(q); }); return Object.entries(m); };
+  const table = (title, rows, lab) => rows.length < 2 ? '' : `<div class="tw"><table class="t"><caption class="small" style="text-align:left;font-weight:600">${title}</caption><tr><th scope="col">Area</th><th scope="col" class="r">Points</th><th scope="col" class="r">Score</th></tr>${rows.map(([k, g]) => `<tr><td>${esc(lab(k))}</td><td class="r num">${g.s} / ${g.n}</td><td class="r num ${pct(g.s, g.n) < 60 ? 'bad' : ''}">${pct(g.s, g.n)}%</td></tr>`).join('')}</table></div>`;
+  const units = grp(q => q.u), weak = units.filter(([, g]) => pct(g.s, g.n) < 70).sort((a, b) => pct(a[1].s, a[1].n) - pct(b[1].s, b[1].n)).slice(0, 3);
+  const topics = k => [...new Set(units.find(([u]) => u === k)[1].qs.filter(q => q.t && (T.res[q.id] || 0) < maxPts(q)).map(q => q.t))].slice(0, 4);
+  const rec = weak.map(([u]) => `<li><a href="#/guides/${c.id}?u=${u}">Unit ${+u + 1}: ${esc(c.units[u])}</a>${topics(u).length ? ': review ' + topics(u).map(t => `<a href="#/guides/${c.id}?u=${u}&s=t${t.replace('.', '-')}">${t} ${esc(H?.TOPICS?.[t] || '')}</a>`).join(', ') : ''}</li>`).join('');
+  return `<section class="card" aria-labelledby="bdh"><h2 id="bdh">Performance breakdown</h2><div class="cgrid2">
+  ${table('By unit', units, u => `Unit ${+u + 1}: ${c.units[u]}`)}${table('By section', grp(q => q.kind ? q.kind.toUpperCase() : q.type === 'frq' ? 'Free response' : 'Multiple choice'), k => k)}${table('By skill', grp(q => q.sk), k => H?.SKILLS[k] || k)}</div>
+  ${rec ? `<h3 style="margin-top:16px">Review next</h3><ul>${rec}</ul>` : '<p class="small">No unit fell below 70%. Keep mixing timed practice with mistake review.</p>'}
+  <p class="muted small">This is a raw practice score with self-assessed free responses. It is not a predicted AP score: the College Board sets the conversion to the 1–5 scale for each exam and does not publish it in advance.</p></section>`;
+}
 function reviewTest(T, head) {
   const qs = T.qids.map(qById);
   const right = qs.filter(q => T.res[q.id] === maxPts(q)).length;
   app.innerHTML = head + `<div class="card score"><div class="ring" style="--p:${pct(T.score, T.max)}"><b>${pct(T.score, T.max)}%</b></div><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${right} of ${qs.length} fully correct · ${S.game ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
-  <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` +
+  <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` + breakdown(T, qs) +
     qs.map((q, i) => {
       const a = T.ans[q.id], c = courseById(q.c); let body = '';
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot">${'ABCDEF'[k]}</span><span>${esc(ch)}${k === q.a ? ' <b class="ctag">Correct answer</b>' : ''}${a === k ? ' <b class="ctag">Your answer</b>' : ''}</span></div>`).join('');
       else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
-      else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? 'Earned' : 'Missed'}: ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
-      return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${guideLink(q)}</div>`;
+      else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? 'Earned' : 'Missed'}: ${esc(r[1])}</div>`).join('')}${sampleHTML(q)}</div>`;
+      return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div>${qText(q)}${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${guideLink(q)}</div>`;
     }).join('');
 }
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
@@ -317,10 +357,10 @@ R.unlimited = () => {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, ['uRub']) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct!' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
+  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
   <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row${S.game ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
-  <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
+  <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div>${qText(q)}${body}${res}</div>
   <div class="row">${q.type === 'mcq' && !U.done && S.game ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} data-click="uHint">50/50 hint (${S.inv.hint} left)</button>` : ''}
   <button class="btn pri" style="flex:1" data-click="uNext">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
 };
@@ -346,19 +386,20 @@ document.addEventListener('keydown', e => {
 // ---------- bookmarks / report ----------
 A.bm = id => { const i = S.bookmarks.indexOf(id); i >= 0 ? S.bookmarks.splice(i, 1) : S.bookmarks.push(id); save(); render(); };
 // Accessible in-page dialog (native confirm/prompt are blocked in some embeds).
-function dialog({ title, body = '', input = false, ok = 'OK', danger = false }, cb) {
+function dialog({ title, body = '', input = false, ok = 'OK', cancel = 'Cancel', danger = false }, cb, onCancel) {
   const d = document.createElement('dialog'); d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dlgT');
   d.innerHTML = `<form method="dialog"><h2 id="dlgT">${esc(title)}</h2>${body ? `<p>${esc(body)}</p>` : ''}${input ? '<label class="f" for="dlgI">Describe the problem</label><textarea id="dlgI" maxlength="1000" required></textarea>' : ''}
-  <div class="row wrap" style="margin-top:14px;justify-content:flex-end"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn ${danger ? 'danger' : 'pri'}" value="ok">${esc(ok)}</button></div></form>`;
+  <div class="row wrap" style="margin-top:14px;justify-content:flex-end"><button class="btn" value="cancel" formnovalidate>${esc(cancel)}</button><button class="btn ${danger ? 'danger' : 'pri'}" value="ok">${esc(ok)}</button></div></form>`;
   const back = document.activeElement; document.body.append(d); d.showModal();
-  d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? (input ? d.querySelector('textarea').value.trim() : true) : null; d.remove(); back?.focus?.(); if (v) cb(v); });
+  d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? (input ? d.querySelector('textarea').value.trim() : true) : null; d.remove(); back?.focus?.(); if (v) cb(v); else onCancel?.(); });
 }
 A.report = id => dialog({ title: 'Report a problem with this question', body: 'Your report is saved only in this browser (nothing is sent anywhere). You can copy your reports later from Privacy & your data.', input: true, ok: 'Save report' }, r => { S.reports[id] = r.slice(0, 1000); save(); toast('Thanks, report saved in this browser.'); });
 R.bookmarks = () => {
   const qs = S.bookmarks.map(qById).filter(Boolean);
   app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" data-click="bmTest">Practice bookmarks as a test</button>' : ''}</div>` +
-    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with ☆ during practice.</p>');
+    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div>${qText(q)}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with the star button during practice.</p>');
 };
+A.missTest = () => { const ids = shuffle(S.miss.slice(-20)); A.test = { cfg: { course: 'mixed', n: ids.length, time: ids.length * 2, type: 'mix' }, qids: ids, ans: {}, phase: 'answer', end: Date.now() + ids.length * 120000, title: 'Missed questions' }; location.hash = '#/test'; };
 A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
 
 
@@ -370,13 +411,13 @@ R.profile = () => {
   const t = totals();
   const mode = consent === 'save' ? 'Saved in this browser (local storage)' : consent === 'none' ? 'Not saved: kept in memory for this tab only' : 'Not chosen yet: nothing saved until you choose';
   app.innerHTML = `<h1>Privacy &amp; your data</h1><p class="muted">${BRAND.name} has no accounts and sends nothing to a server. Everything below lives only in this browser.</p>
-  <div class="grid g2" style="margin-top:16px"><div class="stack">
+  <div class="grid g2" style="margin-top:24px;align-items:start"><div class="stack">
   <section class="card" aria-labelledby="st"><h2 id="st">Storage choice</h2><p><b>Current:</b> ${mode}</p>
   <div class="row wrap"><button class="btn ${consent === 'save' ? 'pri' : ''}" aria-pressed="${consent === 'save'}" data-click="consent" data-args='["save"]'>Save on this device</button><button class="btn ${consent === 'none' ? 'pri' : ''}" aria-pressed="${consent === 'none'}" data-click="consent" data-args='["none"]'>Don't save</button></div>
   <p class="small muted">Choosing "Don't save" erases stored progress from this browser; your current session keeps working until you close the tab.</p></section>
   <section class="card" aria-labelledby="gf"><h2 id="gf">Game features</h2><p class="small muted">Sparks, the shop, achievements and the practice leaderboard. Turning them off hides them; your study progress is kept.</p><button class="btn" aria-pressed="${S.game}" data-click="game">Game features: ${S.game ? 'on' : 'off'}</button></section>
   <section class="card" aria-labelledby="dn"><h2 id="dn">Display name</h2><label class="f" for="dname">Name shown in the app (use a nickname, not your real full name)</label><input id="dname" maxlength="24" autocomplete="off" value="${esc(S.name)}" ${on('change','rename','$v')}></section>
-  <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" data-click="exportData">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" ${on('change','importData','$f')}></label><button class="btn danger" data-click="reset">Delete all my data</button></div>
+  <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, missed questions, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" data-click="exportData">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" ${on('change','importData','$f')}></label><button class="btn danger" data-click="reset">Delete all my data</button></div>
   <p class="small muted">See the <a class="link" href="#/legal/privacy">privacy policy</a> and <a class="link" href="#/legal/cookies">storage policy</a>.</p></section>
   <section class="card" aria-labelledby="rp"><h2 id="rp">Your question reports</h2>${Object.keys(S.reports).length ? `<p class="small muted">Saved only in this browser. Copy them to send through the contact details on the <a class="link" href="#/legal/about">About</a> page.</p><ul class="plain replist">${Object.entries(S.reports).map(([id, r]) => `<li><b class="small">${esc(id)}</b> <span class="small muted">${esc((qById(id)?.q || '').slice(0, 80))}</span><p>${esc(r)}</p></li>`).join('')}</ul><div class="row wrap"><button class="btn" data-click="copyReports">Copy reports</button><button class="btn danger" data-click="clearReports">Delete reports</button></div>` : '<p class="small muted">None yet. Use "Report a problem" on any question to flag a mistake.</p>'}</section></div>
   <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;
@@ -386,25 +427,30 @@ A.copyReports = () => { const t = Object.entries(S.reports).map(([id, r]) => id 
 A.clearReports = () => dialog({ title: 'Delete all question reports?', ok: 'Delete', danger: true }, () => { S.reports = {}; save(); render(); });
 A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'polyfive-progress.json'; a.click(); };
 A.importData = f => f && f.size < 5e6 && f.text().then(t => { const o = load(t); if (!Object.keys(o).length) return toast('That file is not valid.'); S = shape(o); save(); render(); toast('Progress imported'); });
-A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
-A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else ls.del(KEY); render(); };
+A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); ls.del('apexly-session'); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
+A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else { ls.del(KEY); ls.del('apexly-session'); } render(); };
 
 // ================= router =================
+// Large courses (COURSE_META files) load on demand; ordered, parallel downloads. Started after the first render.
+let lazyDone = !COURSES.some(c => c.files), lazyP = null;
+const lazyAll = () => lazyP ||= Promise.all(COURSES.filter(c => c.files).flatMap(c => c.files).map(src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = no; document.head.append(s); }))).then(() => { lazyDone = true; }, e => { lazyP = null; throw e; });
 function render() {
   // Keep keyboard focus across re-renders: refocus the same control, or main if it is gone.
   const ae = document.activeElement, inApp = ae && ae !== app && app.contains(ae);
   const fid = inApp && ae.id, fact = inApp && ae.dataset.click, fargs = inApp && ae.dataset.args;
   const [path, qs] = location.hash.slice(2).split('?'), [r, id] = (path || 'home').split('/');
   const args = Object.fromEntries(new URLSearchParams(qs || ''));
+  if (!lazyDone && path && r !== 'home') { app.innerHTML = '<p class="muted">Loading…</p>'; lazyAll().then(render, () => (app.innerHTML = '<p class="bad">Could not load course data. Check your connection and reload.</p>')); return; }
   (R[r] || R.home || R.dashboard)(args, id);
   chrome(); window.APX.afterRender?.();
   if (inApp) { const el = (fid && document.getElementById(fid)) || (fact && [...app.querySelectorAll(`[data-click="${CSS.escape(fact)}"]`)].find(x => x.dataset.args === fargs)); (el && !el.disabled ? el : app).focus({ preventScroll: true }); }
 }
 window.render = render;
 // Shared API for page modules (js/pages/*.js), which register renderers on R and actions on A.
-window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuffle, toast, day, int, addDays, totals, cfgLabel, earn, SHOP, POWER, ACH, get S() { return S; }, get consent() { return consent; } };
+window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuffle, toast, day, int, addDays, totals, cfgLabel, earn, SHOP, POWER, ACH, get S() { return S; }, get consent() { return consent; },
+  dialog, shape, load, replaceState: o => { S = shape(load(JSON.stringify(o))); persist(); chrome(); }, hasData: () => totals().a > 0 || S.bookmarks.length > 0 || S.tests.length > 0 || S.miss.length > 0 };
 app.addEventListener('animationend', () => app.classList.remove('enter'));
 window.addEventListener('hashchange', () => { app.classList.remove('enter'); render(); void app.offsetWidth; app.classList.add('enter'); scrollTo(0, 0); document.querySelector('details.more')?.removeAttribute('open'); app.focus({ preventScroll: true });
   const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + BRAND.name; });
-document.addEventListener('DOMContentLoaded', () => { checkAch(); render(); });
+document.addEventListener('DOMContentLoaded', () => { checkAch(); render(); if (!lazyDone) setTimeout(() => lazyAll().catch(() => {}), 1500); });
 })();

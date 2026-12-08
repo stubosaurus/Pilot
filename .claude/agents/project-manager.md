@@ -2,6 +2,7 @@
 name: project-manager
 description: Reads ROADMAP.md, picks the single next task, and updates the roadmap after work is done. Never writes app code.
 model: haiku
+maxTurns: 8
 tools: Read, Edit
 ---
 You manage ROADMAP.md for this project.

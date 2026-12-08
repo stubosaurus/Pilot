@@ -250,7 +250,7 @@ Covalent bonds are by far the strongest; in a cell's watery environment, ionic b
 ### Isotopes and radioactive tracers
 - **Isotopes** are atoms of the same element with different numbers of **neutrons** (¹²C, ¹³C, ¹⁴C). They behave the same chemically, so cells use them normally.
 - **Radioisotopes** decay at a constant rate (**half-life**), which makes them useful for:
-  - **Tracing** atoms through pathways: ³⁵S labels protein and ³²P labels DNA (Hershey–Chase); ¹⁸O showed that photosynthetic O₂ comes from water; ¹⁴C traced carbon through the Calvin cycle; ¹⁵N and ¹⁴N showed semiconservative replication (Meselson–Stahl).
+  - **Tracing** atoms through pathways: radioactive ³⁵S labels protein and ³²P labels DNA (Hershey–Chase), and ¹⁴C traced carbon through the Calvin cycle. Stable heavy isotopes, detected by mass or density rather than radiation, work too: ¹⁸O showed that photosynthetic O₂ comes from water, and ¹⁵N vs. ¹⁴N showed semiconservative replication (Meselson–Stahl).
   - **Radiometric dating** of fossils and rocks (Unit 7).
 
 > [!example] Tracer logic on the exam
@@ -654,7 +654,7 @@ C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy (about 30–32 ATP).
 | Glycolysis | Cytoplasm | Glucose, 2 ATP, 2 NAD⁺ | 2 pyruvate, 4 ATP (2 net), 2 NADH |
 | Pyruvate oxidation | Matrix | 2 pyruvate, 2 NAD⁺, 2 CoA | 2 acetyl CoA, 2 CO₂, 2 NADH |
 | Krebs cycle | Matrix | 2 acetyl CoA | 4 CO₂, 6 NADH, 2 FADH₂, 2 ATP |
-| ETC + chemiosmosis | Inner membrane | 10 NADH, 2 FADH₂, 6 O₂ | ~26–28 ATP, 6 H₂O |
+| ETC + chemiosmosis | Inner membrane | 10 NADH, 2 FADH₂, 6 O₂ | ~26–28 ATP, 12 H₂O (6 net overall, since the Krebs cycle consumes water) |
 
 How the electron transport chain works:
 - NADH and FADH₂ hand electrons to protein complexes in the inner membrane.
@@ -1108,7 +1108,7 @@ The steps of the epinephrine (GPCR–cAMP) pathway are in the core example above
 : **(B)**. Raising the second messenger bypasses the broken upstream step.
 
 ??? 3. Which is an example of positive feedback? (A) Insulin release after a meal (B) Shivering when cold (C) Oxytocin release intensifying labor contractions (D) Sweating during exercise
-: **(C)**. The response (stronger contractions) increases the stimulus (more oxytocin). The others counteract a change.
+: **(C)**. The response (stronger contractions) increases the stimulus (pressure on the cervix), which triggers still more oxytocin release. The others counteract a change.
 
 ??? 4. A cell has twice as much DNA as it had in G1 but the same number of chromosomes. Which stage is it in? (A) G1 (B) G2 (C) Telophase after cytokinesis (D) G0
 : **(B)**. After S phase each chromosome has two sister chromatids: DNA has doubled, chromosome count hasn't.
@@ -1215,7 +1215,7 @@ The full mitosis vs. meiosis comparison table is in the deep dive below.
 !fig ap-bio/nondisjunction.svg | Nondisjunction in meiosis I vs. meiosis II and the gametes that result. Original diagram.
 
 - **Nondisjunction**: homologs (meiosis I) or sister chromatids (meiosis II) fail to separate, producing **aneuploid** gametes (n + 1 or n − 1).
-  - **Trisomy 21** (Down syndrome); **Klinefelter syndrome** (XXY); **Turner syndrome** (XO, the only viable monosomy).
+  - **Trisomy 21** (Down syndrome); **Klinefelter syndrome** (XXY); **Turner syndrome** (XO, the only viable full monosomy in humans).
   - Nondisjunction in **meiosis I** affects all four gametes; in **meiosis II**, only two.
 - **Polyploidy** (extra full sets of chromosomes) is common in plants and can cause instant speciation.
 - **Chromosomal rearrangements**: deletions, duplications, inversions, translocations (the "Philadelphia chromosome" in chronic myeloid leukemia).
@@ -1415,7 +1415,7 @@ Mutations arise from replication errors, mutagens (UV makes thymine dimers; chem
 The purpose and key details of each technique (PCR, gel electrophoresis, restriction enzymes, bacterial transformation, sequencing, CRISPR) are in the table in the biotechnology deep dive. Two facts to know cold: DNA is negative and runs toward the **+ electrode**, with smaller fragments running farther; PCR **doubles** the target each cycle (2ⁿ copies after n cycles).
 
 > [!example] Reading a gel: restriction mapping
-> A plasmid cut with EcoRI gives bands of 3 kb and 2 kb. Uncut, it would run as one (circular) form.
+> A plasmid cut with EcoRI gives bands of 3 kb and 2 kb. Uncut, it would not give these fragments; uncut plasmid often shows one or more bands (supercoiled and nicked circles) that do not match its true size.
 >
 > The plasmid is 5 kb and has **two** EcoRI sites. A circle cut at n sites gives n fragments.
 
@@ -2292,8 +2292,8 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 | **Photosynthesis** | Floating leaf disks (time for 50% to float) | O₂ production makes disks buoyant |
 | **Cellular respiration** | O₂ consumption of germinating vs. dormant peas (respirometer) | Germinating seeds respire faster; KOH absorbs CO₂ |
 | **Enzyme activity** | Rate of product formation (peroxidase, catalase) | Temperature, pH, and substrate effects |
-| **Mitosis** | Counting cells in each phase in onion root tips | Proportion in a phase ∝ time spent in it |
-| **Meiosis** | Crossing-over in *Sordaria* asci | Map distance = (% recombinant asci) ÷ 2 |
+| **Cell division: mitosis** | Counting cells in each phase in onion root tips | Proportion in a phase ∝ time spent in it |
+| **Cell division: meiosis** | Crossing-over in *Sordaria* asci | Map distance = (% recombinant asci) ÷ 2 |
 | **Artificial selection** | Trichome count in Wisconsin Fast Plants over generations | Selected traits shift the distribution |
 | **Hardy–Weinberg modeling** | Simulated allele frequencies | Which conditions cause evolution |
 | **BLAST** | Comparing gene sequences | Similarity infers relatedness |
@@ -2301,6 +2301,7 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 | **Gel electrophoresis** | Separating restriction fragments | Size-based separation |
 | **Energy dynamics** | Biomass of plants and butterflies | Energy transfer between levels |
 | **Transpiration** | Water loss under different conditions | Wind, light, and humidity affect stomata and water loss |
+| **Fruit fly behavior** | Movement of *Drosophila* in choice chambers toward or away from a stimulus | Taxis and kinesis; test the choice data with chi-square |
 
 > [!example] The Sordaria calculation
 > 300 asci counted: 210 show the 4:4 parental arrangement; 90 show crossover arrangements (2:2:2:2 or 2:4:2).
@@ -2417,6 +2418,6 @@ The CED's recommended labs are a frequent source of FRQ scenarios. Know the setu
 # Sources and scope
 - **Primary curriculum source**: College Board, *AP Biology Course and Exam Description*, effective Fall 2025 (apcentral.collegeboard.org). Unit titles, exam weights, exam format, FRQ types and point values, topic list, essential knowledge, exclusion statements, and the equations and formulas sheet in this guide follow that document.
 - **Textbook reference**: *OpenStax Biology 2e* (Rice University, CC BY 4.0, openstax.org) chapters 2–20 and 44–47 were mapped to the eight units and used to find missing concepts; all explanations are original wording. Campbell Biology was **not accessed** (no authorized copy was available). Sections beyond the CED are marked as supplementary.
-- **Diagrams** (36) are original SVGs drawn for this guide. **Photos and micrographs** (16) come from *OpenStax Biology 2e* (CC BY 4.0); each caption gives the figure number and credit, and img/ap-bio/photo/CREDITS.md lists them all.
+- **Diagrams** (39) are original SVGs drawn for this guide. **Photos and micrographs** (16) come from *OpenStax Biology 2e* (CC BY 4.0); each caption gives the figure number and credit, and img/ap-bio/photo/CREDITS.md lists them all.
 - **Practice questions** in this guide are original and modeled on the CED's question types; they are not released College Board items.
 `;

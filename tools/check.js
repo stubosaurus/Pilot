@@ -14,6 +14,7 @@ ok(`syntax checked ${js.length} files`);
 const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
 const data = [...read('index.html').matchAll(/<script src="(js\/data\/[^"]+)"/g)].map(m => m[1]);
 for (const f of data) vm.runInContext(read(f), ctx, { filename: f });
+for (const c of ctx.COURSES) for (const f of c.files || []) vm.runInContext(read(f), ctx, { filename: f });
 const { COURSES, QUESTIONS, COURSE_META } = ctx;
 
 // 3. Bank check
@@ -33,7 +34,9 @@ for (const q of QUESTIONS) if (byId.get(q.c)?.status === 'ready' && !((q.type ==
 ok(`bank: ${QUESTIONS.length} questions`);
 const bio = QUESTIONS.filter(q => q.c === 'ap-bio'), bioUnits = byId.get('ap-bio').units;
 if (bio.length < 100) bad(`ap-bio has ${bio.length} questions (<100)`);
-bioUnits.forEach((_, u) => { const n = bio.filter(q => q.u === u && q.type === 'mcq').length, f = bio.filter(q => q.u === u && q.type === 'frq').length; if (n < 8 || f < 1) bad(`ap-bio unit ${u + 1}: ${n} MCQ, ${f} FRQ`); });
+bioUnits.forEach((_, u) => { const n = bio.filter(q => q.u === u && q.type === 'mcq').length, f = bio.filter(q => q.u === u && q.type === 'frq').length; if (n < 20 || f < 2) bad(`ap-bio unit ${u + 1}: ${n} MCQ, ${f} FRQ`); });
+for (const q of bio) if (q.type === 'frq') { const t = String(q.sample || '').toLowerCase().replace(/\s+/g, ' '); q.rubric.forEach((r, k) => { if (!r[2].some(w => t.includes(w.toLowerCase()))) bad(`${q.id}: sample misses rubric row ${k + 1}`); }); }
+for (const c of COURSES) if (c.released && c.released.units.length !== c.units.length) bad(`${c.id}: released.units length must equal units`);
 ok(`ap-bio: ${bio.length} questions`);
 for (const x of ctx.EXAMS || []) {
   const qs = [...x.mcq, ...x.frq].map(id => QUESTIONS.find(q => q.id === id));
@@ -41,6 +44,7 @@ for (const x of ctx.EXAMS || []) {
   else if (x.mcq.some(id => QUESTIONS.find(q => q.id === id).type !== 'mcq') || x.frq.some(id => QUESTIONS.find(q => q.id === id).type !== 'frq')) bad(`exam ${x.id}: section type mismatch`);
   if (new Set([...x.mcq, ...x.frq]).size !== qs.length) bad(`exam ${x.id}: repeated question`);
 }
+{ const all = (ctx.EXAMS || []).flatMap(x => x.mcq); if (new Set(all).size !== all.length) bad('an MCQ appears in more than one exam'); }
 ok(`exams: ${(ctx.EXAMS || []).length}`);
 
 // 4. Guides: unit headings match courses.js, no backticks or ${ inside text
@@ -55,6 +59,34 @@ for (const c of COURSES) {
   if (nums.length !== c.units.length || nums.some((n, i) => n !== i + 1)) bad(`${f}: unit headings [${nums}] vs ${c.units.length} units`);
 }
 ok(`guides: ${COURSES.length} checked`);
+
+// APUSH: schema, references, duplicates, answer balance, counts toward docs/apush-plan.md targets
+{ const H = ctx.HIST, us = QUESTIONS.filter(q => q.c === 'apush' && !q.retired), evIds = new Set(H.evidence.map(e => e.id)), norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const topicOk = (u, t) => new RegExp(`^${u + 1}\\.\\d{1,2}$`).test(t) && (!H.TOPICS || H.TOPICS[t]);
+  const qtext = new Map(), pos = [0, 0, 0, 0];
+  for (const q of us) { const tag = q.id;
+    if (!/^ush\d-/.test(q.id)) bad(`${tag}: APUSH ids start with ush<unit>-`);
+    if (!topicOk(q.u, q.t)) bad(`${tag}: topic ${q.t} not in unit ${q.u + 1}`);
+    if (!H.SKILLS[q.sk]) bad(`${tag}: unknown skill ${q.sk}`);
+    if (!q.th.length || q.th.some(t => !H.THEMES[t])) bad(`${tag}: themes ${q.th}`);
+    if (q.s && !H.stims[q.s]) bad(`${tag}: missing stimulus ${q.s}`);
+    (q.docs || []).forEach(d => H.stims[d] || bad(`${tag}: missing document ${d}`));
+    (q.src || []).forEach(x => !x.startsWith('ev-') || evIds.has(x) || bad(`${tag}: unknown evidence ${x}`));
+    const k = norm((q.s || '') + q.q); if (qtext.has(k)) bad(`${tag}: duplicate of ${qtext.get(k)}`); else qtext.set(k, tag);
+    if (q.type === 'mcq') { if (q.ch.length !== 4 || q.why?.length !== 4 || q.why.some(w => String(w).trim().length < 20)) bad(`${tag}: needs 4 choices and 4 explanations`); else pos[q.a]++;
+      if (new Set(q.ch.map(norm)).size !== 4) bad(`${tag}: repeated choice`); }
+    if (q.type === 'frq') { if (!['saq', 'dbq', 'leq'].includes(q.kind)) bad(`${tag}: kind ${q.kind}`);
+      const pts = q.rubric.reduce((s, r) => s + r[0], 0); if (pts !== { saq: 3, dbq: 7, leq: 6 }[q.kind]) bad(`${tag}: ${q.kind} worth ${pts} points`);
+      if (q.kind === 'dbq' && (q.docs || []).length !== 7) bad(`${tag}: DBQ needs 7 documents`);
+      if (String(q.sample || '').length < (q.kind === 'saq' ? 200 : 1500)) bad(`${tag}: model response too short`); } }
+  for (const s of Object.values(H.stims)) { if (!s.credit) bad(`stimulus ${s.id}: no source credit`); if (s.kind === 'image' && (!s.alt || !fs.existsSync(path.join(root, s.img)))) bad(`stimulus ${s.id}: image or alt missing`); }
+  for (const e of H.evidence) { for (const f of ['name', 'date', 'type', 'def', 'ctx', 'sig', 'use']) if (!String(e[f] || '').trim()) bad(`${e.id}: evidence missing ${f}`);
+    if (!H.TYPES[e.type]) bad(`${e.id}: type ${e.type}`); if (!e.src?.length) bad(`${e.id}: no source`); (e.rel || []).forEach(r => evIds.has(r) || bad(`${e.id}: unknown related ${r}`)); (e.t || []).forEach(t => topicOk(e.u, t) || bad(`${e.id}: topic ${t}`)); }
+  if (evIds.size !== H.evidence.length) bad('APUSH: duplicate evidence id');
+  { const g = fs.readFileSync(path.join(root, 'js/guides/apush.js'), 'utf8'), miss = [...new Set([...g.matchAll(/\[\[(ev-[a-z0-9-]+)\]\]/g)].map(m => m[1]))].filter(i => !evIds.has(i)); if (miss.length) console.log(`note: ${miss.length} guide evidence links not yet written`); if (process.env.STRICT && miss.length) bad('guide links to unknown evidence: ' + miss.join(', ')); }
+  const n = us.filter(q => q.type === 'mcq').length; if (n >= 40 && Math.min(...pos) < n * 0.18) bad(`APUSH answer positions unbalanced: ${pos}`);
+  const kind = k => us.filter(q => q.kind === k).length;
+  ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.length} extra cards, ${Object.keys(H.stims).length} stimuli`); }
 
 if (errs.length) { console.error(errs.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 console.log('All checks passed');

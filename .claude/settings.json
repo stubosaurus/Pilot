@@ -1,5 +1,6 @@
 {
   "permissions": {
-    "allow": ["Skill(unslop)"]
+    "allow": ["Skill(unslop)"],
+    "deny": ["Agent(general-purpose)", "Agent(claude)", "Agent(Plan)", "Agent(planner)", "Agent(architect)", "Agent(code-reviewer)", "Agent(security-reviewer)", "Agent(tdd-guide)", "Agent(e2e-runner)", "Agent(build-error-resolver)", "Agent(refactor-cleaner)", "Agent(doc-updater)"]
   }
 }
