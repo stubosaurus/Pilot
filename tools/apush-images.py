@@ -3,6 +3,8 @@
 
   python3 tools/apush-images.py search   # Commons search for entries without "title" -> scratch candidates file
   python3 tools/apush-images.py fetch    # verify license from file wikitext, download, resize, write metadata
+  python3 tools/apush-images.py meta     # always run after fetch: apply manifest captions, alt, creator/date/license overrides, evidence links
+  python3 tools/apush-images.py place    # put "!img <id>" lines in docs/apush-drafts/u*.md (after each topic's first section); then node tools/build-guide.js apush
 
 Manifest: tools/apush-images.json  [{id, unit, topic, q|title, caption, alt, stim?}]
 Outputs:  img/apush/<id>.jpg, img/apush/credits.json, img/apush/CREDITS.md, js/data/apush/images.js
@@ -78,12 +80,29 @@ def main(cmd):
             out[e['id']] = search(e['q']); print(e['id'], out[e['id']][:3], flush=True)
         json.dump(out, open(os.path.join(CACHE, 'candidates.json'), 'w'), indent=1); return
     os.makedirs(OUT, exist_ok=True)
+    if cmd == 'place':
+        cr = json.load(open(os.path.join(OUT, 'credits.json'))); cf = os.path.join(OUT, 'charts.json')
+        if os.path.exists(cf): cr.update(json.load(open(cf)))
+        by = {}
+        for k, v in sorted(cr.items()): by.setdefault(v['topic'], []).append(k)
+        for u in range(1, 10):
+            p = os.path.join(ROOT, 'docs', 'apush-drafts', f'u{u}.md'); t = re.sub(r'\n!img [\w-]+\n', '\n', open(p).read())
+            t = re.sub(r'\n{3,}', '\n\n', t)
+            for topic, ids in by.items():
+                if int(topic.split('.')[0]) != u: continue
+                m = re.search(r'\n## ' + re.escape(topic) + r' [^\n]*\n', t); s0 = m.end(); n = t.find('\n## ', s0); n = len(t) if n < 0 else n
+                sec = t[s0:n]; hs = [x.start() for x in re.finditer(r'(?m)^### ', sec)]
+                i = hs[1] if len(hs) > 1 else (sec.find('> [!key]') if '> [!key]' in sec else len(sec))
+                t = t[:s0] + sec[:i] + ''.join(f'!img {k}\n\n' for k in ids) + sec[i:] + t[n:]
+            open(p, 'w').write(t)
+        print(sum(map(len, by.values())), 'placed'); return
     if cmd == 'meta':  # refresh captions/alt/topic from the manifest without network access
         cp = os.path.join(OUT, 'credits.json'); cr = json.load(open(cp)); byid = {e['id']: e for e in man}
         cr = {k: v for k, v in cr.items() if k in byid}
         for k, v in cr.items():
             e = byid[k]; v.update(caption=e['caption'], alt=e['alt'], topic=e['topic'], unit=e['unit'])
             v['ev'] = e.get('ev', '')
+            if e.get('lic'): v['license'] = e['lic']
             if e.get('by'): v['author'], v['date'] = e['by'], e.get('when', '')
             if e.get('stim'): v['stim'], v['stitle'] = e['stim'], e.get('stitle', '')
             else: v.pop('stim', None)

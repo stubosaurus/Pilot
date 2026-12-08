@@ -39,8 +39,8 @@
  },
  "u2-brookes": {
   "f": "apush/u2-brookes.jpg",
-  "w": 500,
-  "h": 591,
+  "w": 900,
+  "h": 1064,
   "u": 2,
   "t": "2.6",
   "cap": "Plan of the British slave ship Brookes, printed by abolitionists in 1788-1789, showing how enslaved Africans were packed below deck during the Middle Passage. Sourcing: it was created as antislavery propaganda to shock British and American readers, which makes it powerful evidence of the abolition movement as well as of the Atlantic slave trade.",
@@ -433,6 +433,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3ALange-MigrantMother02.jpg",
   "ev": ""
  },
+ "u7-nineteenth-picket": {
+  "f": "apush/u7-nineteenth-picket.jpg",
+  "w": 900,
+  "h": 721,
+  "u": 7,
+  "t": "7.4",
+  "cap": "Suffragists picket in front of the White House, 1917, part of the \"Silent Sentinels\" campaign organized by Alice Paul's National Woman's Party. Many were arrested and some went on hunger strikes in jail. Exam use: contrast these militant tactics with NAWSA's state-by-state strategy; both contributed to the Nineteenth Amendment (1920).",
+  "alt": "Black-and-white photograph of a line of women holding banners and standing along the White House fence.",
+  "credit": "Unknown photographer (Library of Congress LC-USZ62-31799); 1917. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AWomen_suffragists_picketing_in_front_of_the_White_house.jpg",
+  "ev": "ev-nineteenth-amendment"
+ },
  "u7-octopus": {
   "f": "apush/u7-octopus.jpg",
   "w": 900,
@@ -493,6 +505,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AWe_Can_Do_It%21_NARA_535413_-_Restoration_2.jpg",
   "ev": "ev-wwii-mobilization"
  },
+ "u8-kennedy-nixon": {
+  "f": "apush/u8-kennedy-nixon.jpg",
+  "w": 900,
+  "h": 587,
+  "u": 8,
+  "t": "8.5",
+  "cap": "John F. Kennedy and Richard Nixon during the first televised presidential debate, Chicago, September 26, 1960 (United Press International press photograph). Many viewers judged Kennedy the winner on television, while many radio listeners favored Nixon. Exam use: television's growing influence on politics and culture after 1945.",
+  "alt": "Black-and-white photograph of John F. Kennedy and Richard Nixon at podiums on a television studio set, with a moderator seated between them.",
+  "credit": "UPI; 1960. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AKennedy_Nixon_Debate_%281960%29.jpg",
+  "ev": ""
+ },
  "u8-little-rock": {
   "f": "apush/u8-little-rock.jpg",
   "w": 900,
@@ -540,6 +564,18 @@
   "credit": "SFC James K. F. Dung, U.S. Army; 1966. National Archives 530610. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3AUH-1D_helicopters_in_Vietnam_1966.jpg",
   "ev": "ev-gulf-of-tonkin-resolution"
+ },
+ "u9-iraq-desert-storm": {
+  "f": "apush/u9-iraq-desert-storm.jpg",
+  "w": 900,
+  "h": 735,
+  "u": 9,
+  "t": "9.3",
+  "cap": "A U.S. Navy F-14A Tomcat flies over Kuwaiti oil wells set on fire by retreating Iraqi forces during Operation Desert Storm, 1991. A U.S.-led coalition authorized by the UN expelled Iraq from Kuwait. Exam use: U.S. leadership in the post-Cold War world and continuing involvement in the Middle East.",
+  "alt": "Photograph of a fighter jet flying above a desert landscape where columns of black smoke rise from burning oil wells.",
+  "credit": "U.S. Navy; 1991. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AUS_Navy_F-14A_Tomcat_flying_over_burning_Kuwaiti_oil_wells_during_Operation_Desert_Storm.JPEG",
+  "ev": ""
  },
  "u9-nafta": {
   "f": "apush/u9-nafta.jpg",

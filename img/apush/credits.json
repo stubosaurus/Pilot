@@ -55,8 +55,8 @@
  },
  "u2-brookes": {
   "file": "apush/u2-brookes.jpg",
-  "w": 500,
-  "h": 591,
+  "w": 900,
+  "h": 1064,
   "unit": 2,
   "topic": "2.6",
   "caption": "Plan of the British slave ship Brookes, printed by abolitionists in 1788-1789, showing how enslaved Africans were packed below deck during the Middle Passage. Sourcing: it was created as antislavery propaganda to shock British and American readers, which makes it powerful evidence of the abolition movement as well as of the Atlantic slave trade.",
@@ -70,8 +70,8 @@
   "loc": "cph.3a34658",
   "nara": "",
   "stim": "ush2-stimg1",
-  "stitle": "Plan of a British slave ship, 1788",
-  "ev": "ev-middle-passage-colonial"
+  "ev": "ev-middle-passage-colonial",
+  "stitle": "Plan of a British slave ship, 1788"
  },
  "u2-mather-witch": {
   "file": "apush/u2-mather-witch.jpg",
@@ -144,8 +144,8 @@
   "loc": "",
   "nara": "",
   "stim": "ush3-stimg2",
-  "stitle": "Engraving by Paul Revere, 1770",
-  "ev": "ev-boston-massacre"
+  "ev": "ev-boston-massacre",
+  "stitle": "Engraving by Paul Revere, 1770"
  },
  "u3-declaration": {
   "file": "apush/u3-declaration.jpg",
@@ -200,8 +200,8 @@
   "loc": "cph.3g05315",
   "nara": "",
   "stim": "ush3-stimg1",
-  "stitle": "Woodcut, 1754",
-  "ev": "ev-albany-plan"
+  "ev": "ev-albany-plan",
+  "stitle": "Woodcut, 1754"
  },
  "u3-wedgwood": {
   "file": "apush/u3-wedgwood.jpg",
@@ -256,8 +256,8 @@
   "loc": "cph.3a05351",
   "nara": "",
   "stim": "ush4-stimg1",
-  "stitle": "Political cartoon, about 1833",
-  "ev": "ev-bank-war"
+  "ev": "ev-bank-war",
+  "stitle": "Political cartoon, about 1833"
  },
  "u4-lowell": {
   "file": "apush/u4-lowell.jpg",
@@ -330,8 +330,8 @@
   "loc": "ppmsca.09855",
   "nara": "",
   "stim": "ush5-stimg1",
-  "stitle": "John Gast, painting, 1872",
-  "ev": "ev-manifest-destiny"
+  "ev": "ev-manifest-destiny",
+  "stitle": "John Gast, painting, 1872"
  },
  "u5-election-1860": {
   "file": "apush/u5-election-1860.jpg",
@@ -368,8 +368,8 @@
   "loc": "cph.3b38367",
   "nara": "",
   "stim": "ush5-stimg2",
-  "stitle": "Political cartoon by John L. Magee, 1856",
-  "ev": "ev-kansas-nebraska-act"
+  "ev": "ev-kansas-nebraska-act",
+  "stitle": "Political cartoon by John L. Magee, 1856"
  },
  "u5-harvest-death": {
   "file": "apush/u5-harvest-death.jpg",
@@ -496,8 +496,8 @@
   "loc": "",
   "nara": "",
   "stim": "ush6-stimg1",
-  "stitle": "Joseph Keppler, cartoon in Puck, 1889",
-  "ev": "ev-trusts-holding-companies"
+  "ev": "ev-trusts-holding-companies",
+  "stitle": "Joseph Keppler, cartoon in Puck, 1889"
  },
  "u6-golden-spike": {
   "file": "apush/u6-golden-spike.jpg",
@@ -534,8 +534,8 @@
   "loc": "cph.3b48680",
   "nara": "",
   "stim": "ush6-stimg2",
-  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882",
-  "ev": "ev-chinese-exclusion-act"
+  "ev": "ev-chinese-exclusion-act",
+  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882"
  },
  "u6-torlino": {
   "file": "apush/u6-torlino.jpg",
@@ -663,6 +663,24 @@
   "nara": "",
   "ev": ""
  },
+ "u7-nineteenth-picket": {
+  "file": "apush/u7-nineteenth-picket.jpg",
+  "w": 900,
+  "h": 721,
+  "unit": 7,
+  "topic": "7.4",
+  "caption": "Suffragists picket in front of the White House, 1917, part of the \"Silent Sentinels\" campaign organized by Alice Paul's National Woman's Party. Many were arrested and some went on hunger strikes in jail. Exam use: contrast these militant tactics with NAWSA's state-by-state strategy; both contributed to the Nineteenth Amendment (1920).",
+  "alt": "Black-and-white photograph of a line of women holding banners and standing along the White House fence.",
+  "commons": "File:Women suffragists picketing in front of the White house.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File%3AWomen_suffragists_picketing_in_front_of_the_White_house.jpg",
+  "author": "Unknown photographer (Library of Congress LC-USZ62-31799)",
+  "date": "1917",
+  "source": "",
+  "license": "PD-US (published 1917)",
+  "loc": "",
+  "nara": "",
+  "ev": "ev-nineteenth-amendment"
+ },
  "u7-octopus": {
   "file": "apush/u7-octopus.jpg",
   "w": 900,
@@ -698,8 +716,8 @@
   "loc": "ppmsca.28668",
   "nara": "",
   "stim": "ush7-stimg1",
-  "stitle": "Louis Dalrymple, cartoon in Puck, 1899",
-  "ev": "ev-spanish-american-war"
+  "ev": "ev-spanish-american-war",
+  "stitle": "Louis Dalrymple, cartoon in Puck, 1899"
  },
  "u7-suffrage-map": {
   "file": "apush/u7-suffrage-map.jpg",
@@ -755,6 +773,24 @@
   "nara": "",
   "ev": "ev-wwii-mobilization"
  },
+ "u8-kennedy-nixon": {
+  "file": "apush/u8-kennedy-nixon.jpg",
+  "w": 900,
+  "h": 587,
+  "unit": 8,
+  "topic": "8.5",
+  "caption": "John F. Kennedy and Richard Nixon during the first televised presidential debate, Chicago, September 26, 1960 (United Press International press photograph). Many viewers judged Kennedy the winner on television, while many radio listeners favored Nixon. Exam use: television's growing influence on politics and culture after 1945.",
+  "alt": "Black-and-white photograph of John F. Kennedy and Richard Nixon at podiums on a television studio set, with a moderator seated between them.",
+  "commons": "File:Kennedy Nixon Debate (1960).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File%3AKennedy_Nixon_Debate_%281960%29.jpg",
+  "author": "UPI",
+  "date": "1960",
+  "source": "eBay photo front back",
+  "license": "PD-scan",
+  "loc": "",
+  "nara": "",
+  "ev": ""
+ },
  "u8-little-rock": {
   "file": "apush/u8-little-rock.jpg",
   "w": 900,
@@ -772,8 +808,8 @@
   "loc": "",
   "nara": "",
   "stim": "ush8-stimg1",
-  "stitle": "Photograph, Little Rock, Arkansas, September 1957",
-  "ev": "ev-little-rock-nine"
+  "ev": "ev-little-rock-nine",
+  "stitle": "Photograph, Little Rock, Arkansas, September 1957"
  },
  "u8-march-washington": {
   "file": "apush/u8-march-washington.jpg",
@@ -828,6 +864,24 @@
   "loc": "",
   "nara": "530610",
   "ev": "ev-gulf-of-tonkin-resolution"
+ },
+ "u9-iraq-desert-storm": {
+  "file": "apush/u9-iraq-desert-storm.jpg",
+  "w": 900,
+  "h": 735,
+  "unit": 9,
+  "topic": "9.3",
+  "caption": "A U.S. Navy F-14A Tomcat flies over Kuwaiti oil wells set on fire by retreating Iraqi forces during Operation Desert Storm, 1991. A U.S.-led coalition authorized by the UN expelled Iraq from Kuwait. Exam use: U.S. leadership in the post-Cold War world and continuing involvement in the Middle East.",
+  "alt": "Photograph of a fighter jet flying above a desert landscape where columns of black smoke rise from burning oil wells.",
+  "commons": "File:US Navy F-14A Tomcat flying over burning Kuwaiti oil wells during Operation Desert Storm.JPEG",
+  "url": "https://commons.wikimedia.org/wiki/File%3AUS_Navy_F-14A_Tomcat_flying_over_burning_Kuwaiti_oil_wells_during_Operation_Desert_Storm.JPEG",
+  "author": "U.S. Navy",
+  "date": "1991",
+  "source": "DN-SC-04-15221",
+  "license": "PD-USGov-Military",
+  "loc": "",
+  "nara": "",
+  "ev": ""
  },
  "u9-nafta": {
   "file": "apush/u9-nafta.jpg",
