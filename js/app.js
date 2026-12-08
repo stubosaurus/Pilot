@@ -3,7 +3,7 @@
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
   favs: [], bookmarks: [], miss: [], reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '',
-  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, game: true, unlimitedRun: 0, units: {}, gread: {} };
+  inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, text: 'md', motion: 'auto', game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
 let consent = ls.get(CKEY);
@@ -22,6 +22,7 @@ function shape(o, d = DEF) {
     else if (typeof v === typeof t) r[k] = v; }
   if (d !== DEF) return r;
   const known = id => typeof id === 'string' && QUESTIONS.some(q => q.id === id);
+  if (!['md', 'lg', 'xl'].includes(r.text)) r.text = 'md'; if (!['auto', 'reduce'].includes(r.motion)) r.motion = 'auto';
   r.courses = statMap(r.courses); r.daily = statMap(r.daily);
   r.units = Object.fromEntries(Object.entries(r.units).filter(([c, v]) => courseById(c) && isObj(v)).map(([c, v]) => [c, statMap(v)]));
   r.favs = r.favs.map(validCfg).filter(Boolean).slice(0, 4);
@@ -133,6 +134,7 @@ const palette = () => PALETTES.some(p => p[0] === S.palette) ? S.palette : OLD[S
 function applyLook() {
   document.documentElement.dataset.palette = palette();
   document.documentElement.dataset.theme = S.light ? 'light' : 'dark';
+  document.documentElement.dataset.text = S.text; document.documentElement.dataset.motion = S.motion;
 }
 
 // ================= chrome =================
@@ -145,9 +147,11 @@ function chrome() {
 }
 $('#themeBtn').innerHTML = ic('palette') + '<span>Theme</span>';
 $('#themeBtn').onclick = () => A.look();
-const lookHTML = () => `<h2 id="lookT">Appearance</h2><p class="muted small">Changes apply right away and are saved in this browser.</p>
+const lookHTML = () => `<h2 id="lookT">Appearance</h2><p class="muted small">Changes apply right away and are saved in this browser, and to your account if you sign in.</p>
   <span class="f" id="lookM">Mode</span><div class="seg" role="group" aria-labelledby="lookM">${[[true, 'Light'], [false, 'Dark']].map(([v, l]) => `<button type="button" aria-pressed="${S.light === v}" class="${S.light === v ? 'on' : ''}" ${on('click','mode',v)}>${l}</button>`).join('')}</div>
   <span class="f" id="lookP">Color</span><div class="swgrid" role="group" aria-labelledby="lookP">${PALETTES.map(([id, n, h, c]) => `<button type="button" class="sw" style="--h:${h};--c:${c}" aria-pressed="${palette() === id}" ${on('click','palette',id)}><span class="swd" aria-hidden="true">${palette() === id ? ic('check') : ''}</span><span>${n}</span></button>`).join('')}</div>
+  <span class="f" id="lookS">Text size</span><div class="seg" role="group" aria-labelledby="lookS">${[['md', 'Standard'], ['lg', 'Large'], ['xl', 'Larger']].map(([v, l]) => `<button type="button" aria-pressed="${S.text === v}" class="${S.text === v ? 'on' : ''}" ${on('click','textSize',v)}>${l}</button>`).join('')}</div>
+  <span class="f" id="lookA">Motion</span><div class="seg" role="group" aria-labelledby="lookA">${[['auto', 'Device setting'], ['reduce', 'Reduce']].map(([v, l]) => `<button type="button" aria-pressed="${S.motion === v}" class="${S.motion === v ? 'on' : ''}" ${on('click','motion',v)}>${l}</button>`).join('')}</div>
   <div class="row" style="justify-content:flex-end;margin-top:24px"><button type="button" class="btn pri" data-click="lookClose">Done</button></div>`;
 const toTop = $('#toTop'); addEventListener('scroll', () => { toTop.hidden = scrollY < 1200; document.body.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
 
@@ -168,6 +172,8 @@ A.look = () => { const d = document.createElement('dialog'); d.className = 'dlg 
 const relook = sel => { const d = $('#look'); if (!d) return; d.innerHTML = lookHTML(); d.querySelector(sel)?.focus(); };
 A.palette = id => { S.palette = id; save(); relook(`[data-args='["${id}"]']`); };
 A.mode = v => { S.light = v; save(); relook(`[data-args='[${v}]']`); };
+A.textSize = v => { S.text = v; save(); relook(`[data-args='["${v}"]']`); };
+A.motion = v => { S.motion = v; save(); relook(`[data-args='["${v}"]']`); };
 A.lookClose = () => $('#look')?.close();
 // Delegated events (CSP without 'unsafe-inline'): data-click/change/input="action", data-args='[JSON]'.
 // Arg tokens: $v value, $n numeric value, $c checked, $f first file, $el element.

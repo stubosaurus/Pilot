@@ -45,6 +45,9 @@ const fails = [], log = m => console.log(m);
   { const errs = [], p = await page(390, errs);
     for (const r of routes) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`overflow at 390: ${r}`); }
     if (errs.length) fails.push(`page errors (390): ${errs.join(' | ')}`); log(`ok   overflow 390: ${routes.length} routes`); }
+  { const errs = [], p = await page(390, errs); await p.goto(base + '#/'); await settle(p); await p.evaluate(() => { A.textSize('xl'); A.motion('reduce'); A.lookClose(); });
+    for (const r of routes) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.documentElement.dataset.text !== 'xl')) fails.push(`overflow at 390 (text xl): ${r}`); }
+    if (errs.length) fails.push(`page errors (390 xl): ${errs.join(' | ')}`); log(`ok   overflow 390 at largest text: ${routes.length} routes`); }
   { const errs = [], p = await page(1280, errs);
     await p.goto(base + '#/profile'); await settle(p);
     const bad = { favs: [{ course: 'nope' }, 7], tests: [{ id: 'x', qids: ['zz'] }, null], bookmarks: [1, 'missing'], courses: { x: 'y' }, units: 5, equipped: { avatar: '<img src=x onerror=alert(1)>' }, sparks: -50, daily: [] };
