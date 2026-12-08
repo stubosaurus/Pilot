@@ -24,3 +24,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - 2026-12-07: Recommended host: Cloudflare Pages (applies _headers). Deploying stays with the owner.
 - 2026-12-07: Gamification: streak multiplier, Streak Freeze and streak achievements removed; Game features toggle (default on) hides Sparks, shop, leaderboard, achievements and toasts; bot leaderboard kept behind it; avatar emoji kept as avatars.
 - 2026-12-07: Skills, agents and commands from worldflowai/everything-claude-code live in .claude/ and in the Pilot environment's setup script. Hooks, rules and MCP configs from that repo were not installed.
+
+## 2026-12-08 APUSH resumed
+- Added js/data/bank-apush.js: 40 original CED-aligned MCQs (answer positions rotated at load, explanation letters remapped) + 1 SAQ + 1 LEQ. Verified: node tools/check.js passes. Not yet browser-checked.
+- Next: expand APUSH guide (6.9k words, target 20k), more MCQs/SAQ/DBQ per unit (≥12 MCQ each), exam list.

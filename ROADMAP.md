@@ -61,7 +61,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 **Courses/content**
 - [x] **High** Expand AP Biology guide to ≥20k words with a CED checklist as the course template (verified 2026-12-07: `wc -w js/guides/ap-bio.js` 31,451 (29,307 with markup stripped); docs/ap-bio-coverage.md checklist covers all 8 units and exam info; status ready).
-- [ ] **High** (blocked: on hold until instructed) Same ≥20k-word guide and checklist for Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang.
+- [ ] **High** (APUSH in progress, resumed by owner 2026-12-08; other courses still on hold) Same ≥20k-word guide and checklist for Chem, Phys 1, Calc AB, Stats, APUSH, World, Psych, Macro, Lang.
 - [ ] **High** Expand question banks to ≥100 per course, with hard items and FRQs, AP Biology first (criterion: per-course count and per-unit minimum pass bank check). Other courses (blocked: on hold until instructed).
 - [ ] **High** (blocked: on hold until instructed) Verify every draft unit list against the current CED; the Psychology list (5 units) and the Physics 1 list (includes Fluids) are suspect (criterion: courses.js unit names and count match CED; guide `# Unit N` order matches).
 - [x] **High** Confirm every question has an explanation, since the home page promises one per answer (verified 2026-12-07: `node tools/check.js` reports 0 MCQ/grid-in questions with empty `exp` across all 382; FRQs carry rubrics and samples instead).
