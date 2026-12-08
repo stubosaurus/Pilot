@@ -13,10 +13,12 @@ Primary archives (loc.gov, archives.gov, avalon, presidency.ucsb.edu, wikisource
 - Earlier stimuli: Washington to Henry Lee, Oct. 31, 1786 (founders.archives.gov); John Ross 1836 protest (cptl.asu.edu); Leonard corrected to "no possible medium" (Adams Papers). Las Casas replaced with paraphrase (prior text matched a copyrighted modern translation). Seven copyrighted modern stimuli converted to paraphrase (see PROGRESS Decisions).
 - Batch 3: Hoover 1928 (presidency.ucsb.edu) ok; Sumner fixed ("not-liberty"; source is "The Challenge of Facts", not What Social Classes Owe); Finney fixed ("is not a miracle, or dependent on a miracle"); Plunkitt trimmed to the uncontested part.
 - Batch 4 (searched, match): Calhoun 1837, Strong, Henry George, Douglass 1865, Grimké, FDR 1936, Grant 1871, Free Soil 1848, Field Order 15, Mississippi vagrancy 1865, FDR Commonwealth Club (first clause). Addams: unconfirmed second sentence removed; credit now names the 1892 essay.
+- Batch 5 (searched, match): Burke 1775, Mississippi secession 1861, Jackson bank veto, FDR Quarantine. Credits fixed: Abigail Adams and Winthrop spelling modernized; Arbella delivery marked uncertain.
 
 ## Still unverified
 - u4-dbq vote count: Removal Bill Senate 28-19.
 - u8-dbq: Eisenhower Little Rock, Tonkin resolution clause, EO 9981, Brown, CRA 1964 Title II, VRA §2 (statute texts; low risk).
 - u3-mcq ush3-stx1: Crèvecoeur, Letter III.
 - Cleveland Texas Seed veto wording (not shown in search results).
+- Not individually searched (canonical texts, lower risk): Constitution, amendments, Declaration, Federalist 10/51, Washington Farewell, Lincoln, Marbury, Brown, Plessy (Harlan), Bryan, Carnegie, Omaha, Anti-Imperialist, Du Bois, Turner, FDR inaugurals and Four Freedoms, Reagan, Bush 2001, Clinton 1996, Obergefell, Mayflower, Edwards, Columbus (pre-1930 translation), Crèvecoeur.
 - Earlier-session stimuli in units 1-9 `u{N}-frq.js` and `u{N}-mcq.js`: status not recorded; treat as unverified.
