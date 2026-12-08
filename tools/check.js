@@ -85,6 +85,9 @@ ok(`guides: ${COURSES.length} checked`);
   if (evIds.size !== H.evidence.length) bad('APUSH: duplicate evidence id');
   { const g = fs.readFileSync(path.join(root, 'js/guides/apush.js'), 'utf8'), miss = [...new Set([...g.matchAll(/\[\[(ev-[a-z0-9-]+)\]\]/g)].map(m => m[1]))].filter(i => !evIds.has(i)); if (miss.length) console.log(`note: ${miss.length} guide evidence links not yet written`); if (process.env.STRICT && miss.length) bad('guide links to unknown evidence: ' + miss.join(', ')); }
   const n = us.filter(q => q.type === 'mcq').length; if (n >= 40 && Math.min(...pos) < n * 0.18) bad(`APUSH answer positions unbalanced: ${pos}`);
+  for (let u = 0; u < 9; u++) { const m = us.filter(q => q.type === 'mcq' && q.u === u), lg = m.filter(q => { const l = q.ch.map(c => c.length), x = Math.max(...l); return l[q.a] === x && l.filter(y => y === x).length === 1; }).length;
+    if (m.length >= 20 && lg > m.length * 0.4) bad(`APUSH unit ${u + 1}: key is the longest choice in ${lg}/${m.length} MCQs (max 40%; tools/apush-quality.js)`);
+    m.forEach(q => { const o = Math.max(...q.ch.filter((_, k) => k !== q.a).map(c => c.length)); if (q.ch[q.a].length > 1.5 * o) bad(`${q.id}: key over 1.5x the longest distractor`); }); }
   const kind = k => us.filter(q => q.kind === k).length;
   ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.length} extra cards, ${Object.keys(H.stims).length} stimuli`); }
 
