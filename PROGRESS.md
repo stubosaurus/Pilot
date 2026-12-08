@@ -44,3 +44,4 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 
 ## 2026-12-08 sync + LEQs
 - Merged peaceful-gauss (APUSH drafts, 500 evidence, 424 MCQ, 54 SAQ, 10 DBQ) into determined-pascal; all other branches were already ancestors. Removed my 103-MCQ draft banks (core.js retires legacy apush items). Trimmed project agents/skills/commands (agent descriptions 2290->265 chars, skills 1938->1057, commands 531->74); CLAUDE.md gained session startup. Added 27 LEQs; check.js passes. Browser/axe not re-run.
+- Added 2 Unit 8 DBQs (12 total). Verified 2026-12-08: node tools/check.js and tools/browser-check.js (axe both themes, overflow 390, import, keyboard) all pass.
