@@ -10,8 +10,11 @@ Primary archives (loc.gov, archives.gov, avalon, presidency.ucsb.edu, wikisource
 - u8-dbq: Kennedy inaugural (presidency.ucsb.edu), Nixon Nov. 3, 1969 (teachingamericanhistory.org), Eisenhower dominoes (source confirmed; full sentence not shown in results), Truman Doctrine (presidency.ucsb.edu), Marshall Harvard (nato.int), Eisenhower farewell (pbs.org), LBJ March 15, 1965 (presidency.ucsb.edu; "it's" contractions restored). Tonkin House vote reported as 416-0 or 414-0; credit now says "unanimously" (Senate 88-2 consistent).
 - u8-mcq ush8-stx1: Smith, Declaration of Conscience (senate.gov PDF).
 
+- Earlier stimuli: Washington to Henry Lee, Oct. 31, 1786 (founders.archives.gov); John Ross 1836 protest (cptl.asu.edu); Leonard corrected to "no possible medium" (Adams Papers). Las Casas replaced with paraphrase (prior text matched a copyrighted modern translation). Seven copyrighted modern stimuli converted to paraphrase (see PROGRESS Decisions).
+
 ## Still unverified
 - u4-dbq vote count: Removal Bill Senate 28-19.
 - u8-dbq: Eisenhower Little Rock, Tonkin resolution clause, EO 9981, Brown, CRA 1964 Title II, VRA §2 (statute texts; low risk).
 - u3-mcq ush3-stx1: Crèvecoeur, Letter III.
+- Cleveland Texas Seed veto wording (not shown in search results).
 - Earlier-session stimuli in units 1-9 `u{N}-frq.js` and `u{N}-mcq.js`: status not recorded; treat as unverified.

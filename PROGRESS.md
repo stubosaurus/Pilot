@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-08 Quote verification (WebSearch): u4/u7/u8 DBQ quotations checked; fixed Cherokee 1830 attribution, Frelinghuysen date, Marshall punctuation, LBJ transcript, Leonard (wording, 1775, Massachusetts Gazette); softened Southern Manifesto and Tonkin House counts; las Casas modern-translation text replaced with paraphrase. Verified: check.js. Status in docs/apush-unverified-quotes.md.
 - 2026-12-08: Text size and reduced-motion preferences (synced with state); security review of accounts with all findings fixed (account-check 21/21).
 - 2026-12-08: Accounts (dev only): Supabase schema with RLS, js/account.js (sign up/in/out, recovery, profile, sync with merge, migration, export, delete), dev backend stand-in, tools/account-check.js 20/20 passing; browser-check passes with accounts off.
 - 2026-12-08: Independent guide accuracy review, all 8 units (7 findings applied: stable vs radioactive tracers, ETC water count, positive-feedback stimulus, missing Investigation 12 fruit fly behavior, uncut plasmid bands, Turner wording, diagram count 39); all guide calculations rechecked correct. Preview republished at commit with these fixes (fonts via Google Fonts in the preview copy only). Verified: check.js; published guide sha matches repo.
@@ -27,6 +28,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)
+- 2026-12-08: Copyrighted stimuli (King 1963, Friedan, Carson, Churchill 1946, Obama 2008, Contract with America, America First 1940) are labeled paraphrases with at most one short quoted phrase, per docs/apush-plan.md (quote only public-domain texts). The earlier "short quotation for educational use" approach and a false public-domain claim for Churchill were removed. Owner may choose a fair-use policy instead.
 - 2026-12-08: Accounts use Supabase (free tier, established auth, Postgres RLS) via plain fetch to its REST APIs; no SDK, so no runtime dependency. The whole state blob syncs as one jsonb row with a revision number; conflicts merge (max for numbers, union for lists, local wins for settings).
 - 2026-12-08: The dev backend is a self-written Node stand-in on real Postgres, because the official Supabase containers and binaries could not be used in this environment. Hosted Supabase verification is pending the owner.
 - 2026-12-08: Age screen asks birth month and year, stores only `age_band = 13plus`, and declines under-13 without storing anything. Parental consent is deferred.
