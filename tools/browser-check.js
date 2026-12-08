@@ -10,7 +10,7 @@ const server = http.createServer((req, res) => {
   if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
-const routes = ['#/', '#/guides', '#/guides/ap-bio', '#/guides/ap-bio?u=2', '#/course/ap-bio', '#/practice', '#/unlimited', '#/bookmarks', '#/cards/ap-bio?u=2', '#/dashboard', '#/archive', '#/leaderboard', '#/shop', '#/achievements', '#/profile', '#/legal/privacy', '#/course/ap-chem'];
+const routes = ['#/', '#/guides', '#/guides/ap-bio', '#/guides/ap-bio?u=2', '#/course/ap-bio', '#/practice', '#/unlimited', '#/bookmarks', '#/account', '#/cards/ap-bio?u=2', '#/dashboard', '#/archive', '#/leaderboard', '#/shop', '#/achievements', '#/profile', '#/legal/privacy', '#/course/ap-chem'];
 // Interactive states: [name, start route, steps]
 const states = [
   ['unlimited answered', '#/practice', async p => { await p.getByRole('button', { name: 'One at a time' }).click(); await p.waitForSelector('.q'); const c = p.locator('.choice'); if (await c.count()) await c.first().click(); else { await p.locator('#uin').fill('1'); await p.getByRole('button', { name: 'Check' }).click(); } }],

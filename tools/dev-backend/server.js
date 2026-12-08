@@ -132,7 +132,7 @@ http.createServer(async (req, res) => {
   try {
     if (url.pathname.startsWith('/auth/v1/')) return await auth(req, res, url, origin);
     if (url.pathname.startsWith('/rest/v1/')) return await rest(req, res, url);
-    if (url.pathname === '/__dev/mail') return send(res, 200, outbox.filter(m => m.to === url.searchParams.get('to')).slice(-1)[0] || null);
+    if (url.pathname === '/__dev/mail') return send(res, 200, outbox.filter(m => m.to === url.searchParams.get('to')).slice(-1)[0] || {});
     if (url.pathname === '/js/config.js') { res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
       return res.end(`// Served by tools/dev-backend/server.js (development only)\nwindow.PF_CONFIG = ${JSON.stringify({ backend: { url: origin, anonKey: ANON }, signup: 'dev' })};\n`); }
     const f = path.join(ROOT, path.normalize(decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)));

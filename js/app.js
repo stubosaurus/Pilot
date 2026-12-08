@@ -35,7 +35,7 @@ function shape(o, d = DEF) {
 }
 let S = shape(consent === 'none' ? {} : load(ls.get(KEY)));
 const persist = () => { if (consent === 'save') ls.set(KEY, JSON.stringify(S)); };
-const save = () => { persist(); chrome(); };
+const save = () => { persist(); chrome(); window.APX?.onSave?.(); };
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (d = new Date()) => d.toLocaleDateString('en-CA');
@@ -44,7 +44,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const qById = id => QUESTIONS.find(q => q.id === id);
 const toast = m => { const d = document.createElement('div'); d.innerHTML = m; $('#toast').append(d); setTimeout(() => d.remove(), 3500); };
 const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
-const ICONS = { palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/>', star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>', flag: '<path d="M5 21V4h12l-2 4.5L17 13H5"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
+const ICONS = { user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/>', star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>', flag: '<path d="M5 21V4h12l-2 4.5L17 13H5"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
 
 // ================= economy =================
@@ -353,12 +353,12 @@ document.addEventListener('keydown', e => {
 // ---------- bookmarks / report ----------
 A.bm = id => { const i = S.bookmarks.indexOf(id); i >= 0 ? S.bookmarks.splice(i, 1) : S.bookmarks.push(id); save(); render(); };
 // Accessible in-page dialog (native confirm/prompt are blocked in some embeds).
-function dialog({ title, body = '', input = false, ok = 'OK', danger = false }, cb) {
+function dialog({ title, body = '', input = false, ok = 'OK', cancel = 'Cancel', danger = false }, cb, onCancel) {
   const d = document.createElement('dialog'); d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dlgT');
   d.innerHTML = `<form method="dialog"><h2 id="dlgT">${esc(title)}</h2>${body ? `<p>${esc(body)}</p>` : ''}${input ? '<label class="f" for="dlgI">Describe the problem</label><textarea id="dlgI" maxlength="1000" required></textarea>' : ''}
-  <div class="row wrap" style="margin-top:14px;justify-content:flex-end"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn ${danger ? 'danger' : 'pri'}" value="ok">${esc(ok)}</button></div></form>`;
+  <div class="row wrap" style="margin-top:14px;justify-content:flex-end"><button class="btn" value="cancel" formnovalidate>${esc(cancel)}</button><button class="btn ${danger ? 'danger' : 'pri'}" value="ok">${esc(ok)}</button></div></form>`;
   const back = document.activeElement; document.body.append(d); d.showModal();
-  d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? (input ? d.querySelector('textarea').value.trim() : true) : null; d.remove(); back?.focus?.(); if (v) cb(v); });
+  d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? (input ? d.querySelector('textarea').value.trim() : true) : null; d.remove(); back?.focus?.(); if (v) cb(v); else onCancel?.(); });
 }
 A.report = id => dialog({ title: 'Report a problem with this question', body: 'Your report is saved only in this browser (nothing is sent anywhere). You can copy your reports later from Privacy & your data.', input: true, ok: 'Save report' }, r => { S.reports[id] = r.slice(0, 1000); save(); toast('Thanks, report saved in this browser.'); });
 R.bookmarks = () => {
@@ -410,7 +410,8 @@ function render() {
 }
 window.render = render;
 // Shared API for page modules (js/pages/*.js), which register renderers on R and actions on A.
-window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuffle, toast, day, int, addDays, totals, cfgLabel, earn, SHOP, POWER, ACH, get S() { return S; }, get consent() { return consent; } };
+window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuffle, toast, day, int, addDays, totals, cfgLabel, earn, SHOP, POWER, ACH, get S() { return S; }, get consent() { return consent; },
+  dialog, shape, load, replaceState: o => { S = shape(o); persist(); chrome(); }, hasData: () => totals().a > 0 || S.bookmarks.length > 0 || S.tests.length > 0 || S.miss.length > 0 };
 app.addEventListener('animationend', () => app.classList.remove('enter'));
 window.addEventListener('hashchange', () => { app.classList.remove('enter'); render(); void app.offsetWidth; app.classList.add('enter'); scrollTo(0, 0); document.querySelector('details.more')?.removeAttribute('open'); app.focus({ preventScroll: true });
   const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + BRAND.name; });
