@@ -11,6 +11,7 @@ Primary archives (loc.gov, archives.gov, avalon, presidency.ucsb.edu, wikisource
 - u8-mcq ush8-stx1: Smith, Declaration of Conscience (senate.gov PDF).
 
 - Earlier stimuli: Washington to Henry Lee, Oct. 31, 1786 (founders.archives.gov); John Ross 1836 protest (cptl.asu.edu); Leonard corrected to "no possible medium" (Adams Papers). Las Casas replaced with paraphrase (prior text matched a copyrighted modern translation). Seven copyrighted modern stimuli converted to paraphrase (see PROGRESS Decisions).
+- Batch 3: Hoover 1928 (presidency.ucsb.edu) ok; Sumner fixed ("not-liberty"; source is "The Challenge of Facts", not What Social Classes Owe); Finney fixed ("is not a miracle, or dependent on a miracle"); Plunkitt trimmed to the uncontested part.
 
 ## Still unverified
 - u4-dbq vote count: Removal Bill Senate 28-19.
