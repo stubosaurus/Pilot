@@ -8,6 +8,12 @@ For UI polish or redesign of any screen, use the project skill unslop (`/unslop`
 Priorities (owner, 2026-12-08, latest): AP US History is the primary focus: make it comprehensive enough to be a student's primary prep resource (AP Bio is the minimum bar). Requirements, targets, schemas, sources and file ownership: docs/apush-plan.md (all agents read it); coverage matrix and verified exam format: docs/apush-coverage.md. Accounts are on hold (code kept, off). Maintain AP Biology; no other courses until the owner says so. Early development: build the platform, not a launch.
 Owner approval required for: public deployment, real account registration or student data collection, paid services, binding agreements, production databases with personal data, irreversible external actions. Dev uses synthetic accounts only; `js/config.js` keeps `backend: null` in the repo. Never claim legal compliance without verification.
 
+## Session startup (mandatory, lightweight)
+1. `git fetch origin; git status -sb; git log --oneline -5`; canonical dev branch: `claude/determined-pascal-32w6xk` (contains all prior branches as of 2026-12-08; `main` is behind and changes only with owner approval).
+2. `git for-each-ref --sort=-committerdate refs/remotes/origin --format='%(refname:short) %(committerdate:short)' | head`; for any other `claude/*` branch with unmerged commits (`git log --oneline HEAD..origin/<b>`), merge it (`git merge --no-edit`; never force-push, reset or delete) before new work.
+3. Read HANDOFF.md, then ROADMAP.md (state, next steps). 4. Confirm `node tools/check.js` passes and `.claude/settings.json` agent denies exist. 5. Resume the top unfinished task; search the repo before generating content.
+MCP/context: connectors (Drive, Docs, artifacts, remote) are user-level; don't load their tools unless the task needs them. Project keeps only agents explorer/project-manager and skills unslop, security-review, verification-loop, strategic-compact.
+
 ## Stack
 Static SPA, no build step, no dependencies. Vanilla JS (classic scripts), CSS, hash router, localStorage ('apexly-state-v1'). No AI or API keys anywhere.
 
