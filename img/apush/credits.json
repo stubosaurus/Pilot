@@ -66,7 +66,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a34658",
   "nara": "",
-  "stim": "ush2-stimg1"
+  "stim": "ush2-stimg1",
+  "stitle": "Plan of a British slave ship, 1788"
  },
  "u2-mather-witch": {
   "file": "apush/u2-mather-witch.jpg",
@@ -135,7 +136,8 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "stim": "ush3-stimg2"
+  "stim": "ush3-stimg2",
+  "stitle": "Engraving by Paul Revere, 1770"
  },
  "u3-declaration": {
   "file": "apush/u3-declaration.jpg",
@@ -187,7 +189,8 @@
   "license": "PD-old-100",
   "loc": "cph.3g05315",
   "nara": "",
-  "stim": "ush3-stimg1"
+  "stim": "ush3-stimg1",
+  "stitle": "Woodcut, 1754"
  },
  "u3-wedgwood": {
   "file": "apush/u3-wedgwood.jpg",
@@ -239,7 +242,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a05351",
   "nara": "",
-  "stim": "ush4-stimg1"
+  "stim": "ush4-stimg1",
+  "stitle": "Political cartoon, about 1833"
  },
  "u4-lowell": {
   "file": "apush/u4-lowell.jpg",
@@ -308,7 +312,8 @@
   "license": "PD-old-auto-expired",
   "loc": "ppmsca.09855",
   "nara": "",
-  "stim": "ush5-stimg1"
+  "stim": "ush5-stimg1",
+  "stitle": "John Gast, painting, 1872"
  },
  "u5-election-1860": {
   "file": "apush/u5-election-1860.jpg",
@@ -343,7 +348,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3b38367",
   "nara": "",
-  "stim": "ush5-stimg2"
+  "stim": "ush5-stimg2",
+  "stitle": "Political cartoon by John L. Magee, 1856"
  },
  "u5-harvest-death": {
   "file": "apush/u5-harvest-death.jpg",
@@ -463,7 +469,8 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "stim": "ush6-stimg1"
+  "stim": "ush6-stimg1",
+  "stitle": "Joseph Keppler, cartoon in Puck, 1889"
  },
  "u6-golden-spike": {
   "file": "apush/u6-golden-spike.jpg",
@@ -498,7 +505,8 @@
   "license": "PD-old-auto-expired",
   "loc": "cph.3b48680",
   "nara": "",
-  "stim": "ush6-stimg2"
+  "stim": "ush6-stimg2",
+  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882"
  },
  "u6-torlino": {
   "file": "apush/u6-torlino.jpg",
@@ -652,7 +660,8 @@
   "license": "PD-old-100-expired",
   "loc": "ppmsca.28668",
   "nara": "",
-  "stim": "ush7-stimg1"
+  "stim": "ush7-stimg1",
+  "stitle": "Louis Dalrymple, cartoon in Puck, 1899"
  },
  "u7-suffrage-map": {
   "file": "apush/u7-suffrage-map.jpg",
@@ -721,7 +730,8 @@
   "license": "cc-by-2.0",
   "loc": "",
   "nara": "",
-  "stim": "ush8-stimg1"
+  "stim": "ush8-stimg1",
+  "stitle": "Photograph, Little Rock, Arkansas, September 1957"
  },
  "u8-march-washington": {
   "file": "apush/u8-march-washington.jpg",

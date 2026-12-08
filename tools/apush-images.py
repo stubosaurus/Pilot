@@ -84,7 +84,7 @@ def main(cmd):
         for k, v in cr.items():
             e = byid[k]; v.update(caption=e['caption'], alt=e['alt'], topic=e['topic'], unit=e['unit'])
             if e.get('by'): v['author'], v['date'] = e['by'], e.get('when', '')
-            if e.get('stim'): v['stim'] = e['stim']
+            if e.get('stim'): v['stim'], v['stitle'] = e['stim'], e.get('stitle', '')
             else: v.pop('stim', None)
         json.dump(cr, open(cp, 'w'), indent=1, ensure_ascii=False)
         cf = os.path.join(OUT, 'charts.json')
@@ -153,7 +153,7 @@ def write_outputs(credits):
     stims = [(k, c) for k, c in credits.items() if c.get('stim')]
     body = '(function () {\n  const H = window.HIST;\n  H.images = ' + json.dumps(js, ensure_ascii=False, indent=1) + ';\n'
     for k, c in stims:
-        body += "  H.stim({ id: %s, kind: 'image', title: %s, img: %s, alt: %s, text: %s, credit: %s, url: %s });\n" % tuple(json.dumps(x, ensure_ascii=False) for x in (c['stim'], c['caption'].split('. ')[0], 'img/' + c['file'], c['alt'], c['caption'], credit_line(c), c['url']))
+        body += "  H.stim({ id: %s, kind: 'image', title: %s, img: %s, alt: %s, text: %s, credit: %s, url: %s });\n" % tuple(json.dumps(x, ensure_ascii=False) for x in (c['stim'], c.get('stitle') or c['caption'].split('. ')[0], 'img/' + c['file'], c['alt'], '', credit_line(c), c['url']))
     body += '})();\n'
     open(os.path.join(ROOT, 'js', 'data', 'apush', 'images.js'), 'w').write(body)
 

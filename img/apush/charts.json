@@ -49,7 +49,8 @@
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
   "nara": "",
-  "stim": "ush7-stimg2"
+  "stim": "ush7-stimg2",
+  "stitle": "U.S. unemployment rate, 1929-1941"
  },
  "chart-vietnam-troops": {
   "file": "apush/chart-vietnam-troops.svg",
@@ -67,6 +68,7 @@
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
   "nara": "",
-  "stim": "ush8-stimg2"
+  "stim": "ush8-stimg2",
+  "stitle": "U.S. military personnel in South Vietnam, end of each year, 1964-1972"
  }
 }

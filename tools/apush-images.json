@@ -64,7 +64,8 @@
   "title": "File:Slaveshipposter.jpg",
   "by": "Plymouth Chapter, Society for Effecting the Abolition of the Slave Trade",
   "when": "1788",
-  "stim": "ush2-stimg1"
+  "stim": "ush2-stimg1",
+  "stitle": "Plan of a British slave ship, 1788"
  },
  {
   "id": "u2-mather-witch",
@@ -87,7 +88,8 @@
   "title": "File:Benjamin Franklin - Join or Die.jpg",
   "by": "Benjamin Franklin (attributed)",
   "when": "1754",
-  "stim": "ush3-stimg1"
+  "stim": "ush3-stimg1",
+  "stitle": "Woodcut, 1754"
  },
  {
   "id": "u3-boston-massacre",
@@ -99,7 +101,8 @@
   "title": "File:Paul Revere, Jr. - The Bloody Massacre - Google Art Project.jpg",
   "by": "Paul Revere",
   "when": "1770",
-  "stim": "ush3-stimg2"
+  "stim": "ush3-stimg2",
+  "stitle": "Engraving by Paul Revere, 1770"
  },
  {
   "id": "u3-excise-man",
@@ -144,7 +147,8 @@
   "title": "File:King Andrew the First LCCN2008661753.jpg",
   "by": "Unknown artist",
   "when": "about 1833",
-  "stim": "ush4-stimg1"
+  "stim": "ush4-stimg1",
+  "stitle": "Political cartoon, about 1833"
  },
  {
   "id": "u4-oxbow",
@@ -200,7 +204,8 @@
   "title": "File:American Progress (John Gast painting).jpg",
   "by": "John Gast",
   "when": "1872",
-  "stim": "ush5-stimg1"
+  "stim": "ush5-stimg1",
+  "stitle": "John Gast, painting, 1872"
  },
  {
   "id": "u5-forcing-slavery",
@@ -212,7 +217,8 @@
   "title": "File:Forcing slavery down the throat of a freesoiler LCCN2008661578.tif",
   "by": "John L. Magee",
   "when": "1856",
-  "stim": "ush5-stimg2"
+  "stim": "ush5-stimg2",
+  "stitle": "Political cartoon by John L. Magee, 1856"
  },
  {
   "id": "u5-kansas-nebraska-map",
@@ -279,7 +285,8 @@
   "title": "File:The Bosses of the Senate by Joseph Keppler.jpg",
   "by": "Joseph Keppler",
   "when": "1889",
-  "stim": "ush6-stimg1"
+  "stim": "ush6-stimg1",
+  "stitle": "Joseph Keppler, cartoon in Puck, 1889"
  },
  {
   "id": "u6-tweed-brains",
@@ -324,7 +331,8 @@
   "title": "File:The only one barred out cph.3b48680.jpg",
   "by": "Frank Leslie's Illustrated Newspaper",
   "when": "1882",
-  "stim": "ush6-stimg2"
+  "stim": "ush6-stimg2",
+  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882"
  },
  {
   "id": "u6-bison-skulls",
@@ -358,7 +366,8 @@
   "title": "File:School Begins (Puck Magazine 1-25-1899).jpg",
   "by": "Louis Dalrymple, Puck",
   "when": "1899",
-  "stim": "ush7-stimg1"
+  "stim": "ush7-stimg1",
+  "stitle": "Louis Dalrymple, cartoon in Puck, 1899"
  },
  {
   "id": "u7-big-stick",
@@ -469,7 +478,8 @@
   "title": "File:Operation Arkansas, Little Rock Nine.jpg",
   "by": "U.S. Army",
   "when": "1957",
-  "stim": "ush8-stimg1"
+  "stim": "ush8-stimg1",
+  "stitle": "Photograph, Little Rock, Arkansas, September 1957"
  },
  {
   "id": "u8-march-washington",

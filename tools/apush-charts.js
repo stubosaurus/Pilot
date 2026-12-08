@@ -39,7 +39,7 @@ for (const c of C) {
   meta[c.id] = { file: `apush/${c.id}.svg`, w: W, h: H, unit: c.unit, topic: c.topic, caption: c.caption,
     alt: `Bar chart: ${c.title}. ` + c.data.map((d, i) => `${d[0]}: ${+vals[i].toFixed(1)}${c.pct ? '%' : ' ' + c.unitLabel}`).join('; ') + '.',
     commons: '', url: '', author: 'PolyFive (original chart)', date: '2026', source: c.source, license: 'Original chart; data from U.S. government sources', loc: '', nara: '' };
-  if (c.stim) meta[c.id].stim = c.stim;
+  if (c.stim) Object.assign(meta[c.id], { stim: c.stim, stitle: c.title });
 }
 fs.writeFileSync(path.join(out, 'charts.json'), JSON.stringify(meta, null, 1));
 console.log(Object.keys(meta).length, 'charts');
