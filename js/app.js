@@ -160,7 +160,7 @@ const toTop = $('#toTop'); addEventListener('scroll', () => { toTop.hidden = scr
 // ================= question pool =================
 function pool(cfg) {
   return QUESTIONS.filter(q => q.c === cfg.course && !q.retired && (!cfg.units?.length || cfg.units.includes(q.u)) && (cfg.diff === 'all' || q.d === +cfg.diff) &&
-    (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')));
+    (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')) && (!cfg.kind || q.kind === cfg.kind));
 }
 const defCfg = c => ({ course: c, n: 10, time: 15, type: 'mcq', diff: 'all', units: [] });
 function int(v, lo, hi, d) { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }

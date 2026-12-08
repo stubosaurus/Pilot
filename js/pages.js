@@ -2,7 +2,7 @@
 (() => {
 const { R, A, on, ic, esc, md, pct, render, defCfg } = window.APX;
 const S = () => window.APX.S, app = document.getElementById('app');
-const qCount = id => QUESTIONS.filter(q => q.c === id).length;
+const qCount = id => QUESTIONS.filter(q => q.c === id && !q.retired).length;
 
 // ---------- reusable components ----------
 const meter = (p, label) => `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="${esc(label)}"><i style="width:${p}%"></i></div>`;
@@ -38,7 +38,7 @@ R.course = (args, id) => {
   const c = courseById(id); if (!c) return (location.hash = '#/');
   const cs = S().courses[c.id], us = S().units[c.id] || {}, n = qCount(c.id), seen = S().gread[c.id] || [];
   const units = c.units.map((u, i) => {
-    const s = us[i], [lab, cls] = mastery(s), qn = QUESTIONS.filter(q => q.c === c.id && q.u === i && q.type === 'mcq').length;
+    const s = us[i], [lab, cls] = mastery(s), qn = QUESTIONS.filter(q => q.c === c.id && !q.retired && q.u === i && q.type === 'mcq').length;
     return `<li class="unit"><span class="mk${cls === 'good' ? ' done' : ''}" aria-hidden="true">${i + 1}</span><div class="ubody">
       <h3><a href="#/guides/${c.id}?u=${i}">Unit ${i + 1}: ${esc(u)}</a></h3><p class="small muted">${c.weights ? c.weights[i] + ' of exam · ' : ''}${seen.includes(i + 1) ? 'Guide visited · ' : ''}${s ? `${s.c} of ${s.a} correct (${pct(s.c, s.a)}%) · <span class="${cls}">${lab}</span>` : 'No practice yet'}</p>
       ${s ? meter(pct(s.c, s.a), `Unit ${i + 1} accuracy`) : ''}${c.released ? `<p class="small muted rel">Released FRQs: ${(c.released.units[i] || []).map(([y, q]) => `<a class="link" href="${c.released.url.replace('{y}', y)}" target="_blank" rel="noopener">20${y} Q${q}<span class="sr-only"> (College Board PDF, opens in a new tab)</span></a>`).join(', ')}</p>` : ''}</div>
@@ -53,12 +53,15 @@ R.course = (args, id) => {
   <aside class="stack side"><div class="card"><h2>${ic('chart')} Your progress</h2>${cs ? `<div class="row" style="gap:16px"><div class="ring" style="--p:${acc}"><b>${acc}%</b></div><p class="muted small" style="margin:0">${cs.c} of ${cs.a} answers correct across all units</p></div>` : '<p class="muted small" style="margin:0">Take a unit quiz to start tracking.</p>'}</div>
   <div class="card"><h2>${ic('target')} Practice</h2><button class="btn pri wide" ${n ? '' : 'disabled'} ${on('click','fullTest',c.id)}>Mixed test (20 questions)</button>
   <button class="btn wide" ${QUESTIONS.some(q => q.c === c.id && q.type === 'frq') ? '' : 'disabled'} ${on('click','frqSet',c.id)}>Free-response practice</button>
+  ${['saq', 'dbq', 'leq'].filter(k => QUESTIONS.some(q => q.c === c.id && q.kind === k)).map(k => `<button class="btn wide" ${on('click','frqKind',c.id,k)}>${{ saq: 'Short-answer question', dbq: 'Document-based question', leq: 'Long essay question' }[k]}</button>`).join('')}
   <button class="btn wide" ${on('click','pickGo',c.id)}>Custom session</button></div>
+  ${window.HIST?.evidence.some(e => e.c === c.id) ? `<div class="card"><h2>${ic('book')} History tools</h2><a class="btn wide" href="#/evidence/${c.id}">Evidence bank</a><a class="btn wide" href="#/timeline/${c.id}">Course timeline</a><p class="small muted" style="margin:8px 0 0">${window.HIST.evidence.filter(e => e.c === c.id).length} entries with context, significance and essay use. Save entries into collections for essay planning.</p></div>` : ''}
   ${ex.length ? `<div class="card"><h2>${ic('clock')} Full-length exams</h2><ul class="plain">${examList(c.id)}</ul><p class="small muted" style="margin:8px 0 0">Exam format and timing; raw score, not a scaled AP score.</p></div>` : ''}</aside></div>`;
 };
 const go = (c, cfg, title) => { A.cfg = Object.assign(defCfg(c), cfg); A.generate(); Object.assign(A.test, { title, back: '#/course/' + c }); };
 A.quiz = (c, u) => go(c, { units: [u], n: 10, time: 15 }, `${courseById(c).name}: Unit ${u + 1} quiz`);
 A.fullTest = c => go(c, { n: 20, time: 30, type: 'mix' }, `${courseById(c).name}: mixed practice`);
+A.frqKind = (c, k) => go(c, { n: 1, time: { saq: 14, dbq: 60, leq: 40 }[k], type: 'frq', kind: k }, `${courseById(c).name}: ${{ saq: 'short-answer question', dbq: 'document-based question', leq: 'long essay question' }[k]}`);
 A.frqSet = c => go(c, { n: 2, time: 25, type: 'frq' }, `${courseById(c).name}: free response`);
 A.exam = (id, untimed) => { const x = EXAMS.find(e => e.id === id), qids = [...x.mcq, ...x.frq]; A.test = { cfg: { course: x.course, n: qids.length, time: x.time, type: 'mix' }, qids, ans: {}, phase: 'answer', end: untimed ? null : Date.now() + x.time * 60000, title: x.title + (untimed ? ' (untimed)' : ''), back: '#/course/' + x.course }; location.hash = '#/test'; };
 window.examList = c => EXAMS.filter(x => !c || x.course === c).map(x => `<li><button class="link-btn" ${on('click','exam',x.id)}>${esc(x.title)}</button> <button class="btn sm" ${on('click','exam',x.id,true)}>Untimed</button><span class="muted small" style="display:block">${x.mcq.length} multiple choice, ${x.frq.length} free response, ${Math.round(x.time / 6) / 10} hours${x.note ? ' · ' + esc(x.note) : ''}</span></li>`).join('');
