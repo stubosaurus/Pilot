@@ -10,11 +10,11 @@ const C = [
     data: [['1871-80', 2812191], ['1881-90', 5246613], ['1891-1900', 3687564], ['1901-10', 8795386], ['1911-20', 5735811]],
     source: 'U.S. Immigration and Naturalization Service, Statistical Yearbook (historical table of immigrants admitted by decade)',
     caption: 'Immigration peaked in 1901-1910, when nearly 8.8 million people arrived, most from Southern and Eastern Europe. The dip in the 1890s reflects the depression of 1893; the drop after 1914 reflects World War I. Exam use: context for nativism, the literacy test (1917) and the quota laws of the 1920s.' },
-  { id: 'chart-unemployment', unit: 7, topic: '7.9', title: 'U.S. unemployment rate, 1929-1941', unitLabel: 'percent of labor force', scale: 1, pct: true,
+  { id: 'chart-unemployment', stim: 'ush7-stimg2', unit: 7, topic: '7.9', title: 'U.S. unemployment rate, 1929-1941', unitLabel: 'percent of labor force', scale: 1, pct: true,
     data: [[1929, 3.2], [1930, 8.7], [1931, 15.9], [1932, 23.6], [1933, 24.9], [1934, 21.7], [1935, 20.1], [1936, 16.9], [1937, 14.3], [1938, 19.0], [1939, 17.2], [1940, 14.6], [1941, 9.9]],
     source: 'U.S. Census Bureau, Historical Statistics of the United States (series D 86, Lebergott estimates)',
     caption: 'Unemployment rose from about 3 percent in 1929 to about 25 percent in 1933, fell during the New Deal, jumped again in the 1937-1938 recession after spending cuts, and fell sharply only as war production grew. Exam use: evaluating the New Deal\'s effectiveness; historians disagree about how much it caused the recovery.' },
-  { id: 'chart-vietnam-troops', unit: 8, topic: '8.8', title: 'U.S. military personnel in South Vietnam, end of each year, 1964-1972', unitLabel: 'thousands', scale: 1e3,
+  { id: 'chart-vietnam-troops', stim: 'ush8-stimg2', unit: 8, topic: '8.8', title: 'U.S. military personnel in South Vietnam, end of each year, 1964-1972', unitLabel: 'thousands', scale: 1e3,
     data: [[1964, 23300], [1965, 184300], [1966, 385300], [1967, 485600], [1968, 536100], [1969, 475200], [1970, 334600], [1971, 156800], [1972, 24200]],
     source: 'U.S. Department of Defense, year-end troop strength in South Vietnam',
     caption: 'U.S. forces grew from about 23,000 advisers in 1964 to more than 536,000 troops in 1968 after the Gulf of Tonkin Resolution, then fell under Nixon\'s policy of Vietnamization. Exam use: escalation under Johnson and withdrawal under Nixon; connect the 1968 peak to the Tet Offensive and rising antiwar protest.' },
@@ -39,6 +39,7 @@ for (const c of C) {
   meta[c.id] = { file: `apush/${c.id}.svg`, w: W, h: H, unit: c.unit, topic: c.topic, caption: c.caption,
     alt: `Bar chart: ${c.title}. ` + c.data.map((d, i) => `${d[0]}: ${+vals[i].toFixed(1)}${c.pct ? '%' : ' ' + c.unitLabel}`).join('; ') + '.',
     commons: '', url: '', author: 'PolyFive (original chart)', date: '2026', source: c.source, license: 'Original chart; data from U.S. government sources', loc: '', nara: '' };
+  if (c.stim) meta[c.id].stim = c.stim;
 }
 fs.writeFileSync(path.join(out, 'charts.json'), JSON.stringify(meta, null, 1));
 console.log(Object.keys(meta).length, 'charts');

@@ -63,7 +63,8 @@
   "alt": "Diagram of a ship seen from above and in cross-section, with hundreds of small human figures packed tightly in rows.",
   "title": "File:Slaveshipposter.jpg",
   "by": "Plymouth Chapter, Society for Effecting the Abolition of the Slave Trade",
-  "when": "1788"
+  "when": "1788",
+  "stim": "ush2-stimg1"
  },
  {
   "id": "u2-mather-witch",
@@ -85,7 +86,8 @@
   "alt": "Woodcut of a snake cut into eight pieces, each labeled with initials for colonies or regions, above the words Join, or Die.",
   "title": "File:Benjamin Franklin - Join or Die.jpg",
   "by": "Benjamin Franklin (attributed)",
-  "when": "1754"
+  "when": "1754",
+  "stim": "ush3-stimg1"
  },
  {
   "id": "u3-boston-massacre",
@@ -96,7 +98,8 @@
   "alt": "Hand-colored engraving of a line of British soldiers in red coats firing muskets at a crowd of colonists, with wounded men on the ground and buildings behind.",
   "title": "File:Paul Revere, Jr. - The Bloody Massacre - Google Art Project.jpg",
   "by": "Paul Revere",
-  "when": "1770"
+  "when": "1770",
+  "stim": "ush3-stimg2"
  },
  {
   "id": "u3-excise-man",
@@ -140,7 +143,8 @@
   "alt": "Cartoon of Andrew Jackson dressed as a king with a crown and scepter, holding a paper labeled veto and standing on a torn copy of the Constitution.",
   "title": "File:King Andrew the First LCCN2008661753.jpg",
   "by": "Unknown artist",
-  "when": "about 1833"
+  "when": "about 1833",
+  "stim": "ush4-stimg1"
  },
  {
   "id": "u4-oxbow",
@@ -195,7 +199,8 @@
   "alt": "Painting of a large woman in white floating over the plains toward the west, carrying a book and telegraph wire, with wagons, trains and settlers behind her and Native people and buffalo retreating ahead.",
   "title": "File:American Progress (John Gast painting).jpg",
   "by": "John Gast",
-  "when": "1872"
+  "when": "1872",
+  "stim": "ush5-stimg1"
  },
  {
   "id": "u5-forcing-slavery",
@@ -206,7 +211,8 @@
   "alt": "Cartoon of two politicians holding down a bound white settler on a platform while pushing an enslaved man into his mouth.",
   "title": "File:Forcing slavery down the throat of a freesoiler LCCN2008661578.tif",
   "by": "John L. Magee",
-  "when": "1856"
+  "when": "1856",
+  "stim": "ush5-stimg2"
  },
  {
   "id": "u5-kansas-nebraska-map",
@@ -272,7 +278,8 @@
   "alt": "Cartoon of the U.S. Senate chamber with giant top-hatted money bags labeled with trusts standing behind the senators and a sign reading This is a Senate of the Monopolists, by the Monopolists and for the Monopolists.",
   "title": "File:The Bosses of the Senate by Joseph Keppler.jpg",
   "by": "Joseph Keppler",
-  "when": "1889"
+  "when": "1889",
+  "stim": "ush6-stimg1"
  },
  {
   "id": "u6-tweed-brains",
@@ -316,7 +323,8 @@
   "alt": "Cartoon of a Chinese man seated outside a gate labeled Golden Gate of Liberty, with a sign saying that communists, nihilists, socialists, Fenians and hoodlums are welcome but no Chinese are admitted.",
   "title": "File:The only one barred out cph.3b48680.jpg",
   "by": "Frank Leslie's Illustrated Newspaper",
-  "when": "1882"
+  "when": "1882",
+  "stim": "ush6-stimg2"
  },
  {
   "id": "u6-bison-skulls",
@@ -349,7 +357,8 @@
   "alt": "Cartoon of Uncle Sam as a stern teacher in a classroom, facing young students labeled with the names of newly acquired territories, with other children shown separately.",
   "title": "File:School Begins (Puck Magazine 1-25-1899).jpg",
   "by": "Louis Dalrymple, Puck",
-  "when": "1899"
+  "when": "1899",
+  "stim": "ush7-stimg1"
  },
  {
   "id": "u7-big-stick",
@@ -459,7 +468,8 @@
   "alt": "Black-and-white photograph of a group of Black teenage students walking with uniformed soldiers carrying rifles outside a school.",
   "title": "File:Operation Arkansas, Little Rock Nine.jpg",
   "by": "U.S. Army",
-  "when": "1957"
+  "when": "1957",
+  "stim": "ush8-stimg1"
  },
  {
   "id": "u8-march-washington",

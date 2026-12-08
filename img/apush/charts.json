@@ -48,7 +48,8 @@
   "source": "U.S. Census Bureau, Historical Statistics of the United States (series D 86, Lebergott estimates)",
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "stim": "ush7-stimg2"
  },
  "chart-vietnam-troops": {
   "file": "apush/chart-vietnam-troops.svg",
@@ -65,6 +66,7 @@
   "source": "U.S. Department of Defense, year-end troop strength in South Vietnam",
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "stim": "ush8-stimg2"
  }
 }
