@@ -15,7 +15,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Gamification reviewed (docs/gamification-review.md): no real money or random rewards; defaults applied (no streak multiplier or freeze, study-based achievements, Game features toggle on by default, bots labeled).
 
 ## 2. Recommended next steps
-0. **High** Accounts, remaining dev work: (a) [ ] synced accessibility preferences (text size, reduced motion) in state; (b) [ ] security review of js/account.js and the migration; (c) (blocked: owner creates a Supabase project) verify against hosted Supabase. Then start Phase 2b: AP US History.
+0. **High** Accounts, remaining dev work: (a) [x] synced accessibility preferences (text size, reduced motion) in state; (b) [x] security review (2026-12-08: 1 high, 3 medium, 3 low fixed: login-CSRF guard on email links, server state sanitized, tokens removed on reset/consent change, table grants revoked, generic sign-in error; dev server bound to localhost; account-check 21/21); (c) (blocked: owner creates a Supabase project) verify against hosted Supabase. Then start Phase 2b: AP US History.
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
 3. **High** [x] Design pass on remaining pages (practice, profile, shop, achievements, leaderboard, guides index) in the new system, verified 2026-12-07 by screenshots at 1280/390 and browser-check. Earlier: archive and mobile practice done 2026-12-07 (browser-check passes); dashboard empty state done (browser-check passes).
@@ -124,8 +124,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ### Phase 2a: Accounts (development only; real registration needs owner approval)
 - [x] Schema and RLS: profiles and user_state, own-row policies, age_band gate, delete_my_account RPC (verified 2026-12-08: RLS curl tests and account-check.js).
 - [x] Client: sign up with neutral age screen (under-13 declined, nothing stored), sign in/out, password recovery, profile name, sync with rev-guarded merge, guest migration prompt, export, delete (verified 2026-12-08: account-check.js 20/20; browser-check unchanged with accounts off).
-- [ ] Synced accessibility preferences (text size, reduced motion).
-- [ ] Security review (security-reviewer agent) of account.js, migration and dev server.
+- [x] Synced accessibility preferences: text size (3 steps) and reduced motion in Appearance (verified 2026-12-08: browser-check incl. 390px overflow at largest text).
+- [x] Security review and fixes (verified 2026-12-08: account-check 21/21 incl. a login-CSRF check).
 - [ ] (blocked: owner) Hosted Supabase project, email sender, connect-src update, policy rewrite for accounts.
 
 ### Phase 2b: AP US History (after accounts dev work; AP Bio is the quality bar)

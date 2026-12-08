@@ -59,7 +59,7 @@ async function auth(req, res, url, origin) {
   if (route === 'verify' && req.method === 'GET') {
     const t = url.searchParams.get('token'), type = url.searchParams.get('type'), to = url.searchParams.get('redirect_to') || origin + '/';
     const r = (await pool.query('delete from auth.tokens where token = $1 and kind = $2 and created_at > now() - interval \'1 hour\' returning user_id', [t, type])).rows[0];
-    if (!r || !to.startsWith(origin)) { res.writeHead(303, { Location: origin + '/#error=access_denied&error_description=Link+is+invalid+or+has+expired' }); return res.end(); }
+    if (!r || (() => { try { return new URL(to).origin !== origin; } catch (e) { return true; } })()) { res.writeHead(303, { Location: origin + '/#error=access_denied&error_description=Link+is+invalid+or+has+expired' }); return res.end(); }
     const u = (await pool.query('update auth.users set email_confirmed_at = coalesce(email_confirmed_at, now()) where id = $1 returning *', [r.user_id])).rows[0];
     const s = await session(u);
     res.writeHead(303, { Location: `${to.split('#')[0]}#access_token=${s.access_token}&refresh_token=${s.refresh_token}&expires_in=3600&token_type=bearer&type=${type}` }); return res.end();
@@ -128,7 +128,7 @@ async function rest(req, res, url) {
 }
 
 http.createServer(async (req, res) => {
-  const origin = `http://${req.headers.host}`, url = new URL(req.url, origin);
+  const origin = `http://localhost:${PORT}`, url = new URL(req.url, origin);
   try {
     if (url.pathname.startsWith('/auth/v1/')) return await auth(req, res, url, origin);
     if (url.pathname.startsWith('/rest/v1/')) return await rest(req, res, url);
@@ -139,4 +139,4 @@ http.createServer(async (req, res) => {
     if (!f.startsWith(ROOT + path.sep) || /[\\/]\.|[\\/](tools|supabase|docs)[\\/]/.test(f.slice(ROOT.length)) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); return res.end('Not found'); }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
   } catch (e) { console.error(e); if (!res.headersSent) err(res, 500, 'server_error', 'Server error'); }
-}).listen(PORT, () => console.log(`PolyFive dev backend on http://localhost:${PORT} (synthetic accounts only)`));
+}).listen(PORT, '127.0.0.1', () => console.log(`PolyFive dev backend on http://localhost:${PORT} (synthetic accounts only)`));

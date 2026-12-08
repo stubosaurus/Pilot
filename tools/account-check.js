@@ -39,7 +39,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
   // Device 2: sign in, receives progress, makes a change
   const d2 = await dev(); await go(d2, '#/account'); await axe(d2, 'sign-in form');
   await d2.fill('#em', EMAIL); await d2.fill('#pw', 'wrong-password-123'); await d2.click('#fIn button.pri'); await d2.waitForTimeout(300);
-  ok(/Invalid login/.test(await d2.textContent('#fmsg')), 'wrong password is rejected');
+  ok(/incorrect/.test(await d2.textContent('#fmsg')), 'wrong password is rejected');
   await d2.fill('#pw', PW); await d2.click('#fIn button.pri'); await d2.waitForTimeout(1200);
   ok(await d2.evaluate(() => APX.S.bookmarks.includes('ap-bio-0') && APX.S.name === 'Student' || APX.S.bookmarks.includes('ap-bio-0')), 'second device receives synced progress');
   await d2.evaluate(() => { APX.S.bookmarks.push('ap-bio-1'); APX.S.palette = 'indigo'; APX.save(); }); await d2.waitForTimeout(2500);
@@ -54,6 +54,9 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
   // Password recovery
   await d2.click('[data-click="acctOut"]'); await d2.waitForTimeout(600);
   ok(await d2.evaluate(() => !localStorage.getItem('apexly-session') && !APX.S.bookmarks.length), 'sign out clears the session and this browser\'s copy');
+  await go(d2, '#/account?tab=forgot'); await d2.fill('#em', EMAIL); await d2.click('#fForgot button.pri'); await d2.waitForTimeout(400);
+  { const d3 = await dev(); await d3.goto(await mailLink(d2, EMAIL)); await d3.waitForTimeout(1000);
+    ok(await d3.evaluate(() => !localStorage.getItem('apexly-session')) && /different browser/.test(await d3.textContent('#app')), 'link opened in another browser does not sign in (login CSRF)'); }
   await go(d2, '#/account?tab=forgot'); await d2.fill('#em', EMAIL); await d2.click('#fForgot button.pri'); await d2.waitForTimeout(400);
   await d2.goto(await mailLink(d2, EMAIL)); await d2.waitForTimeout(1000);
   ok(/new password/i.test(await d2.textContent('h1')), 'recovery link opens the new-password form');

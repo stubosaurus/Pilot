@@ -25,7 +25,7 @@ None of this is a compliance claim. Each item needs the owner and, where noted, 
 - [ ] **Owner approval** to enable real registration. Until then `js/config.js` keeps `backend: null` and only synthetic accounts exist (tools/dev-backend).
 - [ ] **Supabase project** (owner): account, region choice, data processing agreement, plan limits; then set `PF_CONFIG.backend` and add the project URL to `connect-src` in index.html and `_headers`. Verify account-check.js against it.
 - [ ] **Email**: Supabase's default sender is rate-limited; a custom SMTP provider means another processor and agreement.
-- [ ] **COPPA**: a neutral age screen declines under-13 sign-ups and stores only an age band. Accounts for under-13 users need verifiable parental consent, which is not built (the `age_band` check leaves room for it). Review whether the site is "directed to children".
+- [ ] **COPPA**: a neutral age screen declines under-13 sign-ups and stores only an age band. Accounts for under-13 users need verifiable parental consent, which is not built (the `age_band` check leaves room for it). Review whether the site is "directed to children". The age screen is self-declared and can be bypassed by calling the signup API directly; the privacy policy should say so.
 - [ ] **GDPR / UK GDPR**: lawful basis for account data, digital age of consent per member state (13–16), retention periods, data subject rights (export and delete exist in the app), international transfers.
 - [ ] **State laws**: CCPA/CPRA, state student-privacy laws (e.g. SOPIPA-style) and age-appropriate design codes.
 - [ ] **FERPA**: only if schools adopt the site under contract.

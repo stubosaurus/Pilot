@@ -400,8 +400,8 @@ A.copyReports = () => { const t = Object.entries(S.reports).map(([id, r]) => id 
 A.clearReports = () => dialog({ title: 'Delete all question reports?', ok: 'Delete', danger: true }, () => { S.reports = {}; save(); render(); });
 A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'polyfive-progress.json'; a.click(); };
 A.importData = f => f && f.size < 5e6 && f.text().then(t => { const o = load(t); if (!Object.keys(o).length) return toast('That file is not valid.'); S = shape(o); save(); render(); toast('Progress imported'); });
-A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
-A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else ls.del(KEY); render(); };
+A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); ls.del('apexly-session'); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
+A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else { ls.del(KEY); ls.del('apexly-session'); } render(); };
 
 // ================= router =================
 function render() {
@@ -417,7 +417,7 @@ function render() {
 window.render = render;
 // Shared API for page modules (js/pages/*.js), which register renderers on R and actions on A.
 window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuffle, toast, day, int, addDays, totals, cfgLabel, earn, SHOP, POWER, ACH, get S() { return S; }, get consent() { return consent; },
-  dialog, shape, load, replaceState: o => { S = shape(o); persist(); chrome(); }, hasData: () => totals().a > 0 || S.bookmarks.length > 0 || S.tests.length > 0 || S.miss.length > 0 };
+  dialog, shape, load, replaceState: o => { S = shape(load(JSON.stringify(o))); persist(); chrome(); }, hasData: () => totals().a > 0 || S.bookmarks.length > 0 || S.tests.length > 0 || S.miss.length > 0 };
 app.addEventListener('animationend', () => app.classList.remove('enter'));
 window.addEventListener('hashchange', () => { app.classList.remove('enter'); render(); void app.offsetWidth; app.classList.add('enter'); scrollTo(0, 0); document.querySelector('details.more')?.removeAttribute('open'); app.focus({ preventScroll: true });
   const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + BRAND.name; });

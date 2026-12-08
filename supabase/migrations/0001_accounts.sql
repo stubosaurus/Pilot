@@ -20,7 +20,7 @@ create table public.user_state (
 
 alter table public.profiles enable row level security;
 alter table public.user_state enable row level security;
-revoke all on public.profiles, public.user_state from anon, public;
+revoke all on public.profiles, public.user_state from anon, authenticated, public;
 grant select, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.user_state to authenticated;
 
@@ -37,7 +37,7 @@ revoke update on public.profiles from authenticated;
 grant update (display_name) on public.profiles to authenticated;
 
 -- Bump rev and updated_at on every state write; the client never sets them.
-create function public.bump_state() returns trigger language plpgsql as $$
+create function public.bump_state() returns trigger language plpgsql set search_path = '' as $$
 begin
   new.updated_at := now();
   new.rev := case when tg_op = 'INSERT' then 1 else old.rev + 1 end;

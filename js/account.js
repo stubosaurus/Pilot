@@ -4,7 +4,7 @@
 (() => {
 const { R, A, on, ic, esc, toast } = window.APX;
 const X = window.APX, app = document.getElementById('app'), cfg = window.PF_CONFIG || {}, B = cfg.backend;
-const SKEY = 'apexly-session', synthetic = e => /^[^@\s]+@([^@\s]+\.test|example\.(com|org|net))$/i.test(e);
+const SKEY = 'apexly-session', PKEY = 'apexly-pending', pending = type => { try { localStorage.setItem(PKEY, JSON.stringify({ type, t: Date.now() })); } catch (e) {} }, synthetic = e => /^[^@\s]+@([^@\s]+\.test|example\.(com|org|net))$/i.test(e);
 let ses = null, rev = 0, dirty = false, status = '', timer = 0, busy = false;
 
 // ---------- session storage: localStorage only when the student chose to save on this device ----------
@@ -76,7 +76,11 @@ document.addEventListener('visibilitychange', async () => {
 if (B && /^#(access_token|error)=/.test(location.hash)) {
   const p = new URLSearchParams(location.hash.slice(1));
   history.replaceState(null, '', location.pathname + location.search + (p.get('error') ? '#/account?err=link' : p.get('type') === 'recovery' ? '#/account?reset=1' : '#/account?welcome=1'));
-  if (p.get('access_token')) { ses = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_at: Date.now() + (+p.get('expires_in') || 3600) * 1000, user: null };
+  // Accept tokens only for a flow started in this browser within the hour (blocks login CSRF with someone else's link).
+  let pend = null; try { pend = JSON.parse(localStorage.getItem(PKEY) || 'null'); localStorage.removeItem(PKEY); } catch (e) {}
+  const ok = pend && pend.type === p.get('type') && Date.now() - pend.t < 3600000;
+  if (p.get('access_token') && !ok && !p.get('error')) history.replaceState(null, '', location.pathname + location.search + '#/account?err=other');
+  if (p.get('access_token') && ok) { ses = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_at: Date.now() + (+p.get('expires_in') || 3600) * 1000, user: null };
     call('/auth/v1/user').then(u => { ses.user = { id: u.id, email: u.email }; keep(); startSync(true); }).catch(() => { setSes(null); render(); }); }
 }
 
@@ -115,7 +119,7 @@ R.account = args => {
   }
   const tab = args.tab === 'new' && cfg.signup ? 'new' : args.tab === 'forgot' ? 'forgot' : 'in';
   const tabs = `<div class="seg" role="group" aria-label="Account"><a class="${tab === 'in' ? 'on' : ''}" href="#/account" aria-current="${tab === 'in' ? 'page' : 'false'}">Sign in</a>${cfg.signup ? `<a class="${tab === 'new' ? 'on' : ''}" href="#/account?tab=new" aria-current="${tab === 'new' ? 'page' : 'false'}">Create account</a>` : ''}</div>`;
-  const intro = `<h1>Account</h1><p class="muted">Optional. Everything works without an account; an account keeps your progress in sync across devices.${cfg.signup ? '' : ' Account registration is not open yet.'}</p>${args.welcome ? '<p class="good">Email confirmed. You are signed in.</p>' : ''}${args.err ? '<p class="bad">That link is invalid or has expired. Request a new one.</p>' : ''}${devNote}`;
+  const intro = `<h1>Account</h1><p class="muted">Optional. Everything works without an account; an account keeps your progress in sync across devices.${cfg.signup ? '' : ' Account registration is not open yet.'}</p>${args.welcome ? '<p class="good">Email confirmed. You are signed in.</p>' : ''}${args.err === 'other' ? '<p class="bad">That link was opened in a different browser, or came from someone else. If it is yours, your email is confirmed: sign in with your password here. To reset a password, request the link from this browser.</p>' : args.err ? '<p class="bad">That link is invalid or has expired. Request a new one.</p>' : ''}${devNote}`;
   const forms = {
     in: `<form class="card narrow" id="fIn" novalidate>${field('em', 'Email', 'email', 'required autocomplete="email"')}${field('pw', 'Password', 'password', 'required autocomplete="current-password"')}<div class="row wrap between" style="margin-top:16px"><button class="btn pri">Sign in</button><a class="link small" href="#/account?tab=forgot">Forgot password?</a></div><p class="small" role="alert" id="fmsg"></p></form>`,
     forgot: `<form class="card narrow" id="fForgot" novalidate><h2>Reset your password</h2>${field('em', 'Email', 'email', 'required autocomplete="email"')}<div class="row" style="margin-top:16px"><button class="btn pri">Email me a reset link</button></div><p class="small" role="alert" id="fmsg"></p></form>`,
@@ -137,7 +141,8 @@ app.addEventListener('submit', async e => {
   try {
     if (f.id === 'fIn') {
       if (!val('em') || !val('pw')) return msg('Enter your email and password.');
-      setSes(await call('/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email: val('em'), password: val('pw') } }));
+      try { setSes(await call('/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email: val('em'), password: val('pw') } })); }
+      catch (e) { if (e.status === 400) return msg('Email or password is incorrect, or the account is not confirmed yet.'); throw e; }
       toast('Signed in'); await startSync(true);
     } else if (f.id === 'fNew') {
       const em = val('em'), pw = document.getElementById('pw').value, ok = ageOK();
@@ -146,11 +151,11 @@ app.addEventListener('submit', async e => {
       if (pw.length < 10) return msg('Use a password of at least 10 characters.');
       if (ok === null) return msg('Choose your birth month and year.');
       if (!ok) { f.outerHTML = '<div class="card narrow"><h2>Thanks for your interest</h2><p>Accounts are not available for students under 13 yet. You can keep using every part of the site without an account; your progress stays in this browser.</p></div>'; return; }
-      await call('/auth/v1/signup', { method: 'POST', auth: false, body: { email: em, password: pw, data: { age_band: '13plus', display_name: val('dn') || 'Student' }, redirect_to: redirect() } });
+      pending('signup'); await call('/auth/v1/signup', { method: 'POST', auth: false, body: { email: em, password: pw, data: { age_band: '13plus', display_name: val('dn') || 'Student' }, redirect_to: redirect() } });
       f.outerHTML = `<div class="card narrow"><h2>Check your email</h2><p>If this address can be registered, we sent a confirmation link to <b>${esc(em)}</b>. Open it on this device to finish.</p>${cfg.signup === 'dev' ? `<button class="btn" ${on('click', 'devMail', em)}>Open development mailbox</button>` : ''}</div>`;
     } else if (f.id === 'fForgot') {
       if (!val('em')) return msg('Enter your email.');
-      await call('/auth/v1/recover', { method: 'POST', auth: false, body: { email: val('em'), redirect_to: redirect() } });
+      pending('recovery'); await call('/auth/v1/recover', { method: 'POST', auth: false, body: { email: val('em'), redirect_to: redirect() } });
       msg('If an account uses that address, a reset link is on its way.', false);
       if (cfg.signup === 'dev') f.insertAdjacentHTML('beforeend', `<button type="button" class="btn" ${on('click', 'devMail', val('em'))}>Open development mailbox</button>`);
     } else if (f.id === 'fReset') {

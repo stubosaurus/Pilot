@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-08: Text size and reduced-motion preferences (synced with state); security review of accounts with all findings fixed (account-check 21/21).
 - 2026-12-08: Accounts (dev only): Supabase schema with RLS, js/account.js (sign up/in/out, recovery, profile, sync with merge, migration, export, delete), dev backend stand-in, tools/account-check.js 20/20 passing; browser-check passes with accounts off.
 - 2026-12-08: Independent guide accuracy review, all 8 units (7 findings applied: stable vs radioactive tracers, ETC water count, positive-feedback stimulus, missing Investigation 12 fruit fly behavior, uncut plasmid bands, Turner wording, diagram count 39); all guide calculations rechecked correct. Preview republished at commit with these fixes (fonts via Google Fonts in the preview copy only). Verified: check.js; published guide sha matches repo.
 - 2026-12-07: Flashcards per guide unit (#/cards/<id>?u=N) from the 136 self-check Q&As; code-review fixes (import dedupe for miss/bookmarks, FRQ ids dropped from miss, unanswered test items not added to miss, released-links guard + check, dead CSS and equipped.avatar removed, equipped title now shown on the leaderboard). Verified: Playwright (deck run 15 cards, focus moves to Got it; import dedupe; blank quiz adds 0), check.js, browser-check (17 routes).
