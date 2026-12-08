@@ -83,6 +83,7 @@ def main(cmd):
         cr = {k: v for k, v in cr.items() if k in byid}
         for k, v in cr.items():
             e = byid[k]; v.update(caption=e['caption'], alt=e['alt'], topic=e['topic'], unit=e['unit'])
+            v['ev'] = e.get('ev', '')
             if e.get('by'): v['author'], v['date'] = e['by'], e.get('when', '')
             if e.get('stim'): v['stim'], v['stitle'] = e['stim'], e.get('stitle', '')
             else: v.pop('stim', None)
@@ -149,7 +150,7 @@ def write_outputs(credits):
         if not c['commons']: md.append(f"| {k} | {c['file']} | PolyFive (original chart) | Data: {c['source']} | Original | - |"); continue
         md.append(f"| {k} | {c['commons'][5:]} | {c['author']}; {c['date']} | {src} | {lic_label(c['license'])} ({c['license']}) | {c['url']} |")
     open(os.path.join(OUT, 'CREDITS.md'), 'w').write('\n'.join(md) + '\n')
-    js = {k: {'f': c['file'], 'w': c['w'], 'h': c['h'], 'u': c['unit'], 't': c['topic'], 'cap': c['caption'], 'alt': c['alt'], 'credit': credit_line(c), 'url': c['url']} for k, c in credits.items()}
+    js = {k: {'f': c['file'], 'w': c['w'], 'h': c['h'], 'u': c['unit'], 't': c['topic'], 'cap': c['caption'], 'alt': c['alt'], 'credit': credit_line(c), 'url': c['url'], 'ev': c.get('ev', '')} for k, c in credits.items()}
     stims = [(k, c) for k, c in credits.items() if c.get('stim')]
     body = '(function () {\n  const H = window.HIST;\n  H.images = ' + json.dumps(js, ensure_ascii=False, indent=1) + ';\n'
     for k, c in stims:

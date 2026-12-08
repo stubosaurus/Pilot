@@ -80,7 +80,7 @@ ok(`guides: ${COURSES.length} checked`);
       const pts = q.rubric.reduce((s, r) => s + r[0], 0); if (pts !== { saq: 3, dbq: 7, leq: 6 }[q.kind]) bad(`${tag}: ${q.kind} worth ${pts} points`);
       if (q.kind === 'dbq' && (q.docs || []).length !== 7) bad(`${tag}: DBQ needs 7 documents`);
       if (String(q.sample || '').length < (q.kind === 'saq' ? 200 : 1500)) bad(`${tag}: model response too short`); } }
-  for (const [k, im] of Object.entries(H.images || {})) { if (!im.alt || !im.cap || !im.credit || !fs.existsSync(path.join(root, 'img', im.f))) bad(`image ${k}: missing file, alt, caption or credit`); }
+  for (const [k, im] of Object.entries(H.images || {})) { if (!im.alt || !im.cap || !im.credit || !fs.existsSync(path.join(root, 'img', im.f))) bad(`image ${k}: missing file, alt, caption or credit`); if (im.ev && !evIds.has(im.ev)) bad(`image ${k}: unknown evidence ${im.ev}`); }
   for (const s of Object.values(H.stims)) { if (!s.credit) bad(`stimulus ${s.id}: no source credit`); if (s.kind === 'image' && (!s.alt || !fs.existsSync(path.join(root, s.img)))) bad(`stimulus ${s.id}: image or alt missing`); }
   for (const e of H.evidence) { for (const f of ['name', 'date', 'type', 'def', 'ctx', 'sig', 'use']) if (!String(e[f] || '').trim()) bad(`${e.id}: evidence missing ${f}`);
     if (!H.TYPES[e.type]) bad(`${e.id}: type ${e.type}`); if (!e.src?.length) bad(`${e.id}: no source`); (e.rel || []).forEach(r => evIds.has(r) || bad(`${e.id}: unknown related ${r}`)); (e.t || []).forEach(t => topicOk(e.u, t) || bad(`${e.id}: topic ${t}`)); }

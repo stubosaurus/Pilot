@@ -14,7 +14,8 @@
   "source": "Museo Nacional del Virreinato, Tepotzotlán, Mexico",
   "license": "PD-Art",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-casta-system"
  },
  "u1-smallpox": {
   "file": "apush/u1-smallpox.jpg",
@@ -31,7 +32,8 @@
   "source": "''Florentine Codex'' (1540-1585), Book XII folio 54 [detail]. As reproduced in: *Fields, Sherry (2008). ''Pestilence and Headcolds: Encountering Illness in Colonial Mexico'', Gutenberg-e series, e-boo",
   "license": "PD-old-100",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-smallpox-epidemics"
  },
  "u1-waldseemuller": {
   "file": "apush/u1-waldseemuller.jpg",
@@ -48,7 +50,8 @@
   "source": "https://www.loc.gov/resource/g3200.ct000725",
   "license": "PD-old-100-expired",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": ""
  },
  "u2-brookes": {
   "file": "apush/u2-brookes.jpg",
@@ -67,7 +70,8 @@
   "loc": "cph.3a34658",
   "nara": "",
   "stim": "ush2-stimg1",
-  "stitle": "Plan of a British slave ship, 1788"
+  "stitle": "Plan of a British slave ship, 1788",
+  "ev": "ev-middle-passage-colonial"
  },
  "u2-mather-witch": {
   "file": "apush/u2-mather-witch.jpg",
@@ -84,7 +88,8 @@
   "source": "John Dounton, London, 1693",
   "license": "PD-old-auto-expired",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-salem-witch-trials"
  },
  "u2-pocahontas": {
   "file": "apush/u2-pocahontas.jpg",
@@ -101,7 +106,8 @@
   "source": "National Portrait Gallery, London [http://www.npg.org.uk/collections/search/person/mp55422/pocahontas?search=sas&sText=pocahontas]",
   "license": "PD-Art",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-powhatan-wars"
  },
  "u2-smith-virginia": {
   "file": "apush/u2-smith-virginia.jpg",
@@ -118,7 +124,8 @@
   "source": "Library of Congress * ''Catalog:'' https://lccn.loc.gov/2003670836 * ''Image download:'' https://cdn.loc.gov/service/pnp/cph/3b20000/3b20000/3b20800/3b20836r.jpg * ''Original url:'' https://www.loc.go",
   "license": "PD-old-100-1923",
   "loc": "cph.3b20836",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-jamestown"
  },
  "u3-boston-massacre": {
   "file": "apush/u3-boston-massacre.jpg",
@@ -137,7 +144,8 @@
   "loc": "",
   "nara": "",
   "stim": "ush3-stimg2",
-  "stitle": "Engraving by Paul Revere, 1770"
+  "stitle": "Engraving by Paul Revere, 1770",
+  "ev": "ev-boston-massacre"
  },
  "u3-declaration": {
   "file": "apush/u3-declaration.jpg",
@@ -154,7 +162,8 @@
   "source": "US Capitol",
   "license": "PD-Art-two",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-declaration-of-independence"
  },
  "u3-excise-man": {
   "file": "apush/u3-excise-man.jpg",
@@ -171,7 +180,8 @@
   "source": "https://www.metmuseum.org/art/collection/search/388949",
   "license": "Cc-zero",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-boston-tea-party"
  },
  "u3-join-or-die": {
   "file": "apush/u3-join-or-die.jpg",
@@ -190,7 +200,8 @@
   "loc": "cph.3g05315",
   "nara": "",
   "stim": "ush3-stimg1",
-  "stitle": "Woodcut, 1754"
+  "stitle": "Woodcut, 1754",
+  "ev": "ev-albany-plan"
  },
  "u3-wedgwood": {
   "file": "apush/u3-wedgwood.jpg",
@@ -207,7 +218,8 @@
   "source": "",
   "license": "cc-zero",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-gradual-emancipation"
  },
  "u4-erie-canal": {
   "file": "apush/u4-erie-canal.jpg",
@@ -224,7 +236,8 @@
   "source": "http://www.eriecanal.org/images/Lockport-2/Bartlett-1839.jpg",
   "license": "PD-Art",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-erie-canal"
  },
  "u4-king-andrew": {
   "file": "apush/u4-king-andrew.jpg",
@@ -243,7 +256,8 @@
   "loc": "cph.3a05351",
   "nara": "",
   "stim": "ush4-stimg1",
-  "stitle": "Political cartoon, about 1833"
+  "stitle": "Political cartoon, about 1833",
+  "ev": "ev-bank-war"
  },
  "u4-lowell": {
   "file": "apush/u4-lowell.jpg",
@@ -260,7 +274,8 @@
   "source": "Lowell Offering / Learning for Ladies (1508-1895) a book exhibition at the Huntington library. 1936. http://catalog.hathitrust.org/Record/001180073",
   "license": "PD-US",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-lowell-system"
  },
  "u4-missouri-map": {
   "file": "apush/u4-missouri-map.jpg",
@@ -277,7 +292,8 @@
   "source": "https://www.loc.gov/resource/g3701sm.gct00482/?sp=25&r=-0.119,-0.023,1.356,0.804,0",
   "license": "PD-US",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-missouri-compromise"
  },
  "u4-oxbow": {
   "file": "apush/u4-oxbow.jpg",
@@ -294,7 +310,8 @@
   "source": "Metropolitan Museum of Art",
   "license": "PD-Art",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-hudson-river-school"
  },
  "u5-american-progress": {
   "file": "apush/u5-american-progress.jpg",
@@ -313,7 +330,8 @@
   "loc": "ppmsca.09855",
   "nara": "",
   "stim": "ush5-stimg1",
-  "stitle": "John Gast, painting, 1872"
+  "stitle": "John Gast, painting, 1872",
+  "ev": "ev-manifest-destiny"
  },
  "u5-election-1860": {
   "file": "apush/u5-election-1860.jpg",
@@ -330,7 +348,8 @@
   "source": "",
   "license": "PD-self",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-election-of-1860"
  },
  "u5-forcing-slavery": {
   "file": "apush/u5-forcing-slavery.jpg",
@@ -349,7 +368,8 @@
   "loc": "cph.3b38367",
   "nara": "",
   "stim": "ush5-stimg2",
-  "stitle": "Political cartoon by John L. Magee, 1856"
+  "stitle": "Political cartoon by John L. Magee, 1856",
+  "ev": "ev-kansas-nebraska-act"
  },
  "u5-harvest-death": {
   "file": "apush/u5-harvest-death.jpg",
@@ -366,7 +386,8 @@
   "source": "https://www.metmuseum.org/art/collection/search/285644",
   "license": "Cc-zero",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-gettysburg-vicksburg-1863"
  },
  "u5-kansas-nebraska-map": {
   "file": "apush/u5-kansas-nebraska-map.jpg",
@@ -383,7 +404,8 @@
   "source": "\"Reynolds's Political Map of the United States\" (1856) from the Library of Congress Geography and Map Division",
   "license": "PD-old",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-bleeding-kansas"
  },
  "u5-white-mans-govt": {
   "file": "apush/u5-white-mans-govt.jpg",
@@ -400,7 +422,8 @@
   "source": "https://web.archive.org/web/20150805132934/http://elections.harpweek.com/1868/cartoons/WhiteMansGovt12w.jpg",
   "license": "PD-old-70-1923",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": ""
  },
  "u5-worse-than-slavery": {
   "file": "apush/u5-worse-than-slavery.jpg",
@@ -417,7 +440,8 @@
   "source": "Newspaper Illustration ''Harper’s Weekly'', October 24, 1874",
   "license": "PD/1923",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-klan-reconstruction"
  },
  "u6-bandits-roost": {
   "file": "apush/u6-bandits-roost.jpg",
@@ -434,7 +458,8 @@
   "source": "https://www.moma.org/collection/works/50859",
   "license": "PD-US-expired",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-how-the-other-half-lives"
  },
  "u6-bison-skulls": {
   "file": "apush/u6-bison-skulls.jpg",
@@ -451,7 +476,8 @@
   "source": "Original taken at Michigan Carbon Works, Rougeville, Michigan. 1892. Located in the Burton Historical Collection, Detroit Public Library",
   "license": "PD-US",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-bison-destruction"
  },
  "u6-bosses-senate": {
   "file": "apush/u6-bosses-senate.jpg",
@@ -470,7 +496,8 @@
   "loc": "",
   "nara": "",
   "stim": "ush6-stimg1",
-  "stitle": "Joseph Keppler, cartoon in Puck, 1889"
+  "stitle": "Joseph Keppler, cartoon in Puck, 1889",
+  "ev": "ev-trusts-holding-companies"
  },
  "u6-golden-spike": {
   "file": "apush/u6-golden-spike.jpg",
@@ -487,7 +514,8 @@
   "source": "Yale University Libraries",
   "license": "PD-old-100-expired",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-transcontinental-railroad"
  },
  "u6-only-one-barred": {
   "file": "apush/u6-only-one-barred.jpg",
@@ -506,7 +534,8 @@
   "loc": "cph.3b48680",
   "nara": "",
   "stim": "ush6-stimg2",
-  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882"
+  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882",
+  "ev": "ev-chinese-exclusion-act"
  },
  "u6-torlino": {
   "file": "apush/u6-torlino.jpg",
@@ -523,7 +552,8 @@
   "source": "Beinecke Rare Book & Manuscript Library, Yale University [http://beinecke.library.yale.edu/dl_crosscollex/brbldl_getrec.asp?fld=img&id=1005347]",
   "license": "PD-US",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-indian-boarding-schools"
  },
  "u6-tweed-brains": {
   "file": "apush/u6-tweed-brains.jpg",
@@ -540,7 +570,8 @@
   "source": "",
   "license": "PD-1923",
   "loc": "cph.3a00744",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-political-machines"
  },
  "u7-big-stick": {
   "file": "apush/u7-big-stick.jpg",
@@ -557,7 +588,8 @@
   "source": "http://americanhistory.si.edu/militaryhistory/exhibition/zoomify.asp?id=1937&type=g&width=640&height=480&hideAlt=1",
   "license": "PD-old-auto-expired",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-roosevelt-corollary"
  },
  "u7-dust-storm": {
   "file": "apush/u7-dust-storm.jpg",
@@ -574,7 +606,8 @@
   "source": "https://www.loc.gov/pictures/item/2017760335/",
   "license": "PD-USGov-FSA",
   "loc": "ppmsc.00241",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-dust-bowl"
  },
  "u7-hine-breaker": {
   "file": "apush/u7-hine-breaker.jpg",
@@ -591,7 +624,8 @@
   "source": "Yale University Art Gallery [http://ecatalogue.art.yale.edu/detail.htm?objectId=124777]",
   "license": "PD-old",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": ""
  },
  "u7-internment-order": {
   "file": "apush/u7-internment-order.jpg",
@@ -608,7 +642,8 @@
   "source": "",
   "license": "PD-USGov",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-japanese-american-incarceration"
  },
  "u7-migrant-mother": {
   "file": "apush/u7-migrant-mother.jpg",
@@ -625,7 +660,8 @@
   "source": "(cropped to removed negative frame, mild retouching to remove worst dust and scratches from scan)",
   "license": "PD-USGov-FSA",
   "loc": "fsa.8b29516",
-  "nara": ""
+  "nara": "",
+  "ev": ""
  },
  "u7-octopus": {
   "file": "apush/u7-octopus.jpg",
@@ -642,7 +678,8 @@
   "source": "Library of Congress * ''Catalog:'' https://lccn.loc.gov/2001695241 * ''Image download:'' https://cdn.loc.gov/service/pnp/ppmsca/25800/25884v.jpg * ''Original url:'' https://www.loc.gov/pictures/item/2",
   "license": "PD-old-70-1923",
   "loc": "ppmsca.25884",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-standard-oil"
  },
  "u7-school-begins": {
   "file": "apush/u7-school-begins.jpg",
@@ -661,7 +698,8 @@
   "loc": "ppmsca.28668",
   "nara": "",
   "stim": "ush7-stimg1",
-  "stitle": "Louis Dalrymple, cartoon in Puck, 1899"
+  "stitle": "Louis Dalrymple, cartoon in Puck, 1899",
+  "ev": "ev-spanish-american-war"
  },
  "u7-suffrage-map": {
   "file": "apush/u7-suffrage-map.jpg",
@@ -678,7 +716,8 @@
   "source": "From the article \"Out of Subjection Into Freedom\" by Marjorie Shuler, published in ''The Woman Citizen'', page 360, September 4, 1920",
   "license": "PD-US",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-nineteenth-amendment"
  },
  "u7-uncle-sam": {
   "file": "apush/u7-uncle-sam.jpg",
@@ -695,7 +734,8 @@
   "source": "",
   "license": "PD-Art",
   "loc": "ppmsc.03521",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-wwi-mobilization"
  },
  "u7-we-can-do-it": {
   "file": "apush/u7-we-can-do-it.jpg",
@@ -712,7 +752,8 @@
   "source": "",
   "license": "PD-US-no-notice",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-wwii-mobilization"
  },
  "u8-little-rock": {
   "file": "apush/u8-little-rock.jpg",
@@ -731,7 +772,8 @@
   "loc": "",
   "nara": "",
   "stim": "ush8-stimg1",
-  "stitle": "Photograph, Little Rock, Arkansas, September 1957"
+  "stitle": "Photograph, Little Rock, Arkansas, September 1957",
+  "ev": "ev-little-rock-nine"
  },
  "u8-march-washington": {
   "file": "apush/u8-march-washington.jpg",
@@ -748,7 +790,8 @@
   "source": "US National Archives at College Park: NWDNS-306-SSM-4D(80)10 View of Crowd at 1963 March on Washington by USIA (NARA)",
   "license": "PD-USGov-USIA",
   "loc": "",
-  "nara": "542045"
+  "nara": "542045",
+  "ev": "ev-march-on-washington"
  },
  "u8-selma": {
   "file": "apush/u8-selma.jpg",
@@ -765,7 +808,8 @@
   "source": "",
   "license": "PD-US-no notice",
   "loc": "cph.3d02329",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-voting-rights-act-1965"
  },
  "u8-vietnam-huey": {
   "file": "apush/u8-vietnam-huey.jpg",
@@ -782,7 +826,8 @@
   "source": "",
   "license": "PD-USGov-Military",
   "loc": "",
-  "nara": "530610"
+  "nara": "530610",
+  "ev": "ev-gulf-of-tonkin-resolution"
  },
  "u9-nafta": {
   "file": "apush/u9-nafta.jpg",
@@ -799,7 +844,8 @@
   "source": "",
   "license": "PD-USGov",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-nafta"
  },
  "u9-reagan-gorbachev": {
   "file": "apush/u9-reagan-gorbachev.jpg",
@@ -816,7 +862,8 @@
   "source": "http://www.reagan.utexas.edu/archives/photographs/gorby.html",
   "license": "PD-USGov-POTUS",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-gorbachev"
  },
  "u9-wtc": {
   "file": "apush/u9-wtc.jpg",
@@ -833,6 +880,7 @@
   "source": "",
   "license": "PD-USGov-Military-Navy",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-september-11"
  }
 }

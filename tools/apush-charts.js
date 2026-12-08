@@ -2,11 +2,11 @@
 // Writes img/apush/chart-*.svg and img/apush/charts.json (metadata merged by tools/apush-images.py).
 const fs = require('fs'), path = require('path'), out = path.join(__dirname, '..', 'img', 'apush');
 const C = [
-  { id: 'chart-enslaved-pop', unit: 4, topic: '4.13', title: 'Enslaved population of the United States, 1790-1860', unitLabel: 'millions', scale: 1e6,
+  { id: 'chart-enslaved-pop', ev: 'ev-domestic-slave-trade', unit: 4, topic: '4.13', title: 'Enslaved population of the United States, 1790-1860', unitLabel: 'millions', scale: 1e6,
     data: [[1790, 697681], [1800, 893602], [1810, 1191362], [1820, 1538022], [1830, 2009043], [1840, 2487355], [1850, 3204313], [1860, 3953760]],
     source: 'U.S. Census Bureau, decennial censuses 1790-1860',
     caption: 'The enslaved population grew from about 700,000 in 1790 to nearly 4 million in 1860, mostly through natural increase after Congress banned the Atlantic slave trade in 1808. Exam use: growth tied to the spread of cotton and the domestic slave trade, and a reason the South defended slavery\'s expansion.' },
-  { id: 'chart-immigration', unit: 6, topic: '6.8', title: 'Immigrants admitted to the United States by decade, 1871-1920', unitLabel: 'millions', scale: 1e6,
+  { id: 'chart-immigration', ev: 'ev-new-immigration', unit: 6, topic: '6.8', title: 'Immigrants admitted to the United States by decade, 1871-1920', unitLabel: 'millions', scale: 1e6,
     data: [['1871-80', 2812191], ['1881-90', 5246613], ['1891-1900', 3687564], ['1901-10', 8795386], ['1911-20', 5735811]],
     source: 'U.S. Immigration and Naturalization Service, Statistical Yearbook (historical table of immigrants admitted by decade)',
     caption: 'Immigration peaked in 1901-1910, when nearly 8.8 million people arrived, most from Southern and Eastern Europe. The dip in the 1890s reflects the depression of 1893; the drop after 1914 reflects World War I. Exam use: context for nativism, the literacy test (1917) and the quota laws of the 1920s.' },
@@ -14,7 +14,7 @@ const C = [
     data: [[1929, 3.2], [1930, 8.7], [1931, 15.9], [1932, 23.6], [1933, 24.9], [1934, 21.7], [1935, 20.1], [1936, 16.9], [1937, 14.3], [1938, 19.0], [1939, 17.2], [1940, 14.6], [1941, 9.9]],
     source: 'U.S. Census Bureau, Historical Statistics of the United States (series D 86, Lebergott estimates)',
     caption: 'Unemployment rose from about 3 percent in 1929 to about 25 percent in 1933, fell during the New Deal, jumped again in the 1937-1938 recession after spending cuts, and fell sharply only as war production grew. Exam use: evaluating the New Deal\'s effectiveness; historians disagree about how much it caused the recovery.' },
-  { id: 'chart-vietnam-troops', stim: 'ush8-stimg2', unit: 8, topic: '8.8', title: 'U.S. military personnel in South Vietnam, end of each year, 1964-1972', unitLabel: 'thousands', scale: 1e3,
+  { id: 'chart-vietnam-troops', ev: 'ev-vietnamization', stim: 'ush8-stimg2', unit: 8, topic: '8.8', title: 'U.S. military personnel in South Vietnam, end of each year, 1964-1972', unitLabel: 'thousands', scale: 1e3,
     data: [[1964, 23300], [1965, 184300], [1966, 385300], [1967, 485600], [1968, 536100], [1969, 475200], [1970, 334600], [1971, 156800], [1972, 24200]],
     source: 'U.S. Department of Defense, year-end troop strength in South Vietnam',
     caption: 'U.S. forces grew from about 23,000 advisers in 1964 to more than 536,000 troops in 1968 after the Gulf of Tonkin Resolution, then fell under Nixon\'s policy of Vietnamization. Exam use: escalation under Johnson and withdrawal under Nixon; connect the 1968 peak to the Tet Offensive and rising antiwar protest.' },
@@ -39,6 +39,7 @@ for (const c of C) {
   meta[c.id] = { file: `apush/${c.id}.svg`, w: W, h: H, unit: c.unit, topic: c.topic, caption: c.caption,
     alt: `Bar chart: ${c.title}. ` + c.data.map((d, i) => `${d[0]}: ${+vals[i].toFixed(1)}${c.pct ? '%' : ' ' + c.unitLabel}`).join('; ') + '.',
     commons: '', url: '', author: 'PolyFive (original chart)', date: '2026', source: c.source, license: 'Original chart; data from U.S. government sources', loc: '', nara: '' };
+  meta[c.id].ev = c.ev || '';
   if (c.stim) Object.assign(meta[c.id], { stim: c.stim, stitle: c.title });
 }
 fs.writeFileSync(path.join(out, 'charts.json'), JSON.stringify(meta, null, 1));

@@ -14,7 +14,8 @@
   "source": "U.S. Census Bureau, decennial censuses 1790-1860",
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-domestic-slave-trade"
  },
  "chart-immigration": {
   "file": "apush/chart-immigration.svg",
@@ -31,7 +32,8 @@
   "source": "U.S. Immigration and Naturalization Service, Statistical Yearbook (historical table of immigrants admitted by decade)",
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
-  "nara": ""
+  "nara": "",
+  "ev": "ev-new-immigration"
  },
  "chart-unemployment": {
   "file": "apush/chart-unemployment.svg",
@@ -49,6 +51,7 @@
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
   "nara": "",
+  "ev": "",
   "stim": "ush7-stimg2",
   "stitle": "U.S. unemployment rate, 1929-1941"
  },
@@ -68,6 +71,7 @@
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
   "nara": "",
+  "ev": "ev-vietnamization",
   "stim": "ush8-stimg2",
   "stitle": "U.S. military personnel in South Vietnam, end of each year, 1964-1972"
  }

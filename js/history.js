@@ -14,13 +14,14 @@ const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(cur) === String(v
 const sel = (id, label, key, all, list) => `<label class="sr-only" for="${id}">${label}</label><select id="${id}" ${on('change','evf',key,'$v')}>${opt('', all, F[key])}${list.map(([v, l]) => opt(v, l, F[key])).join('')}</select>`;
 const unitOpts = c => c.units.map((u, i) => [i, `Unit ${i + 1}: ${u}`]);
 const guideHref = (id, e) => `#/guides/${id}?u=${e.u}${e.t?.[0] ? `&s=t${e.t[0].replace('.', '-')}` : ''}`;
+const figs = e => Object.values(H().images || {}).filter(im => im.ev === e.id).map(im => `<figure class="fig evfig"><img src="img/${esc(im.f)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"><figcaption>${esc(im.cap)}<span class="fig-credit">${esc(im.credit)}${im.url ? ` <a href="${esc(im.url)}" target="_blank" rel="noopener">Source</a>` : ''}</span></figcaption></figure>`).join('');
 const years = e => e.y2 ? `${e.y}–${e.y2}` : String(e.y);
 
 function detail(id, e, all) {
   const saved = X.S.evs.includes(e.id), byId = x => all.find(y => y.id === x);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   const cols = Object.keys(X.S.evcol);
-  return `<p>${esc(e.def)}</p><dl class="evd">${row('Context', esc(e.ctx))}${row('Significance', esc(e.sig))}${row('Causes', esc(e.causes))}${row('Effects', esc(e.effects))}
+  return `<p>${esc(e.def)}</p>${figs(e)}<dl class="evd">${row('Context', esc(e.ctx))}${row('Significance', esc(e.sig))}${row('Causes', esc(e.causes))}${row('Effects', esc(e.effects))}
   ${row('Themes', chips(e.th))}${row('Use it in an essay', esc(e.use))}${row('Essay topics', (e.essays || []).map(esc).join(' · '))}
   ${row('Related', (e.rel || []).map(byId).filter(Boolean).map(r => `<a href="#/evidence/${id}?e=${r.id}">${esc(r.name)}</a>`).join(' · '))}
   ${row('Sources', (e.src || []).map(s => s.url ? `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.t)}</a>` : esc(s.t)).join(' · '))}</dl>
@@ -64,7 +65,7 @@ R.timeline = (args, id) => {
   let last = null;
   const item = e => { const yr = Math.floor(e.y / 10) * 10, head = yr !== last ? `<li class="tld"><h2 class="small">${yr}s</h2></li>` : ''; last = yr;
     return head + `<li class="tli"><span class="tly">${years(e)}</span><details id="${e.id}" ${e.id === args.e ? 'open' : ''}><summary><b>${esc(e.name)}</b><span class="tlc">${chips(e.th)}</span></summary>
-    <p>${esc(e.def)}</p>${e.sig ? `<p class="small"><b>Significance:</b> ${esc(e.sig)}</p>` : ''}${e.effects ? `<p class="small"><b>Led to:</b> ${esc(e.effects)}</p>` : ''}
+    <p>${esc(e.def)}</p>${figs(e)}${e.sig ? `<p class="small"><b>Significance:</b> ${esc(e.sig)}</p>` : ''}${e.effects ? `<p class="small"><b>Led to:</b> ${esc(e.effects)}</p>` : ''}
     <div class="row wrap"><a class="btn sm" href="#/evidence/${id}?e=${e.id}">${ic('file')} Evidence entry</a><a class="btn sm" href="${guideHref(id, e)}">${ic('book')} Study guide</a></div></details></li>`; };
   const tsel = (idd, label, key, all2, l) => `<label class="sr-only" for="${idd}">${label}</label><select id="${idd}" ${on('change','tlf',key,'$v')}>${opt('', all2, T[key])}${l.map(([v, x]) => opt(v, x, T[key])).join('')}</select>`;
   app.innerHTML = `<p class="crumb"><a href="#/course/${id}">${esc(c.name)}</a></p><h1>${u == null ? 'Course timeline' : `Unit ${u + 1} timeline`}</h1>

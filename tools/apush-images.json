@@ -19,7 +19,8 @@
   "alt": "Drawing of several Native people lying on mats, covered with spots from smallpox, while another figure attends them.",
   "title": "File:FlorentineCodex BK12 F54 smallpox.jpg",
   "by": "Nahua artists; compiled under Bernardino de Sahagún",
-  "when": "about 1575-1577"
+  "when": "about 1575-1577",
+  "ev": "ev-smallpox-epidemics"
  },
  {
   "id": "u1-casta",
@@ -30,7 +31,8 @@
   "alt": "Grid of sixteen small paintings, each showing a man, a woman and a child of different ancestry, with a caption beneath each scene.",
   "title": "File:Casta painting all.jpg",
   "by": "Unknown artist, New Spain",
-  "when": "18th century"
+  "when": "18th century",
+  "ev": "ev-casta-system"
  },
  {
   "id": "u2-smith-virginia",
@@ -41,7 +43,8 @@
   "alt": "Early engraved map of the Chesapeake Bay region with rivers, Native village names, a decorative compass and a figure of a Native leader in the corner.",
   "title": "File:Virginia - discovered and discribed (sic) by Captan (sic) John Smith, 1606; graven by William Hole LCCN2003670836.jpg",
   "by": "John Smith; engraved by William Hole",
-  "when": "1612"
+  "when": "1612",
+  "ev": "ev-jamestown"
  },
  {
   "id": "u2-pocahontas",
@@ -52,7 +55,8 @@
   "alt": "Engraved portrait of a young woman in an English lace collar and hat holding a feather fan, framed by an oval border with an inscription.",
   "title": "File:Pocahontas by Simon van de Passe 1616.jpg",
   "by": "Simon van de Passe",
-  "when": "1616"
+  "when": "1616",
+  "ev": "ev-powhatan-wars"
  },
  {
   "id": "u2-brookes",
@@ -65,7 +69,8 @@
   "by": "Plymouth Chapter, Society for Effecting the Abolition of the Slave Trade",
   "when": "1788",
   "stim": "ush2-stimg1",
-  "stitle": "Plan of a British slave ship, 1788"
+  "stitle": "Plan of a British slave ship, 1788",
+  "ev": "ev-middle-passage-colonial"
  },
  {
   "id": "u2-mather-witch",
@@ -76,7 +81,8 @@
   "alt": "Printed title page with dense old-style type, the title The Wonders of the Invisible World, and the date 1693.",
   "title": "File:WondersoftheInvisibleWorld-1693.jpg",
   "by": "Cotton Mather",
-  "when": "1693"
+  "when": "1693",
+  "ev": "ev-salem-witch-trials"
  },
  {
   "id": "u3-join-or-die",
@@ -89,7 +95,8 @@
   "by": "Benjamin Franklin (attributed)",
   "when": "1754",
   "stim": "ush3-stimg1",
-  "stitle": "Woodcut, 1754"
+  "stitle": "Woodcut, 1754",
+  "ev": "ev-albany-plan"
  },
  {
   "id": "u3-boston-massacre",
@@ -102,7 +109,8 @@
   "by": "Paul Revere",
   "when": "1770",
   "stim": "ush3-stimg2",
-  "stitle": "Engraving by Paul Revere, 1770"
+  "stitle": "Engraving by Paul Revere, 1770",
+  "ev": "ev-boston-massacre"
  },
  {
   "id": "u3-excise-man",
@@ -113,7 +121,8 @@
   "alt": "Cartoon of colonists pouring tea into the mouth of a customs official covered in tar and feathers, with a noose hanging from a tree and men dumping tea from a ship behind them.",
   "title": "File:The Bostonians Paying the Excise-Man, or Tarring & Feathering MET DP827933.jpg",
   "by": "Unknown artist, London",
-  "when": "1774"
+  "when": "1774",
+  "ev": "ev-boston-tea-party"
  },
  {
   "id": "u3-declaration",
@@ -124,7 +133,8 @@
   "alt": "Painting of a large room of men in eighteenth-century dress, with five men standing before a seated presiding officer and presenting a document.",
   "title": "File:Declaration of Independence (1819), by John Trumbull.jpg",
   "by": "John Trumbull",
-  "when": "1817-1819"
+  "when": "1817-1819",
+  "ev": "ev-declaration-of-independence"
  },
  {
   "id": "u3-wedgwood",
@@ -135,7 +145,8 @@
   "alt": "Small oval ceramic medallion showing a kneeling, chained African man raising his clasped hands, with the words Am I not a man and a brother around the edge.",
   "title": "File:Am I not a Man and a Brother, medallion modelled by William H. Hackwood, Wedgwood, Etruria, England, c. 1786, tinted stoneware - Brooklyn Museum - DSC09289.JPG",
   "by": "Wedgwood (object, about 1787); photograph by Daderot (2013)",
-  "when": ""
+  "when": "",
+  "ev": "ev-gradual-emancipation"
  },
  {
   "id": "u4-king-andrew",
@@ -148,7 +159,8 @@
   "by": "Unknown artist",
   "when": "about 1833",
   "stim": "ush4-stimg1",
-  "stitle": "Political cartoon, about 1833"
+  "stitle": "Political cartoon, about 1833",
+  "ev": "ev-bank-war"
  },
  {
   "id": "u4-oxbow",
@@ -159,7 +171,8 @@
   "alt": "Landscape painting of a river bending in a loop beneath a storm, with dark wilderness on one side and sunny cleared farmland on the other.",
   "title": "File:Cole Thomas The Oxbow (The Connecticut River near Northampton 1836).jpg",
   "by": "Thomas Cole",
-  "when": "1836"
+  "when": "1836",
+  "ev": "ev-hudson-river-school"
  },
  {
   "id": "u4-erie-canal",
@@ -170,7 +183,8 @@
   "alt": "Engraving of a canal climbing a hillside through a series of stone locks, with boats and buildings along the banks.",
   "title": "File:Lockport bartlett color.jpg",
   "by": "Engraving after W. H. Bartlett",
-  "when": "1839"
+  "when": "1839",
+  "ev": "ev-erie-canal"
  },
  {
   "id": "u4-lowell",
@@ -181,7 +195,8 @@
   "alt": "Decorative magazine cover with the title The Lowell Offering, an image of a young woman, a beehive and a mill building.",
   "title": "File:1845 Lowell Offering cover.png",
   "by": "The Lowell Offering",
-  "when": "1845"
+  "when": "1845",
+  "ev": "ev-lowell-system"
  },
  {
   "id": "u4-missouri-map",
@@ -192,7 +207,8 @@
   "alt": "Map of the United States in 1820 with free states, slave states and territories shaded differently and a line marking 36 degrees 30 minutes.",
   "title": "File:Map of the Missouri Compromise, 1820.jpg",
   "by": "McConnell Map Company",
-  "when": "1919"
+  "when": "1919",
+  "ev": "ev-missouri-compromise"
  },
  {
   "id": "u5-american-progress",
@@ -205,7 +221,8 @@
   "by": "John Gast",
   "when": "1872",
   "stim": "ush5-stimg1",
-  "stitle": "John Gast, painting, 1872"
+  "stitle": "John Gast, painting, 1872",
+  "ev": "ev-manifest-destiny"
  },
  {
   "id": "u5-forcing-slavery",
@@ -218,7 +235,8 @@
   "by": "John L. Magee",
   "when": "1856",
   "stim": "ush5-stimg2",
-  "stitle": "Political cartoon by John L. Magee, 1856"
+  "stitle": "Political cartoon by John L. Magee, 1856",
+  "ev": "ev-kansas-nebraska-act"
  },
  {
   "id": "u5-kansas-nebraska-map",
@@ -229,7 +247,8 @@
   "alt": "Nineteenth-century map of the United States in which free states, slave states and territories are shaded differently, surrounded by printed tables of statistics and portraits of the candidates.",
   "title": "File:Reynolds's Political Map of the United States 1856.jpg",
   "by": "Wm. C. Reynolds and J. C. Jones, New York",
-  "when": "1856"
+  "when": "1856",
+  "ev": "ev-bleeding-kansas"
  },
  {
   "id": "u5-election-1860",
@@ -240,7 +259,8 @@
   "alt": "Map of the United States in 1860 with states colored by the candidate who won their electoral votes: Lincoln across the North, Breckinridge across the Deep South, Bell in Virginia, Kentucky and Tennessee, and Douglas in Missouri.",
   "title": "File:ElectoralCollege1860.svg",
   "by": "AndyHogan14 (Wikimedia Commons user)",
-  "when": ""
+  "when": "",
+  "ev": "ev-election-of-1860"
  },
  {
   "id": "u5-harvest-death",
@@ -251,7 +271,8 @@
   "alt": "Black-and-white photograph of dead soldiers lying in a misty field, with a man on horseback in the distance.",
   "title": "File:A Harvest of Death, Gettysburg, Pennsylvania MET DP274823.jpg",
   "by": "Timothy H. O'Sullivan",
-  "when": "1863"
+  "when": "1863",
+  "ev": "ev-gettysburg-vicksburg-1863"
  },
  {
   "id": "u5-worse-than-slavery",
@@ -262,7 +283,8 @@
   "alt": "Cartoon of a Klansman and a White League member shaking hands above a shield, beneath which a Black family huddles, with a lynched man and a burning school in the background.",
   "title": "File:Worse than Slavery (1874), by Thomas Nast.jpg",
   "by": "Thomas Nast",
-  "when": "1874"
+  "when": "1874",
+  "ev": "ev-klan-reconstruction"
  },
  {
   "id": "u5-white-mans-govt",
@@ -286,7 +308,8 @@
   "by": "Joseph Keppler",
   "when": "1889",
   "stim": "ush6-stimg1",
-  "stitle": "Joseph Keppler, cartoon in Puck, 1889"
+  "stitle": "Joseph Keppler, cartoon in Puck, 1889",
+  "ev": "ev-trusts-holding-companies"
  },
  {
   "id": "u6-tweed-brains",
@@ -297,7 +320,8 @@
   "alt": "Cartoon of a heavyset man in a suit whose head is a large bag marked with a dollar sign.",
   "title": "File:Nast-The-Brains-Harper's-Weekly-1871.jpg",
   "by": "Thomas Nast",
-  "when": "1871"
+  "when": "1871",
+  "ev": "ev-political-machines"
  },
  {
   "id": "u6-bandits-roost",
@@ -308,7 +332,8 @@
   "alt": "Black-and-white photograph of a narrow alley between brick tenement buildings, with men and women standing in doorways and laundry hanging overhead.",
   "title": "File:Bandits' Roost, 59 1-2 Mulberry Street by Jacob August Riis, 1888.jpg",
   "by": "Jacob A. Riis",
-  "when": "1888"
+  "when": "1888",
+  "ev": "ev-how-the-other-half-lives"
  },
  {
   "id": "u6-torlino",
@@ -319,7 +344,8 @@
   "alt": "Two portraits side by side of the same young man, first with long hair and traditional clothing and jewelry, then with short hair in a suit and tie.",
   "title": "File:Tom Torlino Navajo before and after circa 1882.jpg",
   "by": "John N. Choate",
-  "when": "about 1882"
+  "when": "about 1882",
+  "ev": "ev-indian-boarding-schools"
  },
  {
   "id": "u6-only-one-barred",
@@ -332,7 +358,8 @@
   "by": "Frank Leslie's Illustrated Newspaper",
   "when": "1882",
   "stim": "ush6-stimg2",
-  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882"
+  "stitle": "Cartoon in Frank Leslie's Illustrated Newspaper, 1882",
+  "ev": "ev-chinese-exclusion-act"
  },
  {
   "id": "u6-bison-skulls",
@@ -343,7 +370,8 @@
   "alt": "Black-and-white photograph of a man standing on top of an enormous pile of bison skulls, with another man standing beside it.",
   "title": "File:Bison skull pile edit.jpg",
   "by": "Unknown photographer",
-  "when": "about 1892"
+  "when": "about 1892",
+  "ev": "ev-bison-destruction"
  },
  {
   "id": "u6-golden-spike",
@@ -354,7 +382,8 @@
   "alt": "Black-and-white photograph of two locomotives meeting nose to nose, with crowds of workers and officials on and around them and two men shaking hands in the center.",
   "title": "File:East and West Shaking hands at the laying of last rail Union Pacific Railroad - Restoration.jpg",
   "by": "Andrew J. Russell; restoration by Adam Cuerden",
-  "when": "1869"
+  "when": "1869",
+  "ev": "ev-transcontinental-railroad"
  },
  {
   "id": "u7-school-begins",
@@ -367,7 +396,8 @@
   "by": "Louis Dalrymple, Puck",
   "when": "1899",
   "stim": "ush7-stimg1",
-  "stitle": "Louis Dalrymple, cartoon in Puck, 1899"
+  "stitle": "Louis Dalrymple, cartoon in Puck, 1899",
+  "ev": "ev-spanish-american-war"
  },
  {
   "id": "u7-big-stick",
@@ -378,7 +408,8 @@
   "alt": "Cartoon of Theodore Roosevelt wading through the Caribbean Sea, carrying a large club and pulling a line of warships.",
   "title": "File:Tr-bigstick-cartoon.JPG",
   "by": "William Allen Rogers",
-  "when": "1904"
+  "when": "1904",
+  "ev": "ev-roosevelt-corollary"
  },
  {
   "id": "u7-hine-breaker",
@@ -400,7 +431,8 @@
   "alt": "Cartoon of a giant octopus with a Standard Oil storage tank as its head, its tentacles wrapped around the U.S. Capitol, a state house and industrial buildings, with one tentacle reaching toward the White House.",
   "title": "File:Next! LCCN2001695241.jpg",
   "by": "Udo J. Keppler",
-  "when": "1904"
+  "when": "1904",
+  "ev": "ev-standard-oil"
  },
  {
   "id": "u7-uncle-sam",
@@ -411,7 +443,8 @@
   "alt": "Poster of Uncle Sam in a top hat pointing directly at the viewer, with the words I want you for U.S. Army, nearest recruiting station.",
   "title": "File:I Want You for U.S. Army by James Montgomery Flagg.jpg",
   "by": "James Montgomery Flagg; restoration by Adam Cuerden",
-  "when": "1917"
+  "when": "1917",
+  "ev": "ev-wwi-mobilization"
  },
  {
   "id": "u7-migrant-mother",
@@ -433,7 +466,8 @@
   "alt": "Black-and-white photograph of a man and two small boys walking toward a shed half buried in drifting dust, with a hazy sky.",
   "title": "File:Farmer walking in dust storm Cimarron County Oklahoma2.jpg",
   "by": "Arthur Rothstein",
-  "when": "1936"
+  "when": "1936",
+  "ev": "ev-dust-bowl"
  },
  {
   "id": "u7-we-can-do-it",
@@ -444,7 +478,8 @@
   "alt": "Poster of a woman in a red bandana and blue work shirt flexing her arm, with the words We Can Do It! in a speech balloon.",
   "title": "File:We Can Do It! NARA 535413 - Restoration 2.jpg",
   "by": "J. Howard Miller; restoration by Adam Cuerden",
-  "when": "1942-1943"
+  "when": "1942-1943",
+  "ev": "ev-wwii-mobilization"
  },
  {
   "id": "u7-internment-order",
@@ -455,7 +490,8 @@
   "alt": "Black-and-white photograph of a printed government notice posted on a wall, giving instructions to all persons of Japanese ancestry.",
   "title": "File:San Francisco, California. Heads of families and single persons living alone, of Japanese ancestry, . . . - NARA - 537526.jpg",
   "by": "Dorothea Lange",
-  "when": "1942"
+  "when": "1942",
+  "ev": "ev-japanese-american-incarceration"
  },
  {
   "id": "u7-suffrage-map",
@@ -466,7 +502,8 @@
   "alt": "Map of the United States shaded to show where women had full suffrage, partial suffrage or none before 1920, with full suffrage concentrated in the West.",
   "title": "File:US Suffrage Map 1920.png",
   "by": "Woman Citizen (map attributed to Marjorie Shuler)",
-  "when": "1920"
+  "when": "1920",
+  "ev": "ev-nineteenth-amendment"
  },
  {
   "id": "u8-little-rock",
@@ -479,7 +516,8 @@
   "by": "U.S. Army",
   "when": "1957",
   "stim": "ush8-stimg1",
-  "stitle": "Photograph, Little Rock, Arkansas, September 1957"
+  "stitle": "Photograph, Little Rock, Arkansas, September 1957",
+  "ev": "ev-little-rock-nine"
  },
  {
   "id": "u8-march-washington",
@@ -490,7 +528,8 @@
   "alt": "Black-and-white photograph of an enormous crowd surrounding the Reflecting Pool on the National Mall, with signs and the Washington Monument in the distance.",
   "title": "File:View of Crowd at 1963 March on Washington.jpg",
   "by": "U.S. Information Agency",
-  "when": "1963"
+  "when": "1963",
+  "ev": "ev-march-on-washington"
  },
  {
   "id": "u8-vietnam-huey",
@@ -501,7 +540,8 @@
   "alt": "Photograph of a line of military helicopters flying low over rice paddies and trees.",
   "title": "File:UH-1D helicopters in Vietnam 1966.jpg",
   "by": "SFC James K. F. Dung, U.S. Army",
-  "when": "1966"
+  "when": "1966",
+  "ev": "ev-gulf-of-tonkin-resolution"
  },
  {
   "id": "u8-selma",
@@ -512,7 +552,8 @@
   "alt": "Black-and-white photograph of a long line of marchers, some carrying American flags, walking along a road.",
   "title": "File:The civil rights march from Selma to Montgomery, Alabama in 1965 LCCN2003675346.tif",
   "by": "Peter Pettus",
-  "when": "1965"
+  "when": "1965",
+  "ev": "ev-voting-rights-act-1965"
  },
  {
   "id": "u9-reagan-gorbachev",
@@ -523,7 +564,8 @@
   "alt": "Photograph of Ronald Reagan and Mikhail Gorbachev in overcoats walking together outdoors.",
   "title": "File:Reagan and Gorbachev (1985).jpg",
   "by": "White House Photo Office",
-  "when": "1985"
+  "when": "1985",
+  "ev": "ev-gorbachev"
  },
  {
   "id": "u9-wtc",
@@ -534,7 +576,8 @@
   "alt": "Photograph of rescue workers amid huge piles of smoking rubble and twisted steel where the World Trade Center towers stood.",
   "title": "File:September 14 2001.jpg",
   "by": "JO1 Preston Keres, U.S. Navy",
-  "when": "2001"
+  "when": "2001",
+  "ev": "ev-september-11"
  },
  {
   "id": "u9-nafta",
@@ -545,6 +588,7 @@
   "alt": "Photograph of three leaders standing behind a table where officials sign documents, with the flags of the United States, Canada and Mexico behind them.",
   "title": "File:President Bush, Canadian Prime Minister Brian Mulroney and Mexican President Carlos Salinas participate in the... - NARA - 186460.jpg",
   "by": "U.S. government photograph",
-  "when": "1992"
+  "when": "1992",
+  "ev": "ev-nafta"
  }
 ]
