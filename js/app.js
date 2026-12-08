@@ -249,11 +249,11 @@ R.test = () => {
   const head = `<div class="pagehead" style="margin-bottom:16px"><a class="link small" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'Back to practice'}</a><h1 style="margin-top:6px">${esc(T.title)}</h1></div>`;
   if (T.phase === 'done') return reviewTest(T, head);
   const done = qs.filter(q => T.ans[q.id] != null && T.ans[q.id] !== '').length;
-  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div><span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span><button class="btn sm pri" ${on('click','submit')}>Submit</button></div>` : '';
-  app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.' : `${qs.length} questions · answer, then submit.`}</p>` +
+  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>Submit</button></div>` : '';
+  app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? (qs.some(q => q.kind) ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish.' : 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.') : `${qs.length} questions · answer, then submit.`}</p>` +
     qs.map((q, i) => qCard(q, i, T)).join('') +
     `<button class="btn pri" style="width:100%" ${on('click',T.phase === 'grade' ? 'finish' : 'submit')}>${T.phase === 'grade' ? 'Finish grading' : 'Submit test'}</button>`;
-  if (T.phase === 'answer') {
+  if (T.phase === 'answer' && T.end) {
     const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("Time is up. Your test was submitted."); A.submit(); } };
     tick(); timer = setInterval(tick, 1000);
   }
@@ -311,11 +311,24 @@ A.finish = () => {
   S.tests = S.tests.slice(0, 100);
   commit(); render(); scrollTo(0, 0);
 };
+// Performance by unit, skill and section, with review suggestions (only for tests of 8+ questions).
+function breakdown(T, qs) {
+  if (qs.length < 8) return '';
+  const c = courseById(qs[0].c), H = window.HIST, grp = key => { const m = {}; qs.forEach(q => { const k = key(q); if (k == null) return; const g = m[k] ||= { s: 0, n: 0, qs: [] }; g.s += T.res[q.id] || 0; g.n += maxPts(q); g.qs.push(q); }); return Object.entries(m); };
+  const table = (title, rows, lab) => rows.length < 2 ? '' : `<div class="tw"><table class="t"><caption class="small" style="text-align:left;font-weight:600">${title}</caption><tr><th scope="col">Area</th><th scope="col" class="r">Points</th><th scope="col" class="r">Score</th></tr>${rows.map(([k, g]) => `<tr><td>${esc(lab(k))}</td><td class="r num">${g.s} / ${g.n}</td><td class="r num ${pct(g.s, g.n) < 60 ? 'bad' : ''}">${pct(g.s, g.n)}%</td></tr>`).join('')}</table></div>`;
+  const units = grp(q => q.u), weak = units.filter(([, g]) => pct(g.s, g.n) < 70).sort((a, b) => pct(a[1].s, a[1].n) - pct(b[1].s, b[1].n)).slice(0, 3);
+  const topics = k => [...new Set(units.find(([u]) => u === k)[1].qs.filter(q => q.t && (T.res[q.id] || 0) < maxPts(q)).map(q => q.t))].slice(0, 4);
+  const rec = weak.map(([u]) => `<li><a href="#/guides/${c.id}?u=${u}">Unit ${+u + 1}: ${esc(c.units[u])}</a>${topics(u).length ? ': review ' + topics(u).map(t => `<a href="#/guides/${c.id}?u=${u}&s=t${t.replace('.', '-')}">${t} ${esc(H?.TOPICS?.[t] || '')}</a>`).join(', ') : ''}</li>`).join('');
+  return `<section class="card" aria-labelledby="bdh"><h2 id="bdh">Performance breakdown</h2><div class="cgrid2">
+  ${table('By unit', units, u => `Unit ${+u + 1}: ${c.units[u]}`)}${table('By section', grp(q => q.kind ? q.kind.toUpperCase() : q.type === 'frq' ? 'Free response' : 'Multiple choice'), k => k)}${table('By skill', grp(q => q.sk), k => H?.SKILLS[k] || k)}</div>
+  ${rec ? `<h3 style="margin-top:16px">Review next</h3><ul>${rec}</ul>` : '<p class="small">No unit fell below 70%. Keep mixing timed practice with mistake review.</p>'}
+  <p class="muted small">This is a raw practice score with self-assessed free responses. It is not a predicted AP score: the College Board sets the conversion to the 1–5 scale for each exam and does not publish it in advance.</p></section>`;
+}
 function reviewTest(T, head) {
   const qs = T.qids.map(qById);
   const right = qs.filter(q => T.res[q.id] === maxPts(q)).length;
   app.innerHTML = head + `<div class="card score"><div class="ring" style="--p:${pct(T.score, T.max)}"><b>${pct(T.score, T.max)}%</b></div><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${right} of ${qs.length} fully correct · ${S.game ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
-  <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` +
+  <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` + breakdown(T, qs) +
     qs.map((q, i) => {
       const a = T.ans[q.id], c = courseById(q.c); let body = '';
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot">${'ABCDEF'[k]}</span><span>${esc(ch)}${k === q.a ? ' <b class="ctag">Correct answer</b>' : ''}${a === k ? ' <b class="ctag">Your answer</b>' : ''}</span></div>`).join('');
