@@ -288,3 +288,16 @@ kbd{border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4p
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}a.card:hover,.btn:active{transform:none}}
 [data-motion=reduce] *,[data-motion=reduce] *::before,[data-motion=reduce] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}[data-motion=reduce] a.card:hover,[data-motion=reduce] .btn:active{transform:none}
 html[data-text=lg]{font-size:112.5%}html[data-text=xl]{font-size:125%}
+
+/* History: stimuli, model responses, evidence bank, timelines */
+.stim{margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2)}.stim blockquote{margin:8px 0;padding:0;border:0;font-style:normal}.stim figure{margin:8px 0}.stim img{max-width:100%;height:auto;border-radius:6px}
+details.model{margin-top:10px}details.model summary{cursor:pointer;font-weight:600;min-height:32px}
+.evf select,.evf input{width:auto;min-width:10rem;flex:1 1 10rem}
+.evlist li{border-bottom:1px solid var(--line)}.evlist summary,.tl summary{cursor:pointer;padding:12px 0;min-height:44px}.evlist details>:not(summary){margin-left:4px}
+.evd{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0}.evd dt{font-weight:600;color:var(--muted)}.evd dd{margin:0}
+@media(max-width:640px){.evd{grid-template-columns:1fr}.evd dd{margin-bottom:8px}}
+.thc{display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:.8125rem;color:var(--muted);white-space:nowrap}.thc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--thc,var(--muted))}
+.th-NAT{--thc:oklch(.6 .14 25)}.th-WXT{--thc:oklch(.62 .12 75)}.th-GEO{--thc:oklch(.6 .12 145)}.th-MIG{--thc:oklch(.6 .1 200)}.th-PCE{--thc:oklch(.55 .14 265)}.th-WOR{--thc:oklch(.58 .14 305)}.th-ARC{--thc:oklch(.6 .14 350)}.th-SOC{--thc:oklch(.55 .03 250)}
+.tl{position:relative;margin:16px 0}.tli{display:grid;grid-template-columns:6.5rem 1fr;gap:12px;border-left:2px solid var(--line);padding-left:16px}.tly{padding-top:12px;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.tld h2{margin:24px 0 4px;color:var(--acc)}.tlc{display:block;margin-top:2px}
+@media(max-width:640px){.tli{grid-template-columns:1fr;gap:0}.tly{padding-top:8px}}

@@ -4,7 +4,7 @@ const { R, A, on, ic, esc, pct, commit, day, int } = window.APX;
 const st = () => window.APX.S, $ = s => document.querySelector(s), app = $('#app');
 // ---------- guides ----------
 window.GUIDES = window.GUIDES || {};
-const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(>"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?'’<]|$)/g, '$1<i>$2</i>');
+const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[\[(ev-[a-z0-9-]+)\]\]/g, (_, e) => `<a class="evl" href="#/evidence/apush?e=${e}">${esc(window.HIST?.evidence.find(x => x.id === e)?.name || e)}</a>`).replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(>"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?'’<]|$)/g, '$1<i>$2</i>');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 // Markdown subset: # unit/section (TOC), ## subsection (TOC), ### heading, - / 1. lists (2-space nesting),
 // | tables |, > [!key|example|warn|tip] Title callouts, ??? question + ": answer" lines, **bold**, *italic*, `code`.
@@ -17,7 +17,7 @@ function md(src, toc = [], depth = 0) {
     let m;
     if ((m = l.match(/^(#{1,3}) (.+)$/))) {
       const lvl = m[1].length, txt = m[2], um = txt.match(/^Unit (\d+)\b/);
-      const id = um ? 'u' + (um[1] - 1) : slug(txt) + '-' + toc.length;
+      const tm = txt.match(/^(\d+)\.(\d+) /), id = um ? 'u' + (um[1] - 1) : tm ? `t${tm[1]}-${tm[2]}` : slug(txt) + '-' + toc.length;
       if (lvl < 3 && !depth) toc.push([id, txt, lvl]);
       html += `<h${lvl + 1} id="${id}">${inl(txt)}</h${lvl + 1}>`; i++; continue;
     }
@@ -107,9 +107,10 @@ R.guides = (args, id) => {
       <div class="row wrap gtools"><label class="sr-only" for="gq">Search the ${esc(c.name)} guide</label><input id="gq" type="search" placeholder="Search the whole guide" autocomplete="off" ${on('input','gsearch',id,'$v')}>
       <label class="sr-only" for="gu">Go to unit</label><select id="gu" class="mobile-only" ${on('change','hash','$v')}>${P.map((_, i) => `<option value="${href(i)}" ${i === k ? 'selected' : ''}>${lab(i)}</option>`).join('')}</select></div>
       <div id="gres" class="gres" hidden></div>
-      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button>${cur.cards.length ? `<a class="btn" href="#/cards/${id}?u=${k - 1}">${ic('layers')} Flashcards (${cur.cards.length})</a>` : ''}</div>` : ''}</header>
+      ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button>${cur.cards.length || histCards(id, k - 1).length ? `<a class="btn" href="#/cards/${id}?u=${k - 1}">${ic('layers')} Flashcards (${cur.cards.length + histCards(id, k - 1).length})</a>` : ''}${histCards(id, k - 1).length ? `<a class="btn" href="#/timeline/${id}?u=${k - 1}">${ic('clock')} Timeline</a><a class="btn" href="#/evidence/${id}?u=${k - 1}">${ic('book')} Evidence bank</a>` : ''}</div>` : ''}</header>
     ${k ? '' : `<section aria-labelledby="ul"><h2 id="ul">Units</h2><ol class="plain gcards">${units}${P.length > P.nU + 1 ? `<li><a class="card" href="${href(P.nU + 1)}"><span class="mk" aria-hidden="true">${ic('file')}</span><span><b>Exam review and sources</b><span class="small">FRQ strategy, worked FRQs, lab skills, mixed review</span></span></a></li>` : ''}</ol></section>`}
     ${cur.html}${pager}</article></div>`;
+    if (args.s) document.getElementById(args.s)?.scrollIntoView();
     if (args.s) setTimeout(() => { const el = document.getElementById(args.s); if (el) { el.scrollIntoView(); el.classList.add('hit'); } }, 30);
     return;
   }
@@ -120,11 +121,14 @@ R.guides = (args, id) => {
 };
 A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
-// ---------- flashcards from the guide's self-check questions ----------
+// ---------- flashcards from the guide's self-check questions, plus history evidence entries and extra cards ----------
+const histCards = (id, u) => { const H = window.HIST; if (!H) return [];
+  return [...H.evidence.filter(e => e.c === id && e.u === u).map(e => ({ q: `${esc(e.name)} <span class="muted">(${esc(e.date)})</span>`, a: `${esc(e.def)}<p class="small"><b>Significance:</b> ${esc(e.sig)}</p>` })),
+    ...H.cards.filter(x => x.c === id && x.u === u).map(x => ({ q: esc(x.f), a: esc(x.b) }))]; };
 R.cards = (args, id) => {
   const c = courseById(id); if (!c) return (location.hash = '#/guides');
   if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading cards…</p>'; loadGuide(id).then(() => R.cards(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
-  const P = guideParts(id), u = int(args.u, 0, P.nU - 1, 0), cards = P[u + 1].cards;
+  const P = guideParts(id), u = int(args.u, 0, P.nU - 1, 0), cards = [...P[u + 1].cards, ...histCards(id, u)];
   let d = A.deck; if (!d || d.id !== id || d.u !== u) d = A.deck = { id, u, left: cards.map((_, i) => i).sort(() => Math.random() - 0.5), shown: false, again: new Set(), done: 0 };
   const back = `<a class="small toc-back" href="#/guides/${id}?u=${u}">${ic('back')} Unit ${u + 1}: ${esc(c.units[u])}</a>`;
   if (!d.left.length) {

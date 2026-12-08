@@ -15,6 +15,9 @@ window.COURSES = [
 window.courseById = id => COURSES.find(c => c.id === id);
 // Course status drives catalog badges and placeholders: 'ready' (reviewed against the CED), 'draft' (early content), 'planned'.
 window.COURSE_META = {
+  apush: { status: 'draft', blurb: 'Being rebuilt to the AP Biology standard: all 9 periods of the CED, stimulus-based questions, SAQ, DBQ and LEQ practice, an evidence bank and timelines.',
+    weights: ['4–6%', '6–8%', '10–17%', '10–17%', '10–17%', '10–17%', '10–17%', '10–17%', '4–6%'],
+    files: ['js/data/apush/core.js', ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(n => ['evidence', 'mcq', 'frq'].map(k => `js/data/apush/u${n}-${k}.js`))] },
   'ap-bio': { status: 'ready', reviewed: 'December 2026', figures: 55, blurb: 'All 8 units of the 2025 Course and Exam Description, with diagrams, micrographs, worked FRQs, and unit quizzes.',
     weights: ['8–11%', '10–13%', '12–16%', '10–15%', '8–11%', '12–16%', '13–20%', '10–15%'],
     // Released FRQs on AP Central (it keeps the last three years), mapped by unit: [year, question]

@@ -14,6 +14,7 @@ ok(`syntax checked ${js.length} files`);
 const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
 const data = [...read('index.html').matchAll(/<script src="(js\/data\/[^"]+)"/g)].map(m => m[1]);
 for (const f of data) vm.runInContext(read(f), ctx, { filename: f });
+for (const c of ctx.COURSES) for (const f of c.files || []) vm.runInContext(read(f), ctx, { filename: f });
 const { COURSES, QUESTIONS, COURSE_META } = ctx;
 
 // 3. Bank check
@@ -58,6 +59,33 @@ for (const c of COURSES) {
   if (nums.length !== c.units.length || nums.some((n, i) => n !== i + 1)) bad(`${f}: unit headings [${nums}] vs ${c.units.length} units`);
 }
 ok(`guides: ${COURSES.length} checked`);
+
+// APUSH: schema, references, duplicates, answer balance, counts toward docs/apush-plan.md targets
+{ const H = ctx.HIST, us = QUESTIONS.filter(q => q.c === 'apush' && !q.retired), evIds = new Set(H.evidence.map(e => e.id)), norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const topicOk = (u, t) => new RegExp(`^${u + 1}\\.\\d{1,2}$`).test(t) && (!H.TOPICS || H.TOPICS[t]);
+  const qtext = new Map(), pos = [0, 0, 0, 0];
+  for (const q of us) { const tag = q.id;
+    if (!/^ush\d-/.test(q.id)) bad(`${tag}: APUSH ids start with ush<unit>-`);
+    if (!topicOk(q.u, q.t)) bad(`${tag}: topic ${q.t} not in unit ${q.u + 1}`);
+    if (!H.SKILLS[q.sk]) bad(`${tag}: unknown skill ${q.sk}`);
+    if (!q.th.length || q.th.some(t => !H.THEMES[t])) bad(`${tag}: themes ${q.th}`);
+    if (q.s && !H.stims[q.s]) bad(`${tag}: missing stimulus ${q.s}`);
+    (q.docs || []).forEach(d => H.stims[d] || bad(`${tag}: missing document ${d}`));
+    (q.src || []).forEach(x => !x.startsWith('ev-') || evIds.has(x) || bad(`${tag}: unknown evidence ${x}`));
+    const k = norm((q.s || '') + q.q); if (qtext.has(k)) bad(`${tag}: duplicate of ${qtext.get(k)}`); else qtext.set(k, tag);
+    if (q.type === 'mcq') { if (q.ch.length !== 4 || q.why?.length !== 4 || q.why.some(w => String(w).trim().length < 20)) bad(`${tag}: needs 4 choices and 4 explanations`); else pos[q.a]++;
+      if (new Set(q.ch.map(norm)).size !== 4) bad(`${tag}: repeated choice`); }
+    if (q.type === 'frq') { if (!['saq', 'dbq', 'leq'].includes(q.kind)) bad(`${tag}: kind ${q.kind}`);
+      const pts = q.rubric.reduce((s, r) => s + r[0], 0); if (pts !== { saq: 3, dbq: 7, leq: 6 }[q.kind]) bad(`${tag}: ${q.kind} worth ${pts} points`);
+      if (q.kind === 'dbq' && (q.docs || []).length !== 7) bad(`${tag}: DBQ needs 7 documents`);
+      if (String(q.sample || '').length < (q.kind === 'saq' ? 200 : 1500)) bad(`${tag}: model response too short`); } }
+  for (const s of Object.values(H.stims)) { if (!s.credit) bad(`stimulus ${s.id}: no source credit`); if (s.kind === 'image' && (!s.alt || !fs.existsSync(path.join(root, s.img)))) bad(`stimulus ${s.id}: image or alt missing`); }
+  for (const e of H.evidence) { for (const f of ['name', 'date', 'type', 'def', 'ctx', 'sig', 'use']) if (!String(e[f] || '').trim()) bad(`${e.id}: evidence missing ${f}`);
+    if (!H.TYPES[e.type]) bad(`${e.id}: type ${e.type}`); if (!e.src?.length) bad(`${e.id}: no source`); (e.rel || []).forEach(r => evIds.has(r) || bad(`${e.id}: unknown related ${r}`)); (e.t || []).forEach(t => topicOk(e.u, t) || bad(`${e.id}: topic ${t}`)); }
+  if (evIds.size !== H.evidence.length) bad('APUSH: duplicate evidence id');
+  const n = us.filter(q => q.type === 'mcq').length; if (n >= 40 && Math.min(...pos) < n * 0.18) bad(`APUSH answer positions unbalanced: ${pos}`);
+  const kind = k => us.filter(q => q.kind === k).length;
+  ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.length} extra cards, ${Object.keys(H.stims).length} stimuli`); }
 
 if (errs.length) { console.error(errs.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 console.log('All checks passed');

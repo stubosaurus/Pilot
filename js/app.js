@@ -2,7 +2,7 @@
 // ================= state =================
 const KEY = 'apexly-state-v1';
 const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
-  favs: [], bookmarks: [], miss: [], reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '',
+  favs: [], bookmarks: [], miss: [], evs: [], evcol: {}, reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '',
   inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, text: 'md', motion: 'auto', game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -21,12 +21,14 @@ function shape(o, d = DEF) {
     else if (t === null) { if (v === null || typeof v === 'string') r[k] = v; }
     else if (typeof v === typeof t) r[k] = v; }
   if (d !== DEF) return r;
-  const known = id => typeof id === 'string' && QUESTIONS.some(q => q.id === id);
+  const known = id => typeof id === 'string' && (QUESTIONS.some(q => q.id === id) || /^ush\d/.test(id));
   if (!['md', 'lg', 'xl'].includes(r.text)) r.text = 'md'; if (!['auto', 'reduce'].includes(r.motion)) r.motion = 'auto';
+  const evId = x => typeof x === 'string' && /^ev-[a-z0-9-]{1,80}$/.test(x); r.evs = [...new Set(r.evs.filter(evId))];
+  r.evcol = Object.fromEntries(Object.entries(r.evcol).filter(([k, v]) => k.length <= 40 && Array.isArray(v)).slice(0, 30).map(([k, v]) => [k, [...new Set(v.filter(evId))]]));
   r.courses = statMap(r.courses); r.daily = statMap(r.daily);
   r.units = Object.fromEntries(Object.entries(r.units).filter(([c, v]) => courseById(c) && isObj(v)).map(([c, v]) => [c, statMap(v)]));
   r.favs = r.favs.map(validCfg).filter(Boolean).slice(0, 4);
-  r.bookmarks = [...new Set(r.bookmarks.filter(known))]; r.miss = [...new Set(r.miss.filter(id => known(id) && QUESTIONS.find(q => q.id === id).type !== 'frq'))].slice(-200);
+  r.bookmarks = [...new Set(r.bookmarks.filter(known))]; r.miss = [...new Set(r.miss.filter(id => known(id) && QUESTIONS.find(q => q.id === id)?.type !== 'frq'))].slice(-200);
   r.tests = r.tests.filter(t => isObj(t) && Number.isFinite(t.id) && Array.isArray(t.qids) && t.qids.every(known) && isObj(t.cfg) && (t.cfg.course === 'mixed' || validCfg(t.cfg)))
     .map(t => Object.assign({ title: 'Practice test', date: '', ans: {}, rub: {}, res: {}, score: 0, max: 0, got: 0 }, t)).slice(0, 100);
   r.owned = r.owned.filter(x => typeof x === 'string'); if (r.equipped.title === 'Grinder') r.equipped.title = 'Steady Learner'; r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
@@ -157,7 +159,7 @@ const toTop = $('#toTop'); addEventListener('scroll', () => { toTop.hidden = scr
 
 // ================= question pool =================
 function pool(cfg) {
-  return QUESTIONS.filter(q => q.c === cfg.course && (!cfg.units?.length || cfg.units.includes(q.u)) && (cfg.diff === 'all' || q.d === +cfg.diff) &&
+  return QUESTIONS.filter(q => q.c === cfg.course && !q.retired && (!cfg.units?.length || cfg.units.includes(q.u)) && (cfg.diff === 'all' || q.d === +cfg.diff) &&
     (cfg.type === 'mix' || (cfg.type === 'frq' ? q.type === 'frq' : q.type !== 'frq')));
 }
 const defCfg = c => ({ course: c, n: 10, time: 15, type: 'mcq', diff: 'all', units: [] });
@@ -266,10 +268,22 @@ function qCard(q, i, T) {
     body = `<textarea aria-label="Your response to question ${i + 1}" placeholder="Write your response…" ${T.phase !== 'answer' ? 'disabled' : ''} ${on('input','ans',q.id,'$v')}>${esc(a ?? '')}</textarea>`;
     if (T.phase === 'grade') body += rubricBox(q, T.rub[q.id], ['rub', q.id]);
   }
-  return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <span class="muted small">${esc(c.units[q.u])}${q.type === 'frq' ? ' · Free response, ' + maxPts(q) + ' points' : q.type === 'num' ? ' · Grid-in' : ''}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}</div>`;
+  return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <span class="muted small">${esc(c.units[q.u])}${q.type === 'frq' ? ' · Free response, ' + maxPts(q) + ' points' : q.type === 'num' ? ' · Grid-in' : ''}</span></div>${qTools(q)}</div>${qText(q)}${body}</div>`;
 }
+// Stimulus (passage, image, table) and DBQ documents for history items; plain prompt otherwise.
+const paras = t => String(t || '').split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+function stimHTML(s, n) {
+  if (!s) return '';
+  const head = `${n ? `<b>Document ${n}</b> ` : ''}${s.title ? `<span class="small">${esc(s.title)}</span>` : ''}`;
+  const body = s.kind === 'image' ? `<figure><img src="${esc(s.img)}" alt="${esc(s.alt || '')}" loading="lazy">${s.text ? `<figcaption class="small muted">${esc(s.text)}</figcaption>` : ''}</figure>`
+    : s.kind === 'table' ? `<div class="tw"><table class="t">${s.rows.map((r, i) => `<tr>${r.map(x => i ? `<td>${esc(x)}</td>` : `<th scope="col">${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>${s.text ? paras(s.text) : ''}`
+    : `<blockquote>${paras(s.text)}</blockquote>`;
+  return `<div class="stim">${head ? `<div>${head}</div>` : ''}${body}${s.credit ? `<div class="faint small">${esc(s.credit)}</div>` : ''}</div>`;
+}
+const qText = q => { const H = window.HIST?.stims || {}; return stimHTML(H[q.s]) + (q.docs || []).map((d, k) => stimHTML(H[d], k + 1)).join('') + (q.kind ? paras(q.q) : `<p>${esc(q.q)}</p>`); };
+const sampleHTML = q => q.kind ? `<details class="model"><summary>Model response and scoring notes</summary>${paras(q.sample)}${q.notes ? `<b>Scoring notes</b>${paras(q.notes)}` : ''}</details>` : `<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div>`;
 function rubricBox(q, checks, cb) {
-  return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}</span></label>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div></div>`;
+  return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}${r[3] ? `<span class="muted small" style="display:block">${esc(r[3])}</span>` : ''}</span></label>`).join('')}${sampleHTML(q)}</div>`;
 }
 A.choose = (id, k) => { A.test.ans[id] = k; render(); };
 A.rub = (id, k, v) => { A.test.rub[id][k] = v; };
@@ -306,8 +320,8 @@ function reviewTest(T, head) {
       const a = T.ans[q.id], c = courseById(q.c); let body = '';
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot">${'ABCDEF'[k]}</span><span>${esc(ch)}${k === q.a ? ' <b class="ctag">Correct answer</b>' : ''}${a === k ? ' <b class="ctag">Your answer</b>' : ''}</span></div>`).join('');
       else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
-      else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? 'Earned' : 'Missed'}: ${esc(r[1])}</div>`).join('')}<div class="muted small" style="margin-top:6px"><b>Sample:</b> ${esc(q.sample)}</div></div>`;
-      return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${guideLink(q)}</div>`;
+      else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? 'Earned' : 'Missed'}: ${esc(r[1])}</div>`).join('')}${sampleHTML(q)}</div>`;
+      return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div>${qText(q)}${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${guideLink(q)}</div>`;
     }).join('');
 }
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
@@ -333,7 +347,7 @@ R.unlimited = () => {
   const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
   <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row${S.game ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
-  <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div><p>${esc(q.q)}</p>${body}${res}</div>
+  <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div>${qText(q)}${body}${res}</div>
   <div class="row">${q.type === 'mcq' && !U.done && S.game ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} data-click="uHint">50/50 hint (${S.inv.hint} left)</button>` : ''}
   <button class="btn pri" style="flex:1" data-click="uNext">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
 };
@@ -370,7 +384,7 @@ A.report = id => dialog({ title: 'Report a problem with this question', body: 'Y
 R.bookmarks = () => {
   const qs = S.bookmarks.map(qById).filter(Boolean);
   app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" data-click="bmTest">Practice bookmarks as a test</button>' : ''}</div>` +
-    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div><p>${esc(q.q)}</p>${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with the star button during practice.</p>');
+    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div>${qText(q)}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with the star button during practice.</p>');
 };
 A.missTest = () => { const ids = shuffle(S.miss.slice(-20)); A.test = { cfg: { course: 'mixed', n: ids.length, time: ids.length * 2, type: 'mix' }, qids: ids, ans: {}, phase: 'answer', end: Date.now() + ids.length * 120000, title: 'Missed questions' }; location.hash = '#/test'; };
 A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
@@ -404,12 +418,16 @@ A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'Th
 A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else { ls.del(KEY); ls.del('apexly-session'); } render(); };
 
 // ================= router =================
+// Large courses (COURSE_META files) load on demand; ordered, parallel downloads. Started after the first render.
+let lazyDone = !COURSES.some(c => c.files), lazyP = null;
+const lazyAll = () => lazyP ||= Promise.all(COURSES.filter(c => c.files).flatMap(c => c.files).map(src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = no; document.head.append(s); }))).then(() => { lazyDone = true; }, e => { lazyP = null; throw e; });
 function render() {
   // Keep keyboard focus across re-renders: refocus the same control, or main if it is gone.
   const ae = document.activeElement, inApp = ae && ae !== app && app.contains(ae);
   const fid = inApp && ae.id, fact = inApp && ae.dataset.click, fargs = inApp && ae.dataset.args;
   const [path, qs] = location.hash.slice(2).split('?'), [r, id] = (path || 'home').split('/');
   const args = Object.fromEntries(new URLSearchParams(qs || ''));
+  if (!lazyDone && path && r !== 'home') { app.innerHTML = '<p class="muted">Loading…</p>'; lazyAll().then(render, () => (app.innerHTML = '<p class="bad">Could not load course data. Check your connection and reload.</p>')); return; }
   (R[r] || R.home || R.dashboard)(args, id);
   chrome(); window.APX.afterRender?.();
   if (inApp) { const el = (fid && document.getElementById(fid)) || (fact && [...app.querySelectorAll(`[data-click="${CSS.escape(fact)}"]`)].find(x => x.dataset.args === fargs)); (el && !el.disabled ? el : app).focus({ preventScroll: true }); }
@@ -421,5 +439,5 @@ window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuff
 app.addEventListener('animationend', () => app.classList.remove('enter'));
 window.addEventListener('hashchange', () => { app.classList.remove('enter'); render(); void app.offsetWidth; app.classList.add('enter'); scrollTo(0, 0); document.querySelector('details.more')?.removeAttribute('open'); app.focus({ preventScroll: true });
   const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + BRAND.name; });
-document.addEventListener('DOMContentLoaded', () => { checkAch(); render(); });
+document.addEventListener('DOMContentLoaded', () => { checkAch(); render(); if (!lazyDone) setTimeout(() => lazyAll().catch(() => {}), 1500); });
 })();
