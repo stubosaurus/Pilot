@@ -83,6 +83,7 @@ ok(`guides: ${COURSES.length} checked`);
   for (const e of H.evidence) { for (const f of ['name', 'date', 'type', 'def', 'ctx', 'sig', 'use']) if (!String(e[f] || '').trim()) bad(`${e.id}: evidence missing ${f}`);
     if (!H.TYPES[e.type]) bad(`${e.id}: type ${e.type}`); if (!e.src?.length) bad(`${e.id}: no source`); (e.rel || []).forEach(r => evIds.has(r) || bad(`${e.id}: unknown related ${r}`)); (e.t || []).forEach(t => topicOk(e.u, t) || bad(`${e.id}: topic ${t}`)); }
   if (evIds.size !== H.evidence.length) bad('APUSH: duplicate evidence id');
+  { const g = fs.readFileSync(path.join(root, 'js/guides/apush.js'), 'utf8'), miss = [...new Set([...g.matchAll(/\[\[(ev-[a-z0-9-]+)\]\]/g)].map(m => m[1]))].filter(i => !evIds.has(i)); if (miss.length) console.log(`note: ${miss.length} guide evidence links not yet written`); if (process.env.STRICT && miss.length) bad('guide links to unknown evidence: ' + miss.join(', ')); }
   const n = us.filter(q => q.type === 'mcq').length; if (n >= 40 && Math.min(...pos) < n * 0.18) bad(`APUSH answer positions unbalanced: ${pos}`);
   const kind = k => us.filter(q => q.kind === k).length;
   ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.length} extra cards, ${Object.keys(H.stims).length} stimuli`); }
