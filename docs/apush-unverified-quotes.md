@@ -7,10 +7,11 @@ Primary archives (loc.gov, archives.gov, avalon, presidency.ucsb.edu, wikisource
 - u8-dbq: Southern Manifesto "clear abuse of judicial power" (Congressional Record text); signer count softened (sources vary).
 - u4-dbq: Jackson 1830 message (teachingamericanhistory.org); Marshall, Cherokee Nation (30 U.S. 1, govinfo; comma fixed to reporter text) and Worcester (31 U.S. 515 excerpt, museumofthenewsouth.org).
 - u7-dbq: Wilson neutrality (presidency.ucsb.edu), Zimmermann (army.mil, NARA translation), Debs Canton (marxists.org), Lodge Aug. 12, 1919 (Congressional Record v. 58 p. 3784 via Wikiquote; transcriptions vary). Wilson "too proud to fight", "safe for democracy" and Point I are standard texts, not individually searched.
+- u8-dbq: Kennedy inaugural (presidency.ucsb.edu), Nixon Nov. 3, 1969 (teachingamericanhistory.org), Eisenhower dominoes (source confirmed; full sentence not shown in results), Truman Doctrine (presidency.ucsb.edu), Marshall Harvard (nato.int), Eisenhower farewell (pbs.org), LBJ March 15, 1965 (presidency.ucsb.edu; "it's" contractions restored). Tonkin House vote reported as 416-0 or 414-0; credit now says "unanimously" (Senate 88-2 consistent).
 - u8-mcq ush8-stx1: Smith, Declaration of Conscience (senate.gov PDF).
 
 ## Still unverified
 - u4-dbq vote count: Removal Bill Senate 28-19.
-- u8-dbq: Truman Doctrine, Marshall (Harvard), Eisenhower x3 (dominoes, farewell, Little Rock), Kennedy inaugural, Tonkin Resolution (votes 416-0, 88-2), EO 9981, Brown, CRA 1964 Title II, LBJ March 15 1965, VRA §2.
+- u8-dbq: Eisenhower Little Rock, Tonkin resolution clause, EO 9981, Brown, CRA 1964 Title II, VRA §2 (statute texts; low risk).
 - u3-mcq ush3-stx1: Crèvecoeur, Letter III.
 - Earlier-session stimuli in units 1-9 `u{N}-frq.js` and `u{N}-mcq.js`: status not recorded; treat as unverified.
