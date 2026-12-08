@@ -1,10 +1,10 @@
 # Handoff
 
-Read this first, then ROADMAP.md (Current state, Recommended next steps). Operating rules and owner priorities are in CLAUDE.md; design rules in DESIGN.md.
+Read this first, then ROADMAP.md (Current state, Recommended next steps). Rules: CLAUDE.md (single agent, no subagents, token-efficient). Design: DESIGN.md.
 
-- Branch: claude/peaceful-gauss-c2oy8d (not merged to main yet). Commit and push after each task.
-- Priorities (2026-12-08): accounts (dev only), legal baseline, then AP US History; AP Biology maintained.
-- Verify: `node tools/check.js`, `tools/browser-check.js`, and for accounts `tools/account-check.js` against tools/dev-backend (setup in its README; Postgres and the `pg` driver live outside the repo and must be reinstalled in a new container).
-- Accounts are off in the repo (`js/config.js` backend null). Enabling them needs the owner (docs/LAUNCH_CHECKLIST.md, Accounts).
-- Owner-only steps pending: deploy (docs/DEPLOY.md), Supabase project, operator details and legal review.
-- Released-FRQ links (js/data/courses.js `released`): when 2026 FRQs are released, add them and drop 2023.
+- Branch claude/peaceful-gauss-c2oy8d; commit and push after each task.
+- Focus (owner, 2026-12-08): AP US History primary; accounts ON HOLD (code kept, `js/config.js` backend null); AP Bio maintained.
+- APUSH status: `node tools/apush-status.js` (guide topics, data counts). Guides: all 9 units drafted in docs/apush-drafts/ (build: `node tools/build-guide.js apush`; check: `node tools/check.js`). Unaudited for accuracy.
+- Evidence written: units 1, 2, 4, 6, 9. TODO: 3, 5, 7, 8 evidence; MCQs, SAQs, DBQs, LEQs (all units, files js/data/apush/u{N}-mcq/frq.js); extra flashcards; exams; visuals; accuracy review; coverage matrix in docs/apush-coverage.md.
+- Next task: write unit 3 evidence (u3-evidence.js) from docs/apush-drafts/u3.md `[[ev-...]]` refs, then 5, 7, 8; then Unit 1 MCQs.
+- Owner-only: deploy, Supabase project, legal review, paid services.
