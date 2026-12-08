@@ -6,6 +6,6 @@
   1. DONE 2026-12-08: answer-length bias fixed (key longest 94% -> 24%; check.js now fails a unit over 40% or any key >1.5x the longest distractor). Edit tool: tools/apush-mcq-edit.js.
   2. DONE 2026-12-08: all per-unit targets met (apush-status: 0 short; 457 MCQ, 109 extra cards).
   3. DONE 2026-12-08: quotation verification of all DBQ docs and high-risk stimuli (WebSearch; 8+ errors fixed; status in docs/apush-unverified-quotes.md). Evidence date audit: no errors.
-  4. IN PROGRESS: guide depth. 23 topics under the plan's 500-word minimum (u6: 6.1-6.14 + review; u4: 4.6-4.14 + review). Measure with the python snippet in PROGRESS or count words per `##` in docs/apush-drafts/u{4,6}.md; rebuild with tools/build-guide.js.
+  4. DONE 2026-12-08: guide depth. Every APUSH topic now >= 500 words (u4 and u6 expanded; guide 101k words). Rebuild with tools/build-guide.js apush.
   5. Images (none yet for APUSH; upload.wikimedia.org reachable), preview republish.
 - Owner-only: deploy, Supabase project, legal review, paid services, fast-forwarding main.

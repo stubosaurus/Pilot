@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-08 Guide depth: 23 short topics in Units 4 and 6 expanded to the plan's 500-word minimum (analysis, exam angle, key terms; evidence links valid). Verified: check.js, browser-check.js, per-topic word count.
 - 2026-12-08 Quote verification (WebSearch): u4/u7/u8 DBQ quotations checked; fixed Cherokee 1830 attribution, Frelinghuysen date, Marshall punctuation, LBJ transcript, Leonard (wording, 1775, Massachusetts Gazette); softened Southern Manifesto and Tonkin House counts; las Casas modern-translation text replaced with paraphrase. Verified: check.js. Status in docs/apush-unverified-quotes.md.
 - 2026-12-08: Text size and reduced-motion preferences (synced with state); security review of accounts with all findings fixed (account-check 21/21).
 - 2026-12-08: Accounts (dev only): Supabase schema with RLS, js/account.js (sign up/in/out, recovery, profile, sync with merge, migration, export, delete), dev backend stand-in, tools/account-check.js 20/20 passing; browser-check passes with accounts off.
