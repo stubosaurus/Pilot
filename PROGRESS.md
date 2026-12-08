@@ -41,3 +41,6 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 ## 2026-12-08 APUSH resumed
 - Added js/data/bank-apush.js: 40 original CED-aligned MCQs (answer positions rotated at load, explanation letters remapped) + 1 SAQ + 1 LEQ. Verified: node tools/check.js passes. Not yet browser-checked.
 - Next: expand APUSH guide (6.9k words, target 20k), more MCQs/SAQ/DBQ per unit (≥12 MCQ each), exam list.
+
+## 2026-12-08 sync + LEQs
+- Merged peaceful-gauss (APUSH drafts, 500 evidence, 424 MCQ, 54 SAQ, 10 DBQ) into determined-pascal; all other branches were already ancestors. Removed my 103-MCQ draft banks (core.js retires legacy apush items). Trimmed project agents/skills/commands (agent descriptions 2290->265 chars, skills 1938->1057, commands 531->74); CLAUDE.md gained session startup. Added 27 LEQs; check.js passes. Browser/axe not re-run.
