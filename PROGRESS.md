@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-08 APUSH visuals: 50 individually license-checked Commons images (PD/CC; creator, date, source, license in img/apush/CREDITS.md) + 4 original SVG data charts; inline guide figures with captions and credits, evidence/timeline figures, 24 image/chart MCQs. Removed orphan u8-silent-spring.jpg (suspect license). Verified: check.js, browser-check.js (axe), screenshots; preview republished.
 - 2026-12-08 Guide depth: 23 short topics in Units 4 and 6 expanded to the plan's 500-word minimum (analysis, exam angle, key terms; evidence links valid). Verified: check.js, browser-check.js, per-topic word count.
 - 2026-12-08 Quote verification (WebSearch): u4/u7/u8 DBQ quotations checked; fixed Cherokee 1830 attribution, Frelinghuysen date, Marshall punctuation, LBJ transcript, Leonard (wording, 1775, Massachusetts Gazette); softened Southern Manifesto and Tonkin House counts; las Casas modern-translation text replaced with paraphrase. Verified: check.js. Status in docs/apush-unverified-quotes.md.
 - 2026-12-08: Text size and reduced-motion preferences (synced with state); security review of accounts with all findings fixed (account-check 21/21).
