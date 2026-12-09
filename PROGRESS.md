@@ -3,7 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
-- 2026-12-09: Near-duplicate cleanup with new tools/near-dupes.js (word-overlap scan; check.js only catches exact duplicates): rewrote 10 items in place that repeated older ones (psy2-m067, m068, m070; psy3-m073; mac1-m038, m041, m045, m046; mac2-m054; mac3-m075, m077) as distinct questions on the same topics; ids kept, exams unchanged. Remaining pairs at >= 0.55 checked by hand and distinct. check.js and browser-check pass.
+- 2026-12-09: Near-duplicate cleanup with new tools/near-dupes.js (word-overlap scan; check.js only catches exact duplicates): rewrote 11 items in place that repeated older ones (psy2-m067, m068, m070; psy3-m073; mac1-m038, m041, m045, m046; mac2-m054; mac3-m075, m077) as distinct questions on the same topics; ids kept, exams unchanged. Remaining pairs at >= 0.55 checked by hand and distinct. check.js and browser-check pass.
 - 2026-12-09: AP Macro +2 MCQs on 6.3 (reciprocal exchange rates; one draft duplicated mac6-m008 and was replaced); bank 382. check.js passes.
 - 2026-12-09: AP Psychology +4 MCQs on 3.7 (generalization, CS-US timing) and 3.9 (latent learning, learning vs performance in Bandura's modeling studies); bank 349. check.js and browser-check pass (browser-check now takes about 2 minutes).
 - 2026-12-09: AP Psychology +6 MCQs on topics 2.4 (encoding), 2.6 (retrieval), 3.2 (physical development); bank 345. check.js passes.
