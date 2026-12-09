@@ -6,7 +6,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796828630-67b6 (f44fedd) (updated by Claude only).
+- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796828820-014b (603a417) (updated by Claude only).
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
@@ -45,7 +45,7 @@ Unblocked backlog is done (2026-12-09): Bio and all older banks explain every ch
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
 - Verified commit: see git log (2026-12-09; check.js, psych-status, browser-check passed).
-- Next task: none unblocked in the current scope (Psych third exam waits for expert review per ROADMAP Phase 2d). Next weekly cycle: Phase 2e visual refinement (/unslop).
+- Next task: none required in the current scope; optional depth: more Psych/Macro items beyond targets (exam builders pin earlier items, so new items never change existing exams). Next weekly cycle: Phase 2e visual refinement (/unslop).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
