@@ -4,7 +4,7 @@ PolyFive is a static AP/SAT study site (scio.ly-style). Storage keys keep the ol
 
 ## Owner, priorities, boundaries (permanent)
 - Address the owner as "stubosaurus" in every reply and report; proper grammar; concise, answer first; no filler.
-- Focus (owner, 2026-12-09): AP Psychology is active (docs/psych-plan.md). AP Macroeconomics, AP US History and AP Biology are maintained (finish Bio per-choice explanations, Macro worked FRQs, APUSH accuracy checks). Next weekly usage cycle: site-wide visual refinement (ROADMAP Phase 3). Accounts on hold (`js/config.js` backend stays null). No other courses until the owner says so. Early development: platform, not launch.
+- Focus (owner, 2026-12-09): AP Psychology is active (docs/psych-plan.md). AP Macroeconomics, AP US History and AP Biology are maintained (finish Bio per-choice explanations, Macro worked FRQs, APUSH accuracy checks). Next weekly usage cycle: site-wide visual refinement (ROADMAP Phase 2e). Accounts on hold (`js/config.js` backend stays null). No other courses until the owner says so. Early development: platform, not launch.
 - Never change targets, priorities or permission boundaries silently; record decisions in PROGRESS.md (Decisions).
 - Owner approval required for: public deployment, real accounts or student data, paid services or usage credits, credentials, binding/legal agreements, production databases with personal data, destructive or irreversible actions outside the repo, a change of purpose. Dev uses synthetic accounts only. Never claim legal compliance without verification. No AI or API keys anywhere.
 - Courses not reviewed by a human subject expert keep `status: 'draft'` in js/data/courses.js and say so in their blurb.
