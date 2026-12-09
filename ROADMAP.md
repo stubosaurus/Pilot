@@ -16,6 +16,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Gamification reviewed (docs/gamification-review.md): no real money or random rewards; defaults applied (no streak multiplier or freeze, study-based achievements, Game features toggle on by default, bots labeled).
 
 ## 2. Recommended next steps
+-4. **Critical (owner, 2026-12-09)** AP Psychology to the Bio/APUSH/Macro standard per docs/psych-plan.md (Phase 2d): 100% of the fall 2024 CED (5 units, 35 topics), guide, 300 MCQ, AAQ/EBQ FRQs, flashcards, diagrams, research-method examples, 2 exams. Also finish: AP Bio per-choice explanations, Macro worked FRQs, APUSH Columbus translation check.
+-3. **High (owner, 2026-12-09; next weekly usage cycle)** Site-wide visual refinement (Phase 2e): run /unslop; typography, spacing, navigation, layout and hierarchy; dashboards, course pages, guides, quizzes, progress; upgrade graphics and interactive visuals; mobile and theme consistency; a distinctive PolyFive identity (DESIGN.md wins). Judge rendered pages (screenshots at 1280/390), keep all functionality and content.
 -2. **Critical (owner, 2026-12-09)** AP Macroeconomics to the APUSH standard per docs/macro-plan.md (Phase 2c): plan targets, graphs and flashcards done 2026-12-09; next a third exam and expert review. APUSH is content-complete; maintain it.
 -1. **Done 2026-12-09 (maintain)** APUSH to primary-resource quality per docs/apush-plan.md targets (9 guides, 100% CED topics, 360–540 MCQ, 45–60 SAQ, 12–18 DBQ, 27–36 LEQ, 3–5 exams, 400–600 cards, timelines and evidence bank for all units). Track per topic in docs/apush-coverage.md. Accounts on hold.
 0. **High** Accounts, remaining dev work: (a) [x] synced accessibility preferences (text size, reduced motion) in state; (b) [x] security review (2026-12-08: 1 high, 3 medium, 3 low fixed: login-CSRF guard on email links, server state sanitized, tokens removed on reset/consent change, table grants revoked, generic sign-in error; dev server bound to localhost; account-check 21/21); (c) (blocked: owner creates a Supabase project) verify against hosted Supabase. Then start Phase 2b: AP US History.
@@ -153,6 +155,20 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] 6 more graphs (business cycle, inflationary gap, LRAS growth, SRPC shift, loanable funds supply, forex supply) and 14 graph MCQs (verified 2026-12-09: render check, check.js, browser-check).
 - [x] Model graphs in FRQ model answers (6 Macro FRQs; new adas-decrease graph; app.js shows q.sg inside the model response). Verified 2026-12-09: check.js, browser-check.
 - [ ] More graph MCQs (FRQ-style graph drawing prompts); human expert accuracy review (owner).
+
+### Phase 2d: AP Psychology (owner, 2026-12-09; spec docs/psych-plan.md)
+- [x] Plan: fall 2024 CED units, 35 topics, exam format, targets, schema (docs/psych-plan.md).
+- [ ] Guide: every topic >= 400 words, research-method examples, self-tests (docs/ap-psych-drafts; replaces the old short guide).
+- [ ] Bank: 60 MCQ per unit with per-choice explanations; data/study stimuli; AAQ and EBQ per unit with 7-point rubrics.
+- [ ] Diagrams (original SVG) as guide figures and MCQ stimuli; flashcards >= 15 per unit.
+- [ ] 2 full-length exams; human expert review (owner).
+- [ ] Maintenance: AP Bio per-choice explanations; Macro worked FRQs in the guide outro; APUSH Columbus translation (blocked: archive.org refused by proxy).
+
+### Phase 2e: Visual refinement (owner, 2026-12-09; start at the next weekly usage reset)
+- [ ] /unslop audit of every route at 1280 and 390, then fixes in DESIGN.md order: type, spacing, navigation, layout, hierarchy, color and themes.
+- [ ] Dashboards, course pages, guides, quizzes and progress views redesigned and verified on rendered pages.
+- [ ] Educational visuals upgraded (diagrams, charts, maps, interactive figures); consistent across courses.
+- [ ] Mobile responsiveness and theme consistency verified (browser-check, axe, contrast).
 
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.

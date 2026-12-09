@@ -40,6 +40,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - Source hosts allowed in the cloud environment: en.wikisource.org (rate-limited; space requests), archive.org (use /stream/ID/ID_djvu.txt; /download redirects to a blocked host), avalon.law.yale.edu; founders.archives.gov returns 202 without content. Do not spoof user agents.
 
 ## Decisions (defaults chosen without the owner; revisit if needed)
+- 2026-12-09 (owner): AP Psychology becomes the active course (docs/psych-plan.md); Macro, APUSH and Bio are maintained. The next weekly usage cycle focuses on site-wide visual refinement (ROADMAP Phase 2e). Model default per owner: Sonnet medium; Opus only for complex tasks (the owner switches models; agents cannot).
 - 2026-12-09 (owner): Claude Code and Codex share the project. Shared rules in AGENTS.md (CLAUDE.md imports it); integration branch claude/determined-pascal-32w6xk; Codex works on codex/<task> branches; tasks are claimed in the HANDOFF.md Task board before editing; merges only, no force-push or reset.
 - 2026-12-09 (owner): keep adding practice questions wherever useful; run duplicate checks only after large milestones (every ~50 new questions), not after each batch.
 - 2026-12-09 (owner): keep working autonomously on APUSH; once APUSH is judged finished, begin AP Macroeconomics (lifts the hold on that one course only; others stay on hold).

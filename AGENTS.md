@@ -4,7 +4,7 @@ PolyFive is a static AP/SAT study site (scio.ly-style). Storage keys keep the ol
 
 ## Owner, priorities, boundaries (permanent)
 - Address the owner as "stubosaurus" in every reply and report; proper grammar; concise, answer first; no filler.
-- Focus (owner, 2026-12-09): AP Macroeconomics is active (docs/macro-plan.md). AP US History is content-complete and maintained (docs/apush-plan.md, binding targets). AP Biology is maintained (the minimum quality bar). Accounts on hold (code kept; `js/config.js` backend stays null). No other courses until the owner says so. Early development: platform, not launch.
+- Focus (owner, 2026-12-09): AP Psychology is active (docs/psych-plan.md). AP Macroeconomics, AP US History and AP Biology are maintained (finish Bio per-choice explanations, Macro worked FRQs, APUSH accuracy checks). Next weekly usage cycle: site-wide visual refinement (ROADMAP Phase 3). Accounts on hold (`js/config.js` backend stays null). No other courses until the owner says so. Early development: platform, not launch.
 - Never change targets, priorities or permission boundaries silently; record decisions in PROGRESS.md (Decisions).
 - Owner approval required for: public deployment, real accounts or student data, paid services or usage credits, credentials, binding/legal agreements, production databases with personal data, destructive or irreversible actions outside the repo, a change of purpose. Dev uses synthetic accounts only. Never claim legal compliance without verification. No AI or API keys anywhere.
 - Courses not reviewed by a human subject expert keep `status: 'draft'` in js/data/courses.js and say so in their blurb.
@@ -30,6 +30,7 @@ Static SPA, no build step, no runtime dependencies. Vanilla JS (classic scripts)
 - index.html shell; js/app.js (state, grading, router, practice/test); js/pages.js; js/guides.js (guide renderer, flashcards from `???` self-tests plus HIST cards); js/progress.js; js/game.js; js/history.js (APUSH evidence and timelines).
 - js/data/courses.js: courses, COURSE_META (status, blurb, `files` loaded on demand). js/data/exams.js: full exams (tools/build-apush-exams.js, tools/build-macro-exams.js).
 - APUSH: js/data/apush/ (core.js helpers; u{N}-evidence/mcq/frq.js; ids `ush{N}-m###`, never renumber); guide built from docs/apush-drafts.
+- AP Psychology: js/data/psych/ (same pattern as Macro; ids `psy{N}-m###`); guide from docs/ap-psych-drafts; diagrams in img/ap-psych/.
 - AP Macro: js/data/macro/ (core.js helpers `MAC.M/num/frq`, stimuli and cards; u{1-6}.js; ids `mac{N}-m###`, `mac{N}-f##`, never renumber); guide built from docs/ap-macro-drafts; graphs in img/ap-macro/.
 - Other banks: js/data/bank*.js, questions.js (helpers M, N, F; unique id prefixes).
 - Guides: js/guides/<id>.js (`GUIDES[id] = String.raw`). Build: `node tools/build-guide.js <apush|ap-macro>`.
