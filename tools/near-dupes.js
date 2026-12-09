@@ -2,6 +2,7 @@
 global.window = global; const fs = require('fs'), vm = require('vm');
 const [c = 'ap-psych', th = '0.5', pre = ''] = process.argv.slice(2);
 vm.runInThisContext(fs.readFileSync('js/data/courses.js', 'utf8'));
+for (const f of ['questions.js', 'bank2.js', ...fs.readdirSync('js/data').filter(f => f.startsWith('bank-bio')).sort()]) vm.runInThisContext(fs.readFileSync('js/data/' + f, 'utf8'));
 for (const f of (COURSE_META[c] || {}).files || []) vm.runInThisContext(fs.readFileSync(f, 'utf8'));
 const tok = s => new Set(String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3));
 const qs = QUESTIONS.filter(q => q.c === c && q.type === 'mcq' && !q.retired).map(q => [q, tok(q.q + ' ' + q.ch[q.a])]);
