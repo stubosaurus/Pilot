@@ -169,5 +169,22 @@ const yticks = vals => vals.map(v => t(P.x0 - 6, gy(v / 100) + 4, v, { a: 'end',
     t(gx(0.99), gy(0.56), 'Variable-interval', { size: 11, c: '#7a4ea8', a: 'end' }) + t(gx(0.99), gy(0.46), 'Fixed-interval', { size: 11, c: C2, a: 'end' }) + t(gx(0.99), gy(0.40), '(scalloped)', { size: 11, c: C2, a: 'end' });
   D['schedules'] = svg('Cumulative response curves: variable-ratio is steepest and steady, fixed-ratio steep with pauses after rewards, variable-interval moderate and steady, fixed-interval scalloped', b); }
 
+// 15. Yerkes-Dodson law
+{ const curve = (mu, sd, h) => { const a = []; for (let i = 0; i <= 60; i++) { const x = i / 60; a.push([x, 0.05 + h * Math.exp(-((x - mu) ** 2) / (2 * sd * sd))]); } return a; };
+  let b = axes('Arousal (low to high)', 'Performance') + poly(curve(0.62, 0.2, 0.85)) + poly(curve(0.34, 0.17, 0.7), C2, 1);
+  b += ln(gx(0.62), gy(0.9), gx(0.62), P.y0, '#bbb', 1, 1) + ln(gx(0.34), gy(0.75), gx(0.34), P.y0, '#bbb', 1, 1) +
+    t(gx(0.8), gy(0.85), 'Easy task', { size: 12, c: C1, b: 1 }) + t(gx(0.06), gy(0.8), 'Difficult task', { size: 12, c: C2, b: 1 }) +
+    t(gx(0.34), P.y0 + 16, 'optimum', { a: 'middle', size: 10, c: C2 }) + t(gx(0.62), P.y0 + 16, 'optimum', { a: 'middle', size: 10, c: C1 });
+  D['yerkes-dodson'] = svg('Yerkes-Dodson law: performance rises then falls as arousal increases; the difficult-task curve peaks at lower arousal than the easy-task curve', b); }
+
+// 16. Theories of emotion
+{ const sb = (x, y, w, s, c) => box(x, y, w, 30, s, c || '#eef3f9');
+  const row = (y, name, parts) => t(10, y - 22, name, { b: 1, size: 12, c: C2 }) + parts;
+  let b = row(48, 'James-Lange', sb(60, 48, 90, 'Stimulus') + arrow(106, 48, 140, 48) + sb(195, 48, 100, 'Arousal') + arrow(246, 48, 280, 48) + sb(345, 48, 110, 'Emotion', '#fbeee7'));
+  b += row(122, 'Cannon-Bard', sb(60, 122, 90, 'Stimulus') + arrow(106, 115, 260, 104) + arrow(106, 129, 260, 140) + sb(320, 104, 110, 'Arousal') + sb(320, 140, 110, 'Emotion', '#fbeee7') + t(185, 126, 'at the same time', { a: 'middle', size: 10, c: G }));
+  b += row(206, 'Schachter-Singer', sb(60, 206, 90, 'Stimulus') + arrow(106, 206, 128, 206) + sb(185, 206, 110, 'Arousal +|cognitive label') + arrow(241, 206, 280, 206) + sb(345, 206, 110, 'Emotion', '#fbeee7'));
+  b += row(285, 'Lazarus', sb(60, 285, 90, 'Stimulus') + arrow(106, 285, 140, 285) + sb(195, 285, 100, 'Appraisal') + arrow(246, 285, 280, 285) + sb(345, 285, 120, 'Emotion and|arousal', '#fbeee7'));
+  D['emotion-theories'] = svg('Four theories of emotion: James-Lange, Cannon-Bard, Schachter-Singer and Lazarus, shown as stimulus-to-emotion sequences', b); }
+
 for (const [k, s] of Object.entries(D)) fs.writeFileSync(path.join(out, k + '.svg'), s);
 console.log(Object.keys(D).length + ' diagrams written to img/ap-psych/');
