@@ -92,6 +92,20 @@ ok(`guides: ${COURSES.length} checked`);
     m.forEach(q => { const o = Math.max(...q.ch.filter((_, k) => k !== q.a).map(c => c.length)); if (q.ch[q.a].length > 1.5 * o) bad(`${q.id}: key over 1.5x the longest distractor`); }); }
   const kind = k => us.filter(q => q.kind === k).length;
   ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.length} extra cards, ${Object.keys(H.stims).length} stimuli`); }
+// AP Macroeconomics: schema, duplicates, answer-length balance (docs/macro-plan.md)
+{ const ms = QUESTIONS.filter(q => q.c === 'ap-macro' && !q.retired), norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), seen = new Map(), ids = new Set();
+  for (const q of ms) { const tag = q.id;
+    if (!/^mac[1-6]-(m\d{3}|f\d{2})$/.test(q.id) || +q.id[3] !== q.u + 1) bad(`${tag}: macro ids are mac<unit>-m### or mac<unit>-f##`);
+    if (ids.has(q.id)) bad(`${tag}: duplicate id`); ids.add(q.id);
+    if (!new RegExp(`^${q.u + 1}\\.[1-9]$`).test(q.t)) bad(`${tag}: topic ${q.t} not in unit ${q.u + 1}`);
+    const k = norm(q.q); if (seen.has(k)) bad(`${tag}: duplicate of ${seen.get(k)}`); else seen.set(k, tag);
+    if (q.type === 'mcq') { if (q.ch.length !== 4 || q.why?.length !== 4 || q.why.some(w => String(w).trim().length < 20)) bad(`${tag}: needs 4 choices and 4 explanations`);
+      if (new Set(q.ch.map(norm)).size !== 4) bad(`${tag}: repeated choice`);
+      const o = Math.max(...q.ch.filter((_, k) => k !== q.a).map(c => c.length)); if (q.ch[q.a].length > 1.5 * o) bad(`${tag}: key over 1.5x the longest distractor`); }
+    if (q.type === 'frq') { const pts = q.rubric.reduce((s, r) => s + r[0], 0); if (pts !== { long: 10, short: 5 }[q.kind]) bad(`${tag}: ${q.kind} worth ${pts} points`); if (String(q.sample || '').length < 300) bad(`${tag}: model response too short`); } }
+  for (let u = 0; u < 6; u++) { const m = ms.filter(q => q.type === 'mcq' && q.u === u), lg = m.filter(q => { const l = q.ch.map(c => c.length), x = Math.max(...l); return l[q.a] === x && l.filter(y => y === x).length === 1; }).length;
+    if (m.length >= 20 && lg > m.length * 0.4) bad(`Macro unit ${u + 1}: key is the longest choice in ${lg}/${m.length} MCQs (max 40%)`); }
+  ok(`ap-macro: ${ms.filter(q => q.type !== 'frq').length} MCQ/numeric, ${ms.filter(q => q.type === 'frq').length} FRQ`); }
 
 if (errs.length) { console.error(errs.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 console.log('All checks passed');

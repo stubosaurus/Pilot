@@ -25,59 +25,224 @@ AP Macroeconomics studies the economy as a whole: output, unemployment, inflatio
 
 # Unit 1 — Basic Economic Concepts
 
-## Scarcity and opportunity cost
-- **Scarcity**: unlimited wants, limited resources. Every choice involves a **trade-off**.
-- **Opportunity cost**: the value of the **next best alternative** given up.
-- **Factors of production**: **land** (natural resources), **labor**, **capital** (tools, machines; not money), **entrepreneurship**.
-- **Positive** statements (testable facts) vs. **normative** statements (opinions with "should").
-- **Marginal analysis**: decide by comparing **marginal benefit** with **marginal cost**.
+Unit 1 is 5–10% of the exam, but its tools return everywhere: opportunity cost, the production possibilities curve (PPC), comparative advantage and supply and demand. Expect at least one free-response part that asks you to draw a PPC or a market graph.
 
-## Production possibilities curve (PPC)
-- Shows the maximum combinations of two goods an economy can produce with its resources and technology.
-- **On the curve**: efficient. **Inside**: inefficient (unemployment or underused resources). **Outside**: unattainable now.
-- **Shape**:
-  - **Bowed out (concave)**: **increasing opportunity costs**, because resources are specialized.
-  - **Straight line**: constant opportunity costs.
-- **Shifts outward (economic growth)**: more resources, better technology, more capital, better education (human capital). Moving along the curve is not growth.
-- **Investment in capital goods** today shifts the PPC outward faster in the future.
+## 1.1 Scarcity
 
-## Comparative advantage and trade
-- **Absolute advantage**: produces more of a good with the same resources.
-- **Comparative advantage**: produces a good at a **lower opportunity cost**. Trade is based on comparative advantage.
-- **Output problems** (given quantities produced): opportunity cost of X = Y given up ÷ X gained. "**Output: Other goes Over**."
-- **Input problems** (given hours to produce one unit): "**Input: Inverted (IOU)**." Opportunity cost of X = hours for X ÷ hours for Y.
-- **Terms of trade** benefit both countries only if the price lies **between** their opportunity costs.
+**Economics** is the study of how people, firms and governments make choices when resources are limited. **Scarcity** means that wants are unlimited but the resources to satisfy them are not. Scarcity is not the same as a shortage. A shortage is temporary and happens when a price is below equilibrium; scarcity is permanent and exists at every price, even for rich people and rich countries.
 
-> [!example] Comparative advantage (output)
-> Country A can make 20 cars or 40 wheat. Country B can make 10 cars or 30 wheat.
-> - A: 1 car costs 2 wheat; 1 wheat costs 0.5 car.
-> - B: 1 car costs 3 wheat; 1 wheat costs 0.33 car.
-> - A has the comparative advantage in **cars** (2 < 3); B in **wheat** (0.33 < 0.5).
-> - Mutually beneficial terms: 1 car for between 2 and 3 wheat.
+**Factors of production** (resources) are the inputs used to make goods and services:
+- **Land**: all natural resources, such as soil, oil, water and minerals. Its payment is **rent**.
+- **Labor**: human effort, physical and mental. Its payment is **wages**.
+- **Capital**: goods made to produce other goods, such as machines, tools, factories and computers. Its payment is **interest**. **Human capital** is the skill and knowledge workers gain from education and training.
+- **Entrepreneurship**: the willingness to organize the other factors and take risks to start a business. Its payment is **profit**.
 
-## Supply and demand
-- **Law of demand**: price up, quantity demanded down (substitution effect, income effect, diminishing marginal utility).
-- **Demand shifters**:
-  - Tastes.
-  - Number of buyers.
-  - Income: **normal goods** (demand rises with income) vs. **inferior goods** (demand falls).
-  - Prices of related goods: **substitutes** (move together) and **complements** (move opposite).
-  - Expectations of future prices.
-- **Supply shifters**: input costs, technology, taxes and subsidies, number of sellers, expectations, prices of other goods the producer could make.
-- **Change in quantity demanded** (move along the curve, caused by the good's own price) vs. **change in demand** (the curve shifts).
-- **Equilibrium**: where Qd = Qs.
-  - **Shortage**: price below equilibrium (Qd > Qs).
-  - **Surplus**: price above equilibrium (Qs > Qd).
-- **Price controls**:
-  - A binding **ceiling** sits below equilibrium and causes a **shortage**.
-  - A binding **floor** sits above equilibrium and causes a **surplus**.
-- **Double shifts**: when both curves shift, the change in either price or quantity is **indeterminate**.
+> [!warn] Money is not capital
+> In economics, **capital** means physical capital (tools and machines). Money and stocks are **financial assets**, not factors of production. Buying a share of stock is not investment in the economic sense; buying a new machine is.
 
-??? If demand increases and supply decreases, what happens to price and quantity?
-: Price definitely **rises**. Quantity is **indeterminate** (it depends on which shift is larger).
+Because of scarcity, every society must answer three basic questions: **what** to produce, **how** to produce it, and **for whom**. Economic systems answer them differently. In a **market economy**, prices and private decisions answer them. In a **command economy**, the government decides. Most real economies are **mixed**.
 
-??? What causes a PPC to shift outward?
-: An increase in resources (labor, capital, natural resources) or an improvement in technology or productivity.
+**Microeconomics** studies individual markets, households and firms (the price of coffee, one firm's hiring). **Macroeconomics** studies the economy as a whole: total output, the overall price level, unemployment, growth and government policy.
+
+**Positive** statements describe what is and can be tested with evidence ("The unemployment rate rose to 5 percent"). **Normative** statements are value judgments about what ought to be and usually contain "should" or "ought" ("The government should cut taxes").
+
+**Marginal analysis** means deciding by comparing the **additional** benefit of one more unit with its **additional** cost. A rational decision-maker keeps doing an activity as long as marginal benefit is at least marginal cost. Past costs that cannot be recovered (**sunk costs**) should not affect the choice.
+
+**Utility** is the satisfaction people get from consumption. **Diminishing marginal utility** means each extra unit of a good adds less satisfaction than the one before. It helps explain why demand curves slope downward.
+
+> [!example] Marginal thinking
+> A student has studied for two hours. A third hour would raise the expected score by 4 points; a fourth by 1 point. If the next best use of an hour is worth about 2 points of score to the student, a rational student studies the third hour (4 > 2) but not the fourth (1 < 2). The two hours already spent are sunk and do not change the decision.
+
+??? Is a tractor bought by a farm an example of land, labor, capital or entrepreneurship?
+: Capital. It is a manufactured good used to produce other goods.
+
+??? Classify: "The minimum wage should be raised to protect low-wage workers."
+: Normative. It is a value judgment containing "should."
+
+## 1.2 Opportunity Cost and the Production Possibilities Curve
+
+**Opportunity cost** is the value of the **next best alternative** given up when a choice is made. It includes only the single best forgone option, not all options. If you could work for $15 an hour or babysit for $12 an hour and choose to study instead, the opportunity cost of an hour of study is $15 (the best alternative), not $27.
+
+The **production possibilities curve (PPC)** shows the maximum combinations of two goods an economy can produce when it uses **all** its resources **efficiently** with a given technology. Put one good on each axis.
+
+| Point | Meaning |
+|---|---|
+| On the curve | Efficient: full use of resources (productive efficiency) |
+| Inside the curve | Inefficient: unemployed or underused resources (for example, a recession) |
+| Outside the curve | Unattainable with current resources and technology |
+
+Moving **along** the curve from one point to another shows the opportunity cost: to get more of one good the economy gives up some of the other.
+
+**Shape of the PPC**:
+- **Bowed outward (concave to the origin)**: **increasing opportunity costs**. Resources are specialized, so as the economy makes more of one good it must shift resources that are less and less suited to it.
+- **Straight line**: **constant opportunity costs**. Resources are equally good at producing both goods, so each extra unit costs the same amount of the other good.
+
+**Shifts of the PPC** (economic growth or decline):
+- **Outward**: more or better resources (a larger labor force, more capital, discovery of resources), better technology, more human capital.
+- **Inward**: a natural disaster, war damage, a fall in the labor force.
+- If a change affects only one good (a new technology for producing wheat), the curve shifts outward **only on that good's axis**; the intercept for the other good stays the same.
+
+> [!key] Growth is a shift, not a movement
+> Moving from a point inside the curve to a point on it is a **recovery** using idle resources, not economic growth. Growth is an **outward shift** of the whole curve (or of one intercept).
+
+**Capital goods and consumer goods.** An economy that produces more capital goods today, giving up some consumer goods, will tend to have a PPC that shifts outward **faster** in the future. This is the basic trade-off between consumption now and growth later.
+
+> [!example] Calculating opportunity cost on a PPC
+> A country can produce these combinations: A (0 tractors, 100 tons of corn), B (10 tractors, 90 corn), C (20 tractors, 70 corn), D (30 tractors, 40 corn).
+> - From A to B, 10 tractors cost 10 corn: 1 corn per tractor.
+> - From B to C, 10 tractors cost 20 corn: 2 corn per tractor.
+> - From C to D, 10 tractors cost 30 corn: 3 corn per tractor.
+> Opportunity cost rises, so the curve is bowed outward.
+
+??? What does a point inside the PPC represent?
+: Inefficient use of resources, such as unemployment during a recession.
+
+??? A country discovers a new technology that improves only cell phone production. How does its PPC for cell phones and wheat change?
+: The curve pivots outward along the cell phone axis; the wheat intercept does not change.
+
+## 1.3 Comparative Advantage and Gains from Trade
+
+**Absolute advantage**: a producer can make **more** of a good with the same resources (or the same amount with fewer resources).
+
+**Comparative advantage**: a producer can make a good at a **lower opportunity cost** than another producer. Trade and specialization are based on **comparative**, not absolute, advantage. A country can have an absolute advantage in both goods but can never have a comparative advantage in both (unless opportunity costs are equal, in which case neither has one).
+
+**Two kinds of problems.**
+- **Output problems** give the quantity each producer can make with the same resources. The opportunity cost of one unit of X is (Y given up) ÷ (X gained). Memory aid: "**Output: Other goes Over**."
+- **Input problems** give the time or resources needed to make **one unit**. The opportunity cost of one unit of X is (input for X) ÷ (input for Y). Memory aid: "**Input: Inverted**," because the good you are finding the cost of goes on top.
+
+> [!example] Output problem
+> With the same resources, Country A can produce 20 cars or 40 tons of wheat; Country B can produce 10 cars or 30 tons of wheat.
+> - A: 1 car costs 40 ÷ 20 = **2 wheat**; 1 wheat costs 0.5 car.
+> - B: 1 car costs 30 ÷ 10 = **3 wheat**; 1 wheat costs about 0.33 car.
+> - A has the comparative advantage in **cars** (2 < 3). B has the comparative advantage in **wheat** (0.33 < 0.5).
+> - A also has the absolute advantage in both goods, but it still gains by specializing in cars.
+
+> [!example] Input problem
+> Worker X needs 2 hours to make a shirt and 4 hours to make a table. Worker Y needs 3 hours for a shirt and 9 hours for a table.
+> - X: 1 shirt costs 2 ÷ 4 = 0.5 table; 1 table costs 2 shirts.
+> - Y: 1 shirt costs 3 ÷ 9 = 0.33 table; 1 table costs 3 shirts.
+> - Y has the comparative advantage in shirts; X in tables.
+
+**Specialization and gains from trade.** When each producer specializes in the good with the lower opportunity cost and they trade, total output rises and both can consume at a point **outside** their own PPC.
+
+**Terms of trade** are the rate at which goods are exchanged. Both sides gain only if the terms lie **between** the two producers' opportunity costs. In the output example, 1 car must trade for more than 2 wheat (or A will not sell) and fewer than 3 wheat (or B will not buy). Terms of 1 car for 2.5 wheat benefit both.
+
+> [!warn] Common mistakes
+> - Comparing quantities instead of opportunity costs.
+> - Using the output formula on an input problem. Check first whether the numbers are quantities produced or time needed.
+
+??? Country P can make 6 computers or 12 bikes; Country Q can make 4 computers or 4 bikes. Who has the comparative advantage in bikes?
+: P. For P, 1 bike costs 0.5 computer; for Q, 1 bike costs 1 computer.
+
+??? Using the cars and wheat example, would 1 car for 4 tons of wheat benefit both countries?
+: No. B gives up only 3 wheat to make a car itself, so it would not pay 4.
+
+## 1.4 Demand
+
+**Demand** is the quantity of a good that buyers are **willing and able** to buy at each price in a given period. A **demand curve** slopes downward.
+
+The **law of demand**: other things equal, when price rises, **quantity demanded** falls, and when price falls, quantity demanded rises. Three reasons:
+- **Substitution effect**: a higher price makes other goods relatively cheaper, so buyers switch.
+- **Income effect**: a higher price lowers buyers' purchasing power (real income), so they buy less.
+- **Diminishing marginal utility**: each extra unit is worth less to the buyer, so buyers purchase more only at lower prices.
+
+> [!key] Change in demand vs. change in quantity demanded
+> A change in the good's **own price** causes a **movement along** the demand curve (a change in quantity demanded). A change in anything else causes the **whole curve to shift** (a change in demand). Never shift the demand curve because the good's own price changed.
+
+**Determinants of demand (shifters)**, remembered as "TRIBE":
+- **T**astes and preferences: a successful advertising campaign shifts demand right.
+- **R**elated goods' prices: for a **substitute** (coffee and tea), a higher price of tea increases demand for coffee. For a **complement** (printers and ink), a higher price of printers decreases demand for ink.
+- **I**ncome: for a **normal good**, more income increases demand. For an **inferior good** (bus rides, store-brand food), more income decreases demand.
+- **B**uyers: more buyers (population growth) increase market demand.
+- **E**xpectations: if buyers expect a higher price next month, demand rises today.
+
+An increase in demand shifts the curve **right**; a decrease shifts it **left**.
+
+> [!example] Shifting demand
+> - Incomes rise and steak is a normal good: demand for steak shifts right.
+> - The price of hot dogs rises: demand for hot dog buns (a complement) shifts left.
+> - The price of a movie ticket falls: quantity demanded of tickets rises (movement along the curve); demand for popcorn at theaters shifts right.
+
+Macroeconomics uses the same logic for the whole economy. **Aggregate demand** (Unit 3), **demand for money** (Unit 4), **demand for loanable funds** (Unit 4) and **demand for a currency** (Unit 6) all slope downward and shift for specific reasons. Learning to separate movements from shifts here prepares you for those models.
+
+??? The price of gasoline rises sharply. What happens to demand for large SUVs?
+: It decreases (shifts left), because gasoline and SUVs are complements.
+
+??? Incomes fall and demand for used cars rises. What kind of good are used cars here?
+: An inferior good.
+
+## 1.5 Supply
+
+**Supply** is the quantity sellers are **willing and able** to sell at each price in a given period. A **supply curve** slopes upward.
+
+The **law of supply**: other things equal, when price rises, **quantity supplied** rises. A higher price makes production more profitable and covers the **rising marginal cost** of producing additional units, so firms produce more and new sellers may enter.
+
+As with demand, a change in the good's **own price** moves along the supply curve; anything else **shifts** the curve.
+
+**Determinants of supply (shifters)**, remembered as "ROTTEN":
+- **R**esource (input) prices: higher wages or raw material costs decrease supply (left).
+- **O**ther goods' prices: if a farmer can grow corn or soybeans and the price of soybeans rises, the supply of corn decreases as land shifts to soybeans.
+- **T**axes and subsidies: a per-unit tax decreases supply; a subsidy increases it.
+- **T**echnology: better technology lowers costs and increases supply (right).
+- **E**xpectations: if sellers expect higher prices later, they may hold goods back, decreasing supply now.
+- **N**umber of sellers: more firms increase market supply.
+
+> [!example] Shifting supply
+> - A new machine lowers the cost of producing bread: supply of bread shifts right.
+> - The price of flour rises: supply of bread shifts left.
+> - The government subsidizes solar panel makers: supply of solar panels shifts right.
+
+> [!warn] Do not shift supply for a change in demand
+> If consumers want more bread, **demand** shifts right. Bakeries respond by producing more, but that is an increase in **quantity supplied** (a movement along the supply curve), not an increase in supply.
+
+The upward-sloping supply idea reappears in macroeconomics. The short-run aggregate supply curve (Unit 3), the supply of loanable funds (Unit 4) and the supply of a currency (Unit 6) all slope upward and have their own shifters. The money supply curve is the exception: it is **vertical**, because the central bank sets it regardless of the interest rate.
+
+In Unit 3, notice that **input prices** shift SRAS exactly the way they shift a market supply curve. An increase in nominal wages or energy prices raises costs for most firms at once, so the economy's SRAS shifts left. Productivity gains shift it right.
+
+??? A new law requires costly safety equipment in every car factory. What happens to the supply of cars?
+: Supply decreases (shifts left) because production costs rise.
+
+??? The price of oranges rises. What happens to the supply of oranges?
+: Nothing. Quantity supplied rises along the existing supply curve.
+
+## 1.6 Market Equilibrium, Disequilibrium, and Changes in Equilibrium
+
+**Equilibrium** is where quantity demanded equals quantity supplied. The equilibrium price clears the market: every buyer willing to pay that price can buy, and every seller willing to sell at that price can sell.
+
+**Disequilibrium**:
+- **Shortage** (excess demand): price is **below** equilibrium, so quantity demanded is greater than quantity supplied. Buyers compete, and the price rises toward equilibrium.
+- **Surplus** (excess supply): price is **above** equilibrium, so quantity supplied is greater than quantity demanded. Sellers cut prices, and the price falls toward equilibrium.
+
+A **price ceiling** (a legal maximum price) set **below** equilibrium causes a persistent shortage; rent control is the classic example. A **price floor** (a legal minimum price) set **above** equilibrium causes a persistent surplus; a minimum wage above the market wage creates a surplus of labor (unemployment) in that market. A ceiling above equilibrium or a floor below it has no effect.
+
+**Changes in equilibrium (one curve shifts)**:
+
+| Change | Equilibrium price | Equilibrium quantity |
+|---|---|---|
+| Demand increases | Rises | Rises |
+| Demand decreases | Falls | Falls |
+| Supply increases | Falls | Rises |
+| Supply decreases | Rises | Falls |
+
+**Double shifts.** When both curves shift, one of the two outcomes is **indeterminate** (it depends on which shift is larger):
+- Demand up, supply up: quantity rises; price indeterminate.
+- Demand down, supply down: quantity falls; price indeterminate.
+- Demand up, supply down: price rises; quantity indeterminate.
+- Demand down, supply up: price falls; quantity indeterminate.
+
+> [!tip] Drawing the market graph
+> Label the vertical axis "Price" (P) and the horizontal axis "Quantity" (Q). Label D and S, mark P1 and Q1 at the intersection, draw the new curve (D2 or S2) with an arrow, and mark P2 and Q2. Points are often awarded separately for the correct shift and for the new price and quantity.
+
+**Consumer and producer surplus.** Consumer surplus is the area below the demand curve and above the price; producer surplus is the area above the supply curve and below the price. At equilibrium their sum (total surplus) is as large as possible, which is why economists call the competitive equilibrium **allocatively efficient**. A price control that moves the market away from equilibrium creates **deadweight loss**.
+
+> [!example] One full chain
+> A drought destroys part of the wheat crop. Supply of wheat shifts left, so the price of wheat rises and the quantity falls. Wheat is an input for bread, so the supply of bread shifts left: bread's price rises and its quantity falls. Rice is a substitute for bread, so demand for rice shifts right: rice's price and quantity both rise.
+
+??? At the current price, quantity demanded is 500 and quantity supplied is 300. What happens next?
+: There is a shortage of 200 units, so the price rises until quantity demanded equals quantity supplied.
+
+??? Demand for electric cars rises while battery costs fall. What happens to price and quantity?
+: Quantity rises. Price is indeterminate: demand pushes it up, while greater supply pushes it down.
 
 # Unit 2 — Economic Indicators and the Business Cycle
 
