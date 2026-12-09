@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- [x] 2026-12-09: 39 more image stimuli and 78 image MCQs across Units 1-9 (575 MCQ). Verified: check.js, browser-check.js with axe, duplicate checks (ids and normalized stems) at 527 and 575: 0 duplicates.
 - 2026-12-09 APUSH visuals round 2: +46 verified images (maps, cartoons, posters, photos), foreign-born chart, checks-and-balances diagram, 10 image SAQs, 8 image MCQs. Each image viewed against its caption; fixed mislabeled files (1898 pamphlet, not 1598 de Bry; segregationist pamphlet rejected). Verified: check.js, browser-check.js (axe).
 - 2026-12-08 APUSH visuals: 50 individually license-checked Commons images (PD/CC; creator, date, source, license in img/apush/CREDITS.md) + 4 original SVG data charts; inline guide figures with captions and credits, evidence/timeline figures, 24 image/chart MCQs. Removed orphan u8-silent-spring.jpg (suspect license). Verified: check.js, browser-check.js (axe), screenshots; preview republished.
 - 2026-12-08 Guide depth: 23 short topics in Units 4 and 6 expanded to the plan's 500-word minimum (analysis, exam angle, key terms; evidence links valid). Verified: check.js, browser-check.js, per-topic word count.
