@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: Per-choice explanations for all 171 active legacy MCQs in AP Chem, Physics 1, Calc AB, Stats, World, Lang, SAT Math and SAT R&W (every wrong choice now explained as (A)-(D)); check.js now fails any such item that skips a choice. Letter-reference audit: 19 heuristic flags reviewed by hand, all correct. check.js and browser-check pass. Macro blurb counts corrected (364, 46 graph items).
 - 2026-12-09: AP Macro +13 graph MCQs (FRQ-style reasoning; adas-decrease now used); bank 364 MCQ/numeric. check.js and browser-check pass; key longest 18–37% per unit.
 - 2026-12-09: AP Macro guide outro gains worked FRQs (one 10-point long, two 5-point short) with scoring notes and common errors; guide 22,281 words. check.js and browser-check pass; headings and 3 figures render at #/guides/ap-macro?x=1.
 - [x] 2026-12-09: AP Bio per-choice explanation audit (186 MCQs): every letter reference checked against the current choice order (choices are never shuffled at display); 1 stale reference fixed (bio4-ap-bio-11 called the key wrong); 10 explanations extended so every distractor is explained. New check.js rule fails any MCQ explanation that calls its own key wrong. Verified: check.js; rule tested against the old text.
