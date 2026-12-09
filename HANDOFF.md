@@ -6,7 +6,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (private artifact, not a deployment): claude.ai artifact "PolyFive preview", version 1796797889-7d84 (updated by Claude only).
+- Preview (private artifact, not a deployment): claude.ai artifact "PolyFive preview", version 1796798249-9deb (updated by Claude only).
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
@@ -23,20 +23,22 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Macro flashcards | Claude | done (ee8137a) | js/data/macro/cards.js | integration |
 | Verify Macro statistics and facts in guide | Claude | done (dated figures checked: PCE 68% BEA 2024; M1 2020; reserve requirement 0% 2020) | docs/ap-macro-drafts/ | integration |
 | Macro third full exam | Claude | done | tools/build-macro-exams.js, js/data/exams.js | integration |
-| More Macro graphs + graph MCQs (Units 2, 5, 6) | Claude | done | img/ap-macro/, tools/macro-graphs.js, js/data/macro/, docs/ap-macro-drafts/ | integration |
+| More Macro graphs + graph MCQs (Units 2, 5, 6); FRQ model graphs; 4 short FRQs | Claude | done | img/ap-macro/, tools/macro-graphs.js, js/data/macro/, docs/ap-macro-drafts/ | integration |
 | APUSH more image SAQs | Claude | done (18 image SAQs) | js/data/apush/saq-img.js | integration |
+| APUSH Columbus letter translation (ush1-fs01): identify or replace with a checked public-domain translation | open | blocked (archive.org refused by proxy 2026-12-09) | js/data/apush/u1-frq.js | — |
+| Macro: more numeric (calculation) items and model graphs for remaining graph FRQs | open | open | js/data/macro/ | — |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-Open tasks in section 3: more Macro graph MCQs (add graphs to tools/macro-graphs.js, register in js/data/macro/core.js, use `G(...)`), or APUSH image SAQs. Expert review and deployment stay with the owner.
+Macro numeric items: add calculation questions (multipliers, money multiplier, real interest rate, CPI, unemployment rate) as `num({...})` in js/data/macro/u2-u5.js, continuing ids; run check.js and macro-status.js. Expert review and deployment stay with the owner.
 
 ## 5. Tests (latest run)
 - `node tools/check.js`: all passed (2026-12-09).
 - `node tools/macro-status.js`: 0 short; key-longest 20-37% per unit.
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
-- Verified commit: ee8137a plus the docs commit that follows it (2026-12-09).
+- Verified commit: 0cbebdc (2026-12-09; check.js, macro-status, apush-status/quality, browser-check all passed).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
