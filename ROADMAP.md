@@ -138,6 +138,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] 3–5 full-length exams in the 2027 format; per-skill performance breakdown; timed/untimed.
 - [x] Visuals: maps, charts, cartoons, photos (verified 2026-12-08: check.js validates every !fig file and H.images entry; browser-check.js passes with axe; screenshots desktop and mobile dark).
 - [x] Image-based SAQs (type 3), more maps, Unit 1 and Unit 9 visuals (verified 2026-12-09: check.js, browser-check.js with axe, every image viewed against its caption).
+- [ ] **High** Replace summarized primary-source stimuli (~40 of 93 labeled summarized) with exact public-domain excerpts; keep MCQs/SAQs consistent (blocked: fetch permission in auto mode).
+- [ ] **High** Distractor plausibility audit: 205 MCQs have a wrong answer under half the key's length; rewrite implausible ones (ush1-m004 fixed 2026-12-09).
 - [ ] Visuals for topics 6.10 and 8.4; more image SAQs; MCQs for the enslaved-population chart and checks-and-balances diagram.
 - [ ] Independent accuracy review per unit; coverage matrix all verified.
 - [ ] 9 units per the current CED: topic-by-topic guide with context, people, legislation, vocabulary, timelines, maps, comparison tables (public-domain or licensed sources only).
