@@ -42,6 +42,14 @@ for (const q of bio) if (q.type === 'frq') { const t = String(q.sample || '').to
 { const kl = q => { const L = q.ch.map(c => c.length), o = Math.max(...L.filter((_, i) => i !== q.a)); return [L[q.a] > o, L[q.a] > 1.5 * o]; };
   bioUnits.forEach((_, u) => { const m = bio.filter(q => q.u === u && q.type === 'mcq' && !q.retired); m.forEach(q => { if (kl(q)[1]) bad(`${q.id}: key over 1.5x the longest distractor`); });
     const n = m.filter(q => kl(q)[0]).length; if (m.length >= 20 && n / m.length > 0.4) bad(`ap-bio unit ${u + 1}: key longest in ${n}/${m.length} MCQ (> 40%)`); }); }
+// Older single-explanation banks: no give-away key length, no lopsided key position (per course)
+for (const c of ['ap-chem', 'ap-phys1', 'ap-calc-ab', 'ap-stats', 'ap-world', 'ap-lang', 'sat-math', 'sat-rw']) {
+  const m = QUESTIONS.filter(q => q.c === c && q.type === 'mcq' && !q.retired), kl = q => { const L = q.ch.map(x => x.length), o = Math.max(...L.filter((_, i) => i !== q.a)); return [L[q.a] > o, L[q.a] > 4 && L[q.a] > 1.5 * o]; };
+  m.forEach(q => { if (kl(q)[1]) bad(`${q.id}: key over 1.5x the longest distractor`); });
+  const n = m.filter(q => kl(q)[0]).length, pos = [0, 1, 2, 3].map(k => m.filter(q => q.a === k).length);
+  if (m.length && n / m.length > 0.4) bad(`${c}: key longest in ${n}/${m.length} MCQ (> 40%)`);
+  if (m.length >= 12 && Math.max(...pos) / m.length > 0.45) bad(`${c}: key positions lopsided ${pos.join('/')}`);
+}
 for (const c of COURSES) if (c.released && c.released.units.length !== c.units.length) bad(`${c.id}: released.units length must equal units`);
 ok(`ap-bio: ${bio.length} questions`);
 for (const x of ctx.EXAMS || []) {
