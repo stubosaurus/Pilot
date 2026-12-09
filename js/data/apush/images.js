@@ -979,7 +979,7 @@
   "h": 828,
   "u": 8,
   "t": "8.4",
-  "cap": "A family watching television, about 1958, photographed by Evert F. Baumgardner (National Archives). The share of American homes with a television rose from about 9 percent in 1950 to about 87 percent in 1960 (commonly cited estimates). Exam use: postwar prosperity, the baby boom and a shared mass culture; television also spread advertising and images of suburban family life that many Americans, especially people of color and the poor, did not share.",
+  "cap": "A family watching television, about 1958, photographed by Evert F. Baumgardner (National Archives). The share of American homes with a television rose from about 9 percent in 1950 to about 87 percent in 1960 (U.S. Census Bureau figures). Exam use: postwar prosperity, the baby boom and a shared mass culture; television also spread advertising and images of suburban family life that many Americans, especially people of color and the poor, did not share.",
   "alt": "Black-and-white photograph of a family gathered on a living-room floor around a television set on thin legs; a man adjusts a knob while a teenage girl, boys and a younger child watch a program on the screen.",
   "credit": "Evert F. Baumgardner; about 1958. via Wikimedia Commons. CC0.",
   "url": "https://commons.wikimedia.org/wiki/File%3AFamily_watching_television_1958_cropped2.jpg",
