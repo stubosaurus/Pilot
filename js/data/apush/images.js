@@ -277,6 +277,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3APhillis_Wheatley_frontispiece.jpg",
   "ev": ""
  },
+ "u3-whiskey-rebellion": {
+  "f": "apush/u3-whiskey-rebellion.jpg",
+  "w": 900,
+  "h": 571,
+  "u": 3,
+  "t": "3.10",
+  "cap": "President George Washington reviews militia troops gathered in 1794 to suppress the Whiskey Rebellion, an armed protest by western Pennsylvania farmers against Hamilton's federal excise tax on whiskey. About 13,000 militiamen marched west and the rebellion collapsed without a battle. Exam use: the new federal government's power to enforce its laws, in contrast to the weakness shown during Shays' Rebellion under the Articles.",
+  "alt": "Painting of a man on a white horse reviewing rows of uniformed soldiers on a field, with hills in the background.",
+  "credit": "Attributed to Frederick Kemmelmeyer; about 1795. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AWhiskeyRebellion.jpg",
+  "ev": ""
+ },
  "u4-burning-washington": {
   "f": "apush/u4-burning-washington.jpg",
   "w": 900,
@@ -923,6 +935,18 @@
   "alt": "Color photograph of a city skyline faded behind brown-gray haze.",
   "credit": "U.S. Environmental Protection Agency, DOCUMERICA project; July 1973. via Wikimedia Commons. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3AHAZY_CLEVELAND_SKYLINE_ON_JULY_20%2C_1973-DAY_OF_A_POLLUTION_ALERT_-_NARA_-_550186.jpg",
+  "ev": ""
+ },
+ "u8-cuban-missiles": {
+  "f": "apush/u8-cuban-missiles.jpg",
+  "w": 900,
+  "h": 870,
+  "u": 8,
+  "t": "8.7",
+  "cap": "A U.S. reconnaissance photograph of a Soviet medium-range ballistic missile site at San Cristóbal, Cuba, taken on November 1, 1962, with labels marking the former launch positions after the missiles were withdrawn. Kennedy had imposed a naval \"quarantine\" in October, and the crisis ended when Khrushchev agreed to remove the missiles in return for a U.S. pledge not to invade Cuba and a secret agreement to remove U.S. missiles from Turkey. Exam use: brinkmanship, the nuclear arms race, the hotline and the Limited Test Ban Treaty (1963).",
+  "alt": "Black-and-white aerial photograph of a cleared site among palm trees, with labels marking former launch positions, a missile-ready tent and fuel trailers.",
+  "credit": "U.S. Air Force reconnaissance (National Archives); November 1, 1962. National Archives 193933. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3ACuban_missiles.jpg",
   "ev": ""
  },
  "u8-kennedy-nixon": {

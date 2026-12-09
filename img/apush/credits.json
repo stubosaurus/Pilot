@@ -423,6 +423,24 @@
   "nara": "",
   "ev": ""
  },
+ "u3-whiskey-rebellion": {
+  "file": "apush/u3-whiskey-rebellion.jpg",
+  "w": 900,
+  "h": 571,
+  "unit": 3,
+  "topic": "3.10",
+  "caption": "President George Washington reviews militia troops gathered in 1794 to suppress the Whiskey Rebellion, an armed protest by western Pennsylvania farmers against Hamilton's federal excise tax on whiskey. About 13,000 militiamen marched west and the rebellion collapsed without a battle. Exam use: the new federal government's power to enforce its laws, in contrast to the weakness shown during Shays' Rebellion under the Articles.",
+  "alt": "Painting of a man on a white horse reviewing rows of uniformed soldiers on a field, with hills in the background.",
+  "commons": "File:WhiskeyRebellion.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File%3AWhiskeyRebellion.jpg",
+  "author": "Attributed to Frederick Kemmelmeyer",
+  "date": "about 1795",
+  "source": "Metropolitan Museum of Art",
+  "license": "PD-Art",
+  "loc": "",
+  "nara": "",
+  "ev": ""
+ },
  "u4-burning-washington": {
   "file": "apush/u4-burning-washington.jpg",
   "w": 900,
@@ -1407,6 +1425,24 @@
   "license": "PD-USGov-EPA",
   "loc": "",
   "nara": "",
+  "ev": ""
+ },
+ "u8-cuban-missiles": {
+  "file": "apush/u8-cuban-missiles.jpg",
+  "w": 900,
+  "h": 870,
+  "unit": 8,
+  "topic": "8.7",
+  "caption": "A U.S. reconnaissance photograph of a Soviet medium-range ballistic missile site at San Cristóbal, Cuba, taken on November 1, 1962, with labels marking the former launch positions after the missiles were withdrawn. Kennedy had imposed a naval \"quarantine\" in October, and the crisis ended when Khrushchev agreed to remove the missiles in return for a U.S. pledge not to invade Cuba and a secret agreement to remove U.S. missiles from Turkey. Exam use: brinkmanship, the nuclear arms race, the hotline and the Limited Test Ban Treaty (1963).",
+  "alt": "Black-and-white aerial photograph of a cleared site among palm trees, with labels marking former launch positions, a missile-ready tent and fuel trailers.",
+  "commons": "File:Cuban missiles.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File%3ACuban_missiles.jpg",
+  "author": "U.S. Air Force reconnaissance (National Archives)",
+  "date": "November 1, 1962",
+  "source": "National Archives.gov",
+  "license": "PD-USGov-Military-Air Force",
+  "loc": "",
+  "nara": "193933",
   "ev": ""
  },
  "u8-kennedy-nixon": {
