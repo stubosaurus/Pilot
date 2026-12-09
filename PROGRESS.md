@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: APUSH Columbus 1493 excerpt (u1 SAQ stimulus) converted to a labeled paraphrase; its exact translation could not be checked (hosts refused by the network proxy). Model answer wording aligned. check.js passes.
 - 2026-12-09: Older banks (Chem, Physics 1, Calc AB, Stats, World, Lang, SAT Math, SAT R&W): key positions balanced at load time by id (explanation letters remap; previously B was the key in 60-85% of items); 50 items had choices rewritten so the key is no longer a length give-away (key longest now 5-29% per course, none over 1.5x). check.js enforces both per course. check.js and browser-check pass.
 - 2026-12-09: Retired 15 near-duplicate legacy MCQs (later b2- copies of questions.js items in Chem, Calc AB, Stats, World, Lang); ids still resolve. Fixed two places that counted or served retired items: the Daily Challenge pool and the practice course-picker counts (js/app.js). check.js and browser-check pass.
 - 2026-12-09: 22 APUSH/Macro/Psych MCQs had two or three wrong choices sharing one generic explanation; each now has its own. check.js now fails any MCQ whose choices share an explanation (rule tested by reintroducing a duplicate). check.js passes.
