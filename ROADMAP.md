@@ -148,7 +148,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] 2 full-length exams (60 MCQ by CED weights + 1 long + 2 short FRQ; tools/build-macro-exams.js). Verified: check.js exams.
 - [x] Graph-based stimuli: 8 original SVGs (PPC, supply shift, AD-AS gap, AD shift, money market, loanable funds, Phillips curves, forex for dollars; tools/macro-graphs.js), 19 MCQs that read them, 8 guide figures. Verified 2026-12-09: each graph viewed with coordinates checked against labels; check.js; browser-check.js (axe).
 - [x] Macro flashcards: 62 term/formula cards (js/data/macro/cards.js) plus guide self-tests. Verified: check.js, browser render of #/cards/ap-macro.
-- [ ] Third full exam; more graph MCQs (FRQ-style graph drawing prompts); human expert accuracy review (owner).
+- [x] Third full exam (tools/build-macro-exams.js, no MCQ overlap across the 3 exams; verified check.js 2026-12-09).
+- [ ] More graph MCQs (FRQ-style graph drawing prompts); human expert accuracy review (owner).
 
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.

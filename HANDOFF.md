@@ -12,7 +12,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Course | Status | Content | Verification |
 |---|---|---|---|
 | AP US History | draft (content-complete; awaiting human expert review) | 9 units, guide ~112k words, 678 MCQ, 64 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 383 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
-| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 319 MCQ/numeric (19 read graphs), 16 FRQ, 8 graphs, 62 flashcards, 2 exams | macro-status 0 short; check.js key-length and schema |
+| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 319 MCQ/numeric (19 read graphs), 16 FRQ, 8 graphs, 62 flashcards, 3 exams | macro-status 0 short; check.js key-length and schema |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | Others (Chem, Phys 1, Calc AB, Stats, Lang, Psych, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
@@ -22,13 +22,14 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Macro graph stimuli + graph MCQs | Claude | done (ee8137a) | img/ap-macro/, js/data/macro/ | integration |
 | Macro flashcards | Claude | done (ee8137a) | js/data/macro/cards.js | integration |
 | Verify Macro statistics and facts in guide | Claude | done (dated figures checked: PCE 68% BEA 2024; M1 2020; reserve requirement 0% 2020) | docs/ap-macro-drafts/ | integration |
-| Macro third full exam + unit quizzes check | open | open | tools/build-macro-exams.js, js/data/exams.js | — |
+| Macro third full exam | Claude | done | tools/build-macro-exams.js, js/data/exams.js | integration |
+| Macro graph-drawing FRQ practice + more graph MCQs (Units 2, 5 fiscal) | open | open | js/data/macro/, tools/macro-graphs.js | — |
 | APUSH more image SAQs | open | open | js/data/apush/saq-img.js | — |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-Macro third full exam: extend tools/build-macro-exams.js to a third exam (new MCQ/FRQ mix, avoid reuse where the bank allows), run it, check.js. Then more graph-reading MCQs (Units 2 and 5 fiscal policy) or APUSH image SAQs.
+Open tasks in section 3: more Macro graph MCQs (add graphs to tools/macro-graphs.js, register in js/data/macro/core.js, use `G(...)`), or APUSH image SAQs. Expert review and deployment stay with the owner.
 
 ## 5. Tests (latest run)
 - `node tools/check.js`: all passed (2026-12-09).
