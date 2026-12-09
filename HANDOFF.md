@@ -13,7 +13,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 |---|---|---|---|
 | AP US History | draft (content-complete; awaiting human expert review) | 9 units, guide ~112k words, 684 MCQ, 72 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 385 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
 | AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 351 MCQ/numeric (33 read graphs, 43 calculations), 20 FRQ (10 with model graphs), 15 graphs, 62 flashcards, 3 exams | macro-status 0 short; check.js key-length and schema |
-| AP Psychology | draft (active; fall 2024 CED) | Units 1-2 done: guide drafts ~6.8k words (not yet built; old guide live), 124 MCQ, 2 AAQ + 2 EBQ, 38 cards, 10 diagrams (tools/psych-diagrams.js). Units 3-5 next | check.js, psych-status |
+| AP Psychology | draft (content targets met; awaiting expert review) | 5 units, 35 topics, guide 21k words, 310 MCQ (79 stimulus/diagram), 5 AAQ + 5 EBQ, 18 diagrams, 107 cards, 2 exams | check.js, psych-status 0 short, browser-check |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | Others (Chem, Phys 1, Calc AB, Stats, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
@@ -28,7 +28,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | APUSH more image SAQs | Claude | done (18 image SAQs) | js/data/apush/saq-img.js | integration |
 | APUSH Columbus letter translation (ush1-fs01): identify or replace with a checked public-domain translation | open | blocked (archive.org refused by proxy 2026-12-09) | js/data/apush/u1-frq.js | — |
 | Macro: more numeric (calculation) items | Claude | done (18 added) | js/data/macro/ | — |
-| AP Psychology Units 3-5, guide build, exams | Claude | active | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
+| AP Psychology (maintain; expert review pending) | Claude | done | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
 | AP Bio per-choice explanations | open | open | js/data/bank-bio*.js | — |
 | Macro worked FRQs in outro | open | open | docs/ap-macro-drafts/outro.md | — |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
@@ -44,8 +44,8 @@ Unblocked backlog is done. Optional next work: AP Bio per-choice explanations (s
 - `node tools/macro-status.js`: 0 short; key-longest 20-37% per unit.
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
-- Verified commit: 82fc954 (2026-12-09; check.js and browser-check passed).
-- Next task: docs/ap-psych-drafts/u3.md (9 topics, >=400 words each, diagrams: Piaget, classical and operant conditioning), then js/data/psych/u3.js; build the guide only after u5.md exists.
+- Verified commit: see git log (2026-12-09; check.js, psych-status, browser-check passed).
+- Next task: AP Bio per-choice explanations (Task board, open), then Macro worked FRQs in docs/ap-macro-drafts/outro.md. Next weekly cycle: Phase 2e visual refinement (/unslop).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.

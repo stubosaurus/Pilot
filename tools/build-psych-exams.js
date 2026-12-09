@@ -1,0 +1,12 @@
+// Prints the AP Psychology exam entries for js/data/exams.js (deterministic, no overlap). Usage: node tools/build-psych-exams.js
+global.window = global; const fs = require('fs'), vm = require('vm');
+vm.runInThisContext(fs.readFileSync('js/data/courses.js', 'utf8'));
+for (const f of COURSE_META['ap-psych'].files) vm.runInThisContext(fs.readFileSync(f, 'utf8'));
+const Q = QUESTIONS.filter(q => q.c === 'ap-psych' && !q.retired);
+const counts = [15, 15, 15, 15, 15]; // 75 MCQ; each unit is 15-25% of the exam
+const spread = (xs, n, k) => Array.from({ length: n }, (_, i) => xs[(Math.floor(i * xs.length / n) + k) % xs.length]);
+const frqs = [['psy1-f01', 'psy3-f02'], ['psy2-f01', 'psy5-f02']];
+const out = [0, 1].map(k => ({ id: 'ap-psych-' + (k + 1), course: 'ap-psych', title: 'AP Psychology: full-length practice exam ' + (k + 1), time: 160,
+  mcq: counts.flatMap((n, u) => spread(Q.filter(q => q.type === 'mcq' && q.u === u).map(q => q.id), n, k * 2)), frq: frqs[k], note: '75 multiple choice (90 min), 1 article analysis and 1 evidence-based question (70 min)' }));
+const all = out.flatMap(x => x.mcq); if (new Set(all).size !== all.length) { console.error('overlap'); process.exit(1); }
+console.log(out.map(x => '  ' + JSON.stringify(x)).join(',\n'));
