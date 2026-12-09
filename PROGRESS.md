@@ -32,7 +32,12 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 ## Known issues
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
+## Tooling notes (moved from HANDOFF.md, 2026-12-09)
+- APUSH images: `IMG_CACHE=<dir> python3 tools/apush-images.py search|fetch|meta|place` (always run meta after fetch; manifest tools/apush-images.json); charts `node tools/apush-charts.js`; coverage `node tools/apush-coverage.js`; MCQ edits tools/apush-mcq-edit.js.
+- Source hosts allowed in the cloud environment: en.wikisource.org (rate-limited; space requests), archive.org (use /stream/ID/ID_djvu.txt; /download redirects to a blocked host), avalon.law.yale.edu; founders.archives.gov returns 202 without content. Do not spoof user agents.
+
 ## Decisions (defaults chosen without the owner; revisit if needed)
+- 2026-12-09 (owner): Claude Code and Codex share the project. Shared rules in AGENTS.md (CLAUDE.md imports it); integration branch claude/determined-pascal-32w6xk; Codex works on codex/<task> branches; tasks are claimed in the HANDOFF.md Task board before editing; merges only, no force-push or reset.
 - 2026-12-09 (owner): keep adding practice questions wherever useful; run duplicate checks only after large milestones (every ~50 new questions), not after each batch.
 - 2026-12-09 (owner): keep working autonomously on APUSH; once APUSH is judged finished, begin AP Macroeconomics (lifts the hold on that one course only; others stay on hold).
 - 2026-12-09: APUSH judged content-complete (apush-status 0 short; coverage matrix 105/105; all images viewed; checks pass). Remaining APUSH work is maintenance (human expert review, more image SAQs). AP Macroeconomics started per the owner decision above.
