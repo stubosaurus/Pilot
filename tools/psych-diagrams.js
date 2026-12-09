@@ -186,5 +186,23 @@ const yticks = vals => vals.map(v => t(P.x0 - 6, gy(v / 100) + 4, v, { a: 'end',
   b += row(285, 'Lazarus', sb(60, 285, 90, 'Stimulus') + arrow(106, 285, 140, 285) + sb(195, 285, 100, 'Appraisal') + arrow(246, 285, 280, 285) + sb(345, 285, 120, 'Emotion and|arousal', '#fbeee7'));
   D['emotion-theories'] = svg('Four theories of emotion: James-Lange, Cannon-Bard, Schachter-Singer and Lazarus, shown as stimulus-to-emotion sequences', b); }
 
+// 17. General adaptation syndrome
+{ let b = axes('Time with a prolonged stressor', "Body's resistance to stress");
+  b += ln(gx(0), gy(0.45), gx(1), gy(0.45), G, 1, 1) + t(gx(0.995), gy(0.45) - 5, 'Normal level', { a: 'end', size: 10, c: G });
+  b += `<path d="M${gx(0)} ${gy(0.45)} L${gx(0.08)} ${gy(0.45)} C${gx(0.12)} ${gy(0.45)} ${gx(0.13)} ${gy(0.3)} ${gx(0.16)} ${gy(0.32)} C${gx(0.2)} ${gy(0.35)} ${gx(0.24)} ${gy(0.82)} ${gx(0.32)} ${gy(0.84)} L${gx(0.66)} ${gy(0.84)} C${gx(0.76)} ${gy(0.84)} ${gx(0.82)} ${gy(0.35)} ${gx(0.98)} ${gy(0.12)}" fill="none" stroke="${C1}" stroke-width="2.5"/>`;
+  [[0.22, 'Alarm'], [0.49, 'Resistance'], [0.83, 'Exhaustion']].forEach(([x, l]) => b += t(gx(x), gy(0.96), l, { a: 'middle', b: 1, c: C2 }));
+  b += ln(gx(0.32), gy(1), gx(0.32), P.y0, '#ddd', 1, 1) + ln(gx(0.66), gy(1), gx(0.66), P.y0, '#ddd', 1, 1) +
+    t(gx(0.17), gy(0.22), 'Shock, then', { size: 10, a: 'middle', c: G }) + t(gx(0.17), gy(0.15), 'mobilization', { size: 10, a: 'middle', c: G }) + t(gx(0.85), gy(0.06), 'Vulnerable to illness', { size: 10, a: 'middle', c: G });
+  D['gas'] = svg("Selye's general adaptation syndrome: resistance briefly dips in the alarm phase, stays high during resistance, then falls below normal during exhaustion", b); }
+
+// 18. Biopsychosocial model
+{ const c = (x, y, f) => `<circle cx="${x}" cy="${y}" r="92" fill="${f}" fill-opacity="0.55" stroke="${C1}" stroke-width="2"/>`;
+  let b = c(160, 120, '#c9d6ea') + c(280, 120, '#cfe6d3') + c(220, 215, '#f6dccb');
+  b += t(125, 80, 'Biological', { a: 'middle', b: 1 }) + ['genes', 'brain structure', 'neurotransmitters'].map((w, i) => t(120, 98 + i * 14, w, { a: 'middle', size: 11 })).join('') +
+    t(300, 80, 'Psychological', { a: 'middle', b: 1 }) + ['stress, trauma', 'thoughts, beliefs', 'coping'].map((w, i) => t(320, 98 + i * 14, w, { a: 'middle', size: 11 })).join('') +
+    t(220, 262, 'Social-cultural', { a: 'middle', b: 1 }) + ['relationships, culture,', 'poverty, stigma'].map((w, i) => t(220, 278 + i * 14, w, { a: 'middle', size: 11 })).join('') +
+    t(220, 152, 'Disorder', { a: 'middle', b: 1, size: 12, c: C2 }) + t(220, 166, 'or health', { a: 'middle', b: 1, size: 12, c: C2 });
+  D['biopsychosocial'] = svg('Biopsychosocial model: three overlapping circles for biological, psychological and social-cultural influences, with disorder or health at the center', b); }
+
 for (const [k, s] of Object.entries(D)) fs.writeFileSync(path.join(out, k + '.svg'), s);
 console.log(Object.keys(D).length + ' diagrams written to img/ap-psych/');
