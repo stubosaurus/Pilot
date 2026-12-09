@@ -64,7 +64,9 @@
   "title": "File:Pocahontas by Simon van de Passe 1616.jpg",
   "by": "Simon van de Passe",
   "when": "1616",
-  "ev": "ev-powhatan-wars"
+  "ev": "ev-powhatan-wars",
+  "stim": "ush2-stimg5",
+  "stitle": "Engraved portrait, London, 1616"
  },
  {
   "id": "u2-brookes",
@@ -146,7 +148,9 @@
   "title": "File:Declaration of Independence (1819), by John Trumbull.jpg",
   "by": "John Trumbull",
   "when": "1817-1819",
-  "ev": "ev-declaration-of-independence"
+  "ev": "ev-declaration-of-independence",
+  "stim": "ush3-stimg8",
+  "stitle": "John Trumbull painting, commissioned 1817"
  },
  {
   "id": "u3-wedgwood",
@@ -200,7 +204,9 @@
   "title": "File:Lockport bartlett color.jpg",
   "by": "Engraving after W. H. Bartlett",
   "when": "1839",
-  "ev": "ev-erie-canal"
+  "ev": "ev-erie-canal",
+  "stim": "ush4-stimg8",
+  "stitle": "Erie Canal at Lockport, New York, late 1830s"
  },
  {
   "id": "u4-lowell",
@@ -296,7 +302,9 @@
   "title": "File:A Harvest of Death, Gettysburg, Pennsylvania MET DP274823.jpg",
   "by": "Timothy H. O'Sullivan",
   "when": "1863",
-  "ev": "ev-gettysburg-vicksburg-1863"
+  "ev": "ev-gettysburg-vicksburg-1863",
+  "stim": "ush5-stimg9",
+  "stitle": "Timothy O'Sullivan photograph, Gettysburg, July 1863"
  },
  {
   "id": "u5-worse-than-slavery",
@@ -419,7 +427,9 @@
   "title": "File:East and West Shaking hands at the laying of last rail Union Pacific Railroad - Restoration.jpg",
   "by": "Andrew J. Russell; restoration by Adam Cuerden",
   "when": "1869",
-  "ev": "ev-transcontinental-railroad"
+  "ev": "ev-transcontinental-railroad",
+  "stim": "ush6-stimg9",
+  "stitle": "Promontory Summit, Utah, May 10, 1869"
  },
  {
   "id": "u7-school-begins",
@@ -549,7 +559,9 @@
   "title": "File:US Suffrage Map 1920.png",
   "by": "Woman Citizen (map attributed to Marjorie Shuler)",
   "when": "1920",
-  "ev": "ev-nineteenth-amendment"
+  "ev": "ev-nineteenth-amendment",
+  "stim": "ush7-stimg11",
+  "stitle": "Women's voting rights by state before 1920"
  },
  {
   "id": "u8-little-rock",
@@ -587,7 +599,9 @@
   "title": "File:UH-1D helicopters in Vietnam 1966.jpg",
   "by": "SFC James K. F. Dung, U.S. Army",
   "when": "1966",
-  "ev": "ev-gulf-of-tonkin-resolution"
+  "ev": "ev-gulf-of-tonkin-resolution",
+  "stim": "ush8-stimg9",
+  "stitle": "U.S. Army helicopters, South Vietnam, May 1966"
  },
  {
   "id": "u8-selma",
@@ -613,7 +627,9 @@
   "title": "File:Reagan and Gorbachev (1985).jpg",
   "by": "White House Photo Office",
   "when": "1985",
-  "ev": "ev-gorbachev"
+  "ev": "ev-gorbachev",
+  "stim": "ush9-stimg5",
+  "stitle": "Geneva Summit, November 1985"
  },
  {
   "id": "u9-wtc",
@@ -639,7 +655,9 @@
   "title": "File:President Bush, Canadian Prime Minister Brian Mulroney and Mexican President Carlos Salinas participate in the... - NARA - 186460.jpg",
   "by": "U.S. government photograph",
   "when": "1992",
-  "ev": "ev-nafta"
+  "ev": "ev-nafta",
+  "stim": "ush9-stimg6",
+  "stitle": "Treaty initialing ceremony, October 1992"
  },
  {
   "id": "u8-kennedy-nixon",
@@ -999,7 +1017,9 @@
   "when": "February 1945",
   "ev": "",
   "caption": "Winston Churchill, Franklin Roosevelt and Joseph Stalin at the Yalta Conference, February 1945. They agreed to divide Germany into occupation zones, to create the United Nations and to have the Soviet Union enter the war against Japan; Stalin promised free elections in Eastern Europe but did not allow them in Poland. Exam use: postwar diplomacy and the origins of the Cold War.",
-  "alt": "Black-and-white photograph of three leaders seated side by side outdoors, with military officers standing behind them."
+  "alt": "Black-and-white photograph of three leaders seated side by side outdoors, with military officers standing behind them.",
+  "stim": "ush7-stimg12",
+  "stitle": "Allied leaders, February 1945"
  },
  {
   "id": "u8-berlin-airlift",
@@ -1089,7 +1109,9 @@
   "when": "1895",
   "ev": "",
   "caption": "Bird's-eye view of the Cotton States and International Exposition in Atlanta, 1895, held to show investors a modern, industrializing \"New South.\" At its opening, Booker T. Washington gave his Atlanta Compromise speech, urging Black Southerners to focus on vocational education and economic progress rather than immediate political equality. Exam use: New South boosterism, sharecropping and Jim Crow.",
-  "alt": "Bird's-eye illustration of large exhibition buildings around a lake in a landscaped park."
+  "alt": "Bird's-eye illustration of large exhibition buildings around a lake in a landscaped park.",
+  "stim": "ush6-stimg10",
+  "stitle": "Exposition grounds, Atlanta, 1895"
  },
  {
   "id": "u6-edison",
@@ -1133,7 +1155,9 @@
   "when": "1954",
   "ev": "",
   "caption": "Army counsel Joseph Welch (left) and Senator Joseph McCarthy at the televised Army-McCarthy hearings in 1954. Welch's rebuke of McCarthy's tactics turned many viewers against him, and the Senate censured McCarthy later that year. Exam use: the Second Red Scare, fear of communist subversion and the limits of anticommunist accusations.",
-  "alt": "Black-and-white photograph of a hearing room: a man stands pointing at a map labeled Communist Party while another man sits at the table with his head resting on his hand."
+  "alt": "Black-and-white photograph of a hearing room: a man stands pointing at a map labeled Communist Party while another man sits at the table with his head resting on his hand.",
+  "stim": "ush8-stimg8",
+  "stitle": "Televised Senate hearings, 1954"
  },
  {
   "id": "u8-pentagon-march",

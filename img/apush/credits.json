@@ -171,7 +171,9 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-powhatan-wars"
+  "ev": "ev-powhatan-wars",
+  "stim": "ush2-stimg5",
+  "stitle": "Engraved portrait, London, 1616"
  },
  "u2-smith-virginia": {
   "file": "apush/u2-smith-virginia.jpg",
@@ -305,7 +307,9 @@
   "license": "PD-Art-two",
   "loc": "",
   "nara": "",
-  "ev": "ev-declaration-of-independence"
+  "ev": "ev-declaration-of-independence",
+  "stim": "ush3-stimg8",
+  "stitle": "John Trumbull painting, commissioned 1817"
  },
  "u3-excise-man": {
   "file": "apush/u3-excise-man.jpg",
@@ -591,7 +595,9 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-erie-canal"
+  "ev": "ev-erie-canal",
+  "stim": "ush4-stimg8",
+  "stitle": "Erie Canal at Lockport, New York, late 1830s"
  },
  "u4-king-andrew": {
   "file": "apush/u4-king-andrew.jpg",
@@ -787,7 +793,9 @@
   "license": "Cc-zero",
   "loc": "",
   "nara": "",
-  "ev": "ev-gettysburg-vicksburg-1863"
+  "ev": "ev-gettysburg-vicksburg-1863",
+  "stim": "ush5-stimg9",
+  "stitle": "Timothy O'Sullivan photograph, Gettysburg, July 1863"
  },
  "u5-kansas-nebraska-map": {
   "file": "apush/u5-kansas-nebraska-map.jpg",
@@ -963,7 +971,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush6-stimg10",
+  "stitle": "Exposition grounds, Atlanta, 1895"
  },
  "u6-edison": {
   "file": "apush/u6-edison.jpg",
@@ -999,7 +1009,9 @@
   "license": "PD-old-100-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-transcontinental-railroad"
+  "ev": "ev-transcontinental-railroad",
+  "stim": "ush6-stimg9",
+  "stitle": "Promontory Summit, Utah, May 10, 1869"
  },
  "u6-grangers": {
   "file": "apush/u6-grangers.jpg",
@@ -1403,7 +1415,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-nineteenth-amendment"
+  "ev": "ev-nineteenth-amendment",
+  "stim": "ush7-stimg11",
+  "stitle": "Women's voting rights by state before 1920"
  },
  "u7-uncle-sam": {
   "file": "apush/u7-uncle-sam.jpg",
@@ -1457,7 +1471,9 @@
   "license": "PD-USGov",
   "loc": "",
   "nara": "531340",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg12",
+  "stitle": "Allied leaders, February 1945"
  },
  "u8-berlin-airlift": {
   "file": "apush/u8-berlin-airlift.jpg",
@@ -1587,7 +1603,9 @@
   "license": "PD-USGov-Congress",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg8",
+  "stitle": "Televised Senate hearings, 1954"
  },
  "u8-medicare": {
   "file": "apush/u8-medicare.jpg",
@@ -1683,7 +1701,9 @@
   "license": "PD-USGov-Military",
   "loc": "",
   "nara": "530610",
-  "ev": "ev-gulf-of-tonkin-resolution"
+  "ev": "ev-gulf-of-tonkin-resolution",
+  "stim": "ush8-stimg9",
+  "stitle": "U.S. Army helicopters, South Vietnam, May 1966"
  },
  "u8-womens-strike": {
   "file": "apush/u8-womens-strike.jpg",
@@ -1759,7 +1779,9 @@
   "license": "PD-USGov",
   "loc": "",
   "nara": "",
-  "ev": "ev-nafta"
+  "ev": "ev-nafta",
+  "stim": "ush9-stimg6",
+  "stitle": "Treaty initialing ceremony, October 1992"
  },
  "u9-naturalization": {
   "file": "apush/u9-naturalization.jpg",
@@ -1795,7 +1817,9 @@
   "license": "PD-USGov-POTUS",
   "loc": "",
   "nara": "",
-  "ev": "ev-gorbachev"
+  "ev": "ev-gorbachev",
+  "stim": "ush9-stimg5",
+  "stitle": "Geneva Summit, November 1985"
  },
  "u9-reagan-inauguration": {
   "file": "apush/u9-reagan-inauguration.jpg",
