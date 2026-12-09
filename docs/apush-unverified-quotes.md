@@ -15,10 +15,9 @@ Primary archives (loc.gov, archives.gov, avalon, presidency.ucsb.edu, wikisource
 - Batch 4 (searched, match): Calhoun 1837, Strong, Henry George, Douglass 1865, Grimké, FDR 1936, Grant 1871, Free Soil 1848, Field Order 15, Mississippi vagrancy 1865, FDR Commonwealth Club (first clause). Addams: unconfirmed second sentence removed; credit now names the 1892 essay.
 - Batch 5 (searched, match): Burke 1775, Mississippi secession 1861, Jackson bank veto, FDR Quarantine. Credits fixed: Abigail Adams and Winthrop spelling modernized; Arbella delivery marked uncertain.
 
+- Batch 6 (2026-12-09): Removal Act Senate 28-19 confirmed (CFR, House history: House 102-97); Crèvecoeur Letter III (Fordham sourcebook); Cleveland Texas Seed veto (presidency.ucsb.edu); Reagan 1981 "we have been tempted" (Avalon). Fixed: Turner excerpt ended with a spliced, non-existent sentence, replaced with the essay's closing sentence; Clinton 1996 restored "We know, and" and "Government" (presidency.ucsb.edu). Checked against standard texts with no change needed: Federalist 10 and 51, Washington Farewell, Marbury, Harlan (Plessy), Bryan, Omaha, Carnegie, Anti-Imperialist League, Du Bois, Eisenhower farewell, Brandenburg Gate, Bush Sept. 20 2001, G. H. W. Bush 1990, Obergefell, Edwards, Mayflower ("one of another" is Bradford's wording).
+
 ## Still unverified
-- u4-dbq vote count: Removal Bill Senate 28-19.
 - u8-dbq: Eisenhower Little Rock, Tonkin resolution clause, EO 9981, Brown, CRA 1964 Title II, VRA §2 (statute texts; low risk).
-- u3-mcq ush3-stx1: Crèvecoeur, Letter III.
-- Cleveland Texas Seed veto wording (not shown in search results).
-- Not individually searched (canonical texts, lower risk): Constitution, amendments, Declaration, Federalist 10/51, Washington Farewell, Lincoln, Marbury, Brown, Plessy (Harlan), Bryan, Carnegie, Omaha, Anti-Imperialist, Du Bois, Turner, FDR inaugurals and Four Freedoms, Reagan, Bush 2001, Clinton 1996, Obergefell, Mayflower, Edwards, Columbus (pre-1930 translation), Crèvecoeur.
+- Not individually searched (canonical texts, lower risk): Constitution, amendments, Declaration, Lincoln, Brown, FDR inaugurals and Four Freedoms, Columbus (pre-1930 translation).
 - Earlier-session stimuli in units 1-9 `u{N}-frq.js` and `u{N}-mcq.js`: status not recorded; treat as unverified.
