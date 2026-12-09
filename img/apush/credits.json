@@ -529,7 +529,9 @@
   "license": "PD-old-100-1923",
   "loc": "ppmsca.32719",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush4-stimg2",
+  "stitle": "Nathaniel Currier, lithograph, 1846"
  },
  "u4-election-1800": {
   "file": "apush/u4-election-1800.jpg",
@@ -733,7 +735,9 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a05114",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush5-stimg3",
+  "stitle": "Theodor Kaufmann, lithograph, 1850"
  },
  "u5-harvest-death": {
   "file": "apush/u5-harvest-death.jpg",
@@ -987,7 +991,9 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a04704",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush6-stimg3",
+  "stitle": "Illustration in Harper's Weekly, May 1886"
  },
  "u6-only-one-barred": {
   "file": "apush/u6-only-one-barred.jpg",
@@ -1443,7 +1449,9 @@
   "license": "PD-USGov-Military-Air Force",
   "loc": "",
   "nara": "193933",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg3",
+  "stitle": "U.S. reconnaissance photograph, Cuba, November 1, 1962"
  },
  "u8-kennedy-nixon": {
   "file": "apush/u8-kennedy-nixon.jpg",
