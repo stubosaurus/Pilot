@@ -1,0 +1,92 @@
+// Generates original AP Psychology diagrams in img/ap-psych/ (deterministic). Usage: node tools/psych-diagrams.js
+const fs = require('fs'), path = require('path'), out = path.join(__dirname, '..', 'img', 'ap-psych');
+const W = 440, H = 320, C1 = '#1d3f6e', C2 = '#b4532a', G = '#666', FONT = 'Arial, Helvetica, sans-serif';
+const svg = (title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${title}" font-family="${FONT}"><title>${title}</title>` +
+  `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${C2}"/></marker></defs><rect width="${W}" height="${H}" fill="#fff"/>${body}</svg>\n`;
+const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 12}" fill="${o.c || '#111'}" text-anchor="${o.a || 'start'}"${o.b ? ' font-weight="bold"' : ''}>${s}</text>`;
+const ln = (x1, y1, x2, y2, c = C1, w = 2, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C2}" stroke-width="2" marker-end="url(#ah)"/>`;
+const box = (x, y, w, h, s, fill = '#eef3f9') => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${C1}" stroke-width="1.5"/>` + s.split('|').map((l, i, a) => t(x, y + 4 + (i - (a.length - 1) / 2) * 14, l, { a: 'middle', size: 12 })).join('');
+const D = {};
+
+// 1. Divisions of the nervous system
+{
+  const body = box(220, 28, 150, 30, 'Nervous system', '#dfe8f3') +
+    box(100, 100, 170, 42, 'Central (CNS)|brain and spinal cord') + box(320, 100, 170, 42, 'Peripheral (PNS)|nerves to the body') +
+    box(215, 180, 150, 42, 'Somatic|voluntary muscles, senses') + box(375, 180, 110, 42, 'Autonomic|involuntary') +
+    box(170, 272, 150, 44, 'Sympathetic|arouses: fight or flight', '#fbeee7') + box(345, 272, 150, 44, 'Parasympathetic|calms: rest and digest', '#e8f4ea') +
+    ln(220, 43, 100, 79, G, 1.5) + ln(220, 43, 320, 79, G, 1.5) + ln(320, 121, 215, 159, G, 1.5) + ln(320, 121, 375, 159, G, 1.5) + ln(375, 201, 170, 250, G, 1.5) + ln(375, 201, 345, 250, G, 1.5);
+  D['nervous-system'] = svg('Divisions of the nervous system', body);
+}
+
+// 2. Neuron
+{ let b = '';
+  [[-150], [-110], [-70], [110], [150], [190]].forEach(([a]) => { const r = a * Math.PI / 180, x2 = 85 + 62 * Math.cos(r), y2 = 160 + 62 * Math.sin(r);
+    b += ln(85, 160, x2.toFixed(1), y2.toFixed(1), C1, 3) + ln(x2.toFixed(1), y2.toFixed(1), (x2 + 14 * Math.cos(r - 0.5)).toFixed(1), (y2 + 14 * Math.sin(r - 0.5)).toFixed(1), C1, 2) + ln(x2.toFixed(1), y2.toFixed(1), (x2 + 14 * Math.cos(r + 0.5)).toFixed(1), (y2 + 14 * Math.sin(r + 0.5)).toFixed(1), C1, 2); });
+  b += `<circle cx="85" cy="160" r="30" fill="#dfe8f3" stroke="${C1}" stroke-width="2.5"/><circle cx="85" cy="160" r="10" fill="${C1}"/>`;
+  b += ln(115, 160, 350, 160, C1, 4);
+  for (let x = 130; x < 330; x += 42) b += `<rect x="${x}" y="150" width="34" height="20" rx="9" fill="#f3d9b1" stroke="#a8742a" stroke-width="1.5"/>`;
+  [[-35], [0], [35]].forEach(([a]) => { const r = a * Math.PI / 180, x2 = 350 + 45 * Math.cos(r), y2 = 160 + 45 * Math.sin(r); b += ln(350, 160, x2.toFixed(1), y2.toFixed(1), C1, 2.5) + `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="6" fill="${C2}"/>`; });
+  b += t(30, 70, 'Dendrites', { b: 1 }) + t(30, 255, 'Cell body (soma)', { b: 1 }) + t(30, 270, 'with nucleus', { size: 11, c: G }) +
+    t(200, 130, 'Myelin sheath', { b: 1, a: 'middle' }) + t(206, 196, 'Axon', { b: 1, a: 'middle' }) + t(172 + 0, 212, 'gaps = nodes of Ranvier', { size: 11, c: G, a: 'middle' }) +
+    t(395, 100, 'Axon', { b: 1, a: 'middle' }) + t(395, 114, 'terminals', { b: 1, a: 'middle' }) + arrow(120, 280, 340, 280) + t(230, 300, 'Direction of the signal', { a: 'middle', c: C2 });
+  D['neuron'] = svg('Structure of a neuron: dendrites, cell body, myelinated axon and axon terminals', b); }
+
+// 3. Action potential
+{ const X0 = 60, Y0 = 270, px = ms => X0 + ms * 58, py = mv => Y0 - (mv + 90) * 1.75;
+  const pts = [[0, -70], [1, -70], [1.4, -55], [1.8, 40], [2.6, -82], [3.6, -70], [6, -70]];
+  let b = ln(X0, py(55), X0, Y0, '#111', 1.5) + ln(X0, Y0, px(6.1), Y0, '#111', 1.5);
+  [-70, -55, 0, 40].forEach(v => b += t(X0 - 6, py(v) + 4, v > 0 ? '+' + v : v, { a: 'end', size: 11 }));
+  b += ln(X0, py(-55), px(6), py(-55), G, 1, 1) + ln(X0, py(-70), px(6), py(-70), G, 1, 1) + ln(X0, py(0), px(6), py(0), '#ccc', 1);
+  b += `<polyline points="${pts.map(p => px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${C1}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  b += t(px(4.0), py(-55) - 5, 'Threshold', { size: 11, c: G }) + t(px(4.0), py(-70) + 14, 'Resting potential', { size: 11, c: G, a: 'start' }) +
+    t(px(0.1), py(-25), 'Na⁺ rushes in', { size: 11, c: C2 }) + t(px(0.1), py(-38), '(depolarization)', { size: 11, c: C2 }) +
+    t(px(2.4), py(20), 'K⁺ flows out', { size: 11, c: C2 }) + t(px(2.4), py(5), '(repolarization)', { size: 11, c: C2 }) + t(px(2.75), py(-84) + 4, 'Refractory period', { size: 11, c: G });
+  b += `<text x="18" y="${py(-25)}" font-size="12" text-anchor="middle" transform="rotate(-90 18 ${py(-25)})">Membrane potential (mV)</text>` + t(px(3), Y0 + 30, 'Time (milliseconds)', { a: 'middle' });
+  D['action-potential'] = svg('Graph of an action potential: membrane potential rises past threshold to about plus 40 millivolts, then falls below rest and returns', b); }
+
+// 4. Brain (simplified side view, front at left)
+{ const outline = 'M70 175 C55 105 120 45 215 40 C300 35 375 70 390 140 C400 185 375 215 330 220 L120 222 C88 220 74 200 70 175 Z';
+  let b = `<defs><clipPath id="br"><path d="${outline}"/></clipPath></defs><g clip-path="url(#br)">` +
+    `<rect x="0" y="0" width="440" height="320" fill="#dfe8f3"/>` + // frontal
+    `<polygon points="235,0 440,0 440,120 335,125 265,135 255,110" fill="#e8f4ea"/>` + // parietal
+    `<polygon points="335,125 440,120 440,320 340,320" fill="#fbeee7"/>` + // occipital
+    `<polygon points="120,175 205,150 265,135 335,125 340,320 120,320" fill="#f6f0d8"/>` + // temporal
+    `<polygon points="222,40 236,40 270,135 256,138" fill="#c9d6ea"/><polygon points="236,40 250,40 284,132 270,135" fill="#cfe6d3"/>` + // motor / somatosensory strips
+    `</g><path d="${outline}" fill="none" stroke="${C1}" stroke-width="2.5"/>` +
+    `<path d="M120 175 C160 160 205 150 265 135" fill="none" stroke="${C1}" stroke-width="2"/>` + ln(236, 40, 270, 135, C1, 2) + `<path d="M335 125 C345 105 350 85 350 70" fill="none" stroke="${C1}" stroke-width="1.5" stroke-dasharray="4 3"/>` +
+    `<ellipse cx="320" cy="242" rx="55" ry="26" fill="#efe3f3" stroke="${C1}" stroke-width="2"/>` + `<path d="M255 215 L250 300 L280 300 L285 218 Z" fill="#e6e6e6" stroke="${C1}" stroke-width="2"/>`;
+  b += t(140, 115, 'Frontal lobe', { b: 1, a: 'middle' }) + t(310, 95, 'Parietal lobe', { b: 1, a: 'middle' }) + t(370, 175, 'Occipital', { b: 1, a: 'middle' }) + t(370, 189, 'lobe', { b: 1, a: 'middle' }) +
+    t(220, 195, 'Temporal lobe', { b: 1, a: 'middle' }) + t(320, 246, 'Cerebellum', { a: 'middle', size: 11 }) + t(240, 296, 'Brainstem', { a: 'end', size: 11 }) +
+    t(200, 22, 'Motor cortex', { size: 11, a: 'end', c: C1 }) + ln(203, 18, 232, 48, G, 1) + t(270, 22, 'Somatosensory cortex', { size: 11, c: C1 }) + ln(268, 18, 246, 48, G, 1) +
+    t(62, 300, 'Front', { size: 11, c: G }) + arrow(55, 296, 22 + 0, 296);
+  D['brain'] = svg('Simplified side view of the brain showing the frontal, parietal, occipital and temporal lobes, motor and somatosensory cortex, cerebellum and brainstem', b); }
+
+// 5. Sleep cycle (hypnogram)
+{ const lv = { W: 0, R: 1, N1: 2, N2: 3, N3: 4 }, X0 = 75, px = h => X0 + h * 48, py = l => 45 + l * 52;
+  const seq = [['W', .1], ['N1', .1], ['N2', .3], ['N3', .6], ['N2', .2], ['R', .2], ['N2', .3], ['N3', .5], ['N2', .3], ['R', .3], ['N2', .5], ['N3', .2], ['N2', .3], ['R', .5], ['N2', .6], ['R', .6], ['N2', .5], ['R', .7], ['W', .1]];
+  let b = '', h = 0, d = '';
+  ['Awake', 'REM', 'N1', 'N2', 'N3'].forEach((s, i) => b += t(X0 - 8, py(i) + 4, s, { a: 'end', size: 12, b: s === 'REM' }) + ln(X0, py(i), px(7), py(i), '#eee', 1));
+  for (const [s, dur] of seq) { d += (d ? ' L' : 'M') + `${px(h).toFixed(1)} ${py(lv[s])} L${px(h + dur).toFixed(1)} ${py(lv[s])}`; if (s === 'R') b += `<rect x="${px(h).toFixed(1)}" y="${py(1) - 7}" width="${(dur * 48).toFixed(1)}" height="14" fill="${C2}" opacity="0.85"/>`; h += dur; }
+  b += `<path d="${d}" fill="none" stroke="${C1}" stroke-width="2"/>` + ln(X0, 270, px(7), 270, '#111', 1.5);
+  for (let i = 0; i <= 7; i++) b += t(px(i), 286, i, { a: 'middle', size: 11 });
+  b += t(px(3.5), 306, 'Hours of sleep', { a: 'middle' }) + t(px(4.6), 28, 'REM periods (orange) lengthen toward morning', { a: 'middle', size: 11, c: C2 });
+  D['sleep-cycle'] = svg('Hypnogram of about seven hours of sleep: early cycles reach deep N3 sleep, later cycles have longer REM periods', b); }
+
+// 6. Eye
+{ let b = `<circle cx="250" cy="160" r="110" fill="#f7f9fc" stroke="${C1}" stroke-width="2.5"/>` +
+    `<path d="M150 115 C120 130 120 190 150 205" fill="#e8f1fb" stroke="${C1}" stroke-width="2"/>` + // cornea
+    ln(160, 110, 160, 138, '#7a5a2e', 6) + ln(160, 182, 160, 210, '#7a5a2e', 6) + // iris
+    `<ellipse cx="178" cy="160" rx="14" ry="32" fill="#dfe8f3" stroke="${C1}" stroke-width="2"/>` + // lens
+    `<path d="M300 62 A110 110 0 0 1 300 258" fill="none" stroke="${C2}" stroke-width="5"/>` + // retina
+    `<path d="M352 170 L420 175 L420 200 L348 190 Z" fill="#e6e6e6" stroke="${C1}" stroke-width="2"/>` + // optic nerve
+    `<circle cx="358" cy="160" r="4" fill="${C1}"/>` +
+    `<line x1="20" y1="130" x2="150" y2="130" stroke="#c9a400" stroke-width="1.5"/><line x1="20" y1="190" x2="150" y2="190" stroke="#c9a400" stroke-width="1.5"/>` +
+    `<line x1="150" y1="130" x2="358" y2="160" stroke="#c9a400" stroke-width="1.5"/><line x1="150" y1="190" x2="358" y2="160" stroke="#c9a400" stroke-width="1.5"/>`;
+  b += t(122, 92, 'Cornea', { a: 'middle' }) + ln(122, 96, 135, 122, G, 1) + t(95, 240, 'Iris and pupil', { a: 'middle' }) + ln(110, 230, 158, 200, G, 1) + t(185, 255, 'Lens', { a: 'middle' }) + ln(185, 245, 180, 193, G, 1) +
+    t(330, 40, 'Retina (rods and cones)', { a: 'middle', c: C2 }) + t(395, 145, 'Fovea', { a: 'middle' }) + ln(380, 148, 362, 158, G, 1) +
+    t(400, 222, 'Optic nerve', { a: 'middle' }) + t(432, 240, 'Blind spot where it exits', { a: 'end', size: 11, c: G }) + t(30, 120, 'Light', { size: 11, c: '#8a7300' });
+  D['eye'] = svg('Simplified cross-section of the eye showing cornea, iris and pupil, lens, retina, fovea, optic nerve and blind spot', b); }
+
+for (const [k, s] of Object.entries(D)) fs.writeFileSync(path.join(out, k + '.svg'), s);
+console.log(Object.keys(D).length + ' diagrams written to img/ap-psych/');
