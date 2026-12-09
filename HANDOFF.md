@@ -29,7 +29,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | APUSH Columbus letter translation (ush1-fs01): identify or replace with a checked public-domain translation | open | blocked (archive.org refused by proxy 2026-12-09) | js/data/apush/u1-frq.js | — |
 | Macro: more numeric (calculation) items | Claude | done (18 added) | js/data/macro/ | — |
 | AP Psychology (maintain; expert review pending) | Claude | done | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
-| AP Bio per-choice explanations (31 items leave 52 distractors unaddressed) | Claude | active | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
+| AP Bio per-choice explanations (audit: 186 MCQs; 1 stale letter fixed, 10 explanations completed; every distractor now addressed; check.js flags stale key letters) | Claude | done | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
 | Macro worked FRQs in outro | open | open | docs/ap-macro-drafts/outro.md | — |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
