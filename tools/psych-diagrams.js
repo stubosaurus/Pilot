@@ -135,5 +135,39 @@ const yticks = vals => vals.map(v => t(P.x0 - 6, gy(v / 100) + 4, v, { a: 'end',
     t(X(100), base + 36, 'Intelligence test score (mean 100, standard deviation 15)', { a: 'middle' });
   D['normal-curve'] = svg('Normal curve of intelligence scores with mean 100 and standard deviation 15; about 68 percent of scores fall between 85 and 115', b); }
 
+// 11. Piaget's stages
+{ const st = [['Sensorimotor', 'Birth to ~2', 'Object|permanence|Stranger|anxiety', '#dfe8f3'], ['Preoperational', '~2 to 7', 'Pretend play|Egocentrism|Lacks|conservation', '#e8f4ea'], ['Concrete operational', '~7 to 11', 'Conservation|Logic about|concrete events', '#f6f0d8'], ['Formal operational', '~12 and up', 'Abstract and|hypothetical|reasoning', '#fbeee7']];
+  let b = arrow(20, 290, 425, 290) + t(222, 312, 'Age', { a: 'middle', size: 11, c: G });
+  st.forEach(([n, a, k, c], i) => { const x = 20 + i * 102, y = 160 - i * 40;
+    b += `<rect x="${x}" y="${y}" width="98" height="${282 - y}" rx="5" fill="${c}" stroke="${C1}" stroke-width="1.5"/>` +
+      n.split(' ').map((w, j) => t(x + 49, y + 18 + j * 14, w, { a: 'middle', b: 1, size: 12 })).join('') +
+      t(x + 49, y + (n.includes(' ') ? 48 : 34), a, { a: 'middle', size: 11, c: C2 }) +
+      k.split('|').map((w, j) => t(x + 49, y + (n.includes(' ') ? 68 : 54) + j * 14, w, { a: 'middle', size: 11 })).join(''); });
+  D['piaget'] = svg("Piaget's four stages of cognitive development as rising steps: sensorimotor, preoperational, concrete operational and formal operational", b); }
+
+// 12. Classical conditioning
+{ const row = (y, label, l1, l2, r1, r2, fill) => t(10, y - 24, label, { b: 1, size: 12, c: C2 }) + box(120, y, 190, 36, l1 + '|' + l2, fill || '#eef3f9') + arrow(218, y, 262, y) + box(355, y, 160, 36, r1 + '|' + r2, fill || '#eef3f9');
+  const b = row(62, 'Before', 'Food (UCS)', 'Tone (NS)', 'Salivation (UCR)', 'No salivation') +
+    row(160, 'During', 'Tone (NS) followed', 'by food (UCS)', 'Salivation', '(UCR)') +
+    row(258, 'After', 'Tone alone', '(now the CS)', 'Salivation', '(CR)', '#fbeee7');
+  D['classical-conditioning'] = svg('Classical conditioning: before, food causes salivation and a tone does not; during, the tone is paired with food; after, the tone alone causes salivation', b); }
+
+// 13. Reinforcement and punishment grid
+{ const cell = (x, y, h, l1, l2, ex, c) => `<rect x="${x}" y="${y}" width="160" height="${h}" fill="${c}" stroke="${C1}" stroke-width="1.5"/>` + t(x + 80, y + 30, l1, { a: 'middle', b: 1 }) + t(x + 80, y + 48, l2, { a: 'middle', size: 11 }) + ex.split('|').map((w, i) => t(x + 80, y + 76 + i * 14, w, { a: 'middle', size: 11, c: G })).join('');
+  const b = t(195, 30, 'Behavior increases', { a: 'middle', b: 1, c: C2 }) + t(355, 30, 'Behavior decreases', { a: 'middle', b: 1, c: C2 }) +
+    `<text x="40" y="104" font-size="12" font-weight="bold" fill="${C2}" text-anchor="middle" transform="rotate(-90 40 104)">Stimulus added</text>` + `<text x="40" y="229" font-size="12" font-weight="bold" fill="${C2}" text-anchor="middle" transform="rotate(-90 40 229)">Stimulus removed</text>` +
+    cell(115, 42, 125, 'Positive', 'reinforcement', 'Praise after finishing|homework', '#e8f4ea') + cell(275, 42, 125, 'Positive', 'punishment', 'A scolding|after cursing', '#fbeee7') +
+    cell(115, 167, 125, 'Negative', 'reinforcement', 'Buckling up stops|the car\'s beeping', '#e8f4ea') + cell(275, 167, 125, 'Negative', 'punishment', 'Losing phone|after missing curfew', '#fbeee7');
+  D['operant-grid'] = svg('Two-by-two grid of reinforcement and punishment: adding or removing a stimulus, and whether behavior increases or decreases', b); }
+
+// 14. Schedules of reinforcement (cumulative records, illustrative)
+{ const pts = (f) => { const a = []; for (let i = 0; i <= 100; i++) a.push([i / 100, Math.min(1, f(i / 100))]); return a; };
+  const fr = x => { const k = Math.floor(x / 0.09), r = x - k * 0.09; return 0.085 * k + (r < 0.015 ? 0 : (r - 0.015) / 0.075 * 0.085); };
+  const fi = x => { const k = Math.floor(x / 0.2), r = (x - k * 0.2) / 0.2; return 0.11 * k + 0.11 * r * r * r; };
+  let b = axes('Time', 'Cumulative responses') + poly(pts(x => x * 0.97)) + poly(pts(x => fr(x) * 0.82), '#2a7a3b') + poly(pts(x => x * 0.62), '#7a4ea8') + poly(pts(fi), C2);
+  [['Variable-ratio: steepest, steady', C1], ['Fixed-ratio: pause after each reward', '#2a7a3b'], ['Variable-interval: moderate, steady', '#7a4ea8'], ['Fixed-interval: scalloped', C2]].forEach(([l, c], i) => b += ln(gx(0.03), gy(0.97 - i * 0.085), gx(0.09), gy(0.97 - i * 0.085), c, 3) + t(gx(0.11), gy(0.97 - i * 0.085) + 4, l, { size: 11 }));
+    t(gx(0.99), gy(0.56), 'Variable-interval', { size: 11, c: '#7a4ea8', a: 'end' }) + t(gx(0.99), gy(0.46), 'Fixed-interval', { size: 11, c: C2, a: 'end' }) + t(gx(0.99), gy(0.40), '(scalloped)', { size: 11, c: C2, a: 'end' });
+  D['schedules'] = svg('Cumulative response curves: variable-ratio is steepest and steady, fixed-ratio steep with pauses after rewards, variable-interval moderate and steady, fixed-interval scalloped', b); }
+
 for (const [k, s] of Object.entries(D)) fs.writeFileSync(path.join(out, k + '.svg'), s);
 console.log(Object.keys(D).length + ' diagrams written to img/ap-psych/');
