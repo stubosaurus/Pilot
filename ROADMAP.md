@@ -163,7 +163,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] Bank: 60 MCQ per unit with per-choice explanations; data/study stimuli; AAQ and EBQ per unit with 7-point rubrics (310 MCQ, 79 stimulus/diagram-based, 10 FRQ; check.js passes, 2026-12-09).
 - [x] Diagrams (original SVG) as guide figures and MCQ stimuli; flashcards >= 15 per unit (18 diagrams via tools/psych-diagrams.js, rendered and checked; 107 cards, 2026-12-09).
 - [x] 2 full-length exams (tools/build-psych-exams.js; 75 MCQ + AAQ + EBQ each, no overlap; browser axe pass, 2026-12-09).
-- [ ] Human expert review (owner); then a third exam and more data-interpretation items.
+- [x] Third full exam (tools/build-psych-exams.js; exams 1-2 unchanged, no MCQ overlap across 3; check.js, browser-check 2026-12-09).
+- [ ] Human expert review (owner); more data-interpretation items.
 - [x] APUSH Columbus excerpt: labeled paraphrase (2026-12-09; exact translation unverifiable from this network). Verified: check.js.
 
 ### Phase 2e: Visual refinement (owner, 2026-12-09; start at the next weekly usage reset)
