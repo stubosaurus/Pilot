@@ -207,7 +207,7 @@ R.practice = (args) => {
   <div class="grid cgrid pgrid">
     <div class="card"><div class="row between wrap" style="margin-bottom:12px"><h2 style="margin:0">Courses</h2><div class="seg" role="group" aria-label="Filter courses">${['All', 'AP', 'SAT'].map(x => `<button class="${f === x ? 'on' : ''}" aria-pressed="${f === x}" ${on('click','filter',x)}>${x}</button>`).join('')}</div></div>
       <label class="sr-only" for="csearch">Search courses</label><input id="csearch" type="search" placeholder="Search courses" value="${esc(A.search || '')}" ${on('input','csearch','$el')} style="margin-bottom:8px">
-      <div class="list" role="group" aria-label="Courses">${list.map(x => `<button class="item ${x.id === c.course ? 'on' : ''}" aria-pressed="${x.id === c.course}" ${on('click','pick',x.id)}><span>${x.name}${x.status === 'ready' ? '' : ' <span class="muted small">(draft)</span>'}</span><span class="muted small">${QUESTIONS.filter(q => q.c === x.id).length} questions</span></button>`).join('') || '<p class="muted small">No courses match.</p>'}</div></div>
+      <div class="list" role="group" aria-label="Courses">${list.map(x => `<button class="item ${x.id === c.course ? 'on' : ''}" aria-pressed="${x.id === c.course}" ${on('click','pick',x.id)}><span>${x.name}${x.status === 'ready' ? '' : ' <span class="muted small">(draft)</span>'}</span><span class="muted small">${QUESTIONS.filter(q => q.c === x.id && !q.retired).length} questions</span></button>`).join('') || '<p class="muted small">No courses match.</p>'}</div></div>
     <div class="card"><h2 style="margin:0">${course.name}</h2><p class="muted small" style="margin:4px 0 0">Session settings</p>
       <div class="grid g2" style="gap:12px"><div><label class="f" for="cn">Number of questions</label><input id="cn" type="number" min="1" max="50" value="${c.n}" ${on('change','set','n','$n')}></div>
       <div><label class="f" for="ct">Time limit (minutes)</label><input id="ct" type="number" min="1" max="180" value="${c.time}" ${on('change','set','time','$n')}></div></div>
@@ -236,7 +236,7 @@ A.generate = () => {
 A.challenge = () => {
   let seed = [...day()].reduce((s, ch) => s * 31 + ch.charCodeAt(0) >>> 0, 7);
   const rnd = () => (seed = (seed * 1103515245 + 12345) >>> 0) / 2 ** 32;
-  const mcq = QUESTIONS.filter(q => q.type === 'mcq'), ids = [];
+  const mcq = QUESTIONS.filter(q => q.type === 'mcq' && !q.retired), ids = [];
   while (ids.length < 5) { const q = mcq[Math.floor(rnd() * mcq.length)]; if (!ids.includes(q.id)) ids.push(q.id); }
   A.test = { cfg: { course: 'mixed', n: 5, time: 8, type: 'mcq' }, qids: ids, ans: {}, phase: 'answer', end: Date.now() + 8 * 60000, title: 'Daily Challenge', challenge: true };
   location.hash = '#/test';

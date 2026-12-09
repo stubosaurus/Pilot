@@ -229,5 +229,8 @@
   M('sat-rw', 1, 2, 'A graph shows city A\'s rainfall rose from 30 to 45 inches between 2000 and 2020 while city B\'s stayed at 25. The author claims city A became wetter relative to B. Which choice best uses the data?', ['City B received 25 inches in 2020.', 'City A\'s rainfall increased by 15 inches while city B\'s did not change.', 'Both cities receive rainfall.', 'City A had 30 inches in 2000.'], 1, '(B) is correct: Compares both cities\' changes, matching the claim. (A) City B\'s 2020 value alone does not show change in either city. (C) That both receive rainfall says nothing about relative change. (D) City A\'s 2000 value alone does not show any change.');
 
   Q.forEach((q, i) => (q.id = 'b2-' + q.c + '-' + i));
+  // Near-duplicates of items in questions.js (audit 2026-12-09): kept so old links resolve, hidden from practice.
+  const dupes = ['b2-ap-chem-35', 'b2-ap-calc-ab-54', 'b2-ap-calc-ab-60', 'b2-ap-calc-ab-64', 'b2-ap-stats-73', 'b2-ap-stats-79', 'b2-ap-stats-85', 'b2-ap-world-107', 'b2-ap-world-109', 'b2-ap-world-111', 'b2-ap-world-115', 'b2-ap-world-118', 'b2-ap-world-121', 'b2-ap-lang-158', 'b2-ap-lang-165'];
+  Q.forEach(q => { if (dupes.includes(q.id)) q.retired = true; });
   window.QUESTIONS = (window.QUESTIONS || []).concat(Q);
 })();
