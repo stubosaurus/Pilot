@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: AP Psychology +6 MCQs on the thinnest topics (3.1 developmental methods, 3.3 gender and sexual orientation, 3.5 language); bank 339. Samples of 20 Macro and 15 APUSH MCQs reviewed: no errors. check.js passes.
 - 2026-12-09: Macro sample review (14 random MCQs): fixed mac1-m038, where "in the future" made the distractor "move resources to capital goods" defensible; stem and distractor rewritten. Psych sample (14) had no errors. check.js passes.
 - 2026-12-09: AP Psychology +8 flashcards for the newly covered terms (115 cards).
 - 2026-12-09: AP Psychology +8 MCQs on the newly added guide terms (volley principle, prosopagnosia, synesthesia, eugenics, intellectual-disability criteria, personal fable, catatonia, depersonalization/derealization); bank 333 MCQ; exams unchanged. check.js and browser-check pass.
