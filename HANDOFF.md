@@ -23,7 +23,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Macro flashcards | Claude | done (ee8137a) | js/data/macro/cards.js | integration |
 | Verify Macro statistics and facts in guide | Claude | done (dated figures checked: PCE 68% BEA 2024; M1 2020; reserve requirement 0% 2020) | docs/ap-macro-drafts/ | integration |
 | Macro third full exam | Claude | done | tools/build-macro-exams.js, js/data/exams.js | integration |
-| Macro graph-drawing FRQ practice + more graph MCQs (Units 2, 5 fiscal) | open | open | js/data/macro/, tools/macro-graphs.js | — |
+| More Macro graphs + graph MCQs (Units 2, 5, 6) | Claude | active | img/ap-macro/, tools/macro-graphs.js, js/data/macro/, docs/ap-macro-drafts/ | integration |
 | APUSH more image SAQs | open | open | js/data/apush/saq-img.js | — |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
