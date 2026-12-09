@@ -25,5 +25,5 @@ Primary archives (loc.gov, archives.gov, avalon, presidency.ucsb.edu, wikisource
 
 ## Still unverified
 - Statute and founding texts quoted in MCQ stimuli, not individually checked (canonical, low risk): Constitution Art. I Sec. 2, Tenth, Fourteenth and Fifteenth Amendments, Declaration, Wilmot Proviso, Emancipation Proclamation, Kansas-Nebraska Act, Civil Rights Act 1875, Lincoln First Inaugural, Columbus (pre-1930 translation).
-- Chief Joseph 1877 surrender speech (ush6-st12): the C. E. S. Wood version is quoted and labeled; its authenticity is debated by historians; the 1877 printed text has not yet been fetched.
+- Chief Joseph 1877 reply (ush6-st12): VERIFIED 2026-12-09 against the report of Brig. Gen. O. O. Howard, Annual Report of the Secretary of War, 1877 (archive.org annualreportsec29deptgoog), which prints Lt. Wood's text; excerpt now uses ellipses and no added comma. Authenticity of Wood's rendering remains debated and is noted in the credit.
 - Remaining summarized overview stimuli (about 35) may contain short quoted phrases; review in a later pass.
