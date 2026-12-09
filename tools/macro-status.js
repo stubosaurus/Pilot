@@ -15,3 +15,4 @@ for (let u = 0; u < 6; u++) {
 }
 const noQ = Object.keys(topics).filter(t => !Q.some(q => q.t === t));
 console.log(`guide topics ${Object.keys(topics).length}/42, words ${Object.values(topics).reduce((a, b) => a + b, 0)}; topics without questions: ${noQ.length}; short of targets: ${short}`);
+for (let u = 0; u < 6; u++) { const m = Q.filter(q => q.u === u && q.type === 'mcq'); if (!m.length) continue; const lg = m.filter(q => { const l = q.ch.map(c => c.length), x = Math.max(...l); return l[q.a] === x && l.filter(y => y === x).length === 1; }).length; console.log(`U${u + 1} key longest in ${lg}/${m.length} MCQ (${Math.round(100 * lg / m.length)}%; max 40%)`); }
