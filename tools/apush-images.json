@@ -8,7 +8,9 @@
   "alt": "Wide early printed world map showing Europe, Africa and Asia, with a narrow, elongated landmass labeled America on the far left.",
   "title": "File:Waldseemuller map 2.jpg",
   "by": "Martin Waldseemüller",
-  "when": "1507"
+  "when": "1507",
+  "stim": "ush1-stimg3",
+  "stitle": "Waldseemüller world map, 1507"
  },
  {
   "id": "u1-smallpox",
@@ -84,7 +86,9 @@
   "title": "File:WondersoftheInvisibleWorld-1693.jpg",
   "by": "Cotton Mather",
   "when": "1693",
-  "ev": "ev-salem-witch-trials"
+  "ev": "ev-salem-witch-trials",
+  "stim": "ush2-stimg3",
+  "stitle": "Title page, The Wonders of the Invisible World, 1693"
  },
  {
   "id": "u3-join-or-die",
@@ -303,7 +307,9 @@
   "alt": "Cartoon of three white men with linked arms standing on top of a Black soldier lying on the ground and reaching for a ballot box, with a burning building behind them.",
   "title": "File:\"This is a White Man's Government!\" (September 1868), by Thomas Nast.jpg",
   "by": "Thomas Nast",
-  "when": "1868"
+  "when": "1868",
+  "stim": "ush5-stimg6",
+  "stitle": "Thomas Nast cartoon, Harper's Weekly, 1868"
  },
  {
   "id": "u6-bosses-senate",
@@ -343,7 +349,9 @@
   "title": "File:Bandits' Roost, 59 1-2 Mulberry Street by Jacob August Riis, 1888.jpg",
   "by": "Jacob A. Riis",
   "when": "1888",
-  "ev": "ev-how-the-other-half-lives"
+  "ev": "ev-how-the-other-half-lives",
+  "stim": "ush6-stimg6",
+  "stitle": "Jacob Riis photograph, New York City, 1888"
  },
  {
   "id": "u6-torlino",
@@ -355,7 +363,9 @@
   "title": "File:Tom Torlino Navajo before and after circa 1882.jpg",
   "by": "John N. Choate",
   "when": "about 1882",
-  "ev": "ev-indian-boarding-schools"
+  "ev": "ev-indian-boarding-schools",
+  "stim": "ush6-stimg7",
+  "stitle": "Before-and-after photographs, Carlisle Indian School, 1880s"
  },
  {
   "id": "u6-only-one-barred",
@@ -432,7 +442,9 @@
   "alt": "Black-and-white photograph of many young boys with soot-covered faces sitting on wooden benches above coal chutes in a dark mine building.",
   "title": "File:Breaker Boys in Coal Mine South Pittston Pennsylvania by Lewis Hine.jpeg",
   "by": "Lewis W. Hine",
-  "when": "1911"
+  "when": "1911",
+  "stim": "ush7-stimg7",
+  "stitle": "Lewis Hine photograph, Pennsylvania coal mine, about 1911"
  },
  {
   "id": "u7-octopus",
@@ -503,7 +515,9 @@
   "title": "File:San Francisco, California. Heads of families and single persons living alone, of Japanese ancestry, . . . - NARA - 537526.jpg",
   "by": "Dorothea Lange",
   "when": "1942",
-  "ev": "ev-japanese-american-incarceration"
+  "ev": "ev-japanese-american-incarceration",
+  "stim": "ush7-stimg8",
+  "stitle": "Order posted in San Francisco, April 1942"
  },
  {
   "id": "u7-suffrage-map",
@@ -767,7 +781,9 @@
   "when": "1776",
   "ev": "",
   "caption": "Title page of Thomas Paine's Common Sense (January 1776). Written in plain language for ordinary readers, it attacked monarchy and hereditary rule and argued that independence and a republic were both natural and practical. It was reprinted many times and helped turn colonial resistance into a movement for independence. Exam use: Enlightenment ideas and the shift from protest to independence in 1776.",
-  "alt": "Printed title page reading Common Sense, addressed to the inhabitants of America, with a list of subjects and the date 1776."
+  "alt": "Printed title page reading Common Sense, addressed to the inhabitants of America, with a list of subjects and the date 1776.",
+  "stim": "ush3-stimg6",
+  "stitle": "Title page, Common Sense, 1776"
  },
  {
   "id": "u3-northwest-territory",
@@ -826,7 +842,9 @@
   "when": "about 1829",
   "ev": "",
   "caption": "A Methodist camp meeting, a multi-day outdoor revival typical of the Second Great Awakening. Preachers urged listeners to choose salvation, and many people, especially women, responded with intense emotion. Exam use: the Awakening's emphasis on individual choice and moral improvement, the growth of Methodists and Baptists, and its link to reform movements such as temperance and abolition.",
-  "alt": "Lithograph of a crowd in a forest clearing listening to a preacher on a raised platform, with some people kneeling or raising their arms."
+  "alt": "Lithograph of a crowd in a forest clearing listening to a preacher on a raised platform, with some people kneeling or raising their arms.",
+  "stim": "ush4-stimg5",
+  "stitle": "Methodist camp meeting, about 1829"
  },
  {
   "id": "u4-drunkards-progress",
@@ -979,7 +997,9 @@
   "when": "July 30, 1965",
   "ev": "",
   "caption": "President Lyndon Johnson signs the Medicare bill at the Truman Library in Independence, Missouri, on July 30, 1965, with former President Harry Truman, who had proposed national health insurance in the 1940s. Medicare provided health insurance for Americans 65 and older; Medicaid covered many low-income people. Exam use: the Great Society and the expansion of the federal role in social welfare.",
-  "alt": "Photograph of President Johnson seated at a table signing a document, with Harry Truman and others standing nearby."
+  "alt": "Photograph of President Johnson seated at a table signing a document, with Harry Truman and others standing nearby.",
+  "stim": "ush8-stimg6",
+  "stitle": "Bill signing, Independence, Missouri, July 1965"
  },
  {
   "id": "u8-cleveland-smog",
@@ -1124,7 +1144,9 @@
   "when": "February 4, 1977",
   "ev": "",
   "caption": "Phyllis Schlafly (center) wearing a \"Stop ERA\" badge at a 1977 demonstration against the Equal Rights Amendment outside the White House. Her STOP ERA campaign argued that the amendment would harm homemakers and family life; the ERA fell three states short of ratification. Exam use: the rise of conservative grassroots activism in the 1970s that fed the New Right.",
-  "alt": "Photograph of women holding signs against the Equal Rights Amendment in front of the White House, with one woman wearing a Stop ERA badge."
+  "alt": "Photograph of women holding signs against the Equal Rights Amendment in front of the White House, with one woman wearing a Stop ERA badge.",
+  "stim": "ush8-stimg5",
+  "stitle": "Demonstration outside the White House, 1977"
  },
  {
   "id": "u9-reagan-inauguration",
@@ -1135,7 +1157,9 @@
   "when": "January 20, 1981",
   "ev": "",
   "caption": "President Ronald Reagan and Nancy Reagan wave to the crowd at his first inauguration, January 20, 1981, when he declared that government was not the solution but the problem (paraphrased). Reagan's coalition joined economic conservatives, anticommunists and the religious right. Exam use: the conservative turn of the 1980s: tax cuts, deregulation and a military buildup.",
-  "alt": "Photograph of Ronald and Nancy Reagan waving from a platform at the Capitol."
+  "alt": "Photograph of Ronald and Nancy Reagan waving from a platform at the Capitol.",
+  "stim": "ush9-stimg3",
+  "stitle": "Presidential inauguration, January 1981"
  },
  {
   "id": "u3-whiskey-rebellion",

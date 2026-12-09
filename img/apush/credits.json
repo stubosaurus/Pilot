@@ -109,7 +109,9 @@
   "license": "PD-old-100-expired",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush1-stimg3",
+  "stitle": "Waldseemüller world map, 1507"
  },
  "u2-brookes": {
   "file": "apush/u2-brookes.jpg",
@@ -147,7 +149,9 @@
   "license": "PD-old-auto-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-salem-witch-trials"
+  "ev": "ev-salem-witch-trials",
+  "stim": "ush2-stimg3",
+  "stitle": "Title page, The Wonders of the Invisible World, 1693"
  },
  "u2-pocahontas": {
   "file": "apush/u2-pocahontas.jpg",
@@ -259,7 +263,9 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a13073",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush3-stimg6",
+  "stitle": "Title page, Common Sense, 1776"
  },
  "u3-cotton-gin": {
   "file": "apush/u3-cotton-gin.jpg",
@@ -483,7 +489,9 @@
   "license": "PD-old-100-1923",
   "loc": "ds.03095",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush4-stimg5",
+  "stitle": "Methodist camp meeting, about 1829"
  },
  "u4-county-election": {
   "file": "apush/u4-county-election.jpg",
@@ -843,7 +851,9 @@
   "license": "PD-old-70-1923",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush5-stimg6",
+  "stitle": "Thomas Nast cartoon, Harper's Weekly, 1868"
  },
  "u5-worse-than-slavery": {
   "file": "apush/u5-worse-than-slavery.jpg",
@@ -879,7 +889,9 @@
   "license": "PD-US-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-how-the-other-half-lives"
+  "ev": "ev-how-the-other-half-lives",
+  "stim": "ush6-stimg6",
+  "stitle": "Jacob Riis photograph, New York City, 1888"
  },
  "u6-bison-skulls": {
   "file": "apush/u6-bison-skulls.jpg",
@@ -1047,7 +1059,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-indian-boarding-schools"
+  "ev": "ev-indian-boarding-schools",
+  "stim": "ush6-stimg7",
+  "stitle": "Before-and-after photographs, Carlisle Indian School, 1880s"
  },
  "u6-tweed-brains": {
   "file": "apush/u6-tweed-brains.jpg",
@@ -1217,7 +1231,9 @@
   "license": "PD-old",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg7",
+  "stitle": "Lewis Hine photograph, Pennsylvania coal mine, about 1911"
  },
  "u7-internment-order": {
   "file": "apush/u7-internment-order.jpg",
@@ -1235,7 +1251,9 @@
   "license": "PD-USGov",
   "loc": "",
   "nara": "",
-  "ev": "ev-japanese-american-incarceration"
+  "ev": "ev-japanese-american-incarceration",
+  "stim": "ush7-stimg8",
+  "stitle": "Order posted in San Francisco, April 1942"
  },
  "u7-klan-1926": {
   "file": "apush/u7-klan-1926.jpg",
@@ -1567,7 +1585,9 @@
   "license": "PD-USGov-POTUS",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg6",
+  "stitle": "Bill signing, Independence, Missouri, July 1965"
  },
  "u8-pentagon-march": {
   "file": "apush/u8-pentagon-march.jpg",
@@ -1603,7 +1623,9 @@
   "license": "PD-USNWR",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg5",
+  "stitle": "Demonstration outside the White House, 1977"
  },
  "u8-selma": {
   "file": "apush/u8-selma.jpg",
@@ -1769,7 +1791,9 @@
   "license": "PD-USGov-Military-Air Force",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush9-stimg3",
+  "stitle": "Presidential inauguration, January 1981"
  },
  "u9-wtc": {
   "file": "apush/u9-wtc.jpg",
