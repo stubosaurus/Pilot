@@ -22,7 +22,9 @@
   "title": "File:FlorentineCodex BK12 F54 smallpox.jpg",
   "by": "Nahua artists; compiled under Bernardino de Sahagún",
   "when": "about 1575-1577",
-  "ev": "ev-smallpox-epidemics"
+  "ev": "ev-smallpox-epidemics",
+  "stim": "ush1-stimg4",
+  "stitle": "Florentine Codex, Book 12, about 1575-1577"
  },
  {
   "id": "u1-casta",
@@ -48,7 +50,9 @@
   "title": "File:Virginia - discovered and discribed (sic) by Captan (sic) John Smith, 1606; graven by William Hole LCCN2003670836.jpg",
   "by": "John Smith; engraved by William Hole",
   "when": "1612",
-  "ev": "ev-jamestown"
+  "ev": "ev-jamestown",
+  "stim": "ush2-stimg4",
+  "stitle": "John Smith, map of Virginia, 1612"
  },
  {
   "id": "u2-pocahontas",
@@ -154,7 +158,9 @@
   "title": "File:Am I not a Man and a Brother, medallion modelled by William H. Hackwood, Wedgwood, Etruria, England, c. 1786, tinted stoneware - Brooklyn Museum - DSC09289.JPG",
   "by": "Wedgwood (object, about 1787); photograph by Daderot (2013)",
   "when": "",
-  "ev": "ev-gradual-emancipation"
+  "ev": "ev-gradual-emancipation",
+  "stim": "ush3-stimg7",
+  "stitle": "Antislavery medallion, Britain, about 1787"
  },
  {
   "id": "u4-king-andrew",
@@ -180,7 +186,9 @@
   "title": "File:Cole Thomas The Oxbow (The Connecticut River near Northampton 1836).jpg",
   "by": "Thomas Cole",
   "when": "1836",
-  "ev": "ev-hudson-river-school"
+  "ev": "ev-hudson-river-school",
+  "stim": "ush4-stimg7",
+  "stitle": "Thomas Cole, The Oxbow, 1836"
  },
  {
   "id": "u4-erie-canal",
@@ -204,7 +212,9 @@
   "title": "File:1845 Lowell Offering cover.png",
   "by": "The Lowell Offering",
   "when": "1845",
-  "ev": "ev-lowell-system"
+  "ev": "ev-lowell-system",
+  "stim": "ush4-stimg6",
+  "stitle": "Magazine cover, Lowell, Massachusetts, 1845"
  },
  {
   "id": "u4-missouri-map",
@@ -272,7 +282,9 @@
   "title": "File:ElectoralCollege1860.svg",
   "by": "AndyHogan14 (Wikimedia Commons user)",
   "when": "",
-  "ev": "ev-election-of-1860"
+  "ev": "ev-election-of-1860",
+  "stim": "ush5-stimg7",
+  "stitle": "Electoral map, election of 1860"
  },
  {
   "id": "u5-harvest-death",
@@ -296,7 +308,9 @@
   "title": "File:Worse than Slavery (1874), by Thomas Nast.jpg",
   "by": "Thomas Nast",
   "when": "1874",
-  "ev": "ev-klan-reconstruction"
+  "ev": "ev-klan-reconstruction",
+  "stim": "ush5-stimg8",
+  "stitle": "Thomas Nast cartoon, Harper's Weekly, 1874"
  },
  {
   "id": "u5-white-mans-govt",
@@ -391,7 +405,9 @@
   "title": "File:Bison skull pile edit.jpg",
   "by": "Unknown photographer",
   "when": "about 1892",
-  "ev": "ev-bison-destruction"
+  "ev": "ev-bison-destruction",
+  "stim": "ush6-stimg8",
+  "stitle": "Bison skulls near Detroit, Michigan, about 1892"
  },
  {
   "id": "u6-golden-spike",
@@ -456,7 +472,9 @@
   "title": "File:Next! LCCN2001695241.jpg",
   "by": "Udo J. Keppler",
   "when": "1904",
-  "ev": "ev-standard-oil"
+  "ev": "ev-standard-oil",
+  "stim": "ush7-stimg9",
+  "stitle": "Cartoon, Puck magazine, 1904"
  },
  {
   "id": "u7-uncle-sam",
@@ -479,7 +497,9 @@
   "alt": "Black-and-white photograph of a worried woman with her hand at her chin, two children leaning on her shoulders with faces turned away, and an infant in her lap.",
   "title": "File:Lange-MigrantMother02.jpg",
   "by": "Dorothea Lange",
-  "when": "1936"
+  "when": "1936",
+  "stim": "ush7-stimg10",
+  "stitle": "Dorothea Lange photograph, California, 1936"
  },
  {
   "id": "u7-dust-storm",
@@ -579,7 +599,9 @@
   "title": "File:The civil rights march from Selma to Montgomery, Alabama in 1965 LCCN2003675346.tif",
   "by": "Peter Pettus",
   "when": "1965",
-  "ev": "ev-voting-rights-act-1965"
+  "ev": "ev-voting-rights-act-1965",
+  "stim": "ush8-stimg7",
+  "stitle": "Selma to Montgomery march, Alabama, March 1965"
  },
  {
   "id": "u9-reagan-gorbachev",
@@ -603,7 +625,9 @@
   "title": "File:September 14 2001.jpg",
   "by": "JO1 Preston Keres, U.S. Navy",
   "when": "2001",
-  "ev": "ev-september-11"
+  "ev": "ev-september-11",
+  "stim": "ush9-stimg4",
+  "stitle": "New York City, September 14, 2001"
  },
  {
   "id": "u9-nafta",

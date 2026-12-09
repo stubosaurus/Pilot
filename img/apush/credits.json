@@ -73,7 +73,9 @@
   "license": "PD-old-100",
   "loc": "",
   "nara": "",
-  "ev": "ev-smallpox-epidemics"
+  "ev": "ev-smallpox-epidemics",
+  "stim": "ush1-stimg4",
+  "stitle": "Florentine Codex, Book 12, about 1575-1577"
  },
  "u1-taos-church": {
   "file": "apush/u1-taos-church.jpg",
@@ -187,7 +189,9 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3b20836",
   "nara": "",
-  "ev": "ev-jamestown"
+  "ev": "ev-jamestown",
+  "stim": "ush2-stimg4",
+  "stitle": "John Smith, map of Virginia, 1612"
  },
  "u2-thirteen-colonies": {
   "file": "apush/u2-thirteen-colonies.jpg",
@@ -417,7 +421,9 @@
   "license": "cc-zero",
   "loc": "",
   "nara": "",
-  "ev": "ev-gradual-emancipation"
+  "ev": "ev-gradual-emancipation",
+  "stim": "ush3-stimg7",
+  "stitle": "Antislavery medallion, Britain, about 1787"
  },
  "u3-wheatley": {
   "file": "apush/u3-wheatley.jpg",
@@ -623,7 +629,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-lowell-system"
+  "ev": "ev-lowell-system",
+  "stim": "ush4-stimg6",
+  "stitle": "Magazine cover, Lowell, Massachusetts, 1845"
  },
  "u4-missouri-map": {
   "file": "apush/u4-missouri-map.jpg",
@@ -661,7 +669,9 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-hudson-river-school"
+  "ev": "ev-hudson-river-school",
+  "stim": "ush4-stimg7",
+  "stitle": "Thomas Cole, The Oxbow, 1836"
  },
  "u5-american-progress": {
   "file": "apush/u5-american-progress.jpg",
@@ -699,7 +709,9 @@
   "license": "PD-self",
   "loc": "",
   "nara": "",
-  "ev": "ev-election-of-1860"
+  "ev": "ev-election-of-1860",
+  "stim": "ush5-stimg7",
+  "stitle": "Electoral map, election of 1860"
  },
  "u5-emancipation": {
   "file": "apush/u5-emancipation.jpg",
@@ -871,7 +883,9 @@
   "license": "PD/1923",
   "loc": "",
   "nara": "",
-  "ev": "ev-klan-reconstruction"
+  "ev": "ev-klan-reconstruction",
+  "stim": "ush5-stimg8",
+  "stitle": "Thomas Nast cartoon, Harper's Weekly, 1874"
  },
  "u6-bandits-roost": {
   "file": "apush/u6-bandits-roost.jpg",
@@ -909,7 +923,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-bison-destruction"
+  "ev": "ev-bison-destruction",
+  "stim": "ush6-stimg8",
+  "stitle": "Bison skulls near Detroit, Michigan, about 1892"
  },
  "u6-bosses-senate": {
   "file": "apush/u6-bosses-senate.jpg",
@@ -1291,7 +1307,9 @@
   "license": "PD-USGov-FSA",
   "loc": "fsa.8b29516",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg10",
+  "stitle": "Dorothea Lange photograph, California, 1936"
  },
  "u7-naval-conference": {
   "file": "apush/u7-naval-conference.jpg",
@@ -1345,7 +1363,9 @@
   "license": "PD-old-70-1923",
   "loc": "ppmsca.25884",
   "nara": "",
-  "ev": "ev-standard-oil"
+  "ev": "ev-standard-oil",
+  "stim": "ush7-stimg9",
+  "stitle": "Cartoon, Puck magazine, 1904"
  },
  "u7-school-begins": {
   "file": "apush/u7-school-begins.jpg",
@@ -1643,7 +1663,9 @@
   "license": "PD-US-no notice",
   "loc": "cph.3d02329",
   "nara": "",
-  "ev": "ev-voting-rights-act-1965"
+  "ev": "ev-voting-rights-act-1965",
+  "stim": "ush8-stimg7",
+  "stitle": "Selma to Montgomery march, Alabama, March 1965"
  },
  "u8-vietnam-huey": {
   "file": "apush/u8-vietnam-huey.jpg",
@@ -1811,6 +1833,8 @@
   "license": "PD-USGov-Military-Navy",
   "loc": "",
   "nara": "",
-  "ev": "ev-september-11"
+  "ev": "ev-september-11",
+  "stim": "ush9-stimg4",
+  "stitle": "New York City, September 14, 2001"
  }
 }
