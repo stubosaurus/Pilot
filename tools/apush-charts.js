@@ -2,7 +2,7 @@
 // Writes img/apush/chart-*.svg and img/apush/charts.json (metadata merged by tools/apush-images.py).
 const fs = require('fs'), path = require('path'), out = path.join(__dirname, '..', 'img', 'apush');
 const C = [
-  { id: 'chart-enslaved-pop', ev: 'ev-domestic-slave-trade', unit: 4, topic: '4.13', title: 'Enslaved population of the United States, 1790-1860', unitLabel: 'millions', scale: 1e6,
+  { id: 'chart-enslaved-pop', ev: 'ev-domestic-slave-trade', stim: 'ush4-stimg12', unit: 4, topic: '4.13', title: 'Enslaved population of the United States, 1790-1860', unitLabel: 'millions', scale: 1e6,
     data: [[1790, 697681], [1800, 893602], [1810, 1191362], [1820, 1538022], [1830, 2009043], [1840, 2487355], [1850, 3204313], [1860, 3953760]],
     source: 'U.S. Census Bureau, decennial censuses 1790-1860',
     caption: 'The enslaved population grew from about 700,000 in 1790 to nearly 4 million in 1860, mostly through natural increase after Congress banned the Atlantic slave trade in 1808. Exam use: growth tied to the spread of cotton and the domestic slave trade, and a reason the South defended slavery\'s expansion.' },
@@ -63,7 +63,7 @@ for (const c of C) {
   s += list(410, 425, 'President: nominates judges, grants pardons', [], 'middle') + list(410, 475, 'Courts: rule executive actions unconstitutional', [], 'middle');
   s += `<text x="20" y="${H - 6}" font-size="11" fill="#555">Diagram: PolyFive (original), based on Articles I-III of the Constitution. Judicial review was established by court decision, not stated in the text.</text></svg>\n`;
   fs.writeFileSync(path.join(out, 'diagram-checks-balances.svg'), s);
-  meta['diagram-checks-balances'] = { file: 'apush/diagram-checks-balances.svg', w: W, h: H, unit: 3, topic: '3.9', ev: '',
+  meta['diagram-checks-balances'] = { file: 'apush/diagram-checks-balances.svg', w: W, h: H, unit: 3, topic: '3.9', ev: '', stim: 'ush3-stimg12', stitle: 'Checks and balances under the U.S. Constitution',
     caption: 'How the Constitution divides power among three branches, each able to check the others. The framers, influenced by Montesquieu and wary of both a king and an all-powerful legislature, designed these checks to prevent tyranny. Exam use: compare with the Articles of Confederation, which had no separate executive or national courts, and connect to the Federalist Papers\' defense of the system (Federalist No. 51).',
     alt: 'Diagram of three boxes, Legislative, Executive and Judicial, connected by arrows. Congress checks the President by overriding vetoes, impeachment, approving treaties and appointments, and controlling spending; the President checks Congress with the veto; Congress checks the courts by confirming and impeaching judges and creating lower courts; the courts check Congress through judicial review; the President nominates judges and grants pardons; the courts can rule executive actions unconstitutional.',
     commons: '', url: '', author: 'PolyFive (original diagram)', date: '2026', source: 'U.S. Constitution, Articles I-III', license: 'Original diagram', loc: '', nara: '' };

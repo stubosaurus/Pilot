@@ -139,7 +139,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] Chief Joseph 1877 text verified against the 1877 Secretary of War report (2026-12-09).
 - [x] Duplicate check at 784 MCQ (2026-12-09): two near-duplicate image items rewritten.
 - [ ] (maintenance) Independent accuracy review per unit by a human subject expert; remaining unverified items in docs/apush-unverified-quotes.md.
-- [ ] (maintenance) More image SAQs; MCQs for the enslaved-population chart and checks-and-balances diagram.
+- [x] MCQs for the enslaved-population chart and checks-and-balances diagram (6 MCQs, stimuli ush4-stimg12, ush3-stimg12; verified 2026-12-09 check.js, apush-quality).
+- [ ] (maintenance) More image SAQs.
 
 ### Phase 2c: AP Macroeconomics (owner, 2026-12-09; spec docs/macro-plan.md)
 - [x] Plan: CED (Fall 2022, checked against the AP Central PDF) units, 42 topics, targets, sources (docs/macro-plan.md).
