@@ -49,7 +49,7 @@ Unblocked backlog is done (2026-12-09): Bio and all older banks explain every ch
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
-- Remaining unverified APUSH quotations: docs/apush-unverified-quotes.md.
+- APUSH quotations: Batches 12-14 (2026-12-09) script-checked about 60 stimuli against Avalon and Wikisource and fixed 5 misquotes; status and remaining items in docs/apush-unverified-quotes.md.
 - Launch blockers: docs/LAUNCH_CHECKLIST.md (owner).
 
 ## 7. Key paths
