@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: AP Psychology +8 flashcards for the newly covered terms (115 cards).
 - 2026-12-09: AP Psychology +8 MCQs on the newly added guide terms (volley principle, prosopagnosia, synesthesia, eugenics, intellectual-disability criteria, personal fable, catatonia, depersonalization/derealization); bank 333 MCQ; exams unchanged. check.js and browser-check pass.
 - 2026-12-09: AP Macro fourth full-length exam (ap-macro-4: 60 MCQs no other exam uses, by CED weights, incl. new graph items; FRQs mac6-f01 long, mac2-f03 and mac3-f02 short); exams 1-3 unchanged. Bio guide term scan (229 terms): no gaps. check.js (builder match, blurb count) and browser-check pass; exam 4 opens with 63 items, 13 graphs, no page errors.
 - 2026-12-09: Term scans of the Macro (151 terms) and APUSH (230 terms) guides: Macro had no real gaps (misses used other wording); APUSH lacked only the Half-Way Covenant, now added to Period 2. check.js passes.

@@ -21,6 +21,10 @@
     ['Absolute threshold vs. JND', 'Absolute threshold: minimum stimulus detected 50% of the time. Difference threshold (JND): smallest detectable change, a constant proportion (Weber\'s law).'],
     ['Trichromatic vs. opponent-process', 'Three cone types (red, green, blue) detect color at the retina; opponent cells (red-green, blue-yellow) explain afterimages.'],
     ['Place vs. frequency theory', 'Place: pitch depends on where the basilar membrane vibrates (high pitches). Frequency: pitch matches the rate of neural firing (low pitches).'],
+    ["Volley principle", "Groups of neurons fire in alternation so their combined rate can match sound frequencies above about 1,000 Hz."],
+    ["Prosopagnosia", "Face blindness: inability to recognize familiar faces despite normal vision; linked to the fusiform gyrus."],
+    ["Synesthesia", "Stimulation of one sense also produces an experience in another, such as seeing colors when hearing notes."],
+    ["Eugenics", "Early twentieth-century movement that treated traits as fixed by heredity and justified forced sterilization; a misuse of heredity research."],
   ]);
   add(1, [
     ['Top-down vs. bottom-up processing', 'Top-down: knowledge, expectations and context guide perception. Bottom-up: perception built from sensory features.'],
@@ -43,6 +47,7 @@
     ['Reliability vs. validity', 'Reliability: consistent scores. Validity: measures or predicts what it claims. Reliable is required for valid, but not enough.'],
     ['Normal curve of IQ', 'Mean 100, SD 15: about 68% score 85-115, about 95% score 70-130.'],
     ['Flynn effect and stereotype threat', 'Flynn: average scores rose across generations (environmental causes). Stereotype threat: fear of confirming a stereotype lowers performance.'],
+    ["Giftedness and intellectual disability", "Giftedness: scores about 130+. Intellectual disability: score about 70 or below AND limited adaptive skills beginning in childhood."],
   ]);
   add(2, [
     ['Cross-sectional vs. longitudinal', 'Cross-sectional: different ages at one time (fast; cohort effects). Longitudinal: same people over time (slow; attrition).'],
@@ -68,6 +73,7 @@
     ['Schedules of reinforcement', 'FR (set number), VR (unpredictable number; most resistant to extinction), FI (set time; scalloped), VI (unpredictable time; steady).'],
     ['Latent learning and insight', 'Latent (Tolman): learning without reward shown later; cognitive maps. Insight (Köhler): sudden solution.'],
     ['Observational learning (Bandura)', 'Learning by watching models; attention, retention, reproduction, motivation; vicarious reinforcement and punishment.'],
+    ["Imaginary audience and personal fable", "Adolescent egocentrism: believing everyone is watching you; believing you are unique and risks will not apply to you."],
   ]);
   add(3, [
     ['Dispositional vs. situational attribution', 'Dispositional: behavior explained by traits. Situational: behavior explained by circumstances.'],
@@ -118,5 +124,7 @@
     ['Cognitive therapies', 'Ellis\'s REBT (dispute irrational beliefs), Beck\'s cognitive therapy (negative automatic thoughts), CBT, DBT.'],
     ['Drug therapies', 'Antipsychotics (block dopamine; tardive dyskinesia), benzodiazepines (GABA), SSRIs (serotonin reuptake), lithium (bipolar).'],
     ['Brain stimulation', 'ECT for severe treatment-resistant depression; TMS uses magnetic pulses; psychosurgery (lobotomy) abandoned.'],
+    ["Catatonia", "Schizophrenia symptom of abnormal movement, from rigid immobility to purposeless agitation."],
+    ["Depersonalization/derealization", "Persistent feeling of being detached from one's body or that surroundings are unreal, with reality testing intact."],
   ]);
 })();
