@@ -1313,41 +1313,216 @@ Governments can promote long-run growth by encouraging the sources of productivi
 
 # Unit 6 — Open Economy: International Trade and Finance
 
-## Balance of payments
-- **Current account**: trade in goods and services (**balance of trade**), net investment income, net transfers.
-- **Capital (financial) account**: purchases of real and financial **assets** across borders (factories, stocks, bonds).
-- **Current account + financial account = 0** (ignoring the small official reserves account). A **current account deficit** is offset by a **financial account surplus** (foreigners buy domestic assets).
+Unit 6 is 10–13% of the exam. It adds the rest of the world: the balance of payments, exchange rates and the foreign exchange market, and how interest rates move financial capital between countries. The key skill is tracing a change through the **foreign exchange (forex) market** to **net exports** and **aggregate demand**.
 
-## Foreign exchange market
-- The price of one currency in terms of another. Graph the market for **one** currency: price (e.g., dollars per euro) on y, quantity of that currency on x.
-- **Appreciation**: a currency buys more foreign currency. **Depreciation**: buys less. If the dollar appreciates against the euro, the euro has depreciated against the dollar.
-- **Demand for a currency rises with**:
-  - **Higher demand for that country's exports** (foreigners need its currency to buy them).
-  - **Higher real interest rates** in that country (foreign capital flows in).
-  - Lower relative inflation (its goods become more attractive).
-  - Speculation.
-- **Effects**: an **appreciating dollar** makes U.S. **exports more expensive** and **imports cheaper**, so **net exports fall** and AD shifts left.
+## 6.1 Balance of Payments Accounts
 
-## Linking the models
-> [!example] Contractionary U.S. monetary policy, traced through all models
-> 1. The Fed sells bonds, so the money supply falls and **U.S. interest rates rise**.
-> 2. Foreigners want higher-yielding U.S. assets, so **demand for dollars rises** and the **dollar appreciates**.
-> 3. U.S. exports become more expensive and imports cheaper, so **net exports fall**.
-> 4. Both higher interest rates (less investment) and lower net exports shift **AD left**: lower price level and output.
-> 5. On the balance of payments, capital flows in: a financial account surplus.
+The **balance of payments** records all transactions between a country's residents and the rest of the world in a given period. It has two main parts.
 
-> [!example] Expansionary fiscal policy (deficit spending) in an open economy
-> Government borrowing raises **real interest rates** (loanable funds), attracting foreign capital, so the **dollar appreciates**. Net exports fall, which partly offsets the increase in AD.
+**Current account**: transactions in goods, services and income.
+- **Balance of trade** (net exports of goods and services): exports minus imports. A **trade deficit** means imports exceed exports.
+- **Net investment income**: interest, dividends and profits earned on foreign assets minus those paid to foreigners.
+- **Net transfers**: one-way payments such as foreign aid and remittances (money workers send home).
 
-## Trade policy
-- **Tariffs** (taxes on imports) and **quotas** (limits on quantity) raise domestic prices, protect domestic producers, hurt consumers, and create **deadweight loss**.
-- Arguments for protection: national security, infant industries, protecting jobs (economists generally prefer free trade).
+**Financial account** (often called the capital and financial account): transactions in **assets**.
+- Purchases of domestic assets by foreigners (foreign direct investment, stocks, bonds, real estate) are **financial inflows** (a credit).
+- Purchases of foreign assets by domestic residents are **financial outflows** (a debit).
 
-??? If Japanese demand for U.S. goods rises, what happens to the value of the dollar and to U.S. net exports?
-: Japanese buyers need dollars, so **demand for dollars rises** and the **dollar appreciates** against the yen. U.S. net exports **rise** at first because of the higher export demand; the appreciation partly offsets it over time.
+> [!key] The accounts balance
+> **Current account + financial account = 0** (ignoring the small capital account and statistical discrepancy). If a country runs a **current account deficit**, it must run a **financial account surplus** of the same size: foreigners use the extra dollars they earn from selling to the country to buy that country's assets.
 
-??? A country runs a current account deficit. What must be true of its financial account?
-: It must run a **financial account surplus**: more foreign purchases of its assets than its purchases of foreign assets.
+**Credits and debits.** A transaction that brings money **into** the country (an export, a foreigner buying a domestic bond) is recorded as a **credit** (+). One that sends money **out** (an import, a resident buying a foreign stock) is a **debit** (−).
+
+> [!example] Classifying transactions (from the U.S. point of view)
+> - A U.S. firm sells software to a French company: **current account, credit** (export of services).
+> - A U.S. family buys a car made in Korea: **current account, debit** (import).
+> - A Japanese investor buys U.S. Treasury bonds: **financial account, credit** (financial inflow).
+> - A U.S. resident buys shares in a German company: **financial account, debit** (financial outflow).
+> - A U.S. company receives dividends from its factory in Mexico: **current account, credit** (investment income).
+
+**Interpreting deficits.** A current account deficit is not automatically harmful. It means the country is spending more than it produces and financing the difference by selling assets or borrowing from abroad. That can be sustainable if the borrowing funds productive investment; it can be a concern if foreign debt grows much faster than the economy.
+
+> [!warn] Common mistakes
+> - Putting purchases of assets (stocks, bonds, factories) in the current account. They go in the **financial** account.
+> - Forgetting that a current account deficit must be matched by a financial account surplus.
+
+??? A Canadian tourist pays for a hotel room in New York. In which U.S. account is this recorded, and is it a credit or a debit?
+: Current account, credit (a U.S. export of services).
+
+??? The United States runs a current account deficit of $800 billion. What must be true of its financial account?
+: It has a surplus of about $800 billion (net financial inflows).
+
+## 6.2 Exchange Rates
+
+An **exchange rate** is the price of one currency in terms of another, for example 1 U.S. dollar = 150 Japanese yen. It can be stated either way: if $1 = ¥150, then ¥1 = $1/150, or about $0.0067.
+
+- **Appreciation**: a currency becomes **more valuable** (it buys more foreign currency). If $1 goes from ¥150 to ¥160, the dollar has appreciated.
+- **Depreciation**: a currency becomes **less valuable** (it buys less foreign currency). If $1 goes from ¥150 to ¥140, the dollar has depreciated.
+
+When one currency appreciates against another, the other necessarily depreciates against it. If the dollar appreciates against the yen, the yen depreciates against the dollar.
+
+**Effects on trade**:
+- When the **dollar appreciates**, U.S. goods become **more expensive** to foreigners and foreign goods become **cheaper** for Americans: U.S. **exports fall**, **imports rise**, and **net exports fall**.
+- When the **dollar depreciates**, U.S. exports become cheaper abroad and imports become more expensive: **net exports rise**.
+
+> [!example] Converting prices
+> A U.S. jacket costs $100. At $1 = ¥150, it costs a Japanese buyer ¥15,000. If the dollar appreciates to $1 = ¥200, the same jacket costs ¥20,000, so Japanese buyers purchase fewer jackets. A Japanese camera priced at ¥30,000 costs an American $200 at ¥150 per dollar, but only $150 at ¥200 per dollar.
+
+**Who wins and who loses from a stronger dollar**:
+- Winners: U.S. consumers and firms that buy imports; Americans traveling abroad.
+- Losers: U.S. exporters and firms competing with imports; foreign tourists visiting the United States.
+
+**Floating vs. fixed exchange rates.**
+- Under a **flexible (floating)** system, the exchange rate is set by supply and demand in the foreign exchange market. The U.S. dollar floats.
+- Under a **fixed (pegged)** system, a government or central bank sets the rate and buys or sells its currency (using foreign currency reserves) to keep the rate in place.
+
+**Real exchange rate.** The nominal exchange rate adjusted for differences in price levels. If prices rise faster in one country, its goods become relatively more expensive even if the nominal rate does not change.
+
+> [!tip] Do the arithmetic carefully
+> To find the price in the other currency, multiply by the exchange rate in units of that currency per unit of the home currency. Write the units ("yen per dollar") to avoid dividing when you should multiply.
+
+??? The exchange rate changes from €0.90 per dollar to €0.80 per dollar. Has the dollar appreciated or depreciated?
+: Depreciated. A dollar buys fewer euros.
+
+??? How does a depreciation of the dollar affect U.S. net exports?
+: Net exports rise, because U.S. goods become cheaper abroad and imports become more expensive.
+
+## 6.3 The Foreign Exchange Market
+
+The **foreign exchange (forex) market** is where currencies are bought and sold. Graph one currency at a time.
+
+**Axes** (for the market for dollars): vertical axis **price of the dollar in terms of another currency** (for example, euros per dollar); horizontal axis **quantity of dollars**.
+
+**Demand for dollars** slopes **downward**. Foreigners need dollars to:
+- buy **U.S. exports** (goods and services),
+- buy **U.S. financial assets** (bonds, stocks) and real assets,
+- travel in the United States.
+
+**Supply of dollars** slopes **upward**. Americans supply dollars when they exchange them for foreign currency to:
+- buy **imports**,
+- buy **foreign assets**,
+- travel abroad.
+
+**Equilibrium** is where the quantity of dollars demanded equals the quantity supplied, determining the exchange rate.
+
+> [!key] Two markets are mirror images
+> In the dollar–euro case, the **demand for dollars** comes from people supplying euros, and the **supply of dollars** comes from people demanding euros. If **demand for dollars rises**, then the **supply of euros rises** too: the dollar appreciates and the euro depreciates. Exam questions often ask you to show the effect in both markets.
+
+> [!example] Graphing one event in both markets
+> European demand for U.S. software rises.
+> - **Market for dollars**: demand for dollars shifts **right**; the dollar **appreciates** (more euros per dollar).
+> - **Market for euros**: Europeans supply more euros to get dollars, so supply of euros shifts **right**; the euro **depreciates** (fewer dollars per euro).
+
+**Labeling.** If the graph is the market for dollars, label the vertical axis "Euros per dollar" (or "Price of dollars in euros"), the horizontal axis "Quantity of dollars", and the curves "D$" and "S$". Students lose points by labeling the axis "Dollars per euro" when graphing the dollar.
+
+**Fixed exchange rates on the graph.** If a central bank wants to keep its currency's value **above** the market equilibrium, it must **buy** its own currency (adding to demand) using foreign currency reserves. To keep it **below** equilibrium, it **sells** its own currency.
+
+> [!warn] Most events shift only one curve in a given market
+> A change in U.S. demand for imports shifts the **supply of dollars**, not the demand for dollars. A change in foreign demand for U.S. goods shifts the **demand for dollars**.
+
+??? Americans buy more Japanese cars. In the market for dollars (priced in yen), which curve shifts?
+: The supply of dollars shifts right, so the dollar depreciates against the yen.
+
+??? On a graph of the market for euros, what should the vertical axis be labeled?
+: The price of a euro in another currency, such as "dollars per euro".
+
+## 6.4 Effect of Changes in Policies and Economic Conditions on the Foreign Exchange Market
+
+Exchange rates change when demand for or supply of a currency shifts. The main **determinants**:
+
+**1. Tastes and preferences for goods.** If foreigners want more U.S. goods, demand for dollars rises and the dollar appreciates. If Americans want more foreign goods, the supply of dollars rises and the dollar depreciates.
+
+**2. Relative incomes.** If U.S. incomes **rise** (a U.S. expansion), Americans buy more imports, increasing the **supply of dollars**: the dollar **depreciates**. If foreign incomes rise, foreigners buy more U.S. exports, increasing **demand for dollars**: the dollar **appreciates**.
+
+**3. Relative price levels (inflation).** If U.S. inflation is higher than abroad, U.S. goods become relatively more expensive: foreigners buy fewer U.S. goods (demand for dollars falls) and Americans buy more foreign goods (supply of dollars rises). The dollar **depreciates**.
+
+**4. Relative real interest rates.** If U.S. real interest rates **rise** relative to other countries, foreign investors want more U.S. financial assets, so **demand for dollars** rises (and Americans buy fewer foreign assets, decreasing supply). The dollar **appreciates**. Topic 6.6 develops this link.
+
+**5. Speculation and expectations.** If traders expect the dollar to appreciate later, they buy dollars now, increasing demand and causing the appreciation they expected.
+
+**Policy links**:
+- **Contractionary monetary policy** (higher interest rates) → dollar **appreciates** → net exports fall.
+- **Expansionary monetary policy** (lower interest rates) → dollar **depreciates** → net exports rise.
+- **Expansionary fiscal policy** financed by borrowing → higher real interest rates → dollar **appreciates** → net exports fall (international crowding out).
+
+> [!example] A full chain
+> The Fed raises interest rates to fight inflation. Higher U.S. interest rates attract foreign financial capital, increasing demand for dollars; the dollar appreciates. U.S. exports become more expensive and imports cheaper, so net exports fall, reinforcing the leftward shift of AD.
+
+> [!tip] Use relative, not absolute, changes
+> Exchange rates depend on conditions in one country **relative to** another. If both countries raise interest rates by the same amount, the exchange rate may not change.
+
+**Tariffs and quotas.** A U.S. tariff on imports reduces American demand for foreign goods, decreasing the supply of dollars and tending to appreciate the dollar, which partly offsets the tariff's effect on net exports.
+
+??? U.S. inflation rises relative to inflation in Mexico. What happens to the value of the dollar relative to the peso?
+: The dollar depreciates.
+
+??? Incomes rise rapidly in China. What happens to the demand for U.S. dollars and the dollar's value relative to the yuan?
+: Demand for dollars increases (more U.S. exports to China), so the dollar appreciates.
+
+## 6.5 Changes in the Foreign Exchange Market and Net Exports
+
+A change in the exchange rate changes the relative price of goods across countries, which changes **net exports** and therefore **aggregate demand**.
+
+- **Appreciation** of the domestic currency → exports more expensive abroad, imports cheaper → **net exports fall** → **AD shifts left**.
+- **Depreciation** of the domestic currency → exports cheaper abroad, imports more expensive → **net exports rise** → **AD shifts right**.
+
+> [!key] The full open-economy chain
+> Event → forex market (demand or supply of the currency shifts) → the currency appreciates or depreciates → net exports change → AD shifts → real GDP, the price level and unemployment change.
+
+> [!example] Depreciation and the AD–AS model
+> A country's currency depreciates. Its exports rise and imports fall, so net exports increase and AD shifts right. In the short run, real GDP and the price level rise and unemployment falls. If the country was in a recession, the depreciation helps close the gap.
+
+**Imported inputs and SRAS.** A depreciation also makes **imported inputs** (oil, parts) more expensive. If imported inputs are important, SRAS may shift left, adding to the rise in the price level. An appreciation makes imported inputs cheaper and can shift SRAS right. On the AP exam, the main effect to show is on **net exports and AD** unless the question mentions inputs.
+
+**Trade balance and exchange rates over time.** If a country runs a persistent trade deficit, it supplies more of its currency to the forex market (to buy imports), which tends to depreciate its currency, which in turn tends to raise net exports. Financial inflows can offset this, which is why large trade deficits can persist when foreigners want to buy a country's assets.
+
+**Policy questions.** Some governments try to keep their currency weak to support exports. To do this, the central bank sells its own currency and buys foreign currency or assets. Critics argue this makes imports expensive for domestic consumers and can provoke trade disputes.
+
+> [!warn] Keep the direction straight
+> A "stronger" currency **reduces** net exports. Students often reverse this. Check with an example: if the dollar buys more yen, Americans can afford more Japanese goods (imports up), and Japanese buyers pay more yen for U.S. goods (exports down).
+
+**Trade policy effects.** Tariffs and quotas raise the price of imports, reduce the quantity of imports and protect domestic producers, but they raise prices for consumers and can invite retaliation. In the forex market, reduced imports decrease the supply of dollars, tending to appreciate the dollar.
+
+??? The euro appreciates against the dollar. What happens to U.S. net exports to Europe and to U.S. aggregate demand?
+: The dollar depreciates against the euro, so U.S. net exports rise and AD shifts right.
+
+??? Why might a depreciation shift SRAS left?
+: Imported inputs become more expensive, raising production costs.
+
+## 6.6 Real Interest Rates and International Capital Flows
+
+**Financial capital** flows across borders toward the countries offering the highest **real interest rates** (adjusted for risk). These flows link the **loanable funds market**, the **foreign exchange market** and **net exports**.
+
+**When a country's real interest rate rises relative to the rest of the world**:
+1. Foreign investors want more of its financial assets: **financial capital flows in** (financial account inflows).
+2. Foreigners need its currency to buy those assets: **demand for its currency rises**; the currency **appreciates**.
+3. **Net exports fall** as exports become more expensive and imports cheaper.
+4. In its loanable funds market, **capital inflows increase the supply of loanable funds**, which moderates the rise in the real interest rate.
+
+**When a country's real interest rate falls relative to the rest of the world**, the reverse happens: capital flows out, the currency depreciates, and net exports rise.
+
+> [!example] Government borrowing in an open economy
+> The U.S. government runs a larger deficit.
+> 1. **Loanable funds**: demand rises; the U.S. real interest rate rises.
+> 2. **Capital flows**: foreign investors buy more U.S. bonds; financial inflows rise.
+> 3. **Forex market**: demand for dollars rises; the dollar appreciates.
+> 4. **Net exports** fall, partly offsetting the expansionary fiscal policy. This is the international version of **crowding out**.
+
+> [!key] Graph sequence for FRQs
+> Many long FRQs ask for a chain of graphs: **loanable funds** (real interest rate rises) → **foreign exchange market** (demand for the currency rises; it appreciates) → effect on **net exports** and **AD**. Label each graph's axes exactly, including which currency is on the vertical axis.
+
+**Monetary policy and capital flows.** Expansionary monetary policy lowers interest rates, which causes capital outflows, a depreciation and higher net exports. This **adds** to the expansionary effect on AD, making monetary policy more powerful in an open economy with flexible exchange rates. Expansionary fiscal policy raises interest rates and appreciates the currency, so it is **partly offset** by falling net exports.
+
+**Connection to the balance of payments.** A country that attracts net capital inflows runs a **financial account surplus**, which is matched by a **current account deficit**. This is one reason the United States, which attracts large foreign investment, has run current account deficits for decades.
+
+> [!warn] Real, not nominal, rates drive flows
+> Investors compare real returns. If one country pays a high nominal rate only because its inflation is high, its real rate may not be attractive.
+
+??? The real interest rate in the United States falls relative to Europe. What happens to financial capital flows and the value of the dollar?
+: Capital flows out of the United States, and the dollar depreciates.
+
+??? How do capital inflows affect a country's loanable funds market?
+: They increase the supply of loanable funds, which lowers the real interest rate (or moderates its rise).
 
 # Common pitfalls across the course
 - Counting **transfer payments** or **used goods** in GDP.
