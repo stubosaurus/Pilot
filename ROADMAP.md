@@ -154,7 +154,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] Third full exam (tools/build-macro-exams.js, no MCQ overlap across the 3 exams; verified check.js 2026-12-09).
 - [x] 6 more graphs (business cycle, inflationary gap, LRAS growth, SRPC shift, loanable funds supply, forex supply) and 14 graph MCQs (verified 2026-12-09: render check, check.js, browser-check).
 - [x] Model graphs in FRQ model answers (6 Macro FRQs; new adas-decrease graph; app.js shows q.sg inside the model response). Verified 2026-12-09: check.js, browser-check.
-- [ ] More graph MCQs (FRQ-style graph drawing prompts); human expert accuracy review (owner).
+- [x] 13 more graph MCQs, FRQ-style (first items on adas-decrease; multiplier-from-gap, euro-market, bond-price and self-adjustment reasoning). Verified 2026-12-09: check.js, browser-check.
+- [ ] Human expert accuracy review (owner).
 
 ### Phase 2d: AP Psychology (owner, 2026-12-09; spec docs/psych-plan.md)
 - [x] Plan: fall 2024 CED units, 35 topics, exam format, targets, schema (docs/psych-plan.md).

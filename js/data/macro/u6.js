@@ -67,4 +67,6 @@
   // Calculation items
   num({ id: 'mac6-m052', u: 6, t: '6.2', d: 1, q: 'If 1 U.S. dollar exchanges for 0.8 euro, how many dollars does 1 euro buy?', ans: 1.25, exp: '1 euro = 1 ÷ 0.8 = 1.25 dollars.' });
   num({ id: 'mac6-m053', u: 6, t: '6.1', d: 3, q: 'A country exports $300 billion of goods and services and imports $350 billion. Net income from abroad is +$20 billion and net transfers are −$10 billion. What is the current account balance, in billions of dollars? (Enter a deficit as a negative number.)', ans: -40, exp: 'Current account = net exports + net income + net transfers = (300 − 350) + 20 − 10 = −$40 billion.' });
+  // Graph MCQs, FRQ-style (added 2026-12-09)
+  G(6, 54, '6.5', 3, 'forex-dollar', 'If the shift in the graph happens, what happens in the foreign exchange market for euros?', ['The supply of euros increases and the euro depreciates', 'The demand for euros increases and the euro appreciates', 'The supply of euros decreases and the euro appreciates', 'The supply of euros increases and the euro appreciates'], 0, ['Correct. To buy more dollars, holders of euros must offer more euros, so the euro supply rises and its value falls.', 'Demand for dollars rose; euros are being sold, not bought.', 'More euros are offered for dollars, so euro supply rises, not falls.', 'More euros on offer lowers, not raises, the value of the euro.']);
 })();
