@@ -36,6 +36,9 @@ const bio = QUESTIONS.filter(q => q.c === 'ap-bio'), bioUnits = byId.get('ap-bio
 if (bio.length < 100) bad(`ap-bio has ${bio.length} questions (<100)`);
 bioUnits.forEach((_, u) => { const n = bio.filter(q => q.u === u && q.type === 'mcq').length, f = bio.filter(q => q.u === u && q.type === 'frq').length; if (n < 20 || f < 2) bad(`ap-bio unit ${u + 1}: ${n} MCQ, ${f} FRQ`); });
 for (const q of bio) if (q.type === 'frq') { const t = String(q.sample || '').toLowerCase().replace(/\s+/g, ' '); q.rubric.forEach((r, k) => { if (!r[2].some(w => t.includes(w.toLowerCase()))) bad(`${q.id}: sample misses rubric row ${k + 1}`); }); }
+{ const kl = q => { const L = q.ch.map(c => c.length), o = Math.max(...L.filter((_, i) => i !== q.a)); return [L[q.a] > o, L[q.a] > 1.5 * o]; };
+  bioUnits.forEach((_, u) => { const m = bio.filter(q => q.u === u && q.type === 'mcq' && !q.retired); m.forEach(q => { if (kl(q)[1]) bad(`${q.id}: key over 1.5x the longest distractor`); });
+    const n = m.filter(q => kl(q)[0]).length; if (m.length >= 20 && n / m.length > 0.4) bad(`ap-bio unit ${u + 1}: key longest in ${n}/${m.length} MCQ (> 40%)`); }); }
 for (const c of COURSES) if (c.released && c.released.units.length !== c.units.length) bad(`${c.id}: released.units length must equal units`);
 ok(`ap-bio: ${bio.length} questions`);
 for (const x of ctx.EXAMS || []) {
