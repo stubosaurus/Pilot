@@ -31,6 +31,7 @@ for (const q of QUESTIONS) {
   if (q.type !== 'frq' && !String(q.exp || '').trim()) bad(`${tag}: empty explanation`);
   if (q.type === 'mcq' && !q.why && q.exp) { const k = 'ABCD'[q.a]; if (new RegExp(`\\(${k} is (wrong|incorrect)|[Cc]hoice ${k} (is (wrong|tempting|incorrect)|describes|ignores|reverses|confuses|misreads|forgets)|tempting answer ${k}\\b`).test(q.exp)) bad(`${tag}: explanation calls the key (${k}) wrong; letter reference is stale`); }
   if (q.type === 'mcq' && !q.why && !['ap-bio', 'apush', 'ap-macro', 'ap-psych'].includes(q.c) && [...'ABCD'].some(l => !String(q.exp || '').includes(`(${l})`))) bad(`${tag}: explanation must address every choice as (A)-(D)`);
+  if (q.type === 'mcq' && q.why && new Set(q.why).size < q.why.length) bad(`${tag}: two choices share one explanation; make each specific`);
 }
 for (const q of QUESTIONS) if (byId.get(q.c)?.status === 'ready' && !((q.type === 'frq' ? q.sample : q.exp) || '').trim()) bad(`${q.id}: ready course item without explanation or sample`);
 ok(`bank: ${QUESTIONS.length} questions`);
