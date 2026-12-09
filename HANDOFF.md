@@ -30,7 +30,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Macro: more numeric (calculation) items | Claude | done (18 added) | js/data/macro/ | — |
 | AP Psychology (maintain; expert review pending) | Claude | done | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
 | AP Bio per-choice explanations (audit: 186 MCQs; 1 stale letter fixed, 10 explanations completed; every distractor now addressed; check.js flags stale key letters) | Claude | done | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
-| Macro worked FRQs in outro | open | open | docs/ap-macro-drafts/outro.md | — |
+| Macro worked FRQs in outro | Claude | active | docs/ap-macro-drafts/outro.md | — |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
