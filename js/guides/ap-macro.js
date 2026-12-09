@@ -1053,56 +1053,263 @@ The **loanable funds market** brings together savers (who supply funds) and borr
 
 # Unit 5 — Long-Run Consequences of Stabilization Policies
 
-## The Phillips curve
-- **Short-run Phillips curve (SRPC)**: downward sloping; an **inverse** relationship between inflation and unemployment.
-  - A movement **along** the SRPC comes from a shift in **AD**. AD right: inflation up, unemployment down (move up and left).
-  - The SRPC **shifts** with changes in **SRAS** and **inflation expectations**. SRAS left (supply shock, higher expected inflation) shifts the SRPC **right**: higher inflation **and** unemployment (stagflation).
-- **Long-run Phillips curve (LRPC)**: **vertical** at the **natural rate of unemployment**. It corresponds to LRAS. In the long run, there is **no trade-off** between inflation and unemployment.
-- An increase in LRAS (more resources) shifts the LRPC **left** (lower natural rate).
+Unit 5 is the largest unit, at 20–30% of the exam. It connects the short-run models of Units 3 and 4 to the long run: how fiscal and monetary policy work together, the Phillips curve, why money growth causes inflation, deficits and debt, crowding out, and economic growth.
 
-| AD–AS change | Phillips curve change |
+## 5.1 Fiscal and Monetary Policy Actions in the Short Run
+
+In the short run, both fiscal and monetary policy work mainly by shifting **aggregate demand**. Exam questions often combine them, or ask you to trace one policy through several graphs.
+
+| Goal | Fiscal policy | Monetary policy (limited reserves) | Monetary policy (ample reserves) |
+|---|---|---|---|
+| Close a recessionary gap | Raise G, cut taxes, raise transfers | Buy bonds, cut discount rate, cut reserve requirement | Lower interest on reserves (IORB) |
+| Close an inflationary gap | Cut G, raise taxes, cut transfers | Sell bonds, raise discount rate, raise reserve requirement | Raise IORB |
+
+**Effects on interest rates differ**, which matters for the policy mix:
+- **Expansionary fiscal policy** increases government borrowing, which raises the **real interest rate** in the loanable funds market (and raises money demand, increasing the nominal rate in the money market as income rises). This can crowd out private investment (Topic 5.5).
+- **Expansionary monetary policy** lowers interest rates, **encouraging** investment.
+
+**Combining policies.**
+- **Expansionary fiscal + expansionary monetary**: AD rises strongly; the interest rate effect is **indeterminate** (fiscal pushes it up, monetary pushes it down). The central bank can offset crowding out by expanding the money supply.
+- **Expansionary fiscal + contractionary monetary**: interest rates **rise** for certain; the effect on AD is indeterminate.
+- **Contractionary fiscal + expansionary monetary**: interest rates **fall**; this mix can reduce a deficit while supporting investment.
+
+> [!example] Multi-graph chain
+> The economy is in a recession. The central bank buys bonds.
+> 1. **Money market**: MS shifts right; the nominal interest rate falls.
+> 2. **Investment** rises (and interest-sensitive consumption).
+> 3. **AD–AS**: AD shifts right; real GDP rises, the price level rises, unemployment falls.
+> 4. **Loanable funds** (if asked): with more income, saving rises; questions may also ask about effects on the real rate in the short run, which follows the nominal rate when expected inflation is unchanged.
+> 5. **Foreign exchange** (Unit 6): lower interest rates reduce foreign demand for the currency, so it depreciates and net exports rise, which reinforces the AD shift.
+
+**Policy lags and limits.** Fiscal policy faces long legislative lags; monetary policy acts faster but takes months to affect spending. Both affect **demand**, so neither can cure a negative supply shock without a trade-off: expanding AD restores output but raises prices further, and contracting AD lowers inflation but deepens the recession.
+
+> [!tip] Answer format
+> Always state: the action (specific tool and direction) → the market where it acts (money market, loanable funds) → the interest rate → the spending component → the AD shift → price level, real output and unemployment.
+
+??? Expansionary fiscal policy and contractionary monetary policy are used together. What is certain about interest rates?
+: Interest rates rise.
+
+??? Why might the central bank buy bonds while the government runs a large deficit?
+: To keep interest rates from rising and offset crowding out of private investment.
+
+## 5.2 The Phillips Curve
+
+The **Phillips curve** shows the relationship between the **inflation rate** (vertical axis) and the **unemployment rate** (horizontal axis).
+
+**Short-run Phillips curve (SRPC)**: slopes **downward**, showing a short-run **trade-off**: lower unemployment comes with higher inflation. It mirrors the AD–AS model: when AD rises, the price level rises faster (higher inflation) and output rises (lower unemployment), a **movement up and to the left along** the SRPC.
+
+**Long-run Phillips curve (LRPC)**: **vertical** at the **natural rate of unemployment**. In the long run, there is **no trade-off**: once expectations adjust, unemployment returns to the natural rate whatever the inflation rate. The LRPC corresponds to the vertical LRAS.
+
+**Movements and shifts**:
+- A change in **AD** moves the economy **along** the SRPC.
+- A change in **SRAS** **shifts** the SRPC: a **negative supply shock** (SRAS left) shifts SRPC **right** (higher inflation **and** higher unemployment, stagflation). A **positive supply shock** shifts SRPC **left**.
+- A rise in **expected inflation** shifts SRPC **right** (up); a fall shifts it left.
+- Changes in the **natural rate** of unemployment shift the **LRPC** (and SRPC with it).
+
+**Linking the two models**
+
+| AD–AS event | Phillips curve |
 |---|---|
-| AD increases | Move up and left along the SRPC |
-| AD decreases | Move down and right along the SRPC |
-| SRAS decreases (supply shock) | SRPC shifts right |
+| AD increases | Move up-left along SRPC |
+| AD decreases | Move down-right along SRPC |
+| SRAS decreases | SRPC shifts right |
 | SRAS increases | SRPC shifts left |
-| LRAS increases (lower natural rate) | LRPC shifts left |
+| LRAS shifts (natural rate changes) | LRPC shifts |
 
-## Money growth and inflation
-- **Quantity theory of money**: **MV = PY** (money × velocity = price level × real output).
-- If V and Y are stable, a rise in M leads to a proportional rise in P.
-- **Money is neutral in the long run**: it affects nominal variables (prices) but not real output.
+**Long-run adjustment.** If the central bank keeps unemployment below the natural rate with expansionary policy, people come to **expect** higher inflation. Workers demand higher nominal wages, SRAS shifts left, and the SRPC shifts right. Unemployment returns to the natural rate, but inflation is now higher. Repeated attempts lead to **accelerating inflation**, which is why the long-run curve is vertical.
 
-## Government deficits and the national debt
-- **Budget deficit**: G (plus transfers) > tax revenue in **one year**. **Surplus** is the reverse.
-- **National debt**: the **accumulation** of all past deficits minus surpluses.
-- **Costs of deficits**: **crowding out** (higher interest rates reduce private investment, which slows **long-run growth**), interest payments, possible inflation if the debt is monetized.
+> [!example] Reading a Phillips curve point
+> The economy is at 3% unemployment and 6% inflation, and the natural rate is 5%. The economy is to the **left** of the LRPC, equivalent to an **inflationary gap** in AD–AS. Over time, expected inflation rises, SRPC shifts right, and unemployment returns to 5%.
 
-## Economic growth
-- **Economic growth**: an increase in real GDP per capita over time. Shown as an outward PPC shift and a rightward LRAS shift.
-- **Sources**:
-  - **Physical capital** (machines, infrastructure).
-  - **Human capital** (education, training).
-  - **Technology**.
-  - Natural resources.
-  - Institutions (property rights, rule of law).
-- **Productivity** (output per worker) is the key to higher living standards.
-- **Supply-side fiscal policies**: tax incentives for saving, investment, and work that aim to shift LRAS right. Effectiveness is debated.
-- **Rule of 70**: years to double = 70 ÷ growth rate (in percent).
+> [!tip] Graph labels
+> Vertical axis "Inflation rate"; horizontal axis "Unemployment rate". Draw the downward-sloping SRPC and a vertical LRPC labeled at the natural rate (u*). Mark the current point clearly.
 
-> [!warn] Short run vs. long run
-> - Short run: an increase in AD raises output and prices; lowers unemployment.
-> - Long run: wages and expectations adjust; output returns to Yf; **only the price level stays higher**.
-> - Expansionary policy when the economy is already at full employment just causes **inflation** in the long run.
+??? An oil price shock hits the economy. What happens to the SRPC?
+: It shifts right, raising both inflation and unemployment.
 
-??? An economy at full employment receives an expansionary policy. Show the effects on the Phillips curve in the short run and the long run.
-: Short run: AD rises, so the economy moves **up and left along the SRPC** (lower unemployment, higher inflation). Long run: expected inflation rises, SRAS shifts left, the **SRPC shifts right**, and unemployment returns to the **natural rate** at a higher inflation rate (on the vertical LRPC).
+??? Where is the LRPC located?
+: Vertical at the natural rate of unemployment.
 
-??? Real GDP grows 3.5% per year. About how long until it doubles?
-: 70 ÷ 3.5 = **20 years**.
+## 5.3 Money Growth and Inflation
 
-??? Why can persistent deficits slow long-run growth?
-: Deficits increase government borrowing, which raises real interest rates and **crowds out** private investment. Less investment means less capital accumulation and slower LRAS growth.
+In the **long run**, the main cause of sustained inflation is growth in the **money supply** faster than growth in real output. The **quantity theory of money** expresses this with the **equation of exchange**:
+
+**M × V = P × Y**
+- **M** = money supply.
+- **V** = velocity of money: the average number of times a dollar is spent on final goods and services in a year.
+- **P** = price level.
+- **Y** = real output (real GDP). **P × Y** = nominal GDP.
+
+**The quantity theory** assumes that **V is stable** and that **Y is determined by real factors** (resources and technology, at full employment in the long run). Then any increase in M leads to a **proportional increase in P**.
+
+**Growth-rate version**: % change in M + % change in V ≈ % change in P + % change in Y. With V constant: **inflation ≈ money growth − real output growth**.
+
+> [!example] Using the equation
+> - M = $2 trillion and nominal GDP = $10 trillion, so V = 10 ÷ 2 = **5**.
+> - If V and Y are constant and the money supply doubles, the price level doubles.
+> - If money grows 7% a year, velocity is stable and real GDP grows 3%, inflation is about **4%**.
+
+**Money neutrality.** In the long run, changes in the money supply affect only **nominal** variables (the price level, nominal wages, nominal GDP and nominal interest rates), not **real** variables (real GDP, unemployment, real interest rates). This is the long-run counterpart to the vertical LRAS and LRPC.
+
+**Short run vs. long run.**
+- **Short run**: more money lowers interest rates, raises AD, and increases real output and employment (Topics 4.5–4.6).
+- **Long run**: wages and prices adjust; output returns to potential; the only lasting effect is a higher price level.
+
+**Hyperinflation** occurs when governments finance spending by creating money at very rapid rates, as in Germany in 1923 or Zimbabwe in the 2000s. The quantity theory explains why: if M grows extremely fast, P must too.
+
+**Money growth and interest rates in the long run.** Persistent money growth raises **expected inflation**, which raises **nominal** interest rates (the Fisher effect, Topic 4.2) even though the real rate is unchanged.
+
+> [!warn] Velocity is not always constant
+> In practice, velocity changes (for example, when people hold more money during financial crises). The quantity theory is a long-run guide, not a precise short-run forecast.
+
+??? M = $500, V = 4 and Y = 1,000 units. What is P?
+: P = MV ÷ Y = 2,000 ÷ 1,000 = 2.
+
+??? According to the quantity theory, what does a 10% increase in the money supply do to real GDP in the long run?
+: Nothing. Real GDP is set by real factors; the price level rises about 10%.
+
+## 5.4 Government Deficits and the National Debt
+
+- A **budget deficit** occurs in a year when government **spending** (purchases plus transfers) exceeds **tax revenue**. A **budget surplus** is the reverse. A **balanced budget** means they are equal.
+- The **national debt** is the **total accumulated** amount the government owes: the sum of past deficits minus past surpluses.
+
+> [!key] Deficit is a flow; debt is a stock
+> A deficit is measured over a year (like water flowing into a tub); the debt is the total at a point in time (the water in the tub). A smaller deficit still **adds** to the debt; only a surplus reduces it.
+
+**How deficits are financed.** The government borrows by selling **Treasury securities** (bonds) to the public, banks, foreign buyers and other government accounts. The central bank may buy government bonds in the open market as part of monetary policy, which affects the money supply.
+
+**Why deficits change**:
+- **Automatic stabilizers** (Topic 3.9): deficits grow in recessions as tax revenue falls and transfers rise, and shrink in expansions.
+- **Discretionary policy**: tax cuts or new spending programs.
+- **Interest payments** on the existing debt: a larger debt and higher interest rates raise annual interest costs.
+
+**Concerns about large and growing debt**:
+- **Crowding out** (Topic 5.5): government borrowing raises real interest rates and reduces private investment, slowing growth.
+- **Interest burden**: more of the budget goes to interest instead of other uses.
+- **Future taxes**: future generations may face higher taxes or reduced spending to service the debt.
+- **Foreign ownership**: interest payments to foreign holders transfer income abroad.
+- **Inflation risk**: if a government finances deficits by creating money, inflation results (Topic 5.3).
+
+**Arguments that deficits can be appropriate**: during recessions, deficit spending supports AD; borrowing to fund productive investments (infrastructure, education, research) can raise future output; and debt held by a country's own citizens is partly owed to itself.
+
+> [!example] Deficit and debt
+> A government starts with a debt of $1 trillion. Over three years it runs deficits of $100 billion, $50 billion and $20 billion. Its deficits are shrinking, but its debt has **grown** to $1.17 trillion.
+
+> [!tip] Debt-to-GDP ratio
+> Economists often judge debt relative to the economy's size. If GDP grows faster than the debt, the debt-to-GDP ratio can fall even while the government runs deficits.
+
+??? The government runs a deficit that is smaller than last year's. What happens to the national debt?
+: It still increases, by the amount of this year's deficit.
+
+??? How does a recession affect the budget deficit, even with no new laws?
+: The deficit grows, because tax revenue falls and transfer payments rise.
+
+## 5.5 Crowding Out
+
+**Crowding out** occurs when **government borrowing** to finance a budget deficit **raises the real interest rate**, which **reduces private investment** (and interest-sensitive consumption).
+
+**The chain** (using the loanable funds market):
+1. The government runs a larger deficit and borrows more.
+2. The **demand for loanable funds** shifts right (or supply shifts left, if the deficit is treated as reduced public saving).
+3. The **real interest rate rises**.
+4. **Private investment falls** (and interest-sensitive consumption).
+5. The expansionary effect of fiscal policy on AD is **partly offset**.
+
+> [!key] Short-run and long-run consequences
+> - **Short run**: crowding out makes the fiscal multiplier smaller; AD rises by less than the simple multiplier predicts.
+> - **Long run**: lower investment means a **smaller capital stock**, so productivity and **potential output grow more slowly**. LRAS shifts right more slowly than it otherwise would.
+
+**International crowding out.** In an open economy, the higher real interest rate attracts **foreign financial capital**, raising demand for the domestic currency. The currency **appreciates**, so exports fall and imports rise: **net exports fall**, which further offsets the fiscal expansion (Topic 6.6).
+
+**How large is crowding out?** It depends on the situation.
+- In a deep recession, with idle resources and weak demand for loans, crowding out may be small.
+- Near full employment, with strong private demand for loans, crowding out can be large.
+- The central bank can **limit** crowding out by increasing the money supply to keep interest rates from rising (but that risks inflation in the long run).
+
+> [!example] Graph to draw
+> Draw the loanable funds market (real interest rate vs. quantity of loanable funds). Shift demand right from D1 to D2, showing r rising from r1 to r2. The private quantity of investment falls along the original private demand. Then, if asked, show the long-run effect as slower LRAS growth.
+
+> [!warn] Crowding out is not the same as a recession
+> Crowding out reduces private **investment**, not total output necessarily. The fiscal expansion may still raise real GDP in the short run; it simply raises it by less than without crowding out.
+
+**Crowding in.** If a government reduces its deficit, it borrows less, real interest rates fall, and private investment can rise. This is sometimes called crowding in.
+
+??? Explain how expansionary fiscal policy can reduce long-run economic growth.
+: Deficit borrowing raises real interest rates, reducing private investment, so the capital stock and potential output grow more slowly.
+
+??? How can the central bank reduce crowding out?
+: By increasing the money supply to keep interest rates from rising.
+
+## 5.6 Economic Growth
+
+**Economic growth** is a sustained increase in **real GDP per capita** over time. It is shown by an **outward shift of the PPC** and a **rightward shift of LRAS**. (A move from inside the PPC to the curve is a recovery, not growth.)
+
+**Measuring growth**: the growth rate of real GDP per capita. The **rule of 70** estimates how long it takes for a value to double: **years to double ≈ 70 ÷ annual growth rate (in percent)**. A country growing at 2% per year doubles its real GDP per capita in about 35 years; at 7%, about 10 years.
+
+**Sources of growth**:
+- **Physical capital**: more and better machines, equipment and infrastructure per worker.
+- **Human capital**: education, training and health that make workers more productive.
+- **Technology**: new ideas and better ways to produce; the most important long-run source.
+- **Natural resources**: more or better resources (though many rich countries have few resources).
+- **Institutions**: secure **property rights**, the rule of law, stable money and efficient markets that reward investment and innovation.
+
+**Productivity** (output per worker, or per hour of work) is the key to rising living standards. Real wages grow over the long run mainly because workers become more productive.
+
+> [!example] Rule of 70
+> Country A grows 1% per year; Country B grows 3.5% per year. Country A doubles its real GDP per capita in about 70 years; Country B in about **20 years**.
+
+> [!key] Growth in two models
+> - **PPC**: outward shift (more resources or better technology).
+> - **AD–AS**: LRAS shifts right. If AD grows at the same pace, the economy grows with stable prices.
+
+**Diminishing returns to capital.** Adding more capital per worker raises output, but each extra unit adds less than the one before if technology is unchanged. That is why technology and human capital matter for **sustained** growth.
+
+**Short-run vs. long-run focus.** Stabilization policy (Units 3–4) aims to keep the economy near potential output; **growth policy** aims to raise potential output itself.
+
+> [!tip] FRQ link
+> When a question asks about the long-run effect of a policy on growth, look for its effect on **investment** in physical or human capital, or on technology. Policies that increase investment shift LRAS right over time.
+
+??? Using the rule of 70, how long does it take an economy growing at 5% per year to double in size?
+: About 14 years.
+
+??? Which is a source of long-run growth: an increase in AD or an increase in human capital?
+: An increase in human capital, which raises potential output and shifts LRAS right.
+
+## 5.7 Public Policy and Economic Growth
+
+Governments can promote long-run growth by encouraging the sources of productivity in Topic 5.6. Policies that affect growth work mainly through **aggregate supply**, not aggregate demand.
+
+**Policies that can promote growth**:
+- **Investment in human capital**: public education, job training, scholarships and health programs raise worker productivity.
+- **Infrastructure**: roads, ports, broadband and power grids lower costs for firms (public capital).
+- **Research and development**: government funding for basic research, and tax credits or patents that reward innovation.
+- **Incentives to save and invest**: tax policies that encourage saving (raising the supply of loanable funds) and investment tax credits (raising investment).
+- **Stable institutions**: protecting property rights, enforcing contracts and keeping inflation low and predictable.
+- **Reducing deficits** over the long run lowers real interest rates and encourages private investment (crowding in).
+
+**Supply-side fiscal policy.** Some economists argue that lower marginal **tax rates** on income and business raise incentives to work, save, invest and take risks, shifting **both** SRAS and LRAS right. Critics respond that the effects on labor supply and investment are modest and that tax cuts can increase deficits, leading to crowding out. On the AP exam, know the argument and the predicted direction of shifts.
+
+> [!example] A growth policy in two time frames
+> The government increases spending on public universities and job training.
+> - **Short run**: the spending increases G, shifting **AD right**.
+> - **Long run**: a more skilled labor force raises productivity, shifting **LRAS right** (and SRAS right). Real GDP per capita grows.
+
+**Trade-offs.**
+- Policies that boost consumption today (for example, large transfer programs with no investment) may not raise future capacity.
+- Large deficits used to fund growth policies can crowd out private investment.
+- Spending on capital goods means fewer consumer goods now (the PPC trade-off from Topic 1.2).
+
+> [!key] Demand-side vs. supply-side
+> Demand-side policies (most fiscal and monetary policy) shift **AD** and change output in the short run. Growth policies shift **LRAS** and change output in the long run. Some, like infrastructure spending, do both.
+
+> [!warn] Common mistake
+> Saying that expansionary monetary policy causes long-run growth. In the long run, money is neutral (Topic 5.3); only changes in resources, technology and productivity shift LRAS.
+
+??? A government offers a tax credit for business investment in new equipment. What is its long-run effect?
+: More investment raises the capital stock and productivity, shifting LRAS right.
+
+??? Why might a large deficit-financed program slow long-run growth even if it raises AD today?
+: Higher government borrowing can raise real interest rates and crowd out private investment.
 
 # Unit 6 — Open Economy: International Trade and Finance
 
