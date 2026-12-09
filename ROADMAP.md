@@ -16,7 +16,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Gamification reviewed (docs/gamification-review.md): no real money or random rewards; defaults applied (no streak multiplier or freeze, study-based achievements, Game features toggle on by default, bots labeled).
 
 ## 2. Recommended next steps
--1. **Critical (owner, 2026-12-08)** APUSH to primary-resource quality per docs/apush-plan.md targets (9 guides, 100% CED topics, 360–540 MCQ, 45–60 SAQ, 12–18 DBQ, 27–36 LEQ, 3–5 exams, 400–600 cards, timelines and evidence bank for all units). Track per topic in docs/apush-coverage.md. Accounts on hold.
+-2. **Critical (owner, 2026-12-09)** AP Macroeconomics to the APUSH standard per docs/macro-plan.md (Phase 2c). APUSH is content-complete; maintain it.
+-1. **Done 2026-12-09 (maintain)** APUSH to primary-resource quality per docs/apush-plan.md targets (9 guides, 100% CED topics, 360–540 MCQ, 45–60 SAQ, 12–18 DBQ, 27–36 LEQ, 3–5 exams, 400–600 cards, timelines and evidence bank for all units). Track per topic in docs/apush-coverage.md. Accounts on hold.
 0. **High** Accounts, remaining dev work: (a) [x] synced accessibility preferences (text size, reduced motion) in state; (b) [x] security review (2026-12-08: 1 high, 3 medium, 3 low fixed: login-CSRF guard on email links, server state sanitized, tokens removed on reset/consent change, table grants revoked, generic sign-in error; dev server bound to localhost; account-check 21/21); (c) (blocked: owner creates a Supabase project) verify against hosted Supabase. Then start Phase 2b: AP US History.
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
 2. **Critical** Choose HTTPS-only hosting and apply `_headers`.
@@ -133,19 +134,18 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 ### Phase 2b: AP US History (primary focus; spec docs/apush-plan.md)
 - [x] Framework verified: Fall 2026 CED, 105 topics, May 2027 SAQ/LEQ format change (docs/apush-coverage.md, 2026-12-08).
 - [x] Infrastructure: on-demand course data loading, HIST schema helpers, stimulus/DOC rendering, rubric self-assessment with guidance, evidence bank (search, filters, saved, collections), unit and course timelines, evidence flashcards, check.js APUSH validation (verified 2026-12-08: check.js and browser-check pass).
-- [ ] (in progress) Guides and evidence for Units 1–9 (agents), then lead merge into js/guides/apush.js.
-- [ ] MCQ sets per unit (stimulus-based), SAQ/DBQ/LEQ per unit, exam-skills guide (SAQ/DBQ/LEQ strategy, document analysis, planning tool).
-- [ ] 3–5 full-length exams in the 2027 format; per-skill performance breakdown; timed/untimed.
-- [x] Visuals: maps, charts, cartoons, photos (verified 2026-12-08: check.js validates every !fig file and H.images entry; browser-check.js passes with axe; screenshots desktop and mobile dark).
-- [x] Image-based SAQs (type 3), more maps, Unit 1 and Unit 9 visuals (verified 2026-12-09: check.js, browser-check.js with axe, every image viewed against its caption).
-- [x] Replace summarized single-document primary-source stimuli with exact public-domain excerpts (2026-12-09: 12 converted, each fragment script-checked against the fetched source; remaining ~35 summaries are multi-event overviews, data or copyrighted interpretations, kept as summaries per Decisions). Open: Chief Joseph 1877 text unverified.
-- [x] Distractor plausibility audit (2026-12-09): 202 implausible wrong answers rewritten with explanations across Units 1-9; plausible name-type distractors kept. Verified: check.js, apush-quality.js (key-longest 33%, every unit under 40%).
-- [ ] Visuals for topics 6.10 and 8.4; more image SAQs; MCQs for the enslaved-population chart and checks-and-balances diagram.
-- [ ] Independent accuracy review per unit; coverage matrix all verified.
-- [ ] 9 units per the current CED: topic-by-topic guide with context, people, legislation, vocabulary, timelines, maps, comparison tables (public-domain or licensed sources only).
-- [ ] Historical thinking skills and primary-source analysis guidance.
-- [ ] Original stimulus MCQs with explanations; SAQ, DBQ, LEQ with rubrics, model responses and strategies.
-- [ ] Flashcards, unit quizzes, cumulative assessments, full-length exams; links to official College Board resources.
+- [x] Guides, evidence, MCQ, SAQ, DBQ, LEQ, cards, timelines and 3 full exams for Units 1–9 (verified 2026-12-09: apush-status.js 0 short; 784 MCQ; guide 112k words; check.js, browser-check.js pass).
+- [x] Visuals for every content topic incl. 6.6, 6.10, 8.4 (2026-12-09: 105 images placed, each viewed against its caption); skill topics have timeline stimuli and MCQs; coverage matrix 105/105 drafted (tools/apush-coverage.js).
+- [x] Chief Joseph 1877 text verified against the 1877 Secretary of War report (2026-12-09).
+- [x] Duplicate check at 784 MCQ (2026-12-09): two near-duplicate image items rewritten.
+- [ ] (maintenance) Independent accuracy review per unit by a human subject expert; remaining unverified items in docs/apush-unverified-quotes.md.
+- [ ] (maintenance) More image SAQs; MCQs for the enslaved-population chart and checks-and-balances diagram.
+
+### Phase 2c: AP Macroeconomics (owner, 2026-12-09; spec docs/macro-plan.md)
+- [ ] Plan: CED units and topics, targets, sources (docs/macro-plan.md).
+- [ ] Guide: topic-by-topic, every CED topic >= 400 words, worked examples and graphs.
+- [ ] Question bank per unit (MCQ incl. graph/calculation, FRQ with rubrics), duplicate-checked.
+- [ ] Flashcards, unit quizzes and a full-length exam.
 
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.

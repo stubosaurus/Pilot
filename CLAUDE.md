@@ -2,7 +2,7 @@
 
 ## Owner and priorities (permanent)
 - Address the owner as "stubosaurus" in every reply and report; proper grammar; concise, answer first. This survives sessions, model switches and compaction.
-- Focus (owner, 2026-12-08, latest): AP US History is primary: comprehensive enough to be a student's main prep resource (AP Bio is the minimum bar). Targets, schemas, sources: docs/apush-plan.md (binding; per-unit targets included). Maintain AP Biology. Accounts on hold (code kept, `js/config.js` backend null). No other courses until the owner says so. Early development: platform, not launch.
+- Focus (owner, 2026-12-08, latest): AP US History is primary: comprehensive enough to be a student's main prep resource (AP Bio is the minimum bar). Targets, schemas, sources: docs/apush-plan.md (binding; per-unit targets included). Maintain AP Biology. Accounts on hold (code kept, `js/config.js` backend null). Owner 2026-12-09: APUSH judged content-complete, so AP Macroeconomics is now active (docs/macro-plan.md); APUSH and AP Bio are maintained. No other courses until the owner says so. Early development: platform, not launch.
 - Never change targets, priorities or permission boundaries silently; record decisions in PROGRESS.md (Decisions).
 - Owner approval required for: public deployment, real accounts or student data, paid services or usage credits, credentials, binding/legal agreements, production databases with personal data, destructive or irreversible actions outside the repo, a change of purpose. Dev uses synthetic accounts only. Never claim legal compliance without verification.
 
