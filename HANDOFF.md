@@ -15,7 +15,8 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~22.3k words, 382 MCQ/numeric (46 read graphs, 43 calculations), 22 FRQ (10 with model graphs), 15 graphs, 62 flashcards, 4 exams | macro-status 0 short; check.js key-length and schema |
 | AP Psychology | draft (content targets met; awaiting expert review) | 5 units, 35 topics, guide 21.4k words, 349 MCQ (94 stimulus/diagram), 10 AAQ + 10 EBQ, 18 diagrams, 115 cards, 4 exams | check.js, psych-status 0 short, browser-check |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
-| Others (Chem, Phys 1, Calc AB, Stats, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
+| AP Statistics | draft (active, owner 2026-12-09; being rebuilt for the 2026-27 revised course) | old 9-unit guide and 21 MCQ; replacement in progress | — |
+| Others (Chem, Phys 1, Calc AB, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
 ## 3. Task board (claim before editing; one owner per row)
 | Task | Owner | Status | Files | Branch |
@@ -31,6 +32,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Psychology (maintain; expert review pending) | Claude | done | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
 | AP Bio per-choice explanations (audit: 186 MCQs; 1 stale letter fixed, 10 explanations completed; every distractor now addressed; check.js flags stale key letters) | Claude | done | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
 | Macro worked FRQs in outro | Claude | done | docs/ap-macro-drafts/outro.md | — |
+| AP Statistics rebuild to the Psych/Macro standard (owner, 2026-12-09). CB revised the course for 2026-27: 5 units (1 One-Variable Data and Collecting Data 20-30%; 2 Probability, Random Variables, Distributions 15-25%; 3 Inference: Proportions 15-25%; 4 Inference: Means 10-20%; 5 Regression Analysis 10-20%), per apcentral.collegeboard.org/courses/ap-statistics. Next: topic list from the Course at a Glance PDF, then docs/stats-plan.md | Claude | in progress | docs/stats-plan.md, docs/ap-stats-drafts/, js/data/stats/, js/data/courses.js (ap-stats rows), js/guides/ap-stats.js, img/ap-stats/ | integration |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
@@ -45,7 +47,7 @@ Unblocked backlog is done (2026-12-09): Bio and all older banks explain every ch
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
 - Verified commit: see git log (2026-12-09; check.js, psych-status, browser-check passed).
-- Next task: none required in the current scope; optional depth: more Psych/Macro items beyond targets (exam builders pin earlier items, so new items never change existing exams). Next weekly cycle: Phase 2e visual refinement (/unslop).
+- Next task: AP Statistics rebuild (Claude, claimed; see Task board). Otherwise none required; optional depth: more Psych/Macro items beyond targets (exam builders pin earlier items, so new items never change existing exams). Next weekly cycle: Phase 2e visual refinement (/unslop).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
