@@ -12,7 +12,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Course | Status | Content | Verification |
 |---|---|---|---|
 | AP US History | draft (content-complete; awaiting human expert review) | 9 units, guide ~112k words, 678 MCQ, 64 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 383 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
-| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 319 MCQ/numeric (19 read graphs), 16 FRQ, 8 graphs, 62 flashcards, 3 exams | macro-status 0 short; check.js key-length and schema |
+| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 333 MCQ/numeric (33 read graphs), 16 FRQ, 14 graphs, 62 flashcards, 3 exams | macro-status 0 short; check.js key-length and schema |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | Others (Chem, Phys 1, Calc AB, Stats, Lang, Psych, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
@@ -23,7 +23,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Macro flashcards | Claude | done (ee8137a) | js/data/macro/cards.js | integration |
 | Verify Macro statistics and facts in guide | Claude | done (dated figures checked: PCE 68% BEA 2024; M1 2020; reserve requirement 0% 2020) | docs/ap-macro-drafts/ | integration |
 | Macro third full exam | Claude | done | tools/build-macro-exams.js, js/data/exams.js | integration |
-| More Macro graphs + graph MCQs (Units 2, 5, 6) | Claude | active | img/ap-macro/, tools/macro-graphs.js, js/data/macro/, docs/ap-macro-drafts/ | integration |
+| More Macro graphs + graph MCQs (Units 2, 5, 6) | Claude | done | img/ap-macro/, tools/macro-graphs.js, js/data/macro/, docs/ap-macro-drafts/ | integration |
 | APUSH more image SAQs | open | open | js/data/apush/saq-img.js | — |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |

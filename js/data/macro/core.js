@@ -25,7 +25,13 @@
    ['money-market', 'Money market', 'A vertical money supply shifts right from MS1 to MS2 along a downward-sloping money demand curve MD. The nominal interest rate falls from i1 to i2.'],
    ['loanable-funds', 'Loanable funds market', 'Demand for loanable funds shifts right from D1 to D2 along an upward-sloping supply curve S. The real interest rate rises from r1 to r2 and the quantity rises from Q1 to Q2.'],
    ['phillips', 'Phillips curves', 'A downward-sloping short-run Phillips curve SRPC and a vertical long-run Phillips curve LRPC at 5 percent unemployment. Point A is at 5 percent unemployment and 2 percent inflation; point B is on the SRPC at 3 percent unemployment and 4 percent inflation.'],
-   ['forex-dollar', 'Foreign exchange market for U.S. dollars', 'Euros per dollar on the vertical axis and quantity of dollars on the horizontal axis. Demand for dollars shifts right from D$1 to D$2 along supply S$, raising the exchange rate from e1 to e2.']
+   ['forex-dollar', 'Foreign exchange market for U.S. dollars', 'Euros per dollar on the vertical axis and quantity of dollars on the horizontal axis. Demand for dollars shifts right from D$1 to D$2 along supply S$, raising the exchange rate from e1 to e2.'],
+   ['business-cycle', 'Business cycle', 'Real GDP over time rises and falls around a rising dashed long-run trend line. Point A is a peak, point B is a trough, point C lies on a rising section between B and A, and point D lies on a falling section after A.'],
+   ['adas-inflationary', 'AD-AS model with an output gap', 'AD crosses SRAS at price level PL1 and real GDP Y1, which is to the right of the vertical LRAS at full-employment output Yf.'],
+   ['lras-growth', 'Shift in long-run aggregate supply', 'A vertical LRAS1 at Yf1 shifts right to LRAS2 at Yf2.'],
+   ['srpc-shift', 'Shift in the short-run Phillips curve', 'A vertical LRPC at the natural rate of unemployment Un. The short-run Phillips curve shifts right (up) from SRPC1 to SRPC2.'],
+   ['lf-supply', 'Loanable funds market', 'Supply of loanable funds shifts right from S1 to S2 along a downward-sloping demand curve D. The real interest rate falls from r1 to r2 and the quantity rises from Q1 to Q2.'],
+   ['forex-supply', 'Foreign exchange market for U.S. dollars', 'Euros per dollar on the vertical axis and quantity of dollars on the horizontal axis. The supply of dollars shifts right from S$1 to S$2 along demand D$, lowering the exchange rate from e1 to e2.']
   ].forEach(([id, title, alt]) => { H.stims['mac-g-' + id] = { id: 'mac-g-' + id, kind: 'image', title, img: `img/ap-macro/${id}.svg`, alt, credit: 'Original graph by PolyFive.' }; });
   window.MAC = { mcq, num, frq, M, G };
 })();

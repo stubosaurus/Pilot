@@ -149,6 +149,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] Graph-based stimuli: 8 original SVGs (PPC, supply shift, AD-AS gap, AD shift, money market, loanable funds, Phillips curves, forex for dollars; tools/macro-graphs.js), 19 MCQs that read them, 8 guide figures. Verified 2026-12-09: each graph viewed with coordinates checked against labels; check.js; browser-check.js (axe).
 - [x] Macro flashcards: 62 term/formula cards (js/data/macro/cards.js) plus guide self-tests. Verified: check.js, browser render of #/cards/ap-macro.
 - [x] Third full exam (tools/build-macro-exams.js, no MCQ overlap across the 3 exams; verified check.js 2026-12-09).
+- [x] 6 more graphs (business cycle, inflationary gap, LRAS growth, SRPC shift, loanable funds supply, forex supply) and 14 graph MCQs (verified 2026-12-09: render check, check.js, browser-check).
 - [ ] More graph MCQs (FRQ-style graph drawing prompts); human expert accuracy review (owner).
 
 ### Phase 3: Pre-launch

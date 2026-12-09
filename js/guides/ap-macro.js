@@ -499,6 +499,8 @@ The **business cycle** is the short-run rise and fall of real GDP around its lon
 ??? When actual output exceeds potential output, is unemployment above or below the natural rate?
 : Below. The economy is in an inflationary (positive) output gap.
 
+!fig ap-macro/business-cycle.svg | The business cycle: real GDP rises and falls around a rising long-run trend. || Real GDP over time fluctuating around a rising dashed trend line, with a peak A, trough B, expansion point C and contraction point D || 440x320 || Original graph by PolyFive.
+
 # Unit 3 — National Income and Price Determination
 
 Unit 3 is 17–27% of the exam and introduces the most important graph in the course: the **aggregate demand–aggregate supply (AD–AS) model**. Almost every long free-response question asks you to draw it, shift a curve, and trace the effects on the price level, real output and unemployment.
@@ -1107,6 +1109,8 @@ In the short run, both fiscal and monetary policy work mainly by shifting **aggr
 ??? Why might the central bank buy bonds while the government runs a large deficit?
 : To keep interest rates from rising and offset crowding out of private investment.
 
+!fig ap-macro/adas-inflationary.svg | An inflationary gap: output Y1 is above full-employment output Yf, so contractionary policy is appropriate. || AD and SRAS crossing at Y1, to the right of the vertical LRAS at Yf || 440x320 || Original graph by PolyFive.
+
 ## 5.2 The Phillips Curve
 
 The **Phillips curve** shows the relationship between the **inflation rate** (vertical axis) and the **unemployment rate** (horizontal axis).
@@ -1146,6 +1150,8 @@ The **Phillips curve** shows the relationship between the **inflation rate** (ve
 : Vertical at the natural rate of unemployment.
 
 !fig ap-macro/phillips.svg | The short-run and long-run Phillips curves; the LRPC is vertical at the natural rate of unemployment. || Downward-sloping SRPC and vertical LRPC at 5 percent unemployment, with points A and B || 440x320 || Original graph by PolyFive.
+
+!fig ap-macro/srpc-shift.svg | Higher expected inflation or a negative supply shock shifts the SRPC to the right. || Short-run Phillips curve shifting right from SRPC1 to SRPC2, with a vertical LRPC at the natural rate || 440x320 || Original graph by PolyFive.
 
 ## 5.3 Money Growth and Inflation
 
@@ -1291,6 +1297,8 @@ In the **long run**, the main cause of sustained inflation is growth in the **mo
 
 ??? Which is a source of long-run growth: an increase in AD or an increase in human capital?
 : An increase in human capital, which raises potential output and shifts LRAS right.
+
+!fig ap-macro/lras-growth.svg | Economic growth shifts LRAS to the right. || Vertical LRAS shifting right from Yf1 to Yf2 || 440x320 || Original graph by PolyFive.
 
 ## 5.7 Public Policy and Economic Growth
 
@@ -1476,6 +1484,8 @@ Exchange rates change when demand for or supply of a currency shifts. The main *
 ??? Incomes rise rapidly in China. What happens to the demand for U.S. dollars and the dollar's value relative to the yuan?
 : Demand for dollars increases (more U.S. exports to China), so the dollar appreciates.
 
+!fig ap-macro/forex-supply.svg | An increase in the supply of dollars depreciates the dollar. || Supply of dollars shifting right, lowering euros per dollar from e1 to e2 || 440x320 || Original graph by PolyFive.
+
 ## 6.5 Changes in the Foreign Exchange Market and Net Exports
 
 A change in the exchange rate changes the relative price of goods across countries, which changes **net exports** and therefore **aggregate demand**.
@@ -1542,6 +1552,8 @@ A change in the exchange rate changes the relative price of goods across countri
 
 ??? How do capital inflows affect a country's loanable funds market?
 : They increase the supply of loanable funds, which lowers the real interest rate (or moderates its rise).
+
+!fig ap-macro/lf-supply.svg | A capital inflow increases the supply of loanable funds and lowers the real interest rate. || Supply of loanable funds shifting right from S1 to S2, lowering the real interest rate from r1 to r2 || 440x320 || Original graph by PolyFive.
 
 # Common pitfalls across the course
 - Counting **transfer payments** or **used goods** in GDP.
