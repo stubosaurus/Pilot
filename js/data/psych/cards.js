@@ -22,4 +22,26 @@
     ['Trichromatic vs. opponent-process', 'Three cone types (red, green, blue) detect color at the retina; opponent cells (red-green, blue-yellow) explain afterimages.'],
     ['Place vs. frequency theory', 'Place: pitch depends on where the basilar membrane vibrates (high pitches). Frequency: pitch matches the rate of neural firing (low pitches).'],
   ]);
+  add(1, [
+    ['Top-down vs. bottom-up processing', 'Top-down: knowledge, expectations and context guide perception. Bottom-up: perception built from sensory features.'],
+    ['Perceptual set', 'A mental readiness, shaped by expectations, context and culture, to perceive something in a particular way.'],
+    ['Inattentional vs. change blindness', 'Inattentional: missing a visible object while attending elsewhere. Change: missing a change in a scene.'],
+    ['Binocular depth cues', 'Retinal disparity (different images in each eye; more difference = closer) and convergence (eyes turn inward for near objects).'],
+    ['Monocular depth cues', 'Relative size, interposition, relative clarity, texture gradient, linear perspective, light and shadow.'],
+    ['Algorithm vs. heuristic', 'Algorithm: step-by-step procedure that guarantees a solution. Heuristic: fast mental shortcut that can lead to errors.'],
+    ['Representativeness vs. availability', 'Representativeness: judging by similarity to a prototype, ignoring base rates. Availability: judging by how easily examples come to mind.'],
+    ['Mental set and functional fixedness', 'Mental set: reusing an old method that no longer fits. Functional fixedness: seeing objects only in their usual use.'],
+    ['Framing, sunk cost, gambler\'s fallacy', 'Framing: wording changes choices. Sunk cost: sticking with an investment because of past costs. Gambler\'s fallacy: expecting random streaks to reverse.'],
+    ['Working memory (Baddeley)', 'Central executive (directs attention), phonological loop (sounds, words), visuospatial sketchpad (images), episodic buffer (links to long-term memory).'],
+    ['Explicit vs. implicit memory', 'Explicit (declarative): episodic and semantic, consciously recalled; hippocampus. Implicit: procedural skills, conditioning, priming; cerebellum and basal ganglia.'],
+    ['Encoding strategies', 'Deep (elaborative) processing, self-reference, chunking, mnemonics, method of loci, spacing (distributed practice).'],
+    ['Serial position effect', 'Primacy (first items rehearsed into long-term memory) and recency (last items still in short-term memory; fades with delay).'],
+    ['Anterograde vs. retrograde amnesia', 'Anterograde: cannot form new memories after injury (hippocampus). Retrograde: loses memories formed before the injury.'],
+    ['Retrieval cues', 'Context-dependent (same place), state-dependent (same internal state), mood-congruent (memories match current mood). Testing effect: retrieval practice strengthens memory.'],
+    ['Proactive vs. retroactive interference', 'Proactive: old learning disrupts new. Retroactive: new learning disrupts old.'],
+    ['Misinformation effect', 'Misleading information after an event distorts memory of it (Loftus and Palmer: "smashed" vs. "hit").'],
+    ['Reliability vs. validity', 'Reliability: consistent scores. Validity: measures or predicts what it claims. Reliable is required for valid, but not enough.'],
+    ['Normal curve of IQ', 'Mean 100, SD 15: about 68% score 85-115, about 95% score 70-130.'],
+    ['Flynn effect and stereotype threat', 'Flynn: average scores rose across generations (environmental causes). Stereotype threat: fear of confirming a stereotype lowers performance.'],
+  ]);
 })();
