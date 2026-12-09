@@ -281,7 +281,7 @@ function stimHTML(s, n) {
   return `<div class="stim">${head ? `<div>${head}</div>` : ''}${body}${s.credit ? `<div class="faint small">${esc(s.credit)}</div>` : ''}</div>`;
 }
 const qText = q => { const H = window.HIST?.stims || {}; return stimHTML(H[q.s]) + (q.docs || []).map((d, k) => stimHTML(H[d], k + 1)).join('') + (q.kind ? paras(q.q) : `<p>${esc(q.q)}</p>`); };
-const sampleHTML = q => q.kind ? `<details class="model"><summary>Model response and scoring notes</summary>${paras(q.sample)}${q.notes ? `<b>Scoring notes</b>${paras(q.notes)}` : ''}</details>` : `<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div>`;
+const sampleHTML = q => q.kind ? `<details class="model"><summary>Model response and scoring notes</summary>${paras(q.sample)}${q.sg && window.HIST?.stims[q.sg] ? `<b>Model graph</b>${stimHTML(window.HIST.stims[q.sg])}` : ''}${q.notes ? `<b>Scoring notes</b>${paras(q.notes)}` : ''}</details>` : `<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div>`;
 function rubricBox(q, checks, cb) {
   return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}${r[3] ? `<span class="muted small" style="display:block">${esc(r[3])}</span>` : ''}</span></label>`).join('')}${sampleHTML(q)}</div>`;
 }

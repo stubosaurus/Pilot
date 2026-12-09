@@ -11,7 +11,7 @@
       exp: `(${L[to]}) is correct: ${why[to]} ` + why.map((w, k) => k === to ? '' : `(${L[k]}) ${w}`).filter(Boolean).join(' ') }));
   };
   const num = o => Q.push(Object.assign(un(o), { id: o.id, type: 'num', q: o.q, ans: o.ans, exp: o.exp }));
-  const frq = o => Q.push(Object.assign(un(o), { id: o.id, type: 'frq', kind: o.kind, q: o.q, rubric: o.rubric.map(r => [r[0], r[1], [], r[2] || '']), sample: o.sample }));
+  const frq = o => Q.push(Object.assign(un(o), { id: o.id, type: 'frq', kind: o.kind, sg: o.g ? 'mac-g-' + o.g : undefined, q: o.q, rubric: o.rubric.map(r => [r[0], r[1], [], r[2] || '']), sample: o.sample }));
   // Compact authoring: M(u, n, topic, d, q, ch, a, why) -> id mac{u}-m{nnn}
   const M = (u, n, t, d, q, ch, a, why) => mcq({ id: `mac${u}-m${String(n).padStart(3, '0')}`, u, t, d, q, ch, a, why });
   // Graph MCQ: G(u, n, topic, d, graph, q, ch, a, why) uses stimulus mac-g-<graph>
@@ -31,6 +31,7 @@
    ['lras-growth', 'Shift in long-run aggregate supply', 'A vertical LRAS1 at Yf1 shifts right to LRAS2 at Yf2.'],
    ['srpc-shift', 'Shift in the short-run Phillips curve', 'A vertical LRPC at the natural rate of unemployment Un. The short-run Phillips curve shifts right (up) from SRPC1 to SRPC2.'],
    ['lf-supply', 'Loanable funds market', 'Supply of loanable funds shifts right from S1 to S2 along a downward-sloping demand curve D. The real interest rate falls from r1 to r2 and the quantity rises from Q1 to Q2.'],
+   ['adas-decrease', 'Decrease in aggregate demand', 'The economy starts at long-run equilibrium where AD1, SRAS and LRAS meet at PL1 and Y1. AD shifts left to AD2, giving a new short-run equilibrium at a lower price level PL2 and lower output Y2, to the left of LRAS.'],
    ['forex-supply', 'Foreign exchange market for U.S. dollars', 'Euros per dollar on the vertical axis and quantity of dollars on the horizontal axis. The supply of dollars shifts right from S$1 to S$2 along demand D$, lowering the exchange rate from e1 to e2.']
   ].forEach(([id, title, alt]) => { H.stims['mac-g-' + id] = { id: 'mac-g-' + id, kind: 'image', title, img: `img/ap-macro/${id}.svg`, alt, credit: 'Original graph by PolyFive.' }; });
   window.MAC = { mcq, num, frq, M, G };

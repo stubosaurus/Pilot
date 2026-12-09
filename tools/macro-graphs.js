@@ -75,5 +75,10 @@ G_['lf-supply'] = svg('Loanable funds market: supply shifts from S1 to S2', axes
 G_['forex-supply'] = svg('Foreign exchange market for U.S. dollars: supply shifts from S1 to S2', axes('Euros per dollar', 'Quantity of dollars') +
   line([0.1, 0.1], [0.8, 0.8]) + t(0.8, 0.82, 'S$1', C1) + line([0.3, 0.1], [1.0, 0.8], C2, 1) + t(0.97, 0.82, 'S$2', C2) + arrow([0.55, 0.7], [0.72, 0.7]) + line([0.1, 0.9], [0.9, 0.1]) + t(0.9, 0.05, 'D$', C1) +
   guide(0.5, 0.5) + dot(0.5, 0.5) + guide(0.6, 0.4) + dot(0.6, 0.4, C2) + yt(0.5, 'e1') + yt(0.4, 'e2') + xt(0.5, 'Q1') + xt(0.6, 'Q2'));
+// 15. AD decrease from long-run equilibrium
+G_['adas-decrease'] = svg('AD-AS graph: aggregate demand shifts left from AD1 to AD2', axes('Price level (PL)', 'Real GDP') +
+  line([0.5, 0.02], [0.5, 0.98]) + t(0.51, 0.95, 'LRAS', C1) + line([0.1, 0.1], [0.9, 0.9]) + t(0.9, 0.92, 'SRAS', C1) + line([0.1, 0.9], [0.9, 0.1]) + t(0.9, 0.05, 'AD1', C1) +
+  line([0.0, 0.8], [0.72, 0.08], C2, 1) + t(0.62, 0.05, 'AD2', C2) + arrow([0.72, 0.3], [0.58, 0.3]) + guide(0.5, 0.5) + dot(0.5, 0.5) + guide(0.4, 0.4) + dot(0.4, 0.4, C2) +
+  yt(0.5, 'PL1') + yt(0.4, 'PL2') + xt(0.5, 'Y1') + xt(0.4, 'Y2'));
 for (const [k, s] of Object.entries(G_)) fs.writeFileSync(path.join(out, k + '.svg'), s);
 console.log(Object.keys(G_).length + ' graphs written to img/ap-macro/');
