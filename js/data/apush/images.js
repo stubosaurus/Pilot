@@ -1212,6 +1212,18 @@
   "credit": "Original chart by PolyFive. Data: U.S. Census Bureau, decennial censuses 1960-2000 and American Community Survey 2010 and 2019.",
   "url": "",
   "ev": "ev-immigration-since-1965"
+ },
+ "diagram-checks-balances": {
+  "f": "apush/diagram-checks-balances.svg",
+  "w": 820,
+  "h": 540,
+  "u": 3,
+  "t": "3.9",
+  "cap": "How the Constitution divides power among three branches, each able to check the others. The framers, influenced by Montesquieu and wary of both a king and an all-powerful legislature, designed these checks to prevent tyranny. Exam use: compare with the Articles of Confederation, which had no separate executive or national courts, and connect to the Federalist Papers' defense of the system (Federalist No. 51).",
+  "alt": "Diagram of three boxes, Legislative, Executive and Judicial, connected by arrows. Congress checks the President by overriding vetoes, impeachment, approving treaties and appointments, and controlling spending; the President checks Congress with the veto; Congress checks the courts by confirming and impeaching judges and creating lower courts; the courts check Congress through judicial review; the President nominates judges and grants pardons; the courts can rule executive actions unconstitutional.",
+  "credit": "Original diagram by PolyFive. Based on: U.S. Constitution, Articles I-III.",
+  "url": "",
+  "ev": ""
  }
 };
   H.stim({ id: "ush1-stimg2", kind: 'image', title: "Casta painting, New Spain, eighteenth century", img: "img/apush/u1-casta.jpg", alt: "Grid of sixteen small paintings, each showing a man, a woman and a child of different ancestry, with a caption beneath each scene.", text: "", credit: "Unknown artist, New Spain; 18th century. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ACasta_painting_all.jpg" });

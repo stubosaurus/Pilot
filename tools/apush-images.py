@@ -158,7 +158,7 @@ def lic_label(l):
     return re.sub(r'^cc-by-sa-', 'CC BY-SA ', re.sub(r'^cc-by-', 'CC BY ', l, flags=re.I), flags=re.I)
 
 def credit_line(c):
-    if not c['commons']: return 'Original chart by PolyFive. Data: ' + c['source'] + '.'
+    if not c['commons']: return ('Original diagram by PolyFive. Based on: ' if c.get('license') == 'Original diagram' else 'Original chart by PolyFive. Data: ') + c['source'] + '.'
     parts = [c['author'], c['date']]
     src = 'Library of Congress ' + c['loc'] if c['loc'] else ('National Archives ' + c['nara'] if c['nara'] else 'via Wikimedia Commons')
     return '; '.join(p for p in parts if p) + '. ' + src + '. ' + lic_label(c['license']) + '.'

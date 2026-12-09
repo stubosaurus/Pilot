@@ -10,7 +10,7 @@ md = md.replace(/^!img ([\w-]+)\s*$/gm, (_, k) => {
   let c = cred[k]; if (!c) { console.error('Unknown image id ' + k); process.exit(1); }
   const lic = /^PD-USGov|^PD-USGov/i.test(c.license) ? 'Public domain (U.S. government work)' : /^PD/i.test(c.license) ? 'Public domain' : /^cc-zero|^cc0/i.test(c.license) ? 'CC0' : c.license.replace(/^cc-by-sa-/i, 'CC BY-SA ').replace(/^cc-by-/i, 'CC BY ');
   c = Object.assign({}, c, { license: lic });
-  const credit = !c.commons ? 'Original chart by PolyFive. Data: ' + c.source : [c.author, c.date].filter(Boolean).join(', ') + (c.loc ? '. Library of Congress' : c.nara ? '. National Archives' : '') + '. ' + c.license + ', via Wikimedia Commons';
+  const credit = !c.commons ? (c.license === 'Original diagram' ? 'Original diagram by PolyFive. Based on: ' : 'Original chart by PolyFive. Data: ') + c.source : [c.author, c.date].filter(Boolean).join(', ') + (c.loc ? '. Library of Congress' : c.nara ? '. National Archives' : '') + '. ' + c.license + ', via Wikimedia Commons';
   return `!fig ${c.file} | ${c.caption} || ${c.alt} || ${c.w}x${c.h} || ${credit} || ${c.url}`;
 });
 if (/`|\$\{/.test(md)) { console.error('Drafts contain a backtick or ${, which would break String.raw'); process.exit(1); }

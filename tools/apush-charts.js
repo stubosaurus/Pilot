@@ -46,5 +46,27 @@ for (const c of C) {
   meta[c.id].ev = c.ev || '';
   if (c.stim) Object.assign(meta[c.id], { stim: c.stim, stitle: c.title });
 }
+// Original diagrams (no data)
+{
+  const W = 820, H = 540, box = (x, y, t, s) => `<rect x="${x}" y="${y}" width="230" height="74" rx="8" fill="#2f5d8a"/><text x="${x + 115}" y="${y + 32}" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">${t}</text><text x="${x + 115}" y="${y + 56}" font-size="14" fill="#fff" text-anchor="middle">${s}</text>`;
+  const list = (x, y, head, items, anchor) => `<text x="${x}" y="${y}" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="${anchor}">${head}</text>` + items.map((t, i) => `<text x="${x}" y="${y + 18 * (i + 1)}" font-size="13" fill="#333" text-anchor="${anchor}">${t}</text>`).join('');
+  const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#888" stroke-width="2" marker-end="url(#a)"/>`;
+  const title = 'Checks and balances in the U.S. Constitution';
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Atkinson Hyperlegible, Arial, sans-serif" role="img"><title>${title}</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker></defs><rect width="${W}" height="${H}" fill="#fff"/>`;
+  s += `<text x="20" y="30" font-size="18" font-weight="700" fill="#1a1a1a">${title}</text>`;
+  s += box(295, 50, 'Legislative', 'Congress makes laws') + box(30, 400, 'Executive', 'President enforces laws') + box(560, 400, 'Judicial', 'Courts interpret laws');
+  s += arrow(330, 128, 160, 395) + arrow(190, 395, 360, 128) + arrow(490, 128, 660, 395) + arrow(630, 395, 460, 128) + arrow(265, 437, 555, 437) + arrow(555, 452, 265, 452);
+  s += list(20, 150, 'Congress checks the President:', ['override a veto (two-thirds vote)', 'impeach and remove', 'Senate approves treaties', 'and appointments', 'controls spending'], 'start');
+  s += list(185, 320, 'President checks', ['Congress: veto bills'], 'end');
+  s += list(800, 150, 'Congress checks the courts:', ['Senate confirms judges', 'impeach and remove judges', 'creates lower courts'], 'end');
+  s += list(648, 312, 'Courts check Congress:', ['judicial review', '(Marbury v.', 'Madison, 1803)'], 'start');
+  s += list(410, 425, 'President: nominates judges, grants pardons', [], 'middle') + list(410, 475, 'Courts: rule executive actions unconstitutional', [], 'middle');
+  s += `<text x="20" y="${H - 6}" font-size="11" fill="#555">Diagram: PolyFive (original), based on Articles I-III of the Constitution. Judicial review was established by court decision, not stated in the text.</text></svg>\n`;
+  fs.writeFileSync(path.join(out, 'diagram-checks-balances.svg'), s);
+  meta['diagram-checks-balances'] = { file: 'apush/diagram-checks-balances.svg', w: W, h: H, unit: 3, topic: '3.9', ev: '',
+    caption: 'How the Constitution divides power among three branches, each able to check the others. The framers, influenced by Montesquieu and wary of both a king and an all-powerful legislature, designed these checks to prevent tyranny. Exam use: compare with the Articles of Confederation, which had no separate executive or national courts, and connect to the Federalist Papers\' defense of the system (Federalist No. 51).',
+    alt: 'Diagram of three boxes, Legislative, Executive and Judicial, connected by arrows. Congress checks the President by overriding vetoes, impeachment, approving treaties and appointments, and controlling spending; the President checks Congress with the veto; Congress checks the courts by confirming and impeaching judges and creating lower courts; the courts check Congress through judicial review; the President nominates judges and grants pardons; the courts can rule executive actions unconstitutional.',
+    commons: '', url: '', author: 'PolyFive (original diagram)', date: '2026', source: 'U.S. Constitution, Articles I-III', license: 'Original diagram', loc: '', nara: '' };
+}
 fs.writeFileSync(path.join(out, 'charts.json'), JSON.stringify(meta, null, 1));
 console.log(Object.keys(meta).length, 'charts');
