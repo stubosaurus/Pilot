@@ -37,7 +37,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-Unblocked backlog is done. Optional next work: AP Bio per-choice explanations (split each `exp` into four `why` entries); Macro outro worked FRQs; APUSH Columbus translation once archive.org is reachable. Owner decisions pending: expert review, deployment, which course comes next.
+Unblocked backlog is done (2026-12-09): Bio and all older banks explain every choice; older banks have balanced key positions and no key-length give-aways; 15 near-duplicates retired; APUSH/Macro/Psych have no shared explanations; Macro worked FRQs and 13 graph MCQs added. check.js enforces all of these. Remaining: APUSH Columbus translation once archive.org is reachable. Owner decisions pending: expert review, deployment, which course comes next.
 
 ## 5. Tests (latest run)
 - `node tools/check.js`: all passed (2026-12-09).
@@ -45,7 +45,7 @@ Unblocked backlog is done. Optional next work: AP Bio per-choice explanations (s
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
 - Verified commit: see git log (2026-12-09; check.js, psych-status, browser-check passed).
-- Next task: AP Psychology third exam and data-interpretation items (ROADMAP Phase 2d); APUSH Columbus check blocked (archive.org refused). Next weekly cycle: Phase 2e visual refinement (/unslop).
+- Next task: none unblocked in the current scope (Psych third exam waits for expert review per ROADMAP Phase 2d; APUSH Columbus blocked: archive.org refused). Next weekly cycle: Phase 2e visual refinement (/unslop).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
