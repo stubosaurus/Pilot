@@ -35,7 +35,7 @@ for (const c of C) {
   c.data.forEach((d, i) => {
     const v = vals[i], x = L + i * bw + bw * 0.15, w = bw * 0.7;
     s += `<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0) - y(v)).toFixed(1)}" fill="#2f5d8a"/>`;
-    s += `<text x="${(x + w / 2).toFixed(1)}" y="${(y(v) - 5).toFixed(1)}" font-size="11" text-anchor="middle" fill="#1a1a1a">${+v.toFixed(v < 10 ? 1 : 0)}${c.pct ? '%' : ''}</text>`;
+    s += `<text x="${(x + w / 2).toFixed(1)}" y="${(y(v) - 5).toFixed(1)}" font-size="11" text-anchor="middle" fill="#1a1a1a">${c.pct ? v.toFixed(1) + '%' : +v.toFixed(v < 10 ? 1 : 0)}</text>`;
     s += `<text x="${(x + w / 2).toFixed(1)}" y="${H - B + 18}" font-size="12" text-anchor="middle" fill="#333">${esc(d[0])}</text>`;
   });
   s += `<text x="${L}" y="${H - 12}" font-size="11" fill="#555">Source: ${esc(c.source)}. Chart: PolyFive (original).</text></svg>\n`;
