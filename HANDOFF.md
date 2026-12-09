@@ -12,7 +12,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Course | Status | Content | Verification |
 |---|---|---|---|
 | AP US History | draft (content-complete; awaiting human expert review) | 9 units, guide ~112k words, 684 MCQ, 72 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 385 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
-| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 333 MCQ/numeric (33 read graphs), 20 FRQ (10 with model graphs), 15 graphs, 62 flashcards, 3 exams | macro-status 0 short; check.js key-length and schema |
+| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 351 MCQ/numeric (33 read graphs, 43 calculations), 20 FRQ (10 with model graphs), 15 graphs, 62 flashcards, 3 exams | macro-status 0 short; check.js key-length and schema |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | Others (Chem, Phys 1, Calc AB, Stats, Lang, Psych, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
@@ -26,12 +26,12 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | More Macro graphs + graph MCQs (Units 2, 5, 6); FRQ model graphs; 4 short FRQs | Claude | done | img/ap-macro/, tools/macro-graphs.js, js/data/macro/, docs/ap-macro-drafts/ | integration |
 | APUSH more image SAQs | Claude | done (18 image SAQs) | js/data/apush/saq-img.js | integration |
 | APUSH Columbus letter translation (ush1-fs01): identify or replace with a checked public-domain translation | open | blocked (archive.org refused by proxy 2026-12-09) | js/data/apush/u1-frq.js | — |
-| Macro: more numeric (calculation) items and model graphs for remaining graph FRQs | open | open | js/data/macro/ | — |
+| Macro: more numeric (calculation) items | Claude | done (18 added) | js/data/macro/ | — |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-Macro numeric items: add calculation questions (multipliers, money multiplier, real interest rate, CPI, unemployment rate) as `num({...})` in js/data/macro/u2-u5.js, continuing ids; run check.js and macro-status.js. Expert review and deployment stay with the owner.
+No unblocked high-priority items remain for Macro or APUSH beyond expert review (owner). Options: Macro mixed-review set in outro (docs/ap-macro-drafts/outro.md) with worked FRQs; AP Bio maintenance (check.js warnings, distractor quality). Owner decides on other courses.
 
 ## 5. Tests (latest run)
 - `node tools/check.js`: all passed (2026-12-09).
