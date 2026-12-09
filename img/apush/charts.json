@@ -33,7 +33,9 @@
   "license": "Original chart; data from U.S. government sources",
   "loc": "",
   "nara": "",
-  "ev": "ev-new-immigration"
+  "ev": "ev-new-immigration",
+  "stim": "ush6-stimg5",
+  "stitle": "Immigrants admitted to the United States by decade, 1871-1920"
  },
  "chart-unemployment": {
   "file": "apush/chart-unemployment.svg",

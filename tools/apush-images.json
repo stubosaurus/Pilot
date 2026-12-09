@@ -124,7 +124,9 @@
   "title": "File:The Bostonians Paying the Excise-Man, or Tarring & Feathering MET DP827933.jpg",
   "by": "Unknown artist, London",
   "when": "1774",
-  "ev": "ev-boston-tea-party"
+  "ev": "ev-boston-tea-party",
+  "stim": "ush3-stimg3",
+  "stitle": "British print, London, 1774"
  },
  {
   "id": "u3-declaration",
@@ -210,7 +212,9 @@
   "title": "File:Map of the Missouri Compromise, 1820.jpg",
   "by": "McConnell Map Company",
   "when": "1919",
-  "ev": "ev-missouri-compromise"
+  "ev": "ev-missouri-compromise",
+  "stim": "ush4-stimg4",
+  "stitle": "Map of the United States in 1820"
  },
  {
   "id": "u5-american-progress",
@@ -250,7 +254,9 @@
   "title": "File:Reynolds's Political Map of the United States 1856.jpg",
   "by": "Wm. C. Reynolds and J. C. Jones, New York",
   "when": "1856",
-  "ev": "ev-bleeding-kansas"
+  "ev": "ev-bleeding-kansas",
+  "stim": "ush5-stimg5",
+  "stitle": "Political map published in 1856"
  },
  {
   "id": "u5-election-1860",
@@ -323,7 +329,9 @@
   "title": "File:Nast-The-Brains-Harper's-Weekly-1871.jpg",
   "by": "Thomas Nast",
   "when": "1871",
-  "ev": "ev-political-machines"
+  "ev": "ev-political-machines",
+  "stim": "ush6-stimg4",
+  "stitle": "Thomas Nast, cartoon in Harper's Weekly, 1871"
  },
  {
   "id": "u6-bandits-roost",
@@ -411,7 +419,9 @@
   "title": "File:Tr-bigstick-cartoon.JPG",
   "by": "William Allen Rogers",
   "when": "1904",
-  "ev": "ev-roosevelt-corollary"
+  "ev": "ev-roosevelt-corollary",
+  "stim": "ush7-stimg4",
+  "stitle": "William Allen Rogers, cartoon, 1904"
  },
  {
   "id": "u7-hine-breaker",
@@ -682,7 +692,9 @@
   "when": "1755",
   "ev": "ev-seven-years-war",
   "caption": "A British map published in 1755 that colors the British, French and Spanish claims in North America and marks \"the present seat of war, and the French encroachments.\" It shows the competing claims to the Ohio River valley that started the French and Indian War. Sourcing: a London publication made for British readers, so it presents French forts as encroachments on British land and largely ignores Native claims. Exam use: causes of the Seven Years' War.",
-  "alt": "Hand-colored eighteenth-century map of eastern North America with colored boundaries for British, French and Spanish territories and a decorative title cartouche."
+  "alt": "Hand-colored eighteenth-century map of eastern North America with colored boundaries for British, French and Spanish territories and a decorative title cartouche.",
+  "stim": "ush3-stimg4",
+  "stitle": "British map of North America, 1755"
  },
  {
   "id": "u5-territorial-acquisitions",
@@ -693,7 +705,9 @@
   "when": "undated",
   "ev": "ev-manifest-destiny",
   "caption": "How the United States reached its continental borders: the original states and the 1783 treaty lands, the Louisiana Purchase (1803), Florida (1819), Texas (1845), Oregon (1846), the Mexican Cession (1848) and the Gadsden Purchase (1853). Exam use: connect each addition to the debate over slavery in new territory, from the Missouri Compromise (1820) to the Compromise of 1850 and the Kansas-Nebraska Act (1854).",
-  "alt": "Map of the continental United States divided into colored regions for each territorial acquisition, each labeled with its name and year."
+  "alt": "Map of the continental United States divided into colored regions for each territorial acquisition, each labeled with its name and year.",
+  "stim": "ush5-stimg4",
+  "stitle": "Map of U.S. territorial acquisitions"
  },
  {
   "id": "u9-katrina",
@@ -703,7 +717,9 @@
   "by": "Gary Nichols, U.S. Navy",
   "when": "September 2, 2005",
   "caption": "Flooded New Orleans neighborhoods four days after Hurricane Katrina struck in August 2005, when levees failed and about 80 percent of the city flooded. The slow federal, state and local response, which hit poor and Black residents hardest, became a national controversy. Exam use: debates over the role of government, racial and economic inequality, and environmental risk in the 21st century.",
-  "alt": "Aerial photograph of a residential area with houses and streets under brown floodwater up to the rooftops."
+  "alt": "Aerial photograph of a residential area with houses and streets under brown floodwater up to the rooftops.",
+  "stim": "ush9-stimg2",
+  "stitle": "U.S. Navy photograph, New Orleans, September 2, 2005"
  },
  {
   "id": "u9-naturalization",
@@ -738,7 +754,9 @@
   "when": "2022",
   "ev": "",
   "caption": "The \"triangular trade\" connected Europe, West Africa and the Americas: manufactured goods went to West Africa, enslaved Africans were carried across the Middle Passage to the Americas, and plantation crops such as sugar, tobacco and rice went back to Europe. New England merchants also traded rum, fish and lumber with the Caribbean. Exam use: mercantilism and the Navigation Acts; real routes were more complex than a single triangle.",
-  "alt": "Map of the Atlantic Ocean with arrows linking Europe, West Africa and the Americas, labeled manufactured goods to Africa, slaves to America, and sugar, tobacco and cotton to Europe."
+  "alt": "Map of the Atlantic Ocean with arrows linking Europe, West Africa and the Americas, labeled manufactured goods to Africa, slaves to America, and sugar, tobacco and cotton to Europe.",
+  "stim": "ush2-stimg2",
+  "stitle": "Modern map of Atlantic trade routes"
  },
  {
   "id": "u3-common-sense",
@@ -771,7 +789,9 @@
   "when": "1788",
   "ev": "",
   "caption": "A cartoon from The Centinel, a Boston newspaper, in early 1788. Five upright pillars stand for the states that had already ratified the Constitution (Delaware, Pennsylvania, New Jersey, Georgia and Connecticut), while a hand raises a sixth pillar for Massachusetts, with the motto \"United they stand—divided fall.\" Federalists used such images to build momentum for ratification. Exam use: the ratification debate and the promise of a bill of rights that won over doubtful states.",
-  "alt": "Newspaper masthead cartoon of five standing pillars labeled with state abbreviations and a hand lifting a sixth pillar labeled Mass., above the words United they stand, divided fall."
+  "alt": "Newspaper masthead cartoon of five standing pillars labeled with state abbreviations and a hand lifting a sixth pillar labeled Mass., above the words United they stand, divided fall.",
+  "stim": "ush3-stimg5",
+  "stitle": "Newspaper cartoon, Boston, 1788"
  },
  {
   "id": "u4-burning-washington",
@@ -793,7 +813,9 @@
   "when": "1851-1852",
   "ev": "",
   "caption": "George Caleb Bingham's The County Election shows a Missouri election day: men of different classes crowd the polling place, a voter states his choice aloud, and candidates court voters with handshakes and drinks. Exam use: the expansion of voting to most white men as states dropped property requirements, the rise of mass party politics, and who was excluded (women, most Black men, Native Americans).",
-  "alt": "Painting of a crowd of men gathered on the steps of a courthouse to vote, with some talking, drinking and shaking hands."
+  "alt": "Painting of a crowd of men gathered on the steps of a courthouse to vote, with some talking, drinking and shaking hands.",
+  "stim": "ush4-stimg3",
+  "stitle": "George Caleb Bingham, painting, 1851-1852"
  },
  {
   "id": "u4-camp-meeting",
@@ -876,7 +898,9 @@
   "when": "about 1917",
   "ev": "",
   "caption": "A World War I poster quoting Herbert Hoover, head of the U.S. Food Administration, which asked Americans to save food voluntarily through \"meatless\" and \"wheatless\" days so more could be shipped to soldiers and Allies. Exam use: wartime mobilization on the home front through persuasion and propaganda rather than rationing, alongside the Committee on Public Information and the War Industries Board.",
-  "alt": "World War I poster with a portrait of Herbert Hoover above the words Food will win the war and a printed appeal for the conservation of food."
+  "alt": "World War I poster with a portrait of Herbert Hoover above the words Food will win the war and a printed appeal for the conservation of food.",
+  "stim": "ush7-stimg5",
+  "stitle": "U.S. government poster, about 1917"
  },
  {
   "id": "u7-ford-assembly",
@@ -898,7 +922,9 @@
   "when": "1926",
   "ev": "",
   "caption": "A Ku Klux Klan parade on Pennsylvania Avenue in Washington, D.C., in 1926. The second Klan, revived in 1915, claimed millions of members by the mid-1920s and was strong in the Midwest and West as well as the South; it targeted immigrants, Catholics and Jews as well as African Americans. Exam use: nativism and cultural conflict in the 1920s, alongside the quota laws of 1921 and 1924.",
-  "alt": "Black-and-white bird's-eye photograph of a long column of marchers in white robes filling a wide avenue, with spectators along the sides and the Capitol dome in the distance."
+  "alt": "Black-and-white bird's-eye photograph of a long column of marchers in white robes filling a wide avenue, with spectators along the sides and the Capitol dome in the distance.",
+  "stim": "ush7-stimg6",
+  "stitle": "Photograph, Washington, D.C., 1926"
  },
  {
   "id": "u7-ccc-poster",
@@ -1085,7 +1111,9 @@
   "when": "1970",
   "ev": "",
   "caption": "A poster for the Women's Strike for Equality in New York on August 26, 1970, the fiftieth anniversary of the Nineteenth Amendment. It lists the strike's demands: abortion rights, equal opportunity in jobs and education, and free 24-hour child care centers. Organized by Betty Friedan and the National Organization for Women, the march drew tens of thousands. Exam use: second-wave feminism and the expansion of civil rights movements beyond African Americans.",
-  "alt": "Poster reading Women's Strike, August 26, with a raised fist inside a women's symbol, three demands, and times for a march on Fifth Avenue and a rally in Bryant Park."
+  "alt": "Poster reading Women's Strike, August 26, with a raised fist inside a women's symbol, three demands, and times for a march on Fifth Avenue and a rally in Bryant Park.",
+  "stim": "ush8-stimg4",
+  "stitle": "Poster, New York, 1970"
  },
  {
   "id": "u8-schlafly",

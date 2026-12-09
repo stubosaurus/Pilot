@@ -6,7 +6,7 @@ const C = [
     data: [[1790, 697681], [1800, 893602], [1810, 1191362], [1820, 1538022], [1830, 2009043], [1840, 2487355], [1850, 3204313], [1860, 3953760]],
     source: 'U.S. Census Bureau, decennial censuses 1790-1860',
     caption: 'The enslaved population grew from about 700,000 in 1790 to nearly 4 million in 1860, mostly through natural increase after Congress banned the Atlantic slave trade in 1808. Exam use: growth tied to the spread of cotton and the domestic slave trade, and a reason the South defended slavery\'s expansion.' },
-  { id: 'chart-immigration', ev: 'ev-new-immigration', unit: 6, topic: '6.8', title: 'Immigrants admitted to the United States by decade, 1871-1920', unitLabel: 'millions', scale: 1e6,
+  { id: 'chart-immigration', ev: 'ev-new-immigration', stim: 'ush6-stimg5', unit: 6, topic: '6.8', title: 'Immigrants admitted to the United States by decade, 1871-1920', unitLabel: 'millions', scale: 1e6,
     data: [['1871-80', 2812191], ['1881-90', 5246613], ['1891-1900', 3687564], ['1901-10', 8795386], ['1911-20', 5735811]],
     source: 'U.S. Immigration and Naturalization Service, Statistical Yearbook (historical table of immigrants admitted by decade)',
     caption: 'Immigration peaked in 1901-1910, when nearly 8.8 million people arrived, most from Southern and Eastern Europe. The dip in the 1890s reflects the depression of 1893; the drop after 1914 reflects World War I. Exam use: context for nativism, the literacy test (1917) and the quota laws of the 1920s.' },

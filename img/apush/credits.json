@@ -219,7 +219,9 @@
   "license": "PD-self",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush2-stimg2",
+  "stitle": "Modern map of Atlantic trade routes"
  },
  "u3-boston-massacre": {
   "file": "apush/u3-boston-massacre.jpg",
@@ -311,7 +313,9 @@
   "license": "Cc-zero",
   "loc": "",
   "nara": "",
-  "ev": "ev-boston-tea-party"
+  "ev": "ev-boston-tea-party",
+  "stim": "ush3-stimg3",
+  "stitle": "British print, London, 1774"
  },
  "u3-federal-pillars": {
   "file": "apush/u3-federal-pillars.jpg",
@@ -329,7 +333,9 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a45780",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush3-stimg5",
+  "stitle": "Newspaper cartoon, Boston, 1788"
  },
  "u3-join-or-die": {
   "file": "apush/u3-join-or-die.jpg",
@@ -367,7 +373,9 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-seven-years-war"
+  "ev": "ev-seven-years-war",
+  "stim": "ush3-stimg4",
+  "stitle": "British map of North America, 1755"
  },
  "u3-northwest-territory": {
   "file": "apush/u3-northwest-territory.jpg",
@@ -493,7 +501,9 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush4-stimg3",
+  "stitle": "George Caleb Bingham, painting, 1851-1852"
  },
  "u4-douglass": {
   "file": "apush/u4-douglass.jpg",
@@ -623,7 +633,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-missouri-compromise"
+  "ev": "ev-missouri-compromise",
+  "stim": "ush4-stimg4",
+  "stitle": "Map of the United States in 1820"
  },
  "u4-oxbow": {
   "file": "apush/u4-oxbow.jpg",
@@ -773,7 +785,9 @@
   "license": "PD-old",
   "loc": "",
   "nara": "",
-  "ev": "ev-bleeding-kansas"
+  "ev": "ev-bleeding-kansas",
+  "stim": "ush5-stimg5",
+  "stitle": "Political map published in 1856"
  },
  "u5-mexican-war-map": {
   "file": "apush/u5-mexican-war-map.jpg",
@@ -809,7 +823,9 @@
   "license": "PD-USGov-Atlas",
   "loc": "",
   "nara": "",
-  "ev": "ev-manifest-destiny"
+  "ev": "ev-manifest-destiny",
+  "stim": "ush5-stimg4",
+  "stitle": "Map of U.S. territorial acquisitions"
  },
  "u5-white-mans-govt": {
   "file": "apush/u5-white-mans-govt.jpg",
@@ -1049,7 +1065,9 @@
   "license": "PD-1923",
   "loc": "cph.3a00744",
   "nara": "",
-  "ev": "ev-political-machines"
+  "ev": "ev-political-machines",
+  "stim": "ush6-stimg4",
+  "stitle": "Thomas Nast, cartoon in Harper's Weekly, 1871"
  },
  "u7-atrocities-1898": {
   "file": "apush/u7-atrocities-1898.jpg",
@@ -1087,7 +1105,9 @@
   "license": "PD-old-auto-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-roosevelt-corollary"
+  "ev": "ev-roosevelt-corollary",
+  "stim": "ush7-stimg4",
+  "stitle": "William Allen Rogers, cartoon, 1904"
  },
  "u7-ccc-poster": {
   "file": "apush/u7-ccc-poster.jpg",
@@ -1159,7 +1179,9 @@
   "license": "PD-US-expired",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg5",
+  "stitle": "U.S. government poster, about 1917"
  },
  "u7-ford-assembly": {
   "file": "apush/u7-ford-assembly.jpg",
@@ -1231,7 +1253,9 @@
   "license": "PD-US-no notice",
   "loc": "cph.3b07408",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg6",
+  "stitle": "Photograph, Washington, D.C., 1926"
  },
  "u7-migrant-mother": {
   "file": "apush/u7-migrant-mother.jpg",
@@ -1633,7 +1657,9 @@
   "license": "PD-US-no notice",
   "loc": "yan.1a37770",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg4",
+  "stitle": "Poster, New York, 1970"
  },
  "u9-iraq-desert-storm": {
   "file": "apush/u9-iraq-desert-storm.jpg",
@@ -1669,7 +1695,9 @@
   "license": "PD-USGov-Military-Navy",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush9-stimg2",
+  "stitle": "U.S. Navy photograph, New Orleans, September 2, 2005"
  },
  "u9-nafta": {
   "file": "apush/u9-nafta.jpg",
