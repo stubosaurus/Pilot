@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: Macro statistic check: "consumption about 68 percent of U.S. GDP in 2024" confirmed against BEA (Survey of Current Business, March 2025: 67.9-68.2 percent by quarter). The guide has no other real-world statistics; other figures are worked examples.
 - 2026-12-09: APUSH Batch 14: Marbury, Schenck and Atlanta address verified against Wikisource; Atlanta DBQ document had an invented closing clause, now the exact text. check.js passes.
 - 2026-12-09: APUSH Batch 13 quotation check against Wikisource: 18 stimuli match; fixed Omaha Platform (paraphrase inside quotation marks replaced with exact wording; "Legislatures") and a missing ellipsis in Turner. check.js passes.
 - 2026-12-09: APUSH Batch 12 quotation check: 38 stimuli fragment-checked by script against Avalon texts; Federalist 10 excerpt corrected (two dropped words). check.js passes.
