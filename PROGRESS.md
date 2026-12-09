@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: AP Psychology +6 MCQs on topics 2.4 (encoding), 2.6 (retrieval), 3.2 (physical development); bank 345. check.js passes.
 - 2026-12-09: AP Macro +8 MCQs on thin topics 2.2 (GDP limits), 2.5 (costs of inflation), 3.3 (SRAS), 3.4 (LRAS); one draft rejected by check.js as a duplicate and replaced; bank 380; exams unchanged. check.js passes.
 - 2026-12-09: AP Macro +8 MCQs on the thinnest topics (1.1 scarcity and opportunity cost, 1.3 comparative advantage and terms of trade, 1.4 demand, 1.5 supply); bank 372; exams unchanged. check.js and browser-check pass.
 - 2026-12-09: AP Psychology +6 MCQs on the thinnest topics (3.1 developmental methods, 3.3 gender and sexual orientation, 3.5 language); bank 339. Samples of 20 Macro and 15 APUSH MCQs reviewed: no errors. check.js passes.
