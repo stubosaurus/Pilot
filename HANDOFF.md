@@ -12,35 +12,34 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Course | Status | Content | Verification |
 |---|---|---|---|
 | AP US History | draft (content-complete; awaiting human expert review) | 9 units, guide ~112k words, 678 MCQ, 64 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 383 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
-| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20k words, 300 MCQ/numeric, 16 FRQ, 2 exams | macro-status 0 short; check.js key-length and schema |
+| AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~20.7k words, 319 MCQ/numeric (19 read graphs), 16 FRQ, 8 graphs, 62 flashcards, 2 exams | macro-status 0 short; check.js key-length and schema |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | Others (Chem, Phys 1, Calc AB, Stats, Lang, Psych, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
 ## 3. Task board (claim before editing; one owner per row)
 | Task | Owner | Status | Files | Branch |
 |---|---|---|---|---|
-| Macro graph stimuli (original SVG) + graph MCQs | Claude | active | img/ap-macro/, js/data/macro/core.js, js/data/macro/u*.js, docs/ap-macro-drafts/ | integration |
-| Macro flashcards (terms, formulas) | Claude | next | js/data/macro/cards.js | integration |
-| Verify Macro statistics and facts in guide | Claude | next | docs/ap-macro-drafts/ | integration |
+| Macro graph stimuli + graph MCQs | Claude | done (ee8137a) | img/ap-macro/, js/data/macro/ | integration |
+| Macro flashcards | Claude | done (ee8137a) | js/data/macro/cards.js | integration |
+| Verify Macro statistics and facts in guide | Claude | done (dated figures checked: PCE 68% BEA 2024; M1 2020; reserve requirement 0% 2020) | docs/ap-macro-drafts/ | integration |
 | Macro third full exam + unit quizzes check | open | open | tools/build-macro-exams.js, js/data/exams.js | — |
 | APUSH more image SAQs | open | open | js/data/apush/saq-img.js | — |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-Macro graph stimuli: write original SVGs in img/ap-macro/ (AD-AS with gap, money market, loanable funds, forex market for dollars, Phillips curve, PPC), register them as stimuli in js/data/macro/core.js, add 2-3 MCQs per graph to the matching unit file, and insert them in the guide with `!fig`. Then flashcards.
+Macro third full exam: extend tools/build-macro-exams.js to a third exam (new MCQ/FRQ mix, avoid reuse where the bank allows), run it, check.js. Then more graph-reading MCQs (Units 2 and 5 fiscal policy) or APUSH image SAQs.
 
 ## 5. Tests (latest run)
 - `node tools/check.js`: all passed (2026-12-09).
-- `node tools/macro-status.js`: 0 short; key-longest 21-38% per unit.
+- `node tools/macro-status.js`: 0 short; key-longest 20-37% per unit.
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
-- Verified commit: b811425 (before the shared-workflow commit; update after each milestone).
+- Verified commit: ee8137a plus the docs commit that follows it (2026-12-09).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
 - Remaining unverified APUSH quotations: docs/apush-unverified-quotes.md.
-- Macro questions have no graph stimuli yet (in progress).
 - Launch blockers: docs/LAUNCH_CHECKLIST.md (owner).
 
 ## 7. Key paths

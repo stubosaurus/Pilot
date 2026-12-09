@@ -925,6 +925,9 @@ In a **fractional reserve banking** system, banks keep only a fraction of deposi
 - **Money multiplier** = **1 ÷ reserve requirement**.
 - **Maximum change in the money supply** = initial **excess reserves created** × money multiplier.
 
+> [!note] The model and current U.S. practice
+> AP questions use the reserve requirement and money multiplier as a model. In practice, the Federal Reserve set the U.S. reserve requirement to zero percent in March 2020, and banks hold far more reserves than any requirement, so the simple multiplier overstates how the money supply actually responds.
+
 > [!example] A new deposit of $1,000 in cash, reserve requirement 10%
 > - The bank's demand deposits and reserves each rise by $1,000.
 > - Required reserves rise by $100; excess reserves rise by **$900**. The bank can lend **$900**.
@@ -997,7 +1000,7 @@ The **money market** shows the demand for and supply of money, which together de
 - **Discount rate**: the rate the Fed charges banks for loans. Lowering it encourages bank borrowing and lending.
 - **Reserve requirement**: lowering it raises excess reserves and the money multiplier.
 
-**Tools in an ample-reserves framework** (how the Fed has operated since 2008): banks hold so many reserves that small changes in reserves no longer move the federal funds rate. The Fed instead sets **administered rates**:
+**Tools in an ample-reserves framework** (how the Fed has operated since the 2008 financial crisis; it formally committed to this framework in January 2019): banks hold so many reserves that small changes in reserves no longer move the federal funds rate. The Fed instead sets **administered rates**:
 - **Interest on reserve balances (IORB)**: raising it gives banks a reason to keep reserves at the Fed rather than lend at lower rates, pushing market rates up. Lowering it pushes rates down.
 - The **overnight reverse repurchase (ON RRP) rate** sets a floor for rates paid to other institutions.
 - Open-market purchases and sales are used to keep reserves ample and, at times, to lower longer-term rates (quantitative easing).
