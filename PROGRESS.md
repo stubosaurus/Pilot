@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: AP Psychology fourth full-length exam (ap-psych-4: the 75 MCQs no other exam uses, 15 per unit, + psy3-f03 AAQ and psy1-f04 EBQ); exams 1-3 unchanged; check.js (builder match, no overlap) and browser-check pass; exam 4 opens with 77 items and no page errors.
 - 2026-12-09: AP Psychology +5 EBQs (psy{1-5}-f04, three hypothetical sources each, psy{u}-s12 to s14): sleep and adolescents, heuristics and framing, how fears are acquired, attitude change, coping with stress. Bank now 10 AAQ + 10 EBQ; exams unchanged. check.js and browser-check pass.
 - 2026-12-09: Exam builders fixed: the Macro builder no longer reproduced exams.js after the bank grew (pinned to the items that existed at ccfafc1), and the APUSH builder picked different SAQ/DBQ ids because of file order (FRQ lists pinned). Stored exams unchanged. check.js now fails if exams.js differs from any builder output (tested by altering a pin).
 - 2026-12-09: AP Psychology +5 AAQs (psy{1-5}-f03 on new hypothetical studies psy{1-5}-s11), varying the method: correlational (hearing, stress and colds), experiment (retroactive interference, overjustification), cross-sectional (conservation). Bank now 10 AAQ + 5 EBQ; exams unchanged. check.js, psych-status and browser-check pass.
