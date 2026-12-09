@@ -16,7 +16,7 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - Gamification reviewed (docs/gamification-review.md): no real money or random rewards; defaults applied (no streak multiplier or freeze, study-based achievements, Game features toggle on by default, bots labeled).
 
 ## 2. Recommended next steps
--2. **Critical (owner, 2026-12-09)** AP Macroeconomics to the APUSH standard per docs/macro-plan.md (Phase 2c). APUSH is content-complete; maintain it.
+-2. **Critical (owner, 2026-12-09)** AP Macroeconomics to the APUSH standard per docs/macro-plan.md (Phase 2c): plan targets met 2026-12-09; next graph stimuli and flashcards. APUSH is content-complete; maintain it.
 -1. **Done 2026-12-09 (maintain)** APUSH to primary-resource quality per docs/apush-plan.md targets (9 guides, 100% CED topics, 360–540 MCQ, 45–60 SAQ, 12–18 DBQ, 27–36 LEQ, 3–5 exams, 400–600 cards, timelines and evidence bank for all units). Track per topic in docs/apush-coverage.md. Accounts on hold.
 0. **High** Accounts, remaining dev work: (a) [x] synced accessibility preferences (text size, reduced motion) in state; (b) [x] security review (2026-12-08: 1 high, 3 medium, 3 low fixed: login-CSRF guard on email links, server state sanitized, tokens removed on reset/consent change, table grants revoked, generic sign-in error; dev server bound to localhost; account-check 21/21); (c) (blocked: owner creates a Supabase project) verify against hosted Supabase. Then start Phase 2b: AP US History.
 1. **Critical** Close the launch checklist items (docs/LAUNCH_CHECKLIST.md Unresolved).
@@ -142,10 +142,12 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] (maintenance) More image SAQs; MCQs for the enslaved-population chart and checks-and-balances diagram.
 
 ### Phase 2c: AP Macroeconomics (owner, 2026-12-09; spec docs/macro-plan.md)
-- [ ] Plan: CED units and topics, targets, sources (docs/macro-plan.md).
-- [ ] Guide: topic-by-topic, every CED topic >= 400 words, worked examples and graphs.
-- [ ] Question bank per unit (MCQ incl. graph/calculation, FRQ with rubrics), duplicate-checked.
-- [ ] Flashcards, unit quizzes and a full-length exam.
+- [x] Plan: CED (Fall 2022, checked against the AP Central PDF) units, 42 topics, targets, sources (docs/macro-plan.md).
+- [x] Guide: every CED topic >= 400 words, worked examples, graph instructions, self-tests (20.3k words; docs/ap-macro-drafts, built with tools/build-guide.js ap-macro). Verified 2026-12-09: macro-status.js 42/42, browser render.
+- [x] Question bank: 300 MCQ/numeric with per-choice explanations, 16 FRQ (4 long, 12 short) with rubrics and model answers; duplicate-checked (1 near-duplicate rewritten). Verified: check.js (schema, ids, key-length <= 40% per unit), macro-status.js 0 short.
+- [x] 2 full-length exams (60 MCQ by CED weights + 1 long + 2 short FRQ; tools/build-macro-exams.js). Verified: check.js exams.
+- [ ] Graph-based stimuli (original SVG AD-AS, money market, loanable funds, forex, Phillips curve) and MCQs that read them.
+- [ ] Macro flashcards (key terms and formulas) and a human expert accuracy review.
 
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.
