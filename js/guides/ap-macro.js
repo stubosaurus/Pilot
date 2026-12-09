@@ -100,6 +100,8 @@ Moving **along** the curve from one point to another shows the opportunity cost:
 ??? A country discovers a new technology that improves only cell phone production. How does its PPC for cell phones and wheat change?
 : The curve pivots outward along the cell phone axis; the wheat intercept does not change.
 
+!fig ap-macro/ppc.svg | A production possibilities curve: points on the curve are efficient, inside is inefficient, outside is unattainable. || Bowed-out production possibilities curve with points A and B on it, C inside and D outside || 440x320 || Original graph by PolyFive.
+
 ## 1.3 Comparative Advantage and Gains from Trade
 
 **Absolute advantage**: a producer can make **more** of a good with the same resources (or the same amount with fewer resources).
@@ -243,6 +245,8 @@ A **price ceiling** (a legal maximum price) set **below** equilibrium causes a p
 
 ??? Demand for electric cars rises while battery costs fall. What happens to price and quantity?
 : Quantity rises. Price is indeterminate: demand pushes it up, while greater supply pushes it down.
+
+!fig ap-macro/market-supply.svg | A decrease in supply raises the equilibrium price and lowers the equilibrium quantity. || Supply curve shifting left from S1 to S2 along demand D, price rising from P1 to P2 || 440x320 || Original graph by PolyFive.
 
 # Unit 2 — Economic Indicators and the Business Cycle
 
@@ -664,6 +668,8 @@ Three possible short-run positions:
 ??? Which three curves intersect at a long-run equilibrium?
 : AD, SRAS and LRAS.
 
+!fig ap-macro/adas-gap.svg | A recessionary gap: short-run equilibrium output Y1 is below full-employment output Yf. || AD and SRAS crossing at Y1, left of the vertical LRAS at Yf || 440x320 || Original graph by PolyFive.
+
 ## 3.6 Changes in the AD–AS Model in the Short Run
 
 Every short-run question comes down to two steps: **which curve shifts**, and **what happens to the price level, real output and unemployment**.
@@ -700,6 +706,8 @@ Every short-run question comes down to two steps: **which curve shifts**, and **
 
 ??? Government spending rises while productivity rises. Which outcome is certain?
 : Real GDP rises; the price level change is indeterminate.
+
+!fig ap-macro/adas-shift.svg | An increase in AD from full employment raises the price level and real output in the short run. || AD shifting right from AD1 to AD2, raising the price level from PL1 to PL2 and output from Y1 to Y2 || 440x320 || Original graph by PolyFive.
 
 ## 3.7 Long-Run Self-Adjustment
 
@@ -978,6 +986,8 @@ The **money market** shows the demand for and supply of money, which together de
 ??? Why is the money supply curve vertical?
 : The central bank sets the quantity of money regardless of the interest rate.
 
+!fig ap-macro/money-market.svg | An increase in the money supply lowers the nominal interest rate. || Vertical money supply shifting right from MS1 to MS2, lowering the interest rate from i1 to i2 || 440x320 || Original graph by PolyFive.
+
 ## 4.6 Monetary Policy
 
 **Monetary policy** is the central bank's use of tools to influence interest rates, the money supply and aggregate demand. In the United States, the central bank is the **Federal Reserve (the Fed)**, which aims for **stable prices** and **maximum employment**. The Fed's main policy rate target is the **federal funds rate**, the rate banks charge one another for overnight loans of reserves.
@@ -1050,6 +1060,8 @@ The **loanable funds market** brings together savers (who supply funds) and borr
 
 ??? Households become more thrifty. What happens to the real interest rate?
 : The supply of loanable funds shifts right, so the real interest rate falls.
+
+!fig ap-macro/loanable-funds.svg | An increase in demand for loanable funds raises the real interest rate. || Demand for loanable funds shifting right from D1 to D2, raising the real interest rate from r1 to r2 || 440x320 || Original graph by PolyFive.
 
 # Unit 5 — Long-Run Consequences of Stabilization Policies
 
@@ -1129,6 +1141,8 @@ The **Phillips curve** shows the relationship between the **inflation rate** (ve
 
 ??? Where is the LRPC located?
 : Vertical at the natural rate of unemployment.
+
+!fig ap-macro/phillips.svg | The short-run and long-run Phillips curves; the LRPC is vertical at the natural rate of unemployment. || Downward-sloping SRPC and vertical LRPC at 5 percent unemployment, with points A and B || 440x320 || Original graph by PolyFive.
 
 ## 5.3 Money Growth and Inflation
 
@@ -1488,6 +1502,8 @@ A change in the exchange rate changes the relative price of goods across countri
 
 ??? Why might a depreciation shift SRAS left?
 : Imported inputs become more expensive, raising production costs.
+
+!fig ap-macro/forex-dollar.svg | An increase in demand for dollars appreciates the dollar. || Demand for dollars shifting right, raising euros per dollar from e1 to e2 || 440x320 || Original graph by PolyFive.
 
 ## 6.6 Real Interest Rates and International Capital Flows
 

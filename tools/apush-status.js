@@ -6,7 +6,7 @@ for (const f of fs.readdirSync(dir).sort((a, b) => (a === 'core.js' ? -1 : b ===
 const H = ctx.HIST, Q = (ctx.QUESTIONS || []).filter(q => q.c === 'apush' && !q.retired);
 // Per-unit minimums from docs/apush-plan.md (index 0 = Unit 1)
 const T = { mcq: [40, 45, 55, 55, 55, 55, 55, 55, 40], saq: [5, 6, 6, 6, 6, 6, 6, 6, 5], dbq: [0, 0, 2, 3, 2, 2, 3, 2, 0], leq: [3, 3, 4, 4, 4, 4, 4, 4, 3], ev: [35, 40, 40, 40, 40, 40, 40, 40, 35], card: [10, 10, 10, 10, 10, 10, 10, 10, 10] };
-const n = (u, k) => k === 'ev' ? H.evidence.filter(e => e.u === u).length : k === 'card' ? H.cards.filter(c => c.u === u).length : Q.filter(q => q.u === u && (k === 'mcq' ? q.type === 'mcq' : q.kind === k)).length;
+const n = (u, k) => k === 'ev' ? H.evidence.filter(e => e.u === u).length : k === 'card' ? H.cards.filter(c => c.c === 'apush' && c.u === u).length : Q.filter(q => q.u === u && (k === 'mcq' ? q.type === 'mcq' : q.kind === k)).length;
 let short = 0;
 console.log('unit  ' + Object.keys(T).map(k => k.padStart(9)).join(''));
 for (let u = 0; u < 9; u++) console.log(`U${u + 1}    ` + Object.keys(T).map(k => { const v = n(u, k), ok = v >= T[k][u]; if (!ok) short += T[k][u] - v; return `${v}/${T[k][u]}${ok ? ' ' : '!'}`.padStart(9); }).join(''));

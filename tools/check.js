@@ -91,7 +91,7 @@ ok(`guides: ${COURSES.length} checked`);
     if (m.length >= 20 && lg > m.length * 0.4) bad(`APUSH unit ${u + 1}: key is the longest choice in ${lg}/${m.length} MCQs (max 40%; tools/apush-quality.js)`);
     m.forEach(q => { const o = Math.max(...q.ch.filter((_, k) => k !== q.a).map(c => c.length)); if (q.ch[q.a].length > 1.5 * o) bad(`${q.id}: key over 1.5x the longest distractor`); }); }
   const kind = k => us.filter(q => q.kind === k).length;
-  ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.length} extra cards, ${Object.keys(H.stims).length} stimuli`); }
+  ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.filter(x => x.c === "apush").length} extra cards, ${Object.keys(H.stims).filter(k => !k.startsWith("mac-")).length} stimuli`); }
 // AP Macroeconomics: schema, duplicates, answer-length balance (docs/macro-plan.md)
 { const ms = QUESTIONS.filter(q => q.c === 'ap-macro' && !q.retired), norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), seen = new Map(), ids = new Set();
   for (const q of ms) { const tag = q.id;
@@ -105,7 +105,7 @@ ok(`guides: ${COURSES.length} checked`);
     if (q.type === 'frq') { const pts = q.rubric.reduce((s, r) => s + r[0], 0); if (pts !== { long: 10, short: 5 }[q.kind]) bad(`${tag}: ${q.kind} worth ${pts} points`); if (String(q.sample || '').length < 300) bad(`${tag}: model response too short`); } }
   for (let u = 0; u < 6; u++) { const m = ms.filter(q => q.type === 'mcq' && q.u === u), lg = m.filter(q => { const l = q.ch.map(c => c.length), x = Math.max(...l); return l[q.a] === x && l.filter(y => y === x).length === 1; }).length;
     if (m.length >= 20 && lg > m.length * 0.4) bad(`Macro unit ${u + 1}: key is the longest choice in ${lg}/${m.length} MCQs (max 40%)`); }
-  ok(`ap-macro: ${ms.filter(q => q.type !== 'frq').length} MCQ/numeric, ${ms.filter(q => q.type === 'frq').length} FRQ`); }
+  ok(`ap-macro: ${ms.filter(q => q.type !== 'frq').length} MCQ/numeric, ${ms.filter(q => q.type === 'frq').length} FRQ, ${ctx.HIST.cards.filter(x => x.c === "ap-macro").length} cards, ${Object.keys(ctx.HIST.stims).filter(k => k.startsWith("mac-")).length} graphs`); }
 
 if (errs.length) { console.error(errs.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 console.log('All checks passed');
