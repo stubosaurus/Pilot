@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: AP Macro +2 MCQs on 6.3 (reciprocal exchange rates; one draft duplicated mac6-m008 and was replaced); bank 382. check.js passes.
 - 2026-12-09: AP Psychology +4 MCQs on 3.7 (generalization, CS-US timing) and 3.9 (latent learning, learning vs performance in Bandura's modeling studies); bank 349. check.js and browser-check pass (browser-check now takes about 2 minutes).
 - 2026-12-09: AP Psychology +6 MCQs on topics 2.4 (encoding), 2.6 (retrieval), 3.2 (physical development); bank 345. check.js passes.
 - 2026-12-09: AP Macro +8 MCQs on thin topics 2.2 (GDP limits), 2.5 (costs of inflation), 3.3 (SRAS), 3.4 (LRAS); one draft rejected by check.js as a duplicate and replaced; bank 380; exams unchanged. check.js passes.
