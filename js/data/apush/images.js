@@ -169,6 +169,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3ACommon_sense%3B_addressed_to_the_inhabitants_of_America%2C_on_the_following_interesting_subjects_LCCN2006681076.jpg",
   "ev": ""
  },
+ "u3-cotton-gin": {
+  "f": "apush/u3-cotton-gin.jpg",
+  "w": 900,
+  "h": 698,
+  "u": 3,
+  "t": "3.12",
+  "cap": "An 1869 Harper's Weekly illustration imagining the first use of Eli Whitney's cotton gin (1793), which separated seeds from short-staple cotton quickly. Sourcing: drawn more than seventy years later, it shows enslaved people working the machine. Exam use: the gin made upland cotton profitable, driving the expansion of slavery into the Deep South and the domestic slave trade.",
+  "alt": "Engraving of enslaved Black men and women operating a wooden cotton gin in a barn while a white man watches.",
+  "credit": "William L. Sheppard, Harper's Weekly; 1869. Library of Congress cph.3c03801. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AThe_First_cotton-gin_-_drawn_by_William_L._Sheppard._LCCN91784966.jpg",
+  "ev": ""
+ },
  "u3-declaration": {
   "f": "apush/u3-declaration.jpg",
   "w": 900,
@@ -253,6 +265,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AAm_I_not_a_Man_and_a_Brother%2C_medallion_modelled_by_William_H._Hackwood%2C_Wedgwood%2C_Etruria%2C_England%2C_c._1786%2C_tinted_stoneware_-_Brooklyn_Museum_-_DSC09289.JPG",
   "ev": "ev-gradual-emancipation"
  },
+ "u3-wheatley": {
+  "f": "apush/u3-wheatley.jpg",
+  "w": 900,
+  "h": 1144,
+  "u": 3,
+  "t": "3.11",
+  "cap": "Frontispiece of Phillis Wheatley's Poems on Various Subjects, Religious and Moral (London, 1773), the first published book of poetry by an African American woman. Wheatley, enslaved in Boston, needed prominent colonists to vouch that she had written the poems. Exam use: Revolutionary-era debates over slavery and natural rights, and the contradictions in early American identity.",
+  "alt": "Engraved portrait of a young Black woman seated at a desk with a quill pen, framed by an oval inscription with her name.",
+  "credit": "Unknown engraver; 1773. Library of Congress cph.3a40394. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3APhillis_Wheatley_frontispiece.jpg",
+  "ev": ""
+ },
  "u4-burning-washington": {
   "f": "apush/u4-burning-washington.jpg",
   "w": 900,
@@ -289,6 +313,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AGeorge_Caleb_Bingham_-_The_County_Election_-_44-2001_-_Saint_Louis_Art_Museum.jpg",
   "ev": ""
  },
+ "u4-douglass": {
+  "f": "apush/u4-douglass.jpg",
+  "w": 900,
+  "h": 1214,
+  "u": 4,
+  "t": "4.12",
+  "cap": "Frederick Douglass, photographed by Samuel J. Miller between 1847 and 1852. Douglass escaped slavery in 1838, published his Narrative in 1845 and founded the antislavery newspaper The North Star in 1847. He sat for many portraits to show a dignified image of Black Americans. Exam use: African American leadership in the abolition movement and the free Black communities of the North.",
+  "alt": "Daguerreotype portrait of a serious young man with thick dark hair, wearing a dark coat and vest.",
+  "credit": "Samuel J. Miller; 1847-1852. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AFrederick_Douglass_by_Samuel_J_Miller%2C_1847-52.jpg",
+  "ev": ""
+ },
  "u4-drunkards-progress": {
   "f": "apush/u4-drunkards-progress.jpg",
   "w": 900,
@@ -299,6 +335,18 @@
   "alt": "Print showing a stone arch of nine scenes rising and falling, from a man drinking with friends to the man as a drunk and finally dead, with his wife and child below.",
   "credit": "Nathaniel Currier; 1846. Library of Congress ppmsca.32719. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3AThe_drunkards_progress._From_the_first_glass_to_the_grave_-_lith._%26_pub._by_N._Currier._LCCN91796265.jpg",
+  "ev": ""
+ },
+ "u4-election-1800": {
+  "f": "apush/u4-election-1800.jpg",
+  "w": 900,
+  "h": 848,
+  "u": 4,
+  "t": "4.2",
+  "cap": "Electoral results of the election of 1800, in which Thomas Jefferson's Democratic-Republicans defeated John Adams's Federalists, with Jefferson strong in the South and Adams in New England. A tie between Jefferson and Aaron Burr sent the election to the House and led to the Twelfth Amendment (1804). Exam use: the first peaceful transfer of power between parties, which Jefferson called a revolution.",
+  "alt": "Map of the states in 1800 shaded by which candidate won their electoral votes, with Federalist states in the North and Democratic-Republican states in the South and West.",
+  "credit": "National Atlas of the United States (U.S. Department of the Interior); undated. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3A1800_Electoral_Map.png",
   "ev": ""
  },
  "u4-erie-canal": {
@@ -529,6 +577,30 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AThe_Bosses_of_the_Senate_by_Joseph_Keppler.jpg",
   "ev": "ev-trusts-holding-companies"
  },
+ "u6-cotton-states-expo": {
+  "f": "apush/u6-cotton-states-expo.jpg",
+  "w": 900,
+  "h": 461,
+  "u": 6,
+  "t": "6.4",
+  "cap": "Bird's-eye view of the Cotton States and International Exposition in Atlanta, 1895, held to show investors a modern, industrializing \"New South.\" At its opening, Booker T. Washington gave his Atlanta Compromise speech, urging Black Southerners to focus on vocational education and economic progress rather than immediate political equality. Exam use: New South boosterism, sharecropping and Jim Crow.",
+  "alt": "Bird's-eye illustration of large exhibition buildings around a lake in a landscaped park.",
+  "credit": "Unknown artist; 1895. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3APiedmont_Park_1895_Bird%27s-Eye_view_of_the_Cotton_States_and_International_Exposition_Atlanta_GA.jpg",
+  "ev": ""
+ },
+ "u6-edison": {
+  "f": "apush/u6-edison.jpg",
+  "w": 900,
+  "h": 1134,
+  "u": 6,
+  "t": "6.5",
+  "cap": "Thomas Edison with his tin-foil phonograph in 1878, the year after he invented it. His laboratory at Menlo Park, New Jersey, produced a stream of inventions, including a practical electric light system. Exam use: technological innovation in the Gilded Age, from the telephone and electric power to the research laboratory as an industrial institution.",
+  "alt": "Black-and-white photograph of a young man in a suit sitting beside a hand-cranked cylinder machine on a table.",
+  "credit": "Levin C. Handy, Brady studio; 1878. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AEdison_and_phonograph_edit2.jpg",
+  "ev": ""
+ },
  "u6-golden-spike": {
   "f": "apush/u6-golden-spike.jpg",
   "w": 900,
@@ -540,6 +612,18 @@
   "credit": "Andrew J. Russell; restoration by Adam Cuerden; 1869. via Wikimedia Commons. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3AEast_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg",
   "ev": "ev-transcontinental-railroad"
+ },
+ "u6-grangers": {
+  "f": "apush/u6-grangers.jpg",
+  "w": 900,
+  "h": 1131,
+  "u": 6,
+  "t": "6.11",
+  "cap": "An 1873 print celebrating the Grange (Patrons of Husbandry) with a farmer at the center surrounded by scenes of rural life. The Grange began as a social organization for farmers and became a political force that pushed state laws regulating railroad and grain-elevator rates, upheld in Munn v. Illinois (1877). Exam use: farmers' protests against railroads and monopolies that led to the Populist movement.",
+  "alt": "Decorative print with a central farmer and smaller scenes of farm life and family, under the title Gift for the Grangers.",
+  "credit": "Strobridge & Co. (lithographer); 1873. Library of Congress pga.04170. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AGift_for_the_grangers_-_J._Hale_Powers_%26_Co._Fraternity_%26_Fine_Art_Publishers%2C_Cin%27ti._%3B_Strobridge_%26_Co._Lith._Cincinnati%2C_O._LCCN96512563.jpg",
+  "ev": ""
  },
  "u6-haymarket": {
   "f": "apush/u6-haymarket.jpg",
@@ -721,6 +805,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3ALange-MigrantMother02.jpg",
   "ev": ""
  },
+ "u7-naval-conference": {
+  "f": "apush/u7-naval-conference.jpg",
+  "w": 900,
+  "h": 718,
+  "u": 7,
+  "t": "7.11",
+  "cap": "Delegates to the Washington Naval Conference (1921-1922), with Secretary of State Charles Evans Hughes in the middle. The resulting treaties limited the battleship fleets of the major powers and pledged to respect China's territorial integrity. Exam use: interwar foreign policy; the United States rejected the League of Nations but still pursued disarmament and diplomacy.",
+  "alt": "Black-and-white photograph of a group of men in suits and overcoats walking together across a plaza.",
+  "credit": "National Photo Company; 1921. Library of Congress cph.3b22000. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AMembers_of_World_Disarmament_Conference%2C_Washington%2C_D.C.%2C_1921-_Members_of_the_%22Big_Nine%22_walking_on_plaza_-_Charles_Evans_Hughes_in_middle_LCCN2003678162.jpg",
+  "ev": ""
+ },
  "u7-nineteenth-picket": {
   "f": "apush/u7-nineteenth-picket.jpg",
   "w": 900,
@@ -795,8 +891,8 @@
  },
  "u7-yalta": {
   "f": "apush/u7-yalta.jpg",
-  "w": 500,
-  "h": 412,
+  "w": 900,
+  "h": 741,
   "u": 7,
   "t": "7.14",
   "cap": "Winston Churchill, Franklin Roosevelt and Joseph Stalin at the Yalta Conference, February 1945. They agreed to divide Germany into occupation zones, to create the United Nations and to have the Soviet Union enter the war against Japan; Stalin promised free elections in Eastern Europe but did not allow them in Poland. Exam use: postwar diplomacy and the origins of the Cold War.",
@@ -865,6 +961,54 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AView_of_Crowd_at_1963_March_on_Washington.jpg",
   "ev": "ev-march-on-washington"
  },
+ "u8-mccarthy": {
+  "f": "apush/u8-mccarthy.jpg",
+  "w": 900,
+  "h": 603,
+  "u": 8,
+  "t": "8.3",
+  "cap": "Army counsel Joseph Welch (left) and Senator Joseph McCarthy at the televised Army-McCarthy hearings in 1954. Welch's rebuke of McCarthy's tactics turned many viewers against him, and the Senate censured McCarthy later that year. Exam use: the Second Red Scare, fear of communist subversion and the limits of anticommunist accusations.",
+  "alt": "Black-and-white photograph of a hearing room: a man stands pointing at a map labeled Communist Party while another man sits at the table with his head resting on his hand.",
+  "credit": "U.S. Senate; 1954. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AWelch-McCarthy-Hearings.jpg",
+  "ev": ""
+ },
+ "u8-medicare": {
+  "f": "apush/u8-medicare.jpg",
+  "w": 900,
+  "h": 607,
+  "u": 8,
+  "t": "8.9",
+  "cap": "President Lyndon Johnson signs the Medicare bill at the Truman Library in Independence, Missouri, on July 30, 1965, with former President Harry Truman, who had proposed national health insurance in the 1940s. Medicare provided health insurance for Americans 65 and older; Medicaid covered many low-income people. Exam use: the Great Society and the expansion of the federal role in social welfare.",
+  "alt": "Photograph of President Johnson seated at a table signing a document, with Harry Truman and others standing nearby.",
+  "credit": "Unknown photographer (Harry S. Truman Library); July 30, 1965. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3APresident_Lyndon_B._Johnson_signs_Medicare_Bill_at_the_Harry_S._Truman_Library%2C_1965.jpg",
+  "ev": ""
+ },
+ "u8-pentagon-march": {
+  "f": "apush/u8-pentagon-march.jpg",
+  "w": 900,
+  "h": 1348,
+  "u": 8,
+  "t": "8.12",
+  "cap": "Antiwar protesters at the March on the Pentagon, October 21, 1967, one of the largest demonstrations against the Vietnam War up to that time. Young people, many of them college students, led the antiwar movement and the wider counterculture. Exam use: growing opposition to the war, the credibility gap and the youth culture of the 1960s.",
+  "alt": "Black-and-white photograph of a crowd of young demonstrators, some holding signs.",
+  "credit": "Frank Wolfe, White House photographer; October 21, 1967. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AVietnam_War_protestors_at_the_March_on_the_Pentagon.jpg",
+  "ev": ""
+ },
+ "u8-schlafly": {
+  "f": "apush/u8-schlafly.jpg",
+  "w": 900,
+  "h": 592,
+  "u": 8,
+  "t": "8.14",
+  "cap": "Phyllis Schlafly (center) wearing a \"Stop ERA\" badge at a 1977 demonstration against the Equal Rights Amendment outside the White House. Her STOP ERA campaign argued that the amendment would harm homemakers and family life; the ERA fell three states short of ratification. Exam use: the rise of conservative grassroots activism in the 1970s that fed the New Right.",
+  "alt": "Photograph of women holding signs against the Equal Rights Amendment in front of the White House, with one woman wearing a Stop ERA badge.",
+  "credit": "U.S. News & World Report photograph (Library of Congress); February 4, 1977. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AActivist_Phyllis_Schafly_wearing_a_%22Stop_ERA%22_badge%2C_demonstrating_with_other_women_against_the_Equal_Rights_Amendment_in_front_of_the_White_House%2C_Washington%2C_D.C._%2842219314092%29.jpg",
+  "ev": ""
+ },
  "u8-selma": {
   "f": "apush/u8-selma.jpg",
   "w": 900,
@@ -888,6 +1032,18 @@
   "credit": "SFC James K. F. Dung, U.S. Army; 1966. National Archives 530610. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3AUH-1D_helicopters_in_Vietnam_1966.jpg",
   "ev": "ev-gulf-of-tonkin-resolution"
+ },
+ "u8-womens-strike": {
+  "f": "apush/u8-womens-strike.jpg",
+  "w": 900,
+  "h": 1139,
+  "u": 8,
+  "t": "8.11",
+  "cap": "A poster for the Women's Strike for Equality in New York on August 26, 1970, the fiftieth anniversary of the Nineteenth Amendment. It lists the strike's demands: abortion rights, equal opportunity in jobs and education, and free 24-hour child care centers. Organized by Betty Friedan and the National Organization for Women, the march drew tens of thousands. Exam use: second-wave feminism and the expansion of civil rights movements beyond African Americans.",
+  "alt": "Poster reading Women's Strike, August 26, with a raised fist inside a women's symbol, three demands, and times for a march on Fifth Avenue and a rally in Bryant Park.",
+  "credit": "Yanker Poster Collection (Library of Congress); 1970. Library of Congress yan.1a37770. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AWomen%27s_Strike%2C_August_26_LCCN2015648058.jpg",
+  "ev": ""
  },
  "u9-iraq-desert-storm": {
   "f": "apush/u9-iraq-desert-storm.jpg",
@@ -948,6 +1104,18 @@
   "credit": "White House Photo Office; 1985. via Wikimedia Commons. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3AReagan_and_Gorbachev_%281985%29.jpg",
   "ev": "ev-gorbachev"
+ },
+ "u9-reagan-inauguration": {
+  "f": "apush/u9-reagan-inauguration.jpg",
+  "w": 500,
+  "h": 729,
+  "u": 9,
+  "t": "9.2",
+  "cap": "President Ronald Reagan and Nancy Reagan wave to the crowd at his first inauguration, January 20, 1981, when he declared that government was not the solution but the problem (paraphrased). Reagan's coalition joined economic conservatives, anticommunists and the religious right. Exam use: the conservative turn of the 1980s: tax cuts, deregulation and a military buildup.",
+  "alt": "Photograph of Ronald and Nancy Reagan waving from a platform at the Capitol.",
+  "credit": "John L. Marine, U.S. Air Force; January 20, 1981. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3APresident_and_First_Lady_Reagan_wave_to_the_inauguration_crowd%2C_January_20%2C_1981.jpeg",
+  "ev": ""
  },
  "u9-wtc": {
   "f": "apush/u9-wtc.jpg",
