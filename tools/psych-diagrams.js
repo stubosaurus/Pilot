@@ -88,5 +88,52 @@ const D = {};
     t(400, 222, 'Optic nerve', { a: 'middle' }) + t(432, 240, 'Blind spot where it exits', { a: 'end', size: 11, c: G }) + t(30, 120, 'Light', { size: 11, c: '#8a7300' });
   D['eye'] = svg('Simplified cross-section of the eye showing cornea, iris and pupil, lens, retina, fovea, optic nerve and blind spot', b); }
 
+// 7. Multi-store memory model
+D['memory-model'] = svg('Multi-store model of memory',
+  box(70, 110, 110, 54, 'Sensory|memory') + box(220, 110, 120, 54, 'Short-term|(working) memory') + box(370, 110, 110, 54, 'Long-term|memory', '#e8f4ea') +
+  t(10, 60, 'Stimuli', { size: 12, c: G }) + arrow(30, 68, 40, 82) +
+  arrow(125, 110, 158, 110) + t(141, 74, 'Attention', { a: 'middle', size: 11, c: C2 }) +
+  arrow(280, 100, 313, 100) + t(297, 74, 'Encoding', { a: 'middle', size: 11, c: C2 }) +
+  arrow(315, 122, 282, 122) + t(297, 156, 'Retrieval', { a: 'middle', size: 11, c: C2 }) +
+  `<path d="M200 137 C190 175 250 175 240 137" fill="none" stroke="${C2}" stroke-width="2" marker-end="url(#ah)"/>` + t(220, 190, 'Rehearsal', { a: 'middle', size: 11, c: C2 }) +
+  arrow(70, 137, 70, 225) + t(70, 242, 'Unattended', { a: 'middle', size: 11, c: G }) + t(70, 256, 'information lost', { a: 'middle', size: 11, c: G }) +
+  arrow(220, 200, 220, 225) + t(220, 242, 'Unrehearsed', { a: 'middle', size: 11, c: G }) + t(220, 256, 'information decays', { a: 'middle', size: 11, c: G }) +
+  t(70, 290, 'Under 1 s to a few s', { a: 'middle', size: 11 }) + t(220, 290, 'About 20 to 30 s; ~4-7 items', { a: 'middle', size: 11 }) + t(370, 290, 'Long-lasting; vast capacity', { a: 'middle', size: 11 }));
+
+// Plot helper for line graphs: x in [0,1], y in [0,1] mapped into the plot area
+const P = { x0: 65, y0: 265, w: 350, h: 215 }, gx = x => P.x0 + x * P.w, gy = y => P.y0 - y * P.h;
+const axes = (xl, yl) => ln(P.x0, P.y0 - P.h - 5, P.x0, P.y0, '#111', 1.5) + ln(P.x0, P.y0, P.x0 + P.w + 5, P.y0, '#111', 1.5) +
+  t(P.x0 + P.w / 2, P.y0 + 38, xl, { a: 'middle' }) + `<text x="16" y="${P.y0 - P.h / 2}" font-size="12" text-anchor="middle" transform="rotate(-90 16 ${P.y0 - P.h / 2})">${yl}</text>`;
+const poly = (pts, c = C1, dash) => `<polyline points="${pts.map(([x, y]) => gx(x).toFixed(1) + ',' + gy(y).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"${dash ? ' stroke-dasharray="6 4"' : ''}/>`;
+const yticks = vals => vals.map(v => t(P.x0 - 6, gy(v / 100) + 4, v, { a: 'end', size: 11 }) + ln(P.x0, gy(v / 100), P.x0 + P.w, gy(v / 100), '#eee', 1)).join('');
+
+// 8. Serial position effect (illustrative)
+{ const imm = [80, 66, 55, 46, 40, 37, 35, 34, 35, 37, 42, 52, 65, 78, 88], del = [76, 62, 50, 42, 37, 34, 32, 31, 31, 31, 31, 32, 32, 33, 33];
+  const xy = a => a.map((v, i) => [i / 14, v / 100]);
+  let b = yticks([0, 25, 50, 75, 100]) + axes('Position of word in the list', 'Percentage recalled');
+  [1, 5, 10, 15].forEach(n => b += t(gx((n - 1) / 14), P.y0 + 16, n, { a: 'middle', size: 11 }));
+  b += poly(xy(imm)) + poly(xy(del), C2, 1) + t(gx(0.03), gy(0.95), 'Primacy', { size: 12, b: 1 }) + t(gx(0.98), gy(0.97), 'Recency', { size: 12, b: 1, a: 'end' }) +
+    t(gx(0.5), gy(0.52), 'Immediate recall', { a: 'middle', size: 11, c: C1 }) + t(gx(0.62), gy(0.22), 'Recall after a delay', { a: 'middle', size: 11, c: C2 });
+  D['serial-position'] = svg('Serial position curve: recall is highest for the first and last words; after a delay the recency advantage disappears', b); }
+
+// 9. Forgetting curve (illustrative shape)
+{ const days = [0, 0.04, 0.33, 1, 2, 6, 31], ret = [100, 58, 44, 34, 28, 25, 21], X = d => Math.log10(1 + d) / Math.log10(32);
+  let b = yticks([0, 25, 50, 75, 100]) + axes('Time since learning (days, compressed scale)', 'Percentage retained');
+  [[0, '0'], [1, '1'], [2, '2'], [6, '6'], [31, '31']].forEach(([d, l]) => b += t(gx(X(d)), P.y0 + 16, l, { a: 'middle', size: 11 }));
+  b += poly(days.map((d, i) => [X(d), ret[i] / 100])) + poly([[0, 1], [X(1), .8], [X(2), .85], [X(6), .78], [X(31), .7]], C2, 1) +
+    t(gx(0.55), gy(0.4), 'Studied once', { size: 11, c: C1 }) + t(gx(0.55), gy(0.86), 'With spaced review', { size: 11, c: C2 }) + t(gx(0.02), gy(0.12), 'Steepest loss in the first day', { size: 11, c: G });
+  D['forgetting-curve'] = svg('Forgetting curve: retention falls steeply in the first day and then levels off; spaced review keeps retention higher', b); }
+
+// 10. Normal curve of intelligence scores
+{ const X = s => 30 + (s - 43) * 3.33, base = 255, pk = 190, f = s => base - pk * Math.exp(-((s - 100) ** 2) / (2 * 225));
+  let d = ''; for (let s = 43; s <= 157; s += 1) d += (d ? ' L' : 'M') + X(s).toFixed(1) + ' ' + f(s).toFixed(1);
+  let b = `<path d="${d} L${X(157)} ${base} L${X(43)} ${base} Z" fill="#eef3f9"/><path d="${d}" fill="none" stroke="${C1}" stroke-width="2.5"/>` + ln(X(43), base, X(157), base, '#111', 1.5);
+  [55, 70, 85, 100, 115, 130, 145].forEach(s => b += ln(X(s), base, X(s), f(s), G, 1, s !== 100) + t(X(s), base + 16, s, { a: 'middle', size: 11 }));
+  [[77.5, '13.5%'], [92.5, '34%'], [107.5, '34%'], [122.5, '13.5%']].forEach(([s, p]) => b += t(X(s), base - 14, p, { a: 'middle', size: 11, b: 1 }));
+  b += t(X(62.5), base - 6, '2%', { a: 'middle', size: 10 }) + t(X(137.5), base - 6, '2%', { a: 'middle', size: 10 }) +
+    `<path d="M${X(85)} 40 L${X(85)} 34 L${X(115)} 34 L${X(115)} 40" fill="none" stroke="${C2}" stroke-width="1.5"/>` + t(X(100), 28, 'About 68% between 85 and 115', { a: 'middle', size: 11, c: C2 }) +
+    t(X(100), base + 36, 'Intelligence test score (mean 100, standard deviation 15)', { a: 'middle' });
+  D['normal-curve'] = svg('Normal curve of intelligence scores with mean 100 and standard deviation 15; about 68 percent of scores fall between 85 and 115', b); }
+
 for (const [k, s] of Object.entries(D)) fs.writeFileSync(path.join(out, k + '.svg'), s);
 console.log(Object.keys(D).length + ' diagrams written to img/ap-psych/');
