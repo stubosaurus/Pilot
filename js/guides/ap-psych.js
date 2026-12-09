@@ -90,6 +90,8 @@ Psychologists no longer ask whether a trait is caused by **nature** (genes) **or
 - Heritability **depends on the environment**. If everyone grows up in very similar conditions, environmental differences shrink, so the share of variation linked to genes rises.
 - High heritability does **not** mean a trait cannot change. Height is highly heritable, yet average height rose across the twentieth century as nutrition improved.
 
+**Misusing heredity research.** In the early twentieth century, the **eugenics** movement claimed that traits such as intelligence and "moral character" were fixed by heredity and used that claim to justify immigration restrictions and the forced sterilization of tens of thousands of Americans. The movement misread both genetics and the evidence, ignoring environmental causes, and it is a standing warning against treating a heritability estimate as a verdict on a person or a group.
+
 **Gene–environment interaction** means the effect of a gene depends on the environment, and the effect of an environment depends on genes. Genes can make a person more or less sensitive to stress, for example, and a supportive environment can reduce the risk that a vulnerable person develops a disorder. **Epigenetics** studies how experience can change whether genes are *expressed* (switched on or off) without changing the DNA sequence itself, for example through chemical tags on DNA.
 
 **Evolutionary psychology** explains behaviors as adaptations shaped by **natural selection**: traits that helped ancestors survive and reproduce became more common. It offers explanations for fears that are easy to learn (snakes, heights), for food preferences and for some mating preferences. Critics note that such explanations can be hard to test and can be invented after the fact, so they should be treated as hypotheses.
@@ -159,7 +161,7 @@ The **neuron** is the basic cell of the nervous system. **Glial cells** support 
 | **Myelin sheath** | Fatty insulation that speeds conduction; damaged in **multiple sclerosis** |
 | **Axon terminals** | Release **neurotransmitters** into the **synapse** |
 
-**Neural firing.** At rest, the inside of a neuron is negative relative to the outside (the **resting potential**, about −70 millivolts). Incoming signals push the charge up or down. If the combined input reaches the **threshold**, an **action potential** fires: channels open, positive sodium ions rush in, and the inside briefly becomes positive. The signal then moves down the axon as each section triggers the next. Afterward the neuron goes through a brief **refractory period** in which it cannot fire again, and it returns to rest.
+**Neural firing.** At rest, the inside of a neuron is negative relative to the outside (the **resting potential**, about −70 millivolts). Incoming signals push the charge up or down. If the combined input reaches the **threshold**, an **action potential** fires: channels open, positive sodium ions rush in, and the inside briefly becomes positive (**depolarization**). The signal then moves down the axon as each section triggers the next. Afterward the neuron goes through a brief **refractory period** in which it cannot fire again, and it returns to rest.
 
 !fig ap-psych/action-potential.svg | An action potential: the membrane potential rises from rest past threshold, peaks, falls, briefly overshoots and returns to rest. || Line graph of membrane potential in millivolts over time in milliseconds. The line starts at a resting level of about minus 70, rises to the threshold near minus 55, shoots up to about plus 40, falls below the resting level, and returns to minus 70. || 440x320 || Original diagram by PolyFive.
 
@@ -184,7 +186,7 @@ The **neuron** is the basic cell of the nervous system. **Glial cells** support 
 - **Depressants** slow neural activity: **alcohol**, barbiturates and **opioids** (which mimic endorphins).
 - **Stimulants** speed it up: **caffeine**, **nicotine**, **cocaine**, **amphetamines**.
 - **Hallucinogens** distort perception: **LSD**, **marijuana** (THC; its effects are mixed).
-- Repeated use can cause **tolerance** (more drug needed for the same effect), **dependence** and **withdrawal** (uncomfortable symptoms when use stops).
+- Repeated use can cause **tolerance** (more drug needed for the same effect), **dependence** and **withdrawal** (uncomfortable symptoms when use stops). **Addiction** (substance use disorder) is compulsive use that continues despite harm.
 
 > [!warn] Common mistakes
 > - A stronger stimulus does not create a "bigger" action potential.
@@ -298,12 +300,13 @@ The **neuron** is the basic cell of the nervous system. **Glial cells** support 
 - The **blind spot** is where the optic nerve leaves the eye; there are no receptors there.
 - **Trichromatic theory** (red, green and blue cones) explains color at the receptor level; **opponent-process theory** (red–green, blue–yellow pairs) explains **afterimages**. Both are needed.
 - Color vision deficiency usually reflects missing or faulty cones.
+- **Prosopagnosia** (face blindness) is an inability to recognize familiar faces despite normal vision, linked to damage in a face-processing area of the temporal lobe (the fusiform gyrus); **blindsight** is responding accurately to visual stimuli a person reports not seeing, after damage to the visual cortex.
 
 **Hearing**
 
 - Sound waves: **amplitude** is heard as loudness; **frequency** as **pitch**.
 - Path: outer ear → eardrum → **ossicles** (hammer, anvil, stirrup) → **cochlea**, where hair cells transduce vibration.
-- **Place theory** (location on the basilar membrane) explains high pitches; **frequency theory** (firing rate) explains low pitches.
+- **Place theory** (location on the basilar membrane) explains high pitches; **frequency theory** (firing rate) explains low pitches. For middle pitches above about 1,000 Hz, faster than one neuron can fire, the **volley principle** says groups of neurons fire in alternation so their combined rate matches the sound's frequency.
 - **Conduction deafness**: damage to the mechanical system. **Sensorineural deafness**: damage to hair cells or the auditory nerve.
 
 **Other senses**
@@ -311,7 +314,7 @@ The **neuron** is the basic cell of the nervous system. **Glial cells** support 
 - **Touch**: pressure, warmth, cold and pain. **Gate-control theory**: the spinal cord can "close a gate" to pain signals, which is why rubbing a bumped elbow helps.
 - **Taste** (gustation): sweet, sour, salty, bitter and **umami**. **Smell** (olfaction) is the only sense **not routed through the thalamus** first and is strongly tied to memory and emotion.
 - **Vestibular sense** (balance, semicircular canals) and **kinesthesis** (body position).
-- **Sensory interaction**: senses influence each other, as when a blocked nose dulls taste.
+- **Sensory interaction**: senses influence each other, as when a blocked nose dulls taste. In **synesthesia**, stimulating one sense also produces an experience in another, such as seeing colors when hearing music or numbers.
 
 ??? A person can tell a 1-pound weight from a 1.1-pound weight but cannot tell a 10-pound weight from a 10.1-pound weight. Which principle explains this?
 : Weber's law: the noticeable difference is a constant proportion (about 10 percent here), so the 10-pound weight needs a change of about 1 pound.
@@ -564,6 +567,8 @@ A test can be reliable without being valid (a bathroom scale that is always 5 po
 
 The **Flynn effect** is the rise in average intelligence test scores across generations in many countries during the twentieth century, too fast to be genetic, which points to environmental causes such as better nutrition, education and test familiarity. Tests are therefore re-normed periodically.
 
+**The extremes of the curve.** **Psychometrics** is the field that designs and evaluates psychological tests. Scores of about **130 or above** (two standard deviations above the mean, roughly the top 2 percent) are often used to identify **giftedness**. **Intellectual disability** requires both a score of about **70 or below** (two standard deviations below the mean) and limits in everyday adaptive skills that begin in childhood; a low score alone is not enough. **Down syndrome**, caused by an extra copy of chromosome 21, is one known cause.
+
 **Group differences and fairness**: Differences between group averages do not show genetic causes (recall the seeds example in 1.1), and individual variation within any group is far larger than differences between groups. **Stereotype threat** is the concern that one will be judged by a negative stereotype; it can lower test performance, as experiments that change test instructions have shown. A test is biased in the scientific sense only if it predicts future performance less accurately for one group than another.
 
 **Mindset**: Carol Dweck distinguished a **growth mindset** (abilities can be developed through effort and good strategies) from a **fixed mindset** (abilities are unchangeable). Students who see challenges as chances to learn tend to persist longer after setbacks.
@@ -671,6 +676,8 @@ Jean Piaget argued that children are active thinkers who build understanding thr
 | **Preoperational** (2–7) | Uses symbols and language; pretend play | **Egocentrism** (difficulty taking another's point of view); lacks **conservation** (does not understand that quantity stays the same when shape changes); does not grasp reversibility |
 | **Concrete operational** (7–11) | Conservation; logical reasoning about concrete events; simple math operations and reversibility | Struggles with abstract or hypothetical ideas |
 | **Formal operational** (12+) | Abstract, hypothetical and systematic reasoning ("If... then...") | Not all adults use it consistently |
+
+New reasoning skills bring a new kind of egocentrism in adolescence: the **imaginary audience** (believing everyone is watching and judging you) and the **personal fable** (believing your experiences are unique and that risks will not apply to you).
 
 Children develop a **theory of mind**, an understanding that others have their own thoughts, beliefs and feelings, during the preschool years. In false-belief tasks, a 3-year-old often predicts that another child will look for a toy where the toy really is, not where the other child last saw it; by 4 or 5, most children answer correctly.
 
@@ -1049,7 +1056,7 @@ Big Five traits are partly heritable (twin studies suggest around 40 to 50 perce
 
 !fig ap-psych/yerkes-dodson.svg | The Yerkes-Dodson law: performance peaks at moderate arousal, and the peak comes at lower arousal for difficult tasks. || Two inverted-U curves of performance against arousal. The curve for an easy task peaks at a higher level of arousal; the curve for a difficult task peaks at a lower level. || 440x320 || Original diagram by PolyFive.
 
-**Hunger** shows how biology and environment interact. The **hypothalamus** monitors appetite hormones and blood chemistry. **Ghrelin**, secreted by an empty stomach, signals hunger; **leptin**, secreted by fat cells, signals the brain to reduce appetite when fat stores are high; **insulin** from the pancreas controls blood glucose. The body seems to defend a **set point**, a weight it returns to, by adjusting hunger and metabolism. External factors such as the sight and smell of food, portion size, culture and social context also influence eating.
+**Hunger** shows how biology and environment interact. The **hypothalamus** monitors appetite hormones and blood chemistry. **Ghrelin**, secreted by an empty stomach, signals hunger; **leptin**, secreted by fat cells, signals the brain to reduce appetite when fat stores are high; **insulin** from the pancreas controls blood glucose. The body seems to defend a **set point**, a weight it returns to, by adjusting hunger and its **basal metabolic rate** (the energy used at rest). External factors such as the sight and smell of food, portion size, culture and social context also influence eating.
 
 **Motivational conflicts** (Kurt Lewin) occur when goals compete:
 
@@ -1202,7 +1209,7 @@ The course focuses on several major DSM categories. Learn each by its defining s
 
 **Neurodevelopmental disorders** begin in childhood. **Attention-deficit/hyperactivity disorder (ADHD)** involves persistent inattention and/or hyperactivity-impulsivity that impair functioning. **Autism spectrum disorder (ASD)** involves persistent differences in social communication and interaction along with restricted, repetitive behaviors or interests; it varies widely in severity.
 
-**Schizophrenia spectrum disorders** involve disturbed thinking and perception. **Positive symptoms** are additions to typical experience: **hallucinations** (perceptions without stimuli, most often hearing voices), **delusions** (false beliefs, such as of persecution or grandeur) and **disorganized thinking and speech**. **Negative symptoms** are absences: **flat affect**, reduced speech, and lack of motivation (avolition). Explanations include genetic risk, **excess dopamine activity** (the dopamine hypothesis; antipsychotic drugs block dopamine receptors), brain abnormalities such as enlarged fluid-filled ventricles, and prenatal factors; stress can trigger onset in vulnerable people.
+**Schizophrenia spectrum disorders** involve disturbed thinking and perception. **Positive symptoms** are additions to typical experience: **hallucinations** (perceptions without stimuli, most often hearing voices), **delusions** (false beliefs, such as of persecution or grandeur), **disorganized thinking and speech** and **catatonia** (unusual movement, from rigid immobility to purposeless agitation). **Negative symptoms** are absences: **flat affect**, reduced speech, and lack of motivation (avolition). Explanations include genetic risk, **excess dopamine activity** (the dopamine hypothesis; antipsychotic drugs block dopamine receptors), brain abnormalities such as enlarged fluid-filled ventricles, and prenatal factors; stress can trigger onset in vulnerable people.
 
 **Depressive disorders**: **Major depressive disorder** involves at least two weeks of depressed mood or loss of interest or pleasure, along with symptoms such as changes in sleep and appetite, fatigue, feelings of worthlessness and difficulty concentrating. **Persistent depressive disorder** is a milder but chronic depressed mood lasting at least two years.
 
@@ -1222,7 +1229,7 @@ The course focuses on several major DSM categories. Learn each by its defining s
 
 **Trauma- and stressor-related disorders**: **Posttraumatic stress disorder (PTSD)** follows exposure to a traumatic event and involves intrusive memories or nightmares, avoidance of reminders, negative changes in mood and thinking, and heightened arousal (being easily startled, trouble sleeping) lasting more than a month.
 
-**Dissociative disorders** involve a disruption in consciousness, memory or identity. **Dissociative amnesia** is an inability to recall important personal information, usually after trauma. **Dissociative identity disorder** involves two or more distinct identities; it is rare and its causes are debated.
+**Dissociative disorders** involve a disruption in consciousness, memory or identity. **Dissociative amnesia** is an inability to recall important personal information, usually after trauma. **Dissociative identity disorder** involves two or more distinct identities; it is rare and its causes are debated. In **depersonalization/derealization disorder**, people persistently feel detached from their own body or thoughts, or feel that their surroundings are unreal.
 
 **Feeding and eating disorders**: **Anorexia nervosa** involves restricting food to maintain a significantly low body weight, with intense fear of gaining weight and a distorted body image. **Bulimia nervosa** involves binge eating followed by compensatory behaviors such as vomiting or excessive exercise. **Binge-eating disorder** involves recurrent binges without compensatory behaviors.
 

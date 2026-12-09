@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: AP Psychology guide term scan (about 500 CED-style terms checked by script): added eugenics, depolarization, addiction, volley principle, prosopagnosia and blindsight, synesthesia, psychometrics, giftedness and intellectual disability (with adaptive-skill criterion), imaginary audience and personal fable, basal metabolic rate, catatonia, depersonalization/derealization. Guide 21.4k words. check.js and browser-check pass.
 - 2026-12-09: AP Macro +2 short FRQs (mac1-f04 simultaneous supply and demand shifts; mac2-f03 CPI, inflation and real interest rate); 22 FRQs. Fixed the Macro blurb, which a blurb edit for Psych exam 4 had changed to "4 full-length exams" (Macro has 3). check.js and browser-check pass.
 - 2026-12-09: AP Psychology fourth full-length exam (ap-psych-4: the 75 MCQs no other exam uses, 15 per unit, + psy3-f03 AAQ and psy1-f04 EBQ); exams 1-3 unchanged; check.js (builder match, no overlap) and browser-check pass; exam 4 opens with 77 items and no page errors.
 - 2026-12-09: AP Psychology +5 EBQs (psy{1-5}-f04, three hypothetical sources each, psy{u}-s12 to s14): sleep and adolescents, heuristics and framing, how fears are acquired, attitude change, coping with stress. Bank now 10 AAQ + 10 EBQ; exams unchanged. check.js and browser-check pass.
