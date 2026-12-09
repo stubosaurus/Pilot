@@ -95,7 +95,9 @@
   "license": "PD-USGov-NPS",
   "loc": "",
   "nara": "",
-  "ev": "ev-spanish-missions"
+  "ev": "ev-spanish-missions",
+  "stim": "ush1-stimg6",
+  "stitle": "Ansel Adams photograph, Taos Pueblo, 1942"
  },
  "u1-waldseemuller": {
   "file": "apush/u1-waldseemuller.jpg",
@@ -293,7 +295,9 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3c03801",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush3-stimg10",
+  "stitle": "Harper's Weekly illustration, 1869"
  },
  "u3-declaration": {
   "file": "apush/u3-declaration.jpg",
@@ -411,7 +415,9 @@
   "license": "cc-by-sa-4.0",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush3-stimg11",
+  "stitle": "Map of the Northwest Territory, 1787"
  },
  "u3-wedgwood": {
   "file": "apush/u3-wedgwood.jpg",
@@ -487,7 +493,9 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3c17176",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush4-stimg10",
+  "stitle": "Print made for the centennial, 1876"
  },
  "u4-camp-meeting": {
   "file": "apush/u4-camp-meeting.jpg",
@@ -585,7 +593,9 @@
   "license": "PD-USGov-Atlas",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush4-stimg11",
+  "stitle": "Electoral map, election of 1800"
  },
  "u4-erie-canal": {
   "file": "apush/u4-erie-canal.jpg",
@@ -843,7 +853,9 @@
   "license": "cc-by-sa-3.0",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush5-stimg11",
+  "stitle": "Campaigns of the Mexican-American War, 1846-1848"
  },
  "u5-territorial-acquisitions": {
   "file": "apush/u5-territorial-acquisitions.jpg",
@@ -1001,7 +1013,9 @@
   "license": "PD-old",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush6-stimg12",
+  "stitle": "Inventor with a phonograph, 1878"
  },
  "u6-golden-spike": {
   "file": "apush/u6-golden-spike.jpg",
@@ -1179,7 +1193,9 @@
   "license": "PD-USGov-WPA",
   "loc": "cph.3b53090",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg17",
+  "stitle": "Federal recruiting poster, about 1941"
  },
  "u7-d-day": {
   "file": "apush/u7-d-day.jpg",
@@ -1197,7 +1213,9 @@
   "license": "PD-scan",
   "loc": "",
   "nara": "195515",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg18",
+  "stitle": "Normandy, France, June 6, 1944"
  },
  "u7-dust-storm": {
   "file": "apush/u7-dust-storm.jpg",
@@ -1215,7 +1233,9 @@
   "license": "PD-USGov-FSA",
   "loc": "ppmsc.00241",
   "nara": "",
-  "ev": "ev-dust-bowl"
+  "ev": "ev-dust-bowl",
+  "stim": "ush7-stimg16",
+  "stitle": "Arthur Rothstein photograph, Oklahoma, 1936"
  },
  "u7-food-poster": {
   "file": "apush/u7-food-poster.jpg",
@@ -1353,7 +1373,9 @@
   "license": "PD-old-70-1923",
   "loc": "cph.3b22000",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg20",
+  "stitle": "International conference, Washington, D.C., 1921"
  },
  "u7-nineteenth-picket": {
   "file": "apush/u7-nineteenth-picket.jpg",
@@ -1371,7 +1393,9 @@
   "license": "PD-US (published 1917)",
   "loc": "",
   "nara": "",
-  "ev": "ev-nineteenth-amendment"
+  "ev": "ev-nineteenth-amendment",
+  "stim": "ush7-stimg19",
+  "stitle": "Protest outside the White House, 1917"
  },
  "u7-octopus": {
   "file": "apush/u7-octopus.jpg",
@@ -1569,7 +1593,9 @@
   "license": "PD-scan",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg13",
+  "stitle": "Televised presidential debate, September 1960"
  },
  "u8-little-rock": {
   "file": "apush/u8-little-rock.jpg",
@@ -1667,7 +1693,9 @@
   "license": "PD-author",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg14",
+  "stitle": "Protest at the Pentagon, October 1967"
  },
  "u8-schlafly": {
   "file": "apush/u8-schlafly.jpg",
@@ -1825,7 +1853,9 @@
   "license": "PD-USGov-DHS",
   "loc": "",
   "nara": "",
-  "ev": "ev-immigration-since-1965"
+  "ev": "ev-immigration-since-1965",
+  "stim": "ush9-stimg8",
+  "stitle": "Ellis Island, New York, 2016"
  },
  "u9-reagan-gorbachev": {
   "file": "apush/u9-reagan-gorbachev.jpg",

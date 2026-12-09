@@ -523,7 +523,9 @@
   "title": "File:Farmer walking in dust storm Cimarron County Oklahoma2.jpg",
   "by": "Arthur Rothstein",
   "when": "1936",
-  "ev": "ev-dust-bowl"
+  "ev": "ev-dust-bowl",
+  "stim": "ush7-stimg16",
+  "stitle": "Arthur Rothstein photograph, Oklahoma, 1936"
  },
  {
   "id": "u7-we-can-do-it",
@@ -674,7 +676,9 @@
   "alt": "Black-and-white photograph of John F. Kennedy and Richard Nixon at podiums on a television studio set, with a moderator seated between them.",
   "title": "File:Kennedy Nixon Debate (1960).jpg",
   "by": "UPI",
-  "when": "1960"
+  "when": "1960",
+  "stim": "ush8-stimg13",
+  "stitle": "Televised presidential debate, September 1960"
  },
  {
   "id": "u9-iraq-desert-storm",
@@ -700,7 +704,9 @@
   "by": "Unknown photographer (Library of Congress LC-USZ62-31799)",
   "when": "1917",
   "lic": "PD-US (published 1917)",
-  "ev": "ev-nineteenth-amendment"
+  "ev": "ev-nineteenth-amendment",
+  "stim": "ush7-stimg19",
+  "stitle": "Protest outside the White House, 1917"
  },
  {
   "id": "u1-secotan",
@@ -737,7 +743,9 @@
   "when": "1942",
   "ev": "ev-spanish-missions",
   "caption": "The church of San Gerónimo at Taos Pueblo, New Mexico, photographed by Ansel Adams in 1942. Franciscan missionaries founded a mission at Taos in the early 1600s; the present church replaced one destroyed in 1847. Its adobe walls use Pueblo building methods for a Catholic church. Exam use: cultural blending between Spanish colonizers and Pueblo peoples, and the limits of conversion shown by the Pueblo Revolt of 1680.",
-  "alt": "Black-and-white photograph through an adobe gateway topped by two wooden crosses, toward the doors of an adobe church."
+  "alt": "Black-and-white photograph through an adobe gateway topped by two wooden crosses, toward the doors of an adobe church.",
+  "stim": "ush1-stimg6",
+  "stitle": "Ansel Adams photograph, Taos Pueblo, 1942"
  },
  {
   "id": "u2-thirteen-colonies",
@@ -798,7 +806,9 @@
   "when": "May 27, 2016",
   "ev": "ev-immigration-since-1965",
   "caption": "Ellis Island, where about 12 million immigrants were processed between 1892 and 1954, photographed on May 27, 2016, the day 61 people from 39 countries became U.S. citizens there. Since the Immigration and Nationality Act of 1965 ended national-origin quotas, most immigrants have come from Latin America and Asia rather than Europe. Exam use: compare the \"new immigration\" of 1880-1920 with immigration since 1965 and the debates each produced.",
-  "alt": "Photograph from the water of the red-brick main building on Ellis Island with four domed towers and an American flag."
+  "alt": "Photograph from the water of the red-brick main building on Ellis Island with four domed towers and an American flag.",
+  "stim": "ush9-stimg8",
+  "stitle": "Ellis Island, New York, 2016"
  },
  {
   "id": "u7-atrocities-1898",
@@ -848,7 +858,9 @@
   "when": "2023",
   "ev": "",
   "caption": "The Northwest Territory, organized by the Northwest Ordinance of 1787, the major achievement of the government under the Articles of Confederation. The ordinance created a process for territories to become states equal to the original thirteen, banned slavery in the territory and encouraged public education; the Land Ordinance of 1785 had already set up the survey grid for selling the land. Exam use: Articles of Confederation, westward settlement and conflict with Native nations.",
-  "alt": "Map of the United States highlighting the region north of the Ohio River and east of the Mississippi River as the Northwest Territory."
+  "alt": "Map of the United States highlighting the region north of the Ohio River and east of the Mississippi River as the Northwest Territory.",
+  "stim": "ush3-stimg11",
+  "stitle": "Map of the Northwest Territory, 1787"
  },
  {
   "id": "u3-federal-pillars",
@@ -872,7 +884,9 @@
   "when": "1876",
   "ev": "",
   "caption": "British troops burning Washington, D.C., in August 1814 during the War of 1812, when they set fire to the Capitol and the President's House. Sourcing: this print was made in 1876, more than sixty years later, for the nation's centennial. Exam use: the War of 1812's mixed results, Federalist opposition at the Hartford Convention, and the nationalism that followed the war.",
-  "alt": "Print of British soldiers marching through a town at night while large public buildings burn in the background."
+  "alt": "Print of British soldiers marching through a town at night while large public buildings burn in the background.",
+  "stim": "ush4-stimg10",
+  "stitle": "Print made for the centennial, 1876"
  },
  {
   "id": "u4-county-election",
@@ -922,7 +936,9 @@
   "when": "2012",
   "ev": "",
   "caption": "Major campaigns of the Mexican-American War (1846-1848): Zachary Taylor's advance into northern Mexico, Stephen Kearny's march to New Mexico and California, and Winfield Scott's landing at Veracruz and capture of Mexico City. Exam use: the war followed the annexation of Texas and a border dispute; the Treaty of Guadalupe Hidalgo (1848) gave the United States the Mexican Cession and reopened the question of slavery in the West.",
-  "alt": "Map of the United States and Mexico with arrows showing the routes of American armies and the locations of major battles."
+  "alt": "Map of the United States and Mexico with arrows showing the routes of American armies and the locations of major battles.",
+  "stim": "ush5-stimg11",
+  "stitle": "Campaigns of the Mexican-American War, 1846-1848"
  },
  {
   "id": "u5-fugitive-slave-law",
@@ -1011,7 +1027,9 @@
   "when": "about 1941",
   "ev": "",
   "caption": "A New Deal poster recruiting young men for the Civilian Conservation Corps (1933-1942), which gave about three million unemployed young men jobs planting trees, building trails and fighting erosion while they sent most of their wages home. Exam use: New Deal relief programs, conservation, and the expanded role of the federal government in the economy.",
-  "alt": "Poster with a young man in work clothes and the text A young man's opportunity for work, play, study and health, Civilian Conservation Corps."
+  "alt": "Poster with a young man in work clothes and the text A young man's opportunity for work, play, study and health, Civilian Conservation Corps.",
+  "stim": "ush7-stimg17",
+  "stitle": "Federal recruiting poster, about 1941"
  },
  {
   "id": "u7-d-day",
@@ -1022,7 +1040,9 @@
   "when": "June 6, 1944",
   "ev": "",
   "caption": "\"Into the Jaws of Death\": American troops wade from a landing craft toward Omaha Beach in Normandy on D-Day, June 6, 1944. The invasion opened the long-promised second front in Western Europe that Stalin had demanded. Exam use: Allied strategy in Europe, the scale of American mobilization and the wartime alliance with the Soviet Union.",
-  "alt": "Black-and-white photograph taken from inside a landing craft of soldiers wading through surf toward a beach and bluffs."
+  "alt": "Black-and-white photograph taken from inside a landing craft of soldiers wading through surf toward a beach and bluffs.",
+  "stim": "ush7-stimg18",
+  "stitle": "Normandy, France, June 6, 1944"
  },
  {
   "id": "u7-yalta",
@@ -1098,7 +1118,9 @@
   "when": "1869",
   "ev": "",
   "caption": "An 1869 Harper's Weekly illustration imagining the first use of Eli Whitney's cotton gin (1793), which separated seeds from short-staple cotton quickly. Sourcing: drawn more than seventy years later, it shows enslaved people working the machine. Exam use: the gin made upland cotton profitable, driving the expansion of slavery into the Deep South and the domestic slave trade.",
-  "alt": "Engraving of enslaved Black men and women operating a wooden cotton gin in a barn while a white man watches."
+  "alt": "Engraving of enslaved Black men and women operating a wooden cotton gin in a barn while a white man watches.",
+  "stim": "ush3-stimg10",
+  "stitle": "Harper's Weekly illustration, 1869"
  },
  {
   "id": "u4-election-1800",
@@ -1109,7 +1131,9 @@
   "when": "undated",
   "ev": "",
   "caption": "Electoral results of the election of 1800, in which Thomas Jefferson's Democratic-Republicans defeated John Adams's Federalists, with Jefferson strong in the South and Adams in New England. A tie between Jefferson and Aaron Burr sent the election to the House and led to the Twelfth Amendment (1804). Exam use: the first peaceful transfer of power between parties, which Jefferson called a revolution.",
-  "alt": "Map of the states in 1800 shaded by which candidate won their electoral votes, with Federalist states in the North and Democratic-Republican states in the South and West."
+  "alt": "Map of the states in 1800 shaded by which candidate won their electoral votes, with Federalist states in the North and Democratic-Republican states in the South and West.",
+  "stim": "ush4-stimg11",
+  "stitle": "Electoral map, election of 1800"
  },
  {
   "id": "u4-douglass",
@@ -1146,7 +1170,9 @@
   "when": "1878",
   "ev": "",
   "caption": "Thomas Edison with his tin-foil phonograph in 1878, the year after he invented it. His laboratory at Menlo Park, New Jersey, produced a stream of inventions, including a practical electric light system. Exam use: technological innovation in the Gilded Age, from the telephone and electric power to the research laboratory as an industrial institution.",
-  "alt": "Black-and-white photograph of a young man in a suit sitting beside a hand-cranked cylinder machine on a table."
+  "alt": "Black-and-white photograph of a young man in a suit sitting beside a hand-cranked cylinder machine on a table.",
+  "stim": "ush6-stimg12",
+  "stitle": "Inventor with a phonograph, 1878"
  },
  {
   "id": "u6-grangers",
@@ -1170,7 +1196,9 @@
   "when": "1921",
   "ev": "",
   "caption": "Delegates to the Washington Naval Conference (1921-1922), with Secretary of State Charles Evans Hughes in the middle. The resulting treaties limited the battleship fleets of the major powers and pledged to respect China's territorial integrity. Exam use: interwar foreign policy; the United States rejected the League of Nations but still pursued disarmament and diplomacy.",
-  "alt": "Black-and-white photograph of a group of men in suits and overcoats walking together across a plaza."
+  "alt": "Black-and-white photograph of a group of men in suits and overcoats walking together across a plaza.",
+  "stim": "ush7-stimg20",
+  "stitle": "International conference, Washington, D.C., 1921"
  },
  {
   "id": "u8-mccarthy",
@@ -1194,7 +1222,9 @@
   "when": "October 21, 1967",
   "ev": "",
   "caption": "Antiwar protesters at the March on the Pentagon, October 21, 1967, one of the largest demonstrations against the Vietnam War up to that time. Young people, many of them college students, led the antiwar movement and the wider counterculture. Exam use: growing opposition to the war, the credibility gap and the youth culture of the 1960s.",
-  "alt": "Black-and-white photograph of a crowd of young demonstrators, some holding signs."
+  "alt": "Black-and-white photograph of a crowd of young demonstrators, some holding signs.",
+  "stim": "ush8-stimg14",
+  "stitle": "Protest at the Pentagon, October 1967"
  },
  {
   "id": "u8-womens-strike",
