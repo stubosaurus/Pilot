@@ -15,8 +15,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-cahokia",
   "stim": "ush1-stimg5",
+  "ev": "ev-cahokia",
   "stitle": "Monks Mound, Cahokia, illustration of 1882"
  },
  "u1-casta": {
@@ -75,8 +75,8 @@
   "license": "PD-old-100",
   "loc": "",
   "nara": "",
-  "ev": "ev-smallpox-epidemics",
   "stim": "ush1-stimg4",
+  "ev": "ev-smallpox-epidemics",
   "stitle": "Florentine Codex, Book 12, about 1575-1577"
  },
  "u1-taos-church": {
@@ -95,8 +95,8 @@
   "license": "PD-USGov-NPS",
   "loc": "",
   "nara": "",
-  "ev": "ev-spanish-missions",
   "stim": "ush1-stimg6",
+  "ev": "ev-spanish-missions",
   "stitle": "Ansel Adams photograph, Taos Pueblo, 1942"
  },
  "u1-waldseemuller": {
@@ -115,8 +115,8 @@
   "license": "PD-old-100-expired",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush1-stimg3",
+  "ev": "",
   "stitle": "Waldseemüller world map, 1507"
  },
  "u2-brookes": {
@@ -155,8 +155,8 @@
   "license": "PD-old-auto-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-salem-witch-trials",
   "stim": "ush2-stimg3",
+  "ev": "ev-salem-witch-trials",
   "stitle": "Title page, The Wonders of the Invisible World, 1693"
  },
  "u2-pocahontas": {
@@ -175,8 +175,8 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-powhatan-wars",
   "stim": "ush2-stimg5",
+  "ev": "ev-powhatan-wars",
   "stitle": "Engraved portrait, London, 1616"
  },
  "u2-smith-virginia": {
@@ -195,8 +195,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3b20836",
   "nara": "",
-  "ev": "ev-jamestown",
   "stim": "ush2-stimg4",
+  "ev": "ev-jamestown",
   "stitle": "John Smith, map of Virginia, 1612"
  },
  "u2-thirteen-colonies": {
@@ -215,8 +215,8 @@
   "license": "PD-self",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush2-stimg6",
+  "ev": "",
   "stitle": "Modern map of the British colonies, about 1775"
  },
  "u2-triangular-trade": {
@@ -235,8 +235,8 @@
   "license": "PD-self",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush2-stimg2",
+  "ev": "",
   "stitle": "Modern map of Atlantic trade routes"
  },
  "u3-boston-massacre": {
@@ -275,8 +275,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a13073",
   "nara": "",
-  "ev": "",
   "stim": "ush3-stimg6",
+  "ev": "",
   "stitle": "Title page, Common Sense, 1776"
  },
  "u3-cotton-gin": {
@@ -295,8 +295,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3c03801",
   "nara": "",
-  "ev": "",
   "stim": "ush3-stimg10",
+  "ev": "",
   "stitle": "Harper's Weekly illustration, 1869"
  },
  "u3-declaration": {
@@ -315,8 +315,8 @@
   "license": "PD-Art-two",
   "loc": "",
   "nara": "",
-  "ev": "ev-declaration-of-independence",
   "stim": "ush3-stimg8",
+  "ev": "ev-declaration-of-independence",
   "stitle": "John Trumbull painting, commissioned 1817"
  },
  "u3-excise-man": {
@@ -335,8 +335,8 @@
   "license": "Cc-zero",
   "loc": "",
   "nara": "",
-  "ev": "ev-boston-tea-party",
   "stim": "ush3-stimg3",
+  "ev": "ev-boston-tea-party",
   "stitle": "British print, London, 1774"
  },
  "u3-federal-pillars": {
@@ -355,8 +355,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a45780",
   "nara": "",
-  "ev": "",
   "stim": "ush3-stimg5",
+  "ev": "",
   "stitle": "Newspaper cartoon, Boston, 1788"
  },
  "u3-join-or-die": {
@@ -395,8 +395,8 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-seven-years-war",
   "stim": "ush3-stimg4",
+  "ev": "ev-seven-years-war",
   "stitle": "British map of North America, 1755"
  },
  "u3-northwest-territory": {
@@ -415,8 +415,8 @@
   "license": "cc-by-sa-4.0",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush3-stimg11",
+  "ev": "",
   "stitle": "Map of the Northwest Territory, 1787"
  },
  "u3-wedgwood": {
@@ -435,8 +435,8 @@
   "license": "cc-zero",
   "loc": "",
   "nara": "",
-  "ev": "ev-gradual-emancipation",
   "stim": "ush3-stimg7",
+  "ev": "ev-gradual-emancipation",
   "stitle": "Antislavery medallion, Britain, about 1787"
  },
  "u3-wheatley": {
@@ -455,8 +455,8 @@
   "license": "PD-old-100",
   "loc": "cph.3a40394",
   "nara": "",
-  "ev": "",
   "stim": "ush3-stimg9",
+  "ev": "",
   "stitle": "Frontispiece of a book of poems, London, 1773"
  },
  "u3-whiskey-rebellion": {
@@ -493,8 +493,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3c17176",
   "nara": "",
-  "ev": "",
   "stim": "ush4-stimg10",
+  "ev": "",
   "stitle": "Print made for the centennial, 1876"
  },
  "u4-camp-meeting": {
@@ -513,8 +513,8 @@
   "license": "PD-old-100-1923",
   "loc": "ds.03095",
   "nara": "",
-  "ev": "",
   "stim": "ush4-stimg5",
+  "ev": "",
   "stitle": "Methodist camp meeting, about 1829"
  },
  "u4-county-election": {
@@ -533,8 +533,8 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush4-stimg3",
+  "ev": "",
   "stitle": "George Caleb Bingham, painting, 1851-1852"
  },
  "u4-douglass": {
@@ -553,8 +553,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush4-stimg9",
+  "ev": "",
   "stitle": "Portrait photograph, 1847-1852"
  },
  "u4-drunkards-progress": {
@@ -573,8 +573,8 @@
   "license": "PD-old-100-1923",
   "loc": "ppmsca.32719",
   "nara": "",
-  "ev": "",
   "stim": "ush4-stimg2",
+  "ev": "",
   "stitle": "Nathaniel Currier, lithograph, 1846"
  },
  "u4-election-1800": {
@@ -593,8 +593,8 @@
   "license": "PD-USGov-Atlas",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush4-stimg11",
+  "ev": "",
   "stitle": "Electoral map, election of 1800"
  },
  "u4-erie-canal": {
@@ -613,8 +613,8 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-erie-canal",
   "stim": "ush4-stimg8",
+  "ev": "ev-erie-canal",
   "stitle": "Erie Canal at Lockport, New York, late 1830s"
  },
  "u4-king-andrew": {
@@ -653,8 +653,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-lowell-system",
   "stim": "ush4-stimg6",
+  "ev": "ev-lowell-system",
   "stitle": "Magazine cover, Lowell, Massachusetts, 1845"
  },
  "u4-missouri-map": {
@@ -673,8 +673,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-missouri-compromise",
   "stim": "ush4-stimg4",
+  "ev": "ev-missouri-compromise",
   "stitle": "Map of the United States in 1820"
  },
  "u4-oxbow": {
@@ -693,8 +693,8 @@
   "license": "PD-Art",
   "loc": "",
   "nara": "",
-  "ev": "ev-hudson-river-school",
   "stim": "ush4-stimg7",
+  "ev": "ev-hudson-river-school",
   "stitle": "Thomas Cole, The Oxbow, 1836"
  },
  "u5-american-progress": {
@@ -733,8 +733,8 @@
   "license": "PD-self",
   "loc": "",
   "nara": "",
-  "ev": "ev-election-of-1860",
   "stim": "ush5-stimg7",
+  "ev": "ev-election-of-1860",
   "stitle": "Electoral map, election of 1860"
  },
  "u5-emancipation": {
@@ -753,8 +753,8 @@
   "license": "PD-old-100-1923",
   "loc": "ppmsca.19391",
   "nara": "",
-  "ev": "",
   "stim": "ush5-stimg10",
+  "ev": "",
   "stitle": "Celebratory print, 1862"
  },
  "u5-forcing-slavery": {
@@ -793,8 +793,8 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a05114",
   "nara": "",
-  "ev": "",
   "stim": "ush5-stimg3",
+  "ev": "",
   "stitle": "Theodor Kaufmann, lithograph, 1850"
  },
  "u5-harvest-death": {
@@ -813,8 +813,8 @@
   "license": "Cc-zero",
   "loc": "",
   "nara": "",
-  "ev": "ev-gettysburg-vicksburg-1863",
   "stim": "ush5-stimg9",
+  "ev": "ev-gettysburg-vicksburg-1863",
   "stitle": "Timothy O'Sullivan photograph, Gettysburg, July 1863"
  },
  "u5-kansas-nebraska-map": {
@@ -833,8 +833,8 @@
   "license": "PD-old",
   "loc": "",
   "nara": "",
-  "ev": "ev-bleeding-kansas",
   "stim": "ush5-stimg5",
+  "ev": "ev-bleeding-kansas",
   "stitle": "Political map published in 1856"
  },
  "u5-mexican-war-map": {
@@ -853,8 +853,8 @@
   "license": "cc-by-sa-3.0",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush5-stimg11",
+  "ev": "",
   "stitle": "Campaigns of the Mexican-American War, 1846-1848"
  },
  "u5-territorial-acquisitions": {
@@ -873,8 +873,8 @@
   "license": "PD-USGov-Atlas",
   "loc": "",
   "nara": "",
-  "ev": "ev-manifest-destiny",
   "stim": "ush5-stimg4",
+  "ev": "ev-manifest-destiny",
   "stitle": "Map of U.S. territorial acquisitions"
  },
  "u5-white-mans-govt": {
@@ -893,8 +893,8 @@
   "license": "PD-old-70-1923",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush5-stimg6",
+  "ev": "",
   "stitle": "Thomas Nast cartoon, Harper's Weekly, 1868"
  },
  "u5-worse-than-slavery": {
@@ -913,8 +913,8 @@
   "license": "PD/1923",
   "loc": "",
   "nara": "",
-  "ev": "ev-klan-reconstruction",
   "stim": "ush5-stimg8",
+  "ev": "ev-klan-reconstruction",
   "stitle": "Thomas Nast cartoon, Harper's Weekly, 1874"
  },
  "u6-bandits-roost": {
@@ -933,8 +933,8 @@
   "license": "PD-US-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-how-the-other-half-lives",
   "stim": "ush6-stimg6",
+  "ev": "ev-how-the-other-half-lives",
   "stitle": "Jacob Riis photograph, New York City, 1888"
  },
  "u6-bison-skulls": {
@@ -953,8 +953,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-bison-destruction",
   "stim": "ush6-stimg8",
+  "ev": "ev-bison-destruction",
   "stitle": "Bison skulls near Detroit, Michigan, about 1892"
  },
  "u6-bosses-senate": {
@@ -993,8 +993,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush6-stimg10",
+  "ev": "",
   "stitle": "Exposition grounds, Atlanta, 1895"
  },
  "u6-edison": {
@@ -1013,8 +1013,8 @@
   "license": "PD-old",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush6-stimg12",
+  "ev": "",
   "stitle": "Inventor with a phonograph, 1878"
  },
  "u6-golden-spike": {
@@ -1033,8 +1033,8 @@
   "license": "PD-old-100-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-transcontinental-railroad",
   "stim": "ush6-stimg9",
+  "ev": "ev-transcontinental-railroad",
   "stitle": "Promontory Summit, Utah, May 10, 1869"
  },
  "u6-grangers": {
@@ -1053,8 +1053,8 @@
   "license": "PD-old-100-1923",
   "loc": "pga.04170",
   "nara": "",
-  "ev": "",
   "stim": "ush6-stimg11",
+  "ev": "",
   "stitle": "Print celebrating the Patrons of Husbandry, 1873"
  },
  "u6-haymarket": {
@@ -1073,9 +1073,29 @@
   "license": "PD-old-100-1923",
   "loc": "cph.3a04704",
   "nara": "",
-  "ev": "",
   "stim": "ush6-stimg3",
+  "ev": "",
   "stitle": "Illustration in Harper's Weekly, May 1886"
+ },
+ "u6-homestead-1902": {
+  "file": "apush/u6-homestead-1902.jpg",
+  "w": 900,
+  "h": 579,
+  "unit": 6,
+  "topic": "6.6",
+  "caption": "Panoramic map of Homestead, Pennsylvania, in 1902 by T. M. Fowler. The town grew around the Homestead Steel Works on the Monongahela River, part of Andrew Carnegie's steel empire and site of the violent 1892 strike. Exam use: industrial capitalism reshaped places as well as work, as mills, rail lines and worker housing grew together; maps like this were sold to promote towns, so they emphasize growth.",
+  "alt": "Bird's-eye-view map of Homestead, Pennsylvania, in 1902. Smoking steel mills line the Monongahela River on the left, with rows of houses, churches and streets spreading up the hills behind them and an arched railroad bridge crossing the river.",
+  "commons": "File:Homestead, Pennsylvania, 1902 WDL9574.png",
+  "url": "https://commons.wikimedia.org/wiki/File%3AHomestead%2C_Pennsylvania%2C_1902_WDL9574.png",
+  "author": "Thaddeus Mortimer Fowler",
+  "date": "1902",
+  "source": "https://dl.wdl.org/9574.png * Gallery: http://www.wdl.org/en/item/9574/",
+  "license": "PD-Art",
+  "loc": "",
+  "nara": "",
+  "ev": "ev-andrew-carnegie",
+  "stim": "ush6-stimg13",
+  "stitle": "Panoramic map of Homestead, Pennsylvania, 1902"
  },
  "u6-only-one-barred": {
   "file": "apush/u6-only-one-barred.jpg",
@@ -1113,8 +1133,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-indian-boarding-schools",
   "stim": "ush6-stimg7",
+  "ev": "ev-indian-boarding-schools",
   "stitle": "Before-and-after photographs, Carlisle Indian School, 1880s"
  },
  "u6-tweed-brains": {
@@ -1133,9 +1153,29 @@
   "license": "PD-1923",
   "loc": "cph.3a00744",
   "nara": "",
-  "ev": "ev-political-machines",
   "stim": "ush6-stimg4",
+  "ev": "ev-political-machines",
   "stitle": "Thomas Nast, cartoon in Harper's Weekly, 1871"
+ },
+ "u6-ward-bicycle": {
+  "file": "apush/u6-ward-bicycle.jpg",
+  "w": 900,
+  "h": 438,
+  "unit": 6,
+  "topic": "6.10",
+  "caption": "Montgomery Ward & Co. advertisement for a $45 bicycle in Munsey's Magazine, April 1895, offering a free illustrated catalogue by mail. Cheap mass-circulation magazines, mail-order firms and the bicycle craze of the 1890s all depended on a growing urban middle class with money and time for leisure. Exam use: the rise of the middle class and a national consumer culture in the Gilded Age.",
+  "alt": "Newspaper-style advertisement headed \"High-grade wheel for $45\" with a drawing of a safety bicycle. The text offers a better model for $65, promises pneumatic tires, a money-back guarantee and a free illustrated catalogue from Montgomery Ward & Co., Chicago.",
+  "commons": "File:Montgomery Ward bicycle advertisement, Munsey's Magazine, April 1895.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File%3AMontgomery_Ward_bicycle_advertisement%2C_Munsey%27s_Magazine%2C_April_1895.jpg",
+  "author": "Montgomery Ward & Co.",
+  "date": "1895",
+  "source": "Scanned by the uploader from an original copy of ''Munsey's Magazine'' (Vol. XIII, No. 1, April 1895). Also available, with a full transcription, at AntiqueAdvertisements.com, catalog no. 00036",
+  "license": "PD-anon-expired",
+  "loc": "",
+  "nara": "",
+  "ev": "ev-department-stores-mail-order",
+  "stim": "ush6-stimg14",
+  "stitle": "Montgomery Ward bicycle advertisement, 1895"
  },
  "u7-atrocities-1898": {
   "file": "apush/u7-atrocities-1898.jpg",
@@ -1173,8 +1213,8 @@
   "license": "PD-old-auto-expired",
   "loc": "",
   "nara": "",
-  "ev": "ev-roosevelt-corollary",
   "stim": "ush7-stimg4",
+  "ev": "ev-roosevelt-corollary",
   "stitle": "William Allen Rogers, cartoon, 1904"
  },
  "u7-ccc-poster": {
@@ -1193,8 +1233,8 @@
   "license": "PD-USGov-WPA",
   "loc": "cph.3b53090",
   "nara": "",
-  "ev": "",
   "stim": "ush7-stimg17",
+  "ev": "",
   "stitle": "Federal recruiting poster, about 1941"
  },
  "u7-d-day": {
@@ -1213,8 +1253,8 @@
   "license": "PD-scan",
   "loc": "",
   "nara": "195515",
-  "ev": "",
   "stim": "ush7-stimg18",
+  "ev": "",
   "stitle": "Normandy, France, June 6, 1944"
  },
  "u7-dust-storm": {
@@ -1233,8 +1273,8 @@
   "license": "PD-USGov-FSA",
   "loc": "ppmsc.00241",
   "nara": "",
-  "ev": "ev-dust-bowl",
   "stim": "ush7-stimg16",
+  "ev": "ev-dust-bowl",
   "stitle": "Arthur Rothstein photograph, Oklahoma, 1936"
  },
  "u7-food-poster": {
@@ -1253,8 +1293,8 @@
   "license": "PD-US-expired",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush7-stimg5",
+  "ev": "",
   "stitle": "U.S. government poster, about 1917"
  },
  "u7-ford-assembly": {
@@ -1273,8 +1313,8 @@
   "license": "PD-old-70-1923",
   "loc": "cph.3a20510",
   "nara": "",
-  "ev": "",
   "stim": "ush7-stimg15",
+  "ev": "",
   "stitle": "Ford Highland Park plant, Michigan, 1913"
  },
  "u7-hine-breaker": {
@@ -1293,8 +1333,8 @@
   "license": "PD-old",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush7-stimg7",
+  "ev": "",
   "stitle": "Lewis Hine photograph, Pennsylvania coal mine, about 1911"
  },
  "u7-internment-order": {
@@ -1313,8 +1353,8 @@
   "license": "PD-USGov",
   "loc": "",
   "nara": "",
-  "ev": "ev-japanese-american-incarceration",
   "stim": "ush7-stimg8",
+  "ev": "ev-japanese-american-incarceration",
   "stitle": "Order posted in San Francisco, April 1942"
  },
  "u7-klan-1926": {
@@ -1333,8 +1373,8 @@
   "license": "PD-US-no notice",
   "loc": "cph.3b07408",
   "nara": "",
-  "ev": "",
   "stim": "ush7-stimg6",
+  "ev": "",
   "stitle": "Photograph, Washington, D.C., 1926"
  },
  "u7-migrant-mother": {
@@ -1353,8 +1393,8 @@
   "license": "PD-USGov-FSA",
   "loc": "fsa.8b29516",
   "nara": "",
-  "ev": "",
   "stim": "ush7-stimg10",
+  "ev": "",
   "stitle": "Dorothea Lange photograph, California, 1936"
  },
  "u7-naval-conference": {
@@ -1373,8 +1413,8 @@
   "license": "PD-old-70-1923",
   "loc": "cph.3b22000",
   "nara": "",
-  "ev": "",
   "stim": "ush7-stimg20",
+  "ev": "",
   "stitle": "International conference, Washington, D.C., 1921"
  },
  "u7-nineteenth-picket": {
@@ -1393,8 +1433,8 @@
   "license": "PD-US (published 1917)",
   "loc": "",
   "nara": "",
-  "ev": "ev-nineteenth-amendment",
   "stim": "ush7-stimg19",
+  "ev": "ev-nineteenth-amendment",
   "stitle": "Protest outside the White House, 1917"
  },
  "u7-octopus": {
@@ -1413,8 +1453,8 @@
   "license": "PD-old-70-1923",
   "loc": "ppmsca.25884",
   "nara": "",
-  "ev": "ev-standard-oil",
   "stim": "ush7-stimg9",
+  "ev": "ev-standard-oil",
   "stitle": "Cartoon, Puck magazine, 1904"
  },
  "u7-school-begins": {
@@ -1453,8 +1493,8 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-nineteenth-amendment",
   "stim": "ush7-stimg11",
+  "ev": "ev-nineteenth-amendment",
   "stitle": "Women's voting rights by state before 1920"
  },
  "u7-uncle-sam": {
@@ -1473,8 +1513,8 @@
   "license": "PD-Art",
   "loc": "ppmsc.03521",
   "nara": "",
-  "ev": "ev-wwi-mobilization",
   "stim": "ush7-stimg13",
+  "ev": "ev-wwi-mobilization",
   "stitle": "Recruiting poster, 1917"
  },
  "u7-we-can-do-it": {
@@ -1493,8 +1533,8 @@
   "license": "PD-US-no-notice",
   "loc": "",
   "nara": "",
-  "ev": "ev-wwii-mobilization",
   "stim": "ush7-stimg14",
+  "ev": "ev-wwii-mobilization",
   "stitle": "Westinghouse poster, 1942-1943"
  },
  "u7-yalta": {
@@ -1513,8 +1553,8 @@
   "license": "PD-USGov",
   "loc": "",
   "nara": "531340",
-  "ev": "",
   "stim": "ush7-stimg12",
+  "ev": "",
   "stitle": "Allied leaders, February 1945"
  },
  "u8-berlin-airlift": {
@@ -1533,8 +1573,8 @@
   "license": "PD-USGov-Military-Air_Force",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg11",
+  "ev": "",
   "stitle": "Tempelhof airport, West Berlin, 1948"
  },
  "u8-cleveland-smog": {
@@ -1553,8 +1593,8 @@
   "license": "PD-USGov-EPA",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg12",
+  "ev": "",
   "stitle": "Cleveland, Ohio, July 1973"
  },
  "u8-cuban-missiles": {
@@ -1573,9 +1613,29 @@
   "license": "PD-USGov-Military-Air Force",
   "loc": "",
   "nara": "193933",
-  "ev": "",
   "stim": "ush8-stimg3",
+  "ev": "",
   "stitle": "U.S. reconnaissance photograph, Cuba, November 1, 1962"
+ },
+ "u8-family-tv": {
+  "file": "apush/u8-family-tv.jpg",
+  "w": 900,
+  "h": 828,
+  "unit": 8,
+  "topic": "8.4",
+  "caption": "A family watching television, about 1958, photographed by Evert F. Baumgardner (National Archives). The share of American homes with a television rose from about 9 percent in 1950 to about 87 percent in 1960 (commonly cited estimates). Exam use: postwar prosperity, the baby boom and a shared mass culture; television also spread advertising and images of suburban family life that many Americans, especially people of color and the poor, did not share.",
+  "alt": "Black-and-white photograph of a family gathered on a living-room floor around a television set on thin legs; a man adjusts a knob while a teenage girl, boys and a younger child watch a program on the screen.",
+  "commons": "File:Family watching television 1958 cropped2.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File%3AFamily_watching_television_1958_cropped2.jpg",
+  "author": "Evert F. Baumgardner",
+  "date": "about 1958",
+  "source": "https://web.archive.org/web/20071226081329/teachpol.tcnj.edu/amer_pol_hist/thumbnail427.html",
+  "license": "cc-zero",
+  "loc": "",
+  "nara": "",
+  "ev": "ev-baby-boom",
+  "stim": "ush8-stimg15",
+  "stitle": "Family watching television, about 1958"
  },
  "u8-kennedy-nixon": {
   "file": "apush/u8-kennedy-nixon.jpg",
@@ -1593,8 +1653,8 @@
   "license": "PD-scan",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg13",
+  "ev": "",
   "stitle": "Televised presidential debate, September 1960"
  },
  "u8-little-rock": {
@@ -1633,8 +1693,8 @@
   "license": "PD-USGov-USIA",
   "loc": "",
   "nara": "542045",
-  "ev": "ev-march-on-washington",
   "stim": "ush8-stimg10",
+  "ev": "ev-march-on-washington",
   "stitle": "Washington, D.C., August 28, 1963"
  },
  "u8-mccarthy": {
@@ -1653,8 +1713,8 @@
   "license": "PD-USGov-Congress",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg8",
+  "ev": "",
   "stitle": "Televised Senate hearings, 1954"
  },
  "u8-medicare": {
@@ -1673,8 +1733,8 @@
   "license": "PD-USGov-POTUS",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg6",
+  "ev": "",
   "stitle": "Bill signing, Independence, Missouri, July 1965"
  },
  "u8-pentagon-march": {
@@ -1693,8 +1753,8 @@
   "license": "PD-author",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg14",
+  "ev": "",
   "stitle": "Protest at the Pentagon, October 1967"
  },
  "u8-schlafly": {
@@ -1713,8 +1773,8 @@
   "license": "PD-USNWR",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg5",
+  "ev": "",
   "stitle": "Demonstration outside the White House, 1977"
  },
  "u8-selma": {
@@ -1733,8 +1793,8 @@
   "license": "PD-US-no notice",
   "loc": "cph.3d02329",
   "nara": "",
-  "ev": "ev-voting-rights-act-1965",
   "stim": "ush8-stimg7",
+  "ev": "ev-voting-rights-act-1965",
   "stitle": "Selma to Montgomery march, Alabama, March 1965"
  },
  "u8-vietnam-huey": {
@@ -1753,8 +1813,8 @@
   "license": "PD-USGov-Military",
   "loc": "",
   "nara": "530610",
-  "ev": "ev-gulf-of-tonkin-resolution",
   "stim": "ush8-stimg9",
+  "ev": "ev-gulf-of-tonkin-resolution",
   "stitle": "U.S. Army helicopters, South Vietnam, May 1966"
  },
  "u8-womens-strike": {
@@ -1773,8 +1833,8 @@
   "license": "PD-US-no notice",
   "loc": "yan.1a37770",
   "nara": "",
-  "ev": "",
   "stim": "ush8-stimg4",
+  "ev": "",
   "stitle": "Poster, New York, 1970"
  },
  "u9-iraq-desert-storm": {
@@ -1793,8 +1853,8 @@
   "license": "PD-USGov-Military",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush9-stimg7",
+  "ev": "",
   "stitle": "Kuwait, 1991"
  },
  "u9-katrina": {
@@ -1813,8 +1873,8 @@
   "license": "PD-USGov-Military-Navy",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush9-stimg2",
+  "ev": "",
   "stitle": "U.S. Navy photograph, New Orleans, September 2, 2005"
  },
  "u9-nafta": {
@@ -1833,8 +1893,8 @@
   "license": "PD-USGov",
   "loc": "",
   "nara": "",
-  "ev": "ev-nafta",
   "stim": "ush9-stimg6",
+  "ev": "ev-nafta",
   "stitle": "Treaty initialing ceremony, October 1992"
  },
  "u9-naturalization": {
@@ -1853,8 +1913,8 @@
   "license": "PD-USGov-DHS",
   "loc": "",
   "nara": "",
-  "ev": "ev-immigration-since-1965",
   "stim": "ush9-stimg8",
+  "ev": "ev-immigration-since-1965",
   "stitle": "Ellis Island, New York, 2016"
  },
  "u9-reagan-gorbachev": {
@@ -1873,8 +1933,8 @@
   "license": "PD-USGov-POTUS",
   "loc": "",
   "nara": "",
-  "ev": "ev-gorbachev",
   "stim": "ush9-stimg5",
+  "ev": "ev-gorbachev",
   "stitle": "Geneva Summit, November 1985"
  },
  "u9-reagan-inauguration": {
@@ -1893,8 +1953,8 @@
   "license": "PD-USGov-Military-Air Force",
   "loc": "",
   "nara": "",
-  "ev": "",
   "stim": "ush9-stimg3",
+  "ev": "",
   "stitle": "Presidential inauguration, January 1981"
  },
  "u9-wtc": {
@@ -1913,8 +1973,8 @@
   "license": "PD-USGov-Military-Navy",
   "loc": "",
   "nara": "",
-  "ev": "ev-september-11",
   "stim": "ush9-stimg4",
+  "ev": "ev-september-11",
   "stitle": "New York City, September 14, 2001"
  }
 }

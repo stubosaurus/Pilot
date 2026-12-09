@@ -1288,5 +1288,47 @@
   "alt": "Black-and-white aerial photograph of a cleared site among palm trees, with labels marking former launch positions, a missile-ready tent and fuel trailers.",
   "stim": "ush8-stimg3",
   "stitle": "U.S. reconnaissance photograph, Cuba, November 1, 1962"
+ },
+ {
+  "id": "u6-homestead-1902",
+  "unit": 6,
+  "topic": "6.6",
+  "q": "Homestead Pennsylvania 1902",
+  "title": "File:Homestead, Pennsylvania, 1902 WDL9574.png",
+  "by": "Thaddeus Mortimer Fowler",
+  "when": "1902",
+  "ev": "ev-andrew-carnegie",
+  "caption": "Panoramic map of Homestead, Pennsylvania, in 1902 by T. M. Fowler. The town grew around the Homestead Steel Works on the Monongahela River, part of Andrew Carnegie's steel empire and site of the violent 1892 strike. Exam use: industrial capitalism reshaped places as well as work, as mills, rail lines and worker housing grew together; maps like this were sold to promote towns, so they emphasize growth.",
+  "alt": "Bird's-eye-view map of Homestead, Pennsylvania, in 1902. Smoking steel mills line the Monongahela River on the left, with rows of houses, churches and streets spreading up the hills behind them and an arched railroad bridge crossing the river.",
+  "stim": "ush6-stimg13",
+  "stitle": "Panoramic map of Homestead, Pennsylvania, 1902"
+ },
+ {
+  "id": "u6-ward-bicycle",
+  "unit": 6,
+  "topic": "6.10",
+  "q": "Montgomery Ward bicycle advertisement 1895",
+  "title": "File:Montgomery Ward bicycle advertisement, Munsey's Magazine, April 1895.jpg",
+  "by": "Montgomery Ward & Co.",
+  "when": "1895",
+  "ev": "ev-department-stores-mail-order",
+  "caption": "Montgomery Ward & Co. advertisement for a $45 bicycle in Munsey's Magazine, April 1895, offering a free illustrated catalogue by mail. Cheap mass-circulation magazines, mail-order firms and the bicycle craze of the 1890s all depended on a growing urban middle class with money and time for leisure. Exam use: the rise of the middle class and a national consumer culture in the Gilded Age.",
+  "alt": "Newspaper-style advertisement headed \"High-grade wheel for $45\" with a drawing of a safety bicycle. The text offers a better model for $65, promises pneumatic tires, a money-back guarantee and a free illustrated catalogue from Montgomery Ward & Co., Chicago.",
+  "stim": "ush6-stimg14",
+  "stitle": "Montgomery Ward bicycle advertisement, 1895"
+ },
+ {
+  "id": "u8-family-tv",
+  "unit": 8,
+  "topic": "8.4",
+  "q": "Family watching television 1958",
+  "title": "File:Family watching television 1958 cropped2.jpg",
+  "by": "Evert F. Baumgardner",
+  "when": "about 1958",
+  "ev": "ev-baby-boom",
+  "caption": "A family watching television, about 1958, photographed by Evert F. Baumgardner (National Archives). The share of American homes with a television rose from about 9 percent in 1950 to about 87 percent in 1960 (commonly cited estimates). Exam use: postwar prosperity, the baby boom and a shared mass culture; television also spread advertising and images of suburban family life that many Americans, especially people of color and the poor, did not share.",
+  "alt": "Black-and-white photograph of a family gathered on a living-room floor around a television set on thin legs; a man adjusts a knob while a teenage girl, boys and a younger child watch a program on the screen.",
+  "stim": "ush8-stimg15",
+  "stitle": "Family watching television, about 1958"
  }
 ]

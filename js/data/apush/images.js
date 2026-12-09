@@ -649,6 +649,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AThe_Anarchist_Riot_in_Chicago_-_A_Dynamite_Bomb_exploding_among_the_police_%28McCormick_Strike%2C_Haymarket_Square%29_LCCN99614182.jpg",
   "ev": ""
  },
+ "u6-homestead-1902": {
+  "f": "apush/u6-homestead-1902.jpg",
+  "w": 900,
+  "h": 579,
+  "u": 6,
+  "t": "6.6",
+  "cap": "Panoramic map of Homestead, Pennsylvania, in 1902 by T. M. Fowler. The town grew around the Homestead Steel Works on the Monongahela River, part of Andrew Carnegie's steel empire and site of the violent 1892 strike. Exam use: industrial capitalism reshaped places as well as work, as mills, rail lines and worker housing grew together; maps like this were sold to promote towns, so they emphasize growth.",
+  "alt": "Bird's-eye-view map of Homestead, Pennsylvania, in 1902. Smoking steel mills line the Monongahela River on the left, with rows of houses, churches and streets spreading up the hills behind them and an arched railroad bridge crossing the river.",
+  "credit": "Thaddeus Mortimer Fowler; 1902. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AHomestead%2C_Pennsylvania%2C_1902_WDL9574.png",
+  "ev": "ev-andrew-carnegie"
+ },
  "u6-only-one-barred": {
   "f": "apush/u6-only-one-barred.jpg",
   "w": 900,
@@ -684,6 +696,18 @@
   "credit": "Thomas Nast; 1871. Library of Congress cph.3a00744. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3ANast-The-Brains-Harper%27s-Weekly-1871.jpg",
   "ev": "ev-political-machines"
+ },
+ "u6-ward-bicycle": {
+  "f": "apush/u6-ward-bicycle.jpg",
+  "w": 900,
+  "h": 438,
+  "u": 6,
+  "t": "6.10",
+  "cap": "Montgomery Ward & Co. advertisement for a $45 bicycle in Munsey's Magazine, April 1895, offering a free illustrated catalogue by mail. Cheap mass-circulation magazines, mail-order firms and the bicycle craze of the 1890s all depended on a growing urban middle class with money and time for leisure. Exam use: the rise of the middle class and a national consumer culture in the Gilded Age.",
+  "alt": "Newspaper-style advertisement headed \"High-grade wheel for $45\" with a drawing of a safety bicycle. The text offers a better model for $65, promises pneumatic tires, a money-back guarantee and a free illustrated catalogue from Montgomery Ward & Co., Chicago.",
+  "credit": "Montgomery Ward & Co.; 1895. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AMontgomery_Ward_bicycle_advertisement%2C_Munsey%27s_Magazine%2C_April_1895.jpg",
+  "ev": "ev-department-stores-mail-order"
  },
  "u7-atrocities-1898": {
   "f": "apush/u7-atrocities-1898.jpg",
@@ -948,6 +972,18 @@
   "credit": "U.S. Air Force reconnaissance (National Archives); November 1, 1962. National Archives 193933. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3ACuban_missiles.jpg",
   "ev": ""
+ },
+ "u8-family-tv": {
+  "f": "apush/u8-family-tv.jpg",
+  "w": 900,
+  "h": 828,
+  "u": 8,
+  "t": "8.4",
+  "cap": "A family watching television, about 1958, photographed by Evert F. Baumgardner (National Archives). The share of American homes with a television rose from about 9 percent in 1950 to about 87 percent in 1960 (commonly cited estimates). Exam use: postwar prosperity, the baby boom and a shared mass culture; television also spread advertising and images of suburban family life that many Americans, especially people of color and the poor, did not share.",
+  "alt": "Black-and-white photograph of a family gathered on a living-room floor around a television set on thin legs; a man adjusts a knob while a teenage girl, boys and a younger child watch a program on the screen.",
+  "credit": "Evert F. Baumgardner; about 1958. via Wikimedia Commons. CC0.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AFamily_watching_television_1958_cropped2.jpg",
+  "ev": "ev-baby-boom"
  },
  "u8-kennedy-nixon": {
   "f": "apush/u8-kennedy-nixon.jpg",
@@ -1279,9 +1315,11 @@
   H.stim({ id: "ush6-stimg9", kind: 'image', title: "Promontory Summit, Utah, May 10, 1869", img: "img/apush/u6-golden-spike.jpg", alt: "Black-and-white photograph of two locomotives meeting nose to nose, with crowds of workers and officials on and around them and two men shaking hands in the center.", text: "", credit: "Andrew J. Russell; restoration by Adam Cuerden; 1869. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AEast_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg" });
   H.stim({ id: "ush6-stimg11", kind: 'image', title: "Print celebrating the Patrons of Husbandry, 1873", img: "img/apush/u6-grangers.jpg", alt: "Decorative print with a central farmer and smaller scenes of farm life and family, under the title Gift for the Grangers.", text: "", credit: "Strobridge & Co. (lithographer); 1873. Library of Congress pga.04170. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AGift_for_the_grangers_-_J._Hale_Powers_%26_Co._Fraternity_%26_Fine_Art_Publishers%2C_Cin%27ti._%3B_Strobridge_%26_Co._Lith._Cincinnati%2C_O._LCCN96512563.jpg" });
   H.stim({ id: "ush6-stimg3", kind: 'image', title: "Illustration in Harper's Weekly, May 1886", img: "img/apush/u6-haymarket.jpg", alt: "Engraving of a bomb exploding among a line of police officers in a crowded street at night while a speaker addresses the crowd from a wagon.", text: "", credit: "Unknown artist, Harper's Weekly; 1886. Library of Congress cph.3a04704. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AThe_Anarchist_Riot_in_Chicago_-_A_Dynamite_Bomb_exploding_among_the_police_%28McCormick_Strike%2C_Haymarket_Square%29_LCCN99614182.jpg" });
+  H.stim({ id: "ush6-stimg13", kind: 'image', title: "Panoramic map of Homestead, Pennsylvania, 1902", img: "img/apush/u6-homestead-1902.jpg", alt: "Bird's-eye-view map of Homestead, Pennsylvania, in 1902. Smoking steel mills line the Monongahela River on the left, with rows of houses, churches and streets spreading up the hills behind them and an arched railroad bridge crossing the river.", text: "", credit: "Thaddeus Mortimer Fowler; 1902. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AHomestead%2C_Pennsylvania%2C_1902_WDL9574.png" });
   H.stim({ id: "ush6-stimg2", kind: 'image', title: "Cartoon in Frank Leslie's Illustrated Newspaper, 1882", img: "img/apush/u6-only-one-barred.jpg", alt: "Cartoon of a Chinese man seated outside a gate labeled Golden Gate of Liberty, with a sign saying that communists, nihilists, socialists, Fenians and hoodlums are welcome but no Chinese are admitted.", text: "", credit: "Frank Leslie's Illustrated Newspaper; 1882. Library of Congress cph.3b48680. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AThe_only_one_barred_out_cph.3b48680.jpg" });
   H.stim({ id: "ush6-stimg7", kind: 'image', title: "Before-and-after photographs, Carlisle Indian School, 1880s", img: "img/apush/u6-torlino.jpg", alt: "Two portraits side by side of the same young man, first with long hair and traditional clothing and jewelry, then with short hair in a suit and tie.", text: "", credit: "John N. Choate; about 1882. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ATom_Torlino_Navajo_before_and_after_circa_1882.jpg" });
   H.stim({ id: "ush6-stimg4", kind: 'image', title: "Thomas Nast, cartoon in Harper's Weekly, 1871", img: "img/apush/u6-tweed-brains.jpg", alt: "Cartoon of a heavyset man in a suit whose head is a large bag marked with a dollar sign.", text: "", credit: "Thomas Nast; 1871. Library of Congress cph.3a00744. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ANast-The-Brains-Harper%27s-Weekly-1871.jpg" });
+  H.stim({ id: "ush6-stimg14", kind: 'image', title: "Montgomery Ward bicycle advertisement, 1895", img: "img/apush/u6-ward-bicycle.jpg", alt: "Newspaper-style advertisement headed \"High-grade wheel for $45\" with a drawing of a safety bicycle. The text offers a better model for $65, promises pneumatic tires, a money-back guarantee and a free illustrated catalogue from Montgomery Ward & Co., Chicago.", text: "", credit: "Montgomery Ward & Co.; 1895. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AMontgomery_Ward_bicycle_advertisement%2C_Munsey%27s_Magazine%2C_April_1895.jpg" });
   H.stim({ id: "ush7-stimg3", kind: 'image', title: "Pamphlet cover, New York, 1898", img: "img/apush/u7-atrocities-1898.jpg", alt: "Pamphlet cover titled Horrible Atrocities of Spaniards in Cuba, with an engraving of people being burned and beaten by armed men.", text: "", credit: "Unknown publisher, New York; engraving attributed by Wikimedia Commons to Theodor de Bry; 1898. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AAn_historical_and_true_account_of_the_cruel_massacre.png" });
   H.stim({ id: "ush7-stimg4", kind: 'image', title: "William Allen Rogers, cartoon, 1904", img: "img/apush/u7-big-stick.jpg", alt: "Cartoon of Theodore Roosevelt wading through the Caribbean Sea, carrying a large club and pulling a line of warships.", text: "", credit: "William Allen Rogers; 1904. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ATr-bigstick-cartoon.JPG" });
   H.stim({ id: "ush7-stimg17", kind: 'image', title: "Federal recruiting poster, about 1941", img: "img/apush/u7-ccc-poster.jpg", alt: "Poster with a young man in work clothes and the text A young man's opportunity for work, play, study and health, Civilian Conservation Corps.", text: "", credit: "Work Projects Administration Poster Collection; about 1941. Library of Congress cph.3b53090. Public domain (U.S. government work).", url: "https://commons.wikimedia.org/wiki/File%3AA_young_man%27s_opportunity_for_work%2C_play%2C_study_%26_health_LCCN92513367.jpg" });
@@ -1304,6 +1342,7 @@
   H.stim({ id: "ush8-stimg11", kind: 'image', title: "Tempelhof airport, West Berlin, 1948", img: "img/apush/u8-berlin-airlift.jpg", alt: "Photograph of children and adults standing on a rubble hill watching a large four-engine plane descend over the rooftops.", text: "", credit: "U.S. Air Force; 1948. via Wikimedia Commons. Public domain (U.S. government work).", url: "https://commons.wikimedia.org/wiki/File%3AC-54_landing_at_Tempelhof_1948.jpg" });
   H.stim({ id: "ush8-stimg12", kind: 'image', title: "Cleveland, Ohio, July 1973", img: "img/apush/u8-cleveland-smog.jpg", alt: "Color photograph of a city skyline faded behind brown-gray haze.", text: "", credit: "U.S. Environmental Protection Agency, DOCUMERICA project; July 1973. via Wikimedia Commons. Public domain (U.S. government work).", url: "https://commons.wikimedia.org/wiki/File%3AHAZY_CLEVELAND_SKYLINE_ON_JULY_20%2C_1973-DAY_OF_A_POLLUTION_ALERT_-_NARA_-_550186.jpg" });
   H.stim({ id: "ush8-stimg3", kind: 'image', title: "U.S. reconnaissance photograph, Cuba, November 1, 1962", img: "img/apush/u8-cuban-missiles.jpg", alt: "Black-and-white aerial photograph of a cleared site among palm trees, with labels marking former launch positions, a missile-ready tent and fuel trailers.", text: "", credit: "U.S. Air Force reconnaissance (National Archives); November 1, 1962. National Archives 193933. Public domain (U.S. government work).", url: "https://commons.wikimedia.org/wiki/File%3ACuban_missiles.jpg" });
+  H.stim({ id: "ush8-stimg15", kind: 'image', title: "Family watching television, about 1958", img: "img/apush/u8-family-tv.jpg", alt: "Black-and-white photograph of a family gathered on a living-room floor around a television set on thin legs; a man adjusts a knob while a teenage girl, boys and a younger child watch a program on the screen.", text: "", credit: "Evert F. Baumgardner; about 1958. via Wikimedia Commons. CC0.", url: "https://commons.wikimedia.org/wiki/File%3AFamily_watching_television_1958_cropped2.jpg" });
   H.stim({ id: "ush8-stimg13", kind: 'image', title: "Televised presidential debate, September 1960", img: "img/apush/u8-kennedy-nixon.jpg", alt: "Black-and-white photograph of John F. Kennedy and Richard Nixon at podiums on a television studio set, with a moderator seated between them.", text: "", credit: "UPI; 1960. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AKennedy_Nixon_Debate_%281960%29.jpg" });
   H.stim({ id: "ush8-stimg1", kind: 'image', title: "Photograph, Little Rock, Arkansas, September 1957", img: "img/apush/u8-little-rock.jpg", alt: "Black-and-white photograph of a group of Black teenage students walking with uniformed soldiers carrying rifles outside a school.", text: "", credit: "U.S. Army; 1957. via Wikimedia Commons. CC BY 2.0.", url: "https://commons.wikimedia.org/wiki/File%3AOperation_Arkansas%2C_Little_Rock_Nine.jpg" });
   H.stim({ id: "ush8-stimg10", kind: 'image', title: "Washington, D.C., August 28, 1963", img: "img/apush/u8-march-washington.jpg", alt: "Black-and-white photograph of an enormous crowd surrounding the Reflecting Pool on the National Mall, with signs and the Washington Monument in the distance.", text: "", credit: "U.S. Information Agency; 1963. National Archives 542045. Public domain (U.S. government work).", url: "https://commons.wikimedia.org/wiki/File%3AView_of_Crowd_at_1963_March_on_Washington.jpg" });

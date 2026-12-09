@@ -92,108 +92,108 @@ Title variants inside the CED itself: 8.5 also appears as "Culture from 1945 to 
 
 | Topic | Title | Guide | MCQ | SAQ/DBQ/LEQ | Cards | Evidence | Visuals | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1.1 | Contextualizing Period 1 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 1.2 | Native American Societies Before European Contact | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 1.3 | European Exploration in the Americas | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 1.4 | Columbian Exchange, Spanish Exploration, and Conquest | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 1.5 | Labor, Slavery, and Caste in the Spanish Colonial System | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 1.6 | Cultural Interactions Between Europeans, Native Americans, and Africans | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 1.7 | Causation in Period 1 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.1 | Contextualizing Period 2 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.2 | European Colonization | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.3 | The Regions of British Colonies | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.4 | Transatlantic Trade | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.5 | Interactions Between American Indians and Europeans | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.6 | Slavery in the British Colonies | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.7 | Colonial Society and Culture | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 2.8 | Comparison in Period 2 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.1 | Contextualizing Period 3 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.2 | The Seven Years' War (The French and Indian War) | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.3 | Taxation Without Representation | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.4 | Philosophical Foundations of the American Revolution | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.5 | The American Revolution | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.6 | The Influence of Revolutionary Ideals | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.7 | The Articles of Confederation | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.8 | The Constitutional Convention and Debates over Ratification | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.9 | The Constitution | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.10 | Shaping a New Republic | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.11 | Developing an American Identity | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.12 | Movement in the Early Republic | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 3.13 | Continuity and Change in Period 3 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.1 | Contextualizing Period 4 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.2 | The Rise of Political Parties and the Era of Jefferson | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.3 | Politics and Regional Interests | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.4 | America on the World Stage | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.5 | Market Revolution: Industrialization | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.6 | Market Revolution: Society and Culture | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.7 | Expanding Democracy | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.8 | Jackson and Federal Power | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.9 | The Development of an American Culture | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.10 | The Second Great Awakening | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.11 | An Age of Reform | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.12 | African Americans in the Early Republic | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.13 | The Society of the South in the Early Republic | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 4.14 | Causation in Period 4 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.1 | Contextualizing Period 5 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.2 | Manifest Destiny | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.3 | The Mexican–American War | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.4 | The Compromise of 1850 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.5 | Sectional Conflict: Regional Differences | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.6 | Failure of Compromise | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.7 | Election of 1860 and Secession | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.8 | Military Conflict in the Civil War | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.9 | Government Policies During the Civil War | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.10 | Reconstruction | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.11 | Failure of Reconstruction | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 5.12 | Comparison in Period 5 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.1 | Contextualizing Period 6 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.2 | Westward Expansion: Economic Development | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.3 | Westward Expansion: Social and Cultural Development | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.4 | The "New South" | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.5 | Technological Innovation | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.6 | The Rise of Industrial Capitalism | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.7 | Labor in the Gilded Age | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.8 | Immigration and Migration in the Gilded Age | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.9 | Responses to Immigration in the Gilded Age | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.10 | Development of the Middle Class | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.11 | Reform in the Gilded Age | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.12 | Controversies over the Role of Government in the Gilded Age | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.13 | Politics in the Gilded Age | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 6.14 | Continuity and Change in Period 6 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.1 | Contextualizing Period 7 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.2 | Imperialism: Debates | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.3 | The Spanish–American War | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.4 | The Progressives | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.5 | World War I: Military and Diplomacy | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.6 | World War I: Home Front | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.7 | 1920s: Innovations in Communication and Technology | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.8 | 1920s: Cultural and Political Controversies | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.9 | The Great Depression | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.10 | The New Deal | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.11 | Interwar Foreign Policy | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.12 | World War II: Mobilization | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.13 | World War II: Military | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.14 | Postwar Diplomacy | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 7.15 | Comparison in Period 7 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.1 | Contextualizing Period 8 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.2 | The Cold War from 1945 to 1980 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.3 | The Red Scare | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.4 | Economy after 1945 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.5 | Culture after 1945 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.6 | Early Steps in the Civil Rights Movement (1940s and 1950s) | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.7 | America as a World Power | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.8 | The Vietnam War | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.9 | The Great Society | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.10 | The African American Civil Rights Movement (1960s) | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.11 | The Civil Rights Movement Expands | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.12 | Youth Culture of the 1960s | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.13 | The Environment and Natural Resources from 1968 to 1980 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.14 | Society in Transition | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 8.15 | Continuity and Change in Period 8 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 9.1 | Contextualizing Period 9 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 9.2 | Reagan and Conservatism | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 9.3 | The End of the Cold War | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 9.4 | A Changing Economy | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 9.5 | Migration and Immigration in the 1990s and 2000s | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 9.6 | Challenges of the 21st Century | 0 | 0 | 0 | 0 | 0 | 0 | not started |
-| 9.7 | Causation in Period 9 | 0 | 0 | 0 | 0 | 0 | 0 | not started |
+| 1.1 | Contextualizing Period 1 | 820 | 1 | 0 | 0 | 4 | 0 | drafted (self-checked) |
+| 1.2 | Native American Societies Before European Contact | 1154 | 9 | 3 | 2 | 7 | 2 | drafted (self-checked) |
+| 1.3 | European Exploration in the Americas | 983 | 12 | 1 | 2 | 10 | 1 | drafted (self-checked) |
+| 1.4 | Columbian Exchange, Spanish Exploration, and Conquest | 972 | 13 | 2 | 3 | 11 | 1 | drafted (self-checked) |
+| 1.5 | Labor, Slavery, and Caste in the Spanish Colonial System | 1033 | 8 | 4 | 4 | 8 | 1 | drafted (self-checked) |
+| 1.6 | Cultural Interactions Between Europeans, Native Americans, and Africans | 990 | 10 | 1 | 2 | 14 | 1 | drafted (self-checked) |
+| 1.7 | Causation in Period 1 | 678 | 1 | 0 | 1 | 8 | 0 | drafted (self-checked) |
+| 2.1 | Contextualizing Period 2 | 855 | 1 | 0 | 0 | 5 | 0 | drafted (self-checked) |
+| 2.2 | European Colonization | 1085 | 9 | 0 | 3 | 9 | 1 | drafted (self-checked) |
+| 2.3 | The Regions of British Colonies | 1467 | 7 | 3 | 3 | 17 | 1 | drafted (self-checked) |
+| 2.4 | Transatlantic Trade | 1134 | 8 | 2 | 2 | 9 | 1 | drafted (self-checked) |
+| 2.5 | Interactions Between American Indians and Europeans | 1203 | 10 | 1 | 1 | 10 | 1 | drafted (self-checked) |
+| 2.6 | Slavery in the British Colonies | 1270 | 11 | 2 | 3 | 11 | 1 | drafted (self-checked) |
+| 2.7 | Colonial Society and Culture | 1273 | 12 | 2 | 1 | 19 | 1 | drafted (self-checked) |
+| 2.8 | Comparison in Period 2 | 703 | 1 | 0 | 1 | 0 | 0 | drafted (skill topic) |
+| 3.1 | Contextualizing Period 3 | 701 | 2 | 0 | 0 | 0 | 0 | drafted (skill topic) |
+| 3.2 | The Seven Years' War (The French and Indian War) | 1201 | 7 | 2 | 0 | 5 | 2 | drafted (self-checked) |
+| 3.3 | Taxation Without Representation | 1499 | 9 | 1 | 2 | 12 | 2 | drafted (self-checked) |
+| 3.4 | Philosophical Foundations of the American Revolution | 916 | 6 | 2 | 1 | 3 | 1 | drafted (self-checked) |
+| 3.5 | The American Revolution | 1168 | 6 | 1 | 1 | 9 | 1 | drafted (self-checked) |
+| 3.6 | The Influence of Revolutionary Ideals | 1079 | 8 | 0 | 1 | 6 | 1 | drafted (self-checked) |
+| 3.7 | The Articles of Confederation | 959 | 6 | 2 | 1 | 4 | 1 | drafted (self-checked) |
+| 3.8 | The Constitutional Convention and Debates over Ratification | 951 | 8 | 3 | 1 | 5 | 1 | drafted (self-checked) |
+| 3.9 | The Constitution | 824 | 3 | 2 | 1 | 1 | 1 | drafted (self-checked) |
+| 3.10 | Shaping a New Republic | 1310 | 11 | 0 | 2 | 11 | 1 | drafted (self-checked) |
+| 3.11 | Developing an American Identity | 716 | 4 | 0 | 0 | 1 | 1 | drafted (self-checked) |
+| 3.12 | Movement in the Early Republic | 864 | 6 | 0 | 0 | 2 | 1 | drafted (self-checked) |
+| 3.13 | Continuity and Change in Period 3 | 528 | 3 | 0 | 0 | 0 | 0 | drafted (skill topic) |
+| 4.1 | Contextualizing Period 4 | 721 | 1 | 1 | 0 | 0 | 0 | drafted (skill topic) |
+| 4.2 | The Rise of Political Parties and the Era of Jefferson | 1106 | 8 | 0 | 0 | 5 | 1 | drafted (self-checked) |
+| 4.3 | Politics and Regional Interests | 1020 | 7 | 0 | 3 | 11 | 1 | drafted (self-checked) |
+| 4.4 | America on the World Stage | 992 | 8 | 1 | 1 | 8 | 1 | drafted (self-checked) |
+| 4.5 | Market Revolution: Industrialization | 736 | 8 | 2 | 1 | 10 | 1 | drafted (self-checked) |
+| 4.6 | Market Revolution: Society and Culture | 749 | 4 | 1 | 1 | 6 | 1 | drafted (self-checked) |
+| 4.7 | Expanding Democracy | 682 | 7 | 1 | 2 | 6 | 1 | drafted (self-checked) |
+| 4.8 | Jackson and Federal Power | 750 | 9 | 5 | 2 | 11 | 1 | drafted (self-checked) |
+| 4.9 | The Development of an American Culture | 611 | 6 | 0 | 1 | 3 | 1 | drafted (self-checked) |
+| 4.10 | The Second Great Awakening | 646 | 4 | 0 | 1 | 3 | 1 | drafted (self-checked) |
+| 4.11 | An Age of Reform | 654 | 9 | 2 | 1 | 10 | 1 | drafted (self-checked) |
+| 4.12 | African Americans in the Early Republic | 671 | 5 | 1 | 0 | 6 | 1 | drafted (self-checked) |
+| 4.13 | The Society of the South in the Early Republic | 659 | 2 | 0 | 0 | 5 | 1 | drafted (self-checked) |
+| 4.14 | Causation in Period 4 | 519 | 1 | 0 | 0 | 0 | 0 | drafted (skill topic) |
+| 5.1 | Contextualizing Period 5 | 696 | 3 | 1 | 0 | 0 | 0 | drafted (skill topic) |
+| 5.2 | Manifest Destiny | 1062 | 6 | 2 | 1 | 6 | 2 | drafted (self-checked) |
+| 5.3 | The Mexican–American War | 987 | 6 | 1 | 1 | 5 | 1 | drafted (self-checked) |
+| 5.4 | The Compromise of 1850 | 940 | 8 | 0 | 1 | 5 | 1 | drafted (self-checked) |
+| 5.5 | Sectional Conflict: Regional Differences | 1020 | 1 | 1 | 1 | 3 | 1 | drafted (self-checked) |
+| 5.6 | Failure of Compromise | 1208 | 12 | 3 | 2 | 6 | 1 | drafted (self-checked) |
+| 5.7 | Election of 1860 and Secession | 933 | 8 | 1 | 1 | 5 | 1 | drafted (self-checked) |
+| 5.8 | Military Conflict in the Civil War | 928 | 6 | 1 | 1 | 7 | 1 | drafted (self-checked) |
+| 5.9 | Government Policies During the Civil War | 1259 | 7 | 1 | 1 | 7 | 1 | drafted (self-checked) |
+| 5.10 | Reconstruction | 1134 | 10 | 1 | 1 | 11 | 1 | drafted (self-checked) |
+| 5.11 | Failure of Reconstruction | 1032 | 10 | 1 | 0 | 5 | 1 | drafted (self-checked) |
+| 5.12 | Comparison in Period 5 | 599 | 2 | 0 | 0 | 0 | 0 | drafted (skill topic) |
+| 6.1 | Contextualizing Period 6 | 558 | 3 | 1 | 0 | 0 | 0 | drafted (skill topic) |
+| 6.2 | Westward Expansion: Economic Development | 684 | 6 | 2 | 1 | 7 | 1 | drafted (self-checked) |
+| 6.3 | Westward Expansion: Social and Cultural Development | 780 | 10 | 0 | 2 | 12 | 2 | drafted (self-checked) |
+| 6.4 | The "New South" | 631 | 11 | 0 | 2 | 8 | 1 | drafted (self-checked) |
+| 6.5 | Technological Innovation | 610 | 4 | 0 | 0 | 3 | 1 | drafted (self-checked) |
+| 6.6 | The Rise of Industrial Capitalism | 603 | 4 | 2 | 2 | 9 | 1 | drafted (self-checked) |
+| 6.7 | Labor in the Gilded Age | 702 | 6 | 1 | 2 | 6 | 1 | drafted (self-checked) |
+| 6.8 | Immigration and Migration in the Gilded Age | 732 | 8 | 2 | 1 | 2 | 2 | drafted (self-checked) |
+| 6.9 | Responses to Immigration in the Gilded Age | 616 | 8 | 1 | 1 | 7 | 1 | drafted (self-checked) |
+| 6.10 | Development of the Middle Class | 511 | 2 | 1 | 0 | 3 | 1 | drafted (self-checked) |
+| 6.11 | Reform in the Gilded Age | 609 | 4 | 0 | 0 | 7 | 1 | drafted (self-checked) |
+| 6.12 | Controversies over the Role of Government in the Gilded Age | 611 | 5 | 3 | 2 | 14 | 1 | drafted (self-checked) |
+| 6.13 | Politics in the Gilded Age | 665 | 9 | 0 | 1 | 9 | 1 | drafted (self-checked) |
+| 6.14 | Continuity and Change in Period 6 | 509 | 1 | 0 | 0 | 2 | 0 | drafted (self-checked) |
+| 7.1 | Contextualizing Period 7 | 743 | 3 | 1 | 0 | 0 | 0 | drafted (skill topic) |
+| 7.2 | Imperialism: Debates | 985 | 7 | 1 | 2 | 3 | 2 | drafted (self-checked) |
+| 7.3 | The Spanish–American War | 1179 | 7 | 2 | 2 | 8 | 1 | drafted (self-checked) |
+| 7.4 | The Progressives | 1643 | 15 | 2 | 1 | 11 | 4 | drafted (self-checked) |
+| 7.5 | World War I: Military and Diplomacy | 1003 | 5 | 0 | 0 | 4 | 1 | drafted (self-checked) |
+| 7.6 | World War I: Home Front | 861 | 7 | 1 | 1 | 5 | 1 | drafted (self-checked) |
+| 7.7 | 1920s: Innovations in Communication and Technology | 869 | 6 | 0 | 1 | 4 | 1 | drafted (self-checked) |
+| 7.8 | 1920s: Cultural and Political Controversies | 1123 | 5 | 0 | 0 | 5 | 1 | drafted (self-checked) |
+| 7.9 | The Great Depression | 1145 | 7 | 2 | 1 | 3 | 3 | drafted (self-checked) |
+| 7.10 | The New Deal | 1438 | 9 | 3 | 1 | 6 | 1 | drafted (self-checked) |
+| 7.11 | Interwar Foreign Policy | 985 | 5 | 1 | 0 | 5 | 1 | drafted (self-checked) |
+| 7.12 | World War II: Mobilization | 1045 | 10 | 1 | 1 | 4 | 2 | drafted (self-checked) |
+| 7.13 | World War II: Military | 1041 | 5 | 0 | 0 | 3 | 1 | drafted (self-checked) |
+| 7.14 | Postwar Diplomacy | 898 | 4 | 0 | 0 | 3 | 1 | drafted (self-checked) |
+| 7.15 | Comparison in Period 7 | 832 | 2 | 0 | 0 | 0 | 0 | drafted (skill topic) |
+| 8.1 | Contextualizing Period 8 | 711 | 1 | 1 | 0 | 2 | 0 | drafted (self-checked) |
+| 8.2 | The Cold War from 1945 to 1980 | 1101 | 14 | 1 | 2 | 10 | 1 | drafted (self-checked) |
+| 8.3 | The Red Scare | 840 | 5 | 2 | 1 | 4 | 1 | drafted (self-checked) |
+| 8.4 | Economy after 1945 | 827 | 3 | 0 | 1 | 5 | 1 | drafted (self-checked) |
+| 8.5 | Culture after 1945 | 702 | 4 | 0 | 0 | 2 | 1 | drafted (self-checked) |
+| 8.6 | Early Steps in the Civil Rights Movement (1940s and 1950s) | 889 | 6 | 2 | 1 | 5 | 1 | drafted (self-checked) |
+| 8.7 | America as a World Power | 914 | 4 | 3 | 0 | 1 | 1 | drafted (self-checked) |
+| 8.8 | The Vietnam War | 1087 | 10 | 0 | 1 | 6 | 2 | drafted (self-checked) |
+| 8.9 | The Great Society | 984 | 6 | 1 | 1 | 4 | 1 | drafted (self-checked) |
+| 8.10 | The African American Civil Rights Movement (1960s) | 1053 | 8 | 2 | 1 | 8 | 2 | drafted (self-checked) |
+| 8.11 | The Civil Rights Movement Expands | 1005 | 6 | 0 | 1 | 7 | 1 | drafted (self-checked) |
+| 8.12 | Youth Culture of the 1960s | 716 | 5 | 1 | 0 | 3 | 1 | drafted (self-checked) |
+| 8.13 | The Environment and Natural Resources from 1968 to 1980 | 715 | 5 | 0 | 1 | 4 | 1 | drafted (self-checked) |
+| 8.14 | Society in Transition | 881 | 5 | 0 | 0 | 4 | 1 | drafted (self-checked) |
+| 8.15 | Continuity and Change in Period 8 | 518 | 3 | 0 | 0 | 0 | 0 | drafted (skill topic) |
+| 9.1 | Contextualizing Period 9 | 707 | 1 | 0 | 0 | 4 | 0 | drafted (self-checked) |
+| 9.2 | Reagan and Conservatism | 1327 | 13 | 3 | 3 | 13 | 1 | drafted (self-checked) |
+| 9.3 | The End of the Cold War | 1161 | 11 | 2 | 4 | 11 | 2 | drafted (self-checked) |
+| 9.4 | A Changing Economy | 972 | 10 | 1 | 2 | 10 | 1 | drafted (self-checked) |
+| 9.5 | Migration and Immigration in the 1990s and 2000s | 1067 | 8 | 2 | 2 | 6 | 2 | drafted (self-checked) |
+| 9.6 | Challenges of the 21st Century | 1272 | 16 | 2 | 3 | 16 | 2 | drafted (self-checked) |
+| 9.7 | Causation in Period 9 | 552 | 1 | 0 | 0 | 10 | 0 | drafted (self-checked) |
