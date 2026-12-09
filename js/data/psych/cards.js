@@ -95,4 +95,28 @@
     ['Theories of emotion', 'James-Lange (arousal then emotion), Cannon-Bard (together), Schachter-Singer (arousal + label), Lazarus (appraisal first), Zajonc/LeDoux (some emotion before cognition).'],
     ['Expressing emotion', 'Basic facial expressions recognized across cultures (Ekman); display rules vary; facial-feedback effect.'],
   ]);
+  add(4, [
+    ['Types of stressors', 'Catastrophes, significant life changes, daily hassles. Eustress motivates; distress overwhelms.'],
+    ['General adaptation syndrome (Selye)', 'Alarm (sympathetic activation), resistance (sustained arousal), exhaustion (depleted reserves; illness more likely).'],
+    ['Psychoneuroimmunology', 'Study of how psychological, neural and endocrine processes affect the immune system; chronic stress suppresses immunity.'],
+    ['Problem- vs. emotion-focused coping', 'Problem-focused: change the stressor. Emotion-focused: manage the emotional reaction.'],
+    ['Type A and heart disease', 'Anger and hostility are the components most linked to coronary heart disease.'],
+    ['Positive psychology', 'Scientific study of flourishing: positive well-being, positive character, positive groups and institutions.'],
+    ['Adaptation-level phenomenon', 'We judge experiences relative to recent experience, so gains soon feel normal.'],
+    ['Flow and broaden-and-build', 'Flow: absorption in a well-matched challenge. Broaden-and-build: positive emotions widen thinking and build resources.'],
+    ['Resilience and posttraumatic growth', 'Recovering from adversity; positive change after struggling with crisis.'],
+    ['Defining a disorder', 'Clinically significant disturbance in thought, emotion regulation or behavior, usually with distress or dysfunction; DSM-5-TR criteria.'],
+    ['Biopsychosocial and diathesis-stress', 'Biological, psychological and social-cultural factors interact. Diathesis-stress: vulnerability plus stress produces the disorder.'],
+    ['Schizophrenia symptoms', 'Positive: hallucinations, delusions, disorganized speech. Negative: flat affect, avolition. Dopamine hypothesis.'],
+    ['Depressive vs. bipolar disorders', 'Major depression: 2+ weeks of depressed mood or lost interest. Persistent depressive: milder, 2+ years. Bipolar: depression plus mania (I) or hypomania (II).'],
+    ['Anxiety disorders', 'GAD (constant worry), panic disorder (unexpected attacks), specific phobia, social anxiety disorder, agoraphobia.'],
+    ['OCD and PTSD', 'OCD: obsessions (thoughts) and compulsions (behaviors). PTSD: intrusive memories, avoidance, negative mood, hyperarousal after trauma.'],
+    ['Dissociative and eating disorders', 'Dissociative amnesia, dissociative identity disorder. Anorexia (restriction, low weight), bulimia (binge and purge), binge-eating disorder.'],
+    ['Personality disorders', 'Enduring inflexible patterns; e.g., antisocial (no remorse), borderline (unstable emotions and relationships), avoidant (fear of rejection).'],
+    ['Psychodynamic and humanistic therapy', 'Psychodynamic: free association, resistance, transference, interpretation. Person-centered: active listening, unconditional positive regard.'],
+    ['Behavior therapies', 'Exposure (systematic desensitization, flooding, virtual reality), aversive conditioning, token economy.'],
+    ['Cognitive therapies', 'Ellis\'s REBT (dispute irrational beliefs), Beck\'s cognitive therapy (negative automatic thoughts), CBT, DBT.'],
+    ['Drug therapies', 'Antipsychotics (block dopamine; tardive dyskinesia), benzodiazepines (GABA), SSRIs (serotonin reuptake), lithium (bipolar).'],
+    ['Brain stimulation', 'ECT for severe treatment-resistant depression; TMS uses magnetic pulses; psychosurgery (lobotomy) abandoned.'],
+  ]);
 })();
