@@ -738,7 +738,7 @@
   "when": "2022",
   "ev": "",
   "caption": "The \"triangular trade\" connected Europe, West Africa and the Americas: manufactured goods went to West Africa, enslaved Africans were carried across the Middle Passage to the Americas, and plantation crops such as sugar, tobacco and rice went back to Europe. New England merchants also traded rum, fish and lumber with the Caribbean. Exam use: mercantilism and the Navigation Acts; real routes were more complex than a single triangle.",
-  "alt": "Map of the Atlantic Ocean with arrows linking Europe, West Africa and the Americas, labeled with the goods and enslaved people carried on each route."
+  "alt": "Map of the Atlantic Ocean with arrows linking Europe, West Africa and the Americas, labeled manufactured goods to Africa, slaves to America, and sugar, tobacco and cotton to Europe."
  },
  {
   "id": "u3-common-sense",
@@ -767,11 +767,11 @@
   "unit": 3,
   "topic": "3.8",
   "title": "File:The federal pillars LCCN2004676796.jpg",
-  "by": "Unknown artist",
+  "by": "The Centinel (Boston newspaper)",
   "when": "1788",
   "ev": "",
-  "caption": "A 1788 newspaper cartoon that showed each state that ratified the Constitution as a pillar holding up the new federal structure, with the remaining states shown as pillars still to be raised. Federalists used such images to build momentum for ratification. Exam use: the ratification debate between Federalists and Anti-Federalists and the promise of a bill of rights that won over doubtful states.",
-  "alt": "Cartoon of a row of classical pillars, some upright and labeled with state names and others not yet standing."
+  "caption": "A cartoon from The Centinel, a Boston newspaper, in early 1788. Five upright pillars stand for the states that had already ratified the Constitution (Delaware, Pennsylvania, New Jersey, Georgia and Connecticut), while a hand raises a sixth pillar for Massachusetts, with the motto \"United they stand—divided fall.\" Federalists used such images to build momentum for ratification. Exam use: the ratification debate and the promise of a bill of rights that won over doubtful states.",
+  "alt": "Newspaper masthead cartoon of five standing pillars labeled with state abbreviations and a hand lifting a sixth pillar labeled Mass., above the words United they stand, divided fall."
  },
  {
   "id": "u4-burning-washington",
@@ -837,7 +837,7 @@
   "when": "1850",
   "ev": "",
   "caption": "An 1850 antislavery print in which armed white men fire on Black men fleeing through a field. The Fugitive Slave Act, part of the Compromise of 1850, required Northern officials and citizens to help capture people who had escaped slavery and denied accused people a jury trial. Exam use: the act turned many Northerners against slavery, led to personal liberty laws and helped inspire Uncle Tom's Cabin (1852).",
-  "alt": "Lithograph of a group of Black men running through a cornfield while armed white men shoot at them, with printed text below."
+  "alt": "Lithograph of four Black men fleeing and falling in a field while armed white men shoot at them, with printed text below."
  },
  {
   "id": "u5-emancipation",
@@ -847,8 +847,8 @@
   "by": "Unknown artist",
   "when": "1862",
   "ev": "",
-  "caption": "A print celebrating Lincoln's preliminary Emancipation Proclamation of September 22, 1862, issued after the Union victory at Antietam. The final proclamation (January 1, 1863) freed enslaved people in areas still in rebellion, not in the loyal border states, and allowed Black men to enlist in the Union army. Exam use: emancipation as a war measure that made ending slavery a Union war aim and discouraged European support for the Confederacy.",
-  "alt": "Print with a central scene of Lincoln and allegorical figures surrounded by smaller scenes contrasting slavery and freedom."
+  "caption": "A print celebrating Lincoln's preliminary Emancipation Proclamation of September 22, 1862, issued after the Union victory at Antietam; it shows Lincoln raising his hand above a kneeling formerly enslaved family. The final proclamation (January 1, 1863) freed enslaved people in areas still in rebellion, not in the loyal border states, and allowed Black men to enlist in the Union army. Exam use: emancipation as a war measure; note that the print shows freedom as Lincoln's gift, overlooking the enslaved people who fled to Union lines.",
+  "alt": "Print of Abraham Lincoln standing with one arm raised over a kneeling Black man and a Black woman and children."
  },
  {
   "id": "u6-haymarket",
@@ -870,7 +870,7 @@
   "when": "about 1917",
   "ev": "",
   "caption": "A World War I poster quoting Herbert Hoover, head of the U.S. Food Administration, which asked Americans to save food voluntarily through \"meatless\" and \"wheatless\" days so more could be shipped to soldiers and Allies. Exam use: wartime mobilization on the home front through persuasion and propaganda rather than rationing, alongside the Committee on Public Information and the War Industries Board.",
-  "alt": "World War I poster with large printed text about food winning the war and the need to conserve food, attributed to Herbert Hoover."
+  "alt": "World War I poster with a portrait of Herbert Hoover above the words Food will win the war and a printed appeal for the conservation of food."
  },
  {
   "id": "u7-ford-assembly",
@@ -936,7 +936,7 @@
   "when": "1948",
   "ev": "",
   "caption": "A U.S. C-54 cargo plane lands at Tempelhof airport as Berliners watch during the Berlin Airlift. When the Soviet Union blockaded West Berlin in June 1948, the United States and Britain flew in food and fuel until the blockade ended in May 1949. Exam use: containment without direct war, the division of Germany and the founding of NATO in 1949.",
-  "alt": "Black-and-white photograph of people standing on a rubble hill watching a large four-engine plane descend over the rooftops."
+  "alt": "Photograph of children and adults standing on a rubble hill watching a large four-engine plane descend over the rooftops."
  },
  {
   "id": "u8-medicare",

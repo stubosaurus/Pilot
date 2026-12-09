@@ -133,6 +133,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AMap_Thirteen_Colonies_1775.svg",
   "ev": ""
  },
+ "u2-triangular-trade": {
+  "f": "apush/u2-triangular-trade.jpg",
+  "w": 900,
+  "h": 638,
+  "u": 2,
+  "t": "2.4",
+  "cap": "The \"triangular trade\" connected Europe, West Africa and the Americas: manufactured goods went to West Africa, enslaved Africans were carried across the Middle Passage to the Americas, and plantation crops such as sugar, tobacco and rice went back to Europe. New England merchants also traded rum, fish and lumber with the Caribbean. Exam use: mercantilism and the Navigation Acts; real routes were more complex than a single triangle.",
+  "alt": "Map of the Atlantic Ocean with arrows linking Europe, West Africa and the Americas, labeled manufactured goods to Africa, slaves to America, and sugar, tobacco and cotton to Europe.",
+  "credit": "Wikimedia Commons contributor (modern diagram); 2022. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3ATriangular_trade_en.svg",
+  "ev": ""
+ },
  "u3-boston-massacre": {
   "f": "apush/u3-boston-massacre.jpg",
   "w": 900,
@@ -144,6 +156,18 @@
   "credit": "Paul Revere; 1770. via Wikimedia Commons. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3APaul_Revere%2C_Jr._-_The_Bloody_Massacre_-_Google_Art_Project.jpg",
   "ev": "ev-boston-massacre"
+ },
+ "u3-common-sense": {
+  "f": "apush/u3-common-sense.jpg",
+  "w": 900,
+  "h": 1625,
+  "u": 3,
+  "t": "3.4",
+  "cap": "Title page of Thomas Paine's Common Sense (January 1776). Written in plain language for ordinary readers, it attacked monarchy and hereditary rule and argued that independence and a republic were both natural and practical. It was reprinted many times and helped turn colonial resistance into a movement for independence. Exam use: Enlightenment ideas and the shift from protest to independence in 1776.",
+  "alt": "Printed title page reading Common Sense, addressed to the inhabitants of America, with a list of subjects and the date 1776.",
+  "credit": "Thomas Paine; 1776. Library of Congress cph.3a13073. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3ACommon_sense%3B_addressed_to_the_inhabitants_of_America%2C_on_the_following_interesting_subjects_LCCN2006681076.jpg",
+  "ev": ""
  },
  "u3-declaration": {
   "f": "apush/u3-declaration.jpg",
@@ -169,6 +193,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AThe_Bostonians_Paying_the_Excise-Man%2C_or_Tarring_%26_Feathering_MET_DP827933.jpg",
   "ev": "ev-boston-tea-party"
  },
+ "u3-federal-pillars": {
+  "f": "apush/u3-federal-pillars.jpg",
+  "w": 900,
+  "h": 748,
+  "u": 3,
+  "t": "3.8",
+  "cap": "A cartoon from The Centinel, a Boston newspaper, in early 1788. Five upright pillars stand for the states that had already ratified the Constitution (Delaware, Pennsylvania, New Jersey, Georgia and Connecticut), while a hand raises a sixth pillar for Massachusetts, with the motto \"United they stand—divided fall.\" Federalists used such images to build momentum for ratification. Exam use: the ratification debate and the promise of a bill of rights that won over doubtful states.",
+  "alt": "Newspaper masthead cartoon of five standing pillars labeled with state abbreviations and a hand lifting a sixth pillar labeled Mass., above the words United they stand, divided fall.",
+  "credit": "The Centinel (Boston newspaper); 1788. Library of Congress cph.3a45780. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AThe_federal_pillars_LCCN2004676796.jpg",
+  "ev": ""
+ },
  "u3-join-or-die": {
   "f": "apush/u3-join-or-die.jpg",
   "w": 900,
@@ -193,6 +229,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AAn_accurate_map_of_North_America._Describing_and_distinguishing_the_British%2C_Spanish_and_French_dominions_on_this_great_continent%3B_exhibiting_the_present_seat_of_war%2C_and_the_French_encroachments._LOC_73696975.jpg",
   "ev": "ev-seven-years-war"
  },
+ "u3-northwest-territory": {
+  "f": "apush/u3-northwest-territory.jpg",
+  "w": 900,
+  "h": 888,
+  "u": 3,
+  "t": "3.7",
+  "cap": "The Northwest Territory, organized by the Northwest Ordinance of 1787, the major achievement of the government under the Articles of Confederation. The ordinance created a process for territories to become states equal to the original thirteen, banned slavery in the territory and encouraged public education; the Land Ordinance of 1785 had already set up the survey grid for selling the land. Exam use: Articles of Confederation, westward settlement and conflict with Native nations.",
+  "alt": "Map of the United States highlighting the region north of the Ohio River and east of the Mississippi River as the Northwest Territory.",
+  "credit": "Wikimedia Commons user Isochrone (based on a map by Uwe Dedering); 2023. via Wikimedia Commons. CC BY sa-4.0.",
+  "url": "https://commons.wikimedia.org/wiki/File%3ANorthwest_Territory_locator_map_%281787%29.svg",
+  "ev": ""
+ },
  "u3-wedgwood": {
   "f": "apush/u3-wedgwood.jpg",
   "w": 900,
@@ -204,6 +252,54 @@
   "credit": "Wedgwood (object, about 1787); photograph by Daderot (2013). via Wikimedia Commons. CC0.",
   "url": "https://commons.wikimedia.org/wiki/File%3AAm_I_not_a_Man_and_a_Brother%2C_medallion_modelled_by_William_H._Hackwood%2C_Wedgwood%2C_Etruria%2C_England%2C_c._1786%2C_tinted_stoneware_-_Brooklyn_Museum_-_DSC09289.JPG",
   "ev": "ev-gradual-emancipation"
+ },
+ "u4-burning-washington": {
+  "f": "apush/u4-burning-washington.jpg",
+  "w": 900,
+  "h": 721,
+  "u": 4,
+  "t": "4.4",
+  "cap": "British troops burning Washington, D.C., in August 1814 during the War of 1812, when they set fire to the Capitol and the President's House. Sourcing: this print was made in 1876, more than sixty years later, for the nation's centennial. Exam use: the War of 1812's mixed results, Federalist opposition at the Hartford Convention, and the nationalism that followed the war.",
+  "alt": "Print of British soldiers marching through a town at night while large public buildings burn in the background.",
+  "credit": "Unknown artist; 1876. Library of Congress cph.3c17176. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3ACapture_and_burning_of_Washington_by_the_British%2C_in_1814_LCCN96519729.jpg",
+  "ev": ""
+ },
+ "u4-camp-meeting": {
+  "f": "apush/u4-camp-meeting.jpg",
+  "w": 900,
+  "h": 712,
+  "u": 4,
+  "t": "4.10",
+  "cap": "A Methodist camp meeting, a multi-day outdoor revival typical of the Second Great Awakening. Preachers urged listeners to choose salvation, and many people, especially women, responded with intense emotion. Exam use: the Awakening's emphasis on individual choice and moral improvement, the growth of Methodists and Baptists, and its link to reform movements such as temperance and abolition.",
+  "alt": "Lithograph of a crowd in a forest clearing listening to a preacher on a raised platform, with some people kneeling or raising their arms.",
+  "credit": "Hugh Bridport (lithographer), after Alexander Rider; about 1829. Library of Congress ds.03095. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3ACamp-meeting_-_A._Rider_pinxit_%3B_drawn_on_stone_by_H._Bridport._LCCN96510018.jpg",
+  "ev": ""
+ },
+ "u4-county-election": {
+  "f": "apush/u4-county-election.jpg",
+  "w": 900,
+  "h": 648,
+  "u": 4,
+  "t": "4.7",
+  "cap": "George Caleb Bingham's The County Election shows a Missouri election day: men of different classes crowd the polling place, a voter states his choice aloud, and candidates court voters with handshakes and drinks. Exam use: the expansion of voting to most white men as states dropped property requirements, the rise of mass party politics, and who was excluded (women, most Black men, Native Americans).",
+  "alt": "Painting of a crowd of men gathered on the steps of a courthouse to vote, with some talking, drinking and shaking hands.",
+  "credit": "George Caleb Bingham; 1851-1852. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AGeorge_Caleb_Bingham_-_The_County_Election_-_44-2001_-_Saint_Louis_Art_Museum.jpg",
+  "ev": ""
+ },
+ "u4-drunkards-progress": {
+  "f": "apush/u4-drunkards-progress.jpg",
+  "w": 900,
+  "h": 684,
+  "u": 4,
+  "t": "4.11",
+  "cap": "\"The Drunkard's Progress\" (1846) traces a man's decline in nine steps, from a friendly first glass to poverty, crime and suicide, while his abandoned wife and child suffer. Exam use: the temperance movement, one of the largest reform movements of the era, which grew from the Second Great Awakening and won the first state prohibition law in Maine in 1851.",
+  "alt": "Print showing a stone arch of nine scenes rising and falling, from a man drinking with friends to the man as a drunk and finally dead, with his wife and child below.",
+  "credit": "Nathaniel Currier; 1846. Library of Congress ppmsca.32719. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AThe_drunkards_progress._From_the_first_glass_to_the_grave_-_lith._%26_pub._by_N._Currier._LCCN91796265.jpg",
+  "ev": ""
  },
  "u4-erie-canal": {
   "f": "apush/u4-erie-canal.jpg",
@@ -289,6 +385,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AElectoralCollege1860.svg",
   "ev": "ev-election-of-1860"
  },
+ "u5-emancipation": {
+  "f": "apush/u5-emancipation.jpg",
+  "w": 900,
+  "h": 1397,
+  "u": 5,
+  "t": "5.9",
+  "cap": "A print celebrating Lincoln's preliminary Emancipation Proclamation of September 22, 1862, issued after the Union victory at Antietam; it shows Lincoln raising his hand above a kneeling formerly enslaved family. The final proclamation (January 1, 1863) freed enslaved people in areas still in rebellion, not in the loyal border states, and allowed Black men to enlist in the Union army. Exam use: emancipation as a war measure; note that the print shows freedom as Lincoln's gift, overlooking the enslaved people who fled to Union lines.",
+  "alt": "Print of Abraham Lincoln standing with one arm raised over a kneeling Black man and a Black woman and children.",
+  "credit": "Unknown artist; 1862. Library of Congress ppmsca.19391. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AEmancipation_of_the_slaves%2C_proclamed_%28i.e._proclaimed%29_on_the_22nd_September_1862%2C_by_Abraham_Lincoln%2C_President_of_the_United_States_of_North_America_LCCN2003677940.jpg",
+  "ev": ""
+ },
  "u5-forcing-slavery": {
   "f": "apush/u5-forcing-slavery.jpg",
   "w": 900,
@@ -300,6 +408,18 @@
   "credit": "John L. Magee; 1856. Library of Congress cph.3b38367. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3AForcing_slavery_down_the_throat_of_a_freesoiler_LCCN2008661578.tif",
   "ev": "ev-kansas-nebraska-act"
+ },
+ "u5-fugitive-slave-law": {
+  "f": "apush/u5-fugitive-slave-law.jpg",
+  "w": 900,
+  "h": 723,
+  "u": 5,
+  "t": "5.4",
+  "cap": "An 1850 antislavery print in which armed white men fire on Black men fleeing through a field. The Fugitive Slave Act, part of the Compromise of 1850, required Northern officials and citizens to help capture people who had escaped slavery and denied accused people a jury trial. Exam use: the act turned many Northerners against slavery, led to personal liberty laws and helped inspire Uncle Tom's Cabin (1852).",
+  "alt": "Lithograph of four Black men fleeing and falling in a field while armed white men shoot at them, with printed text below.",
+  "credit": "Theodor Kaufmann (artist); Hoff & Bloede (publisher); 1850. Library of Congress cph.3a05114. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AEffects_of_the_Fugitive-Slave-Law_LCCN2008661523.jpg",
+  "ev": ""
  },
  "u5-harvest-death": {
   "f": "apush/u5-harvest-death.jpg",
@@ -324,6 +444,18 @@
   "credit": "Wm. C. Reynolds and J. C. Jones, New York; 1856. via Wikimedia Commons. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3AReynolds%27s_Political_Map_of_the_United_States_1856.jpg",
   "ev": "ev-bleeding-kansas"
+ },
+ "u5-mexican-war-map": {
+  "f": "apush/u5-mexican-war-map.jpg",
+  "w": 900,
+  "h": 705,
+  "u": 5,
+  "t": "5.3",
+  "cap": "Major campaigns of the Mexican-American War (1846-1848): Zachary Taylor's advance into northern Mexico, Stephen Kearny's march to New Mexico and California, and Winfield Scott's landing at Veracruz and capture of Mexico City. Exam use: the war followed the annexation of Texas and a border dispute; the Treaty of Guadalupe Hidalgo (1848) gave the United States the Mexican Cession and reopened the question of slavery in the West.",
+  "alt": "Map of the United States and Mexico with arrows showing the routes of American armies and the locations of major battles.",
+  "credit": "Wikimedia Commons user Kaidor; 2012. via Wikimedia Commons. CC BY sa-3.0.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AMexican%E2%80%93American_War-en.svg",
+  "ev": ""
  },
  "u5-territorial-acquisitions": {
   "f": "apush/u5-territorial-acquisitions.jpg",
@@ -409,6 +541,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AEast_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg",
   "ev": "ev-transcontinental-railroad"
  },
+ "u6-haymarket": {
+  "f": "apush/u6-haymarket.jpg",
+  "w": 900,
+  "h": 601,
+  "u": 6,
+  "t": "6.7",
+  "cap": "Harper's Weekly's depiction of the Haymarket Square bombing in Chicago on May 4, 1886, at a rally called after police killed strikers at the McCormick Harvesting Machine Company during the campaign for an eight-hour day. A bomb killed police officers, and eight anarchists were convicted although the bomber was never identified. Exam use: public fear of radicalism, the decline of the Knights of Labor and the rise of the more moderate AFL.",
+  "alt": "Engraving of a bomb exploding among a line of police officers in a crowded street at night while a speaker addresses the crowd from a wagon.",
+  "credit": "Unknown artist, Harper's Weekly; 1886. Library of Congress cph.3a04704. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AThe_Anarchist_Riot_in_Chicago_-_A_Dynamite_Bomb_exploding_among_the_police_%28McCormick_Strike%2C_Haymarket_Square%29_LCCN99614182.jpg",
+  "ev": ""
+ },
  "u6-only-one-barred": {
   "f": "apush/u6-only-one-barred.jpg",
   "w": 900,
@@ -469,6 +613,30 @@
   "url": "https://commons.wikimedia.org/wiki/File%3ATr-bigstick-cartoon.JPG",
   "ev": "ev-roosevelt-corollary"
  },
+ "u7-ccc-poster": {
+  "f": "apush/u7-ccc-poster.jpg",
+  "w": 900,
+  "h": 1381,
+  "u": 7,
+  "t": "7.10",
+  "cap": "A New Deal poster recruiting young men for the Civilian Conservation Corps (1933-1942), which gave about three million unemployed young men jobs planting trees, building trails and fighting erosion while they sent most of their wages home. Exam use: New Deal relief programs, conservation, and the expanded role of the federal government in the economy.",
+  "alt": "Poster with a young man in work clothes and the text A young man's opportunity for work, play, study and health, Civilian Conservation Corps.",
+  "credit": "Work Projects Administration Poster Collection; about 1941. Library of Congress cph.3b53090. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AA_young_man%27s_opportunity_for_work%2C_play%2C_study_%26_health_LCCN92513367.jpg",
+  "ev": ""
+ },
+ "u7-d-day": {
+  "f": "apush/u7-d-day.jpg",
+  "w": 900,
+  "h": 725,
+  "u": 7,
+  "t": "7.13",
+  "cap": "\"Into the Jaws of Death\": American troops wade from a landing craft toward Omaha Beach in Normandy on D-Day, June 6, 1944. The invasion opened the long-promised second front in Western Europe that Stalin had demanded. Exam use: Allied strategy in Europe, the scale of American mobilization and the wartime alliance with the Soviet Union.",
+  "alt": "Black-and-white photograph taken from inside a landing craft of soldiers wading through surf toward a beach and bluffs.",
+  "credit": "Robert F. Sargent, U.S. Coast Guard; June 6, 1944. National Archives 195515. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AInto_the_Jaws_of_Death_23-0455M_edit.jpg",
+  "ev": ""
+ },
  "u7-dust-storm": {
   "f": "apush/u7-dust-storm.jpg",
   "w": 900,
@@ -480,6 +648,30 @@
   "credit": "Arthur Rothstein; 1936. Library of Congress ppmsc.00241. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3AFarmer_walking_in_dust_storm_Cimarron_County_Oklahoma2.jpg",
   "ev": "ev-dust-bowl"
+ },
+ "u7-food-poster": {
+  "f": "apush/u7-food-poster.jpg",
+  "w": 900,
+  "h": 1189,
+  "u": 7,
+  "t": "7.6",
+  "cap": "A World War I poster quoting Herbert Hoover, head of the U.S. Food Administration, which asked Americans to save food voluntarily through \"meatless\" and \"wheatless\" days so more could be shipped to soldiers and Allies. Exam use: wartime mobilization on the home front through persuasion and propaganda rather than rationing, alongside the Committee on Public Information and the War Industries Board.",
+  "alt": "World War I poster with a portrait of Herbert Hoover above the words Food will win the war and a printed appeal for the conservation of food.",
+  "credit": "U.S. government poster (World War I); about 1917. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3A%22Food_will_Win_the_War%2C_Herbert_Hoover._But_there_is_another_Vital_Necessity._The_Conservation_of_Food...%22%2C_ca._1917_-_c_-_NARA_-_512506.jpg",
+  "ev": ""
+ },
+ "u7-ford-assembly": {
+  "f": "apush/u7-ford-assembly.jpg",
+  "w": 900,
+  "h": 725,
+  "u": 7,
+  "t": "7.7",
+  "cap": "Workers on the assembly line at Ford's Highland Park plant in Michigan, 1913, the year Ford introduced the moving assembly line. It cut the time needed to build a Model T from hours to minutes, lowered the car's price and, with the $5 daily wage of 1914, helped make automobiles affordable to ordinary families. Exam use: mass production and the consumer economy of the 1920s.",
+  "alt": "Black-and-white photograph of workers in a long factory line assembling car parts, with machinery overhead.",
+  "credit": "Unknown photographer; 1913. Library of Congress cph.3a20510. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AAssembly_line_at_the_Ford_Motor_Company%27s_Highland_Park_plant_LCCN2011661021.jpg",
+  "ev": ""
  },
  "u7-hine-breaker": {
   "f": "apush/u7-hine-breaker.jpg",
@@ -504,6 +696,18 @@
   "credit": "Dorothea Lange; 1942. via Wikimedia Commons. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3ASan_Francisco%2C_California._Heads_of_families_and_single_persons_living_alone%2C_of_Japanese_ancestry%2C_._._._-_NARA_-_537526.jpg",
   "ev": "ev-japanese-american-incarceration"
+ },
+ "u7-klan-1926": {
+  "f": "apush/u7-klan-1926.jpg",
+  "w": 900,
+  "h": 1136,
+  "u": 7,
+  "t": "7.8",
+  "cap": "A Ku Klux Klan parade on Pennsylvania Avenue in Washington, D.C., in 1926. The second Klan, revived in 1915, claimed millions of members by the mid-1920s and was strong in the Midwest and West as well as the South; it targeted immigrants, Catholics and Jews as well as African Americans. Exam use: nativism and cultural conflict in the 1920s, alongside the quota laws of 1921 and 1924.",
+  "alt": "Black-and-white bird's-eye photograph of a long column of marchers in white robes filling a wide avenue, with spectators along the sides and the Capitol dome in the distance.",
+  "credit": "National Photo Company; 1926. Library of Congress cph.3b07408. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AKu_Klux_Klan_parade%2C_Washingotn%2C_D.C.%2C_on_Pennsylvania_Ave.%2C_N.W._%28bird%27s-eye_view%29_LCCN2001706338.jpg",
+  "ev": ""
  },
  "u7-migrant-mother": {
   "f": "apush/u7-migrant-mother.jpg",
@@ -588,6 +792,42 @@
   "credit": "J. Howard Miller; restoration by Adam Cuerden; 1942-1943. via Wikimedia Commons. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3AWe_Can_Do_It%21_NARA_535413_-_Restoration_2.jpg",
   "ev": "ev-wwii-mobilization"
+ },
+ "u7-yalta": {
+  "f": "apush/u7-yalta.jpg",
+  "w": 500,
+  "h": 412,
+  "u": 7,
+  "t": "7.14",
+  "cap": "Winston Churchill, Franklin Roosevelt and Joseph Stalin at the Yalta Conference, February 1945. They agreed to divide Germany into occupation zones, to create the United Nations and to have the Soviet Union enter the war against Japan; Stalin promised free elections in Eastern Europe but did not allow them in Poland. Exam use: postwar diplomacy and the origins of the Cold War.",
+  "alt": "Black-and-white photograph of three leaders seated side by side outdoors, with military officers standing behind them.",
+  "credit": "U.S. government photographer; February 1945. National Archives 531340. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AYalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg",
+  "ev": ""
+ },
+ "u8-berlin-airlift": {
+  "f": "apush/u8-berlin-airlift.jpg",
+  "w": 900,
+  "h": 716,
+  "u": 8,
+  "t": "8.2",
+  "cap": "A U.S. C-54 cargo plane lands at Tempelhof airport as Berliners watch during the Berlin Airlift. When the Soviet Union blockaded West Berlin in June 1948, the United States and Britain flew in food and fuel until the blockade ended in May 1949. Exam use: containment without direct war, the division of Germany and the founding of NATO in 1949.",
+  "alt": "Photograph of children and adults standing on a rubble hill watching a large four-engine plane descend over the rooftops.",
+  "credit": "U.S. Air Force; 1948. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AC-54_landing_at_Tempelhof_1948.jpg",
+  "ev": ""
+ },
+ "u8-cleveland-smog": {
+  "f": "apush/u8-cleveland-smog.jpg",
+  "w": 900,
+  "h": 611,
+  "u": 8,
+  "t": "8.13",
+  "cap": "Cleveland's skyline in haze on a pollution alert day in July 1973, photographed for DOCUMERICA, an Environmental Protection Agency project to record environmental problems. Cleveland was also known for the 1969 fire on the polluted Cuyahoga River. Exam use: the environmental movement, Earth Day (1970), the creation of the EPA (1970) and the Clean Air Act (1970).",
+  "alt": "Color photograph of a city skyline faded behind brown-gray haze.",
+  "credit": "U.S. Environmental Protection Agency, DOCUMERICA project; July 1973. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AHAZY_CLEVELAND_SKYLINE_ON_JULY_20%2C_1973-DAY_OF_A_POLLUTION_ALERT_-_NARA_-_550186.jpg",
+  "ev": ""
  },
  "u8-kennedy-nixon": {
   "f": "apush/u8-kennedy-nixon.jpg",
