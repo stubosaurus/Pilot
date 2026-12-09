@@ -27,6 +27,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | APUSH more image SAQs | Claude | done (18 image SAQs) | js/data/apush/saq-img.js | integration |
 | APUSH Columbus letter translation (ush1-fs01): identify or replace with a checked public-domain translation | open | blocked (archive.org refused by proxy 2026-12-09) | js/data/apush/u1-frq.js | — |
 | Macro: more numeric (calculation) items | Claude | done (18 added) | js/data/macro/ | — |
+| AP Bio MCQ distractor balance (key longest 63%, 47 items > 1.5x) | Claude | active | js/data/bank-bio*.js, js/data/questions.js | integration |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
