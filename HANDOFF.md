@@ -30,7 +30,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Macro: more numeric (calculation) items | Claude | done (18 added) | js/data/macro/ | — |
 | AP Psychology (maintain; expert review pending) | Claude | done | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
 | AP Bio per-choice explanations (audit: 186 MCQs; 1 stale letter fixed, 10 explanations completed; every distractor now addressed; check.js flags stale key letters) | Claude | done | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
-| Macro worked FRQs in outro | Claude | active | docs/ap-macro-drafts/outro.md | — |
+| Macro worked FRQs in outro | Claude | done | docs/ap-macro-drafts/outro.md | — |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
@@ -45,7 +45,7 @@ Unblocked backlog is done. Optional next work: AP Bio per-choice explanations (s
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
 - Verified commit: see git log (2026-12-09; check.js, psych-status, browser-check passed).
-- Next task: AP Bio per-choice explanations (Task board, open), then Macro worked FRQs in docs/ap-macro-drafts/outro.md. Next weekly cycle: Phase 2e visual refinement (/unslop).
+- Next task: AP Psychology third exam and data-interpretation items (ROADMAP Phase 2d); APUSH Columbus check blocked (archive.org refused). Next weekly cycle: Phase 2e visual refinement (/unslop).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
