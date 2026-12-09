@@ -32,7 +32,9 @@
   "title": "File:Casta painting all.jpg",
   "by": "Unknown artist, New Spain",
   "when": "18th century",
-  "ev": "ev-casta-system"
+  "ev": "ev-casta-system",
+  "stim": "ush1-stimg2",
+  "stitle": "Casta painting, New Spain, eighteenth century"
  },
  {
   "id": "u2-smith-virginia",
@@ -625,5 +627,106 @@
   "when": "1917",
   "lic": "PD-US (published 1917)",
   "ev": "ev-nineteenth-amendment"
+ },
+ {
+  "id": "u1-secotan",
+  "unit": 1,
+  "topic": "1.2",
+  "title": "File:John White - The town of Secoton, 1906,0509.1.7.jpg",
+  "by": "John White",
+  "when": "about 1585",
+  "ev": "ev-eastern-woodlands-peoples",
+  "stim": "ush1-stimg1",
+  "stitle": "John White, watercolor, about 1585",
+  "caption": "John White's watercolor of Secotan, an Algonquian town near the Pamlico River in present-day North Carolina, painted during the English Roanoke expedition of 1585. It shows houses along a central path, fields of maize at different stages of growth, a ceremonial dance circle and a communal meal. Exam use: evidence that Eastern Woodlands peoples combined maize farming with hunting and fishing in settled villages. Sourcing: an English artist recorded the town for readers who might invest in or join colonization.",
+  "alt": "Watercolor seen from above of a village of arched, mat-covered houses lining a path, with rows of corn, people dancing in a circle and people eating together."
+ },
+ {
+  "id": "u1-cahokia",
+  "unit": 1,
+  "topic": "1.2",
+  "title": "File:Cahokia monks mound McAdams 1887.jpg",
+  "by": "Published by W. R. Brink & Co., History of Madison County, Illinois",
+  "when": "1882",
+  "ev": "ev-cahokia",
+  "caption": "Monks Mound, the largest earthwork at Cahokia, near present-day St. Louis, in an 1882 illustration made when the site was farmland. Cahokia, a Mississippian city that flourished from about 1050 to 1350 CE, supported thousands of people through maize agriculture and long-distance trade. Exam use: evidence of complex, hierarchical societies in North America before European contact.",
+  "alt": "Black-and-white illustration of a very large, flat-topped earthen mound with terraces, rising above a farm field with trees and a small house."
+ },
+ {
+  "id": "u1-taos-church",
+  "unit": 1,
+  "topic": "1.6",
+  "title": "File:Ansel Adams - National Archives 79-AA-Q01 restored.jpg",
+  "by": "Ansel Adams (National Park Service)",
+  "when": "1942",
+  "ev": "ev-spanish-missions",
+  "caption": "The church of San Gerónimo at Taos Pueblo, New Mexico, photographed by Ansel Adams in 1942. Franciscan missionaries founded a mission at Taos in the early 1600s; the present church replaced one destroyed in 1847. Its adobe walls use Pueblo building methods for a Catholic church. Exam use: cultural blending between Spanish colonizers and Pueblo peoples, and the limits of conversion shown by the Pueblo Revolt of 1680.",
+  "alt": "Black-and-white photograph through an adobe gateway topped by two wooden crosses, toward the doors of an adobe church."
+ },
+ {
+  "id": "u2-thirteen-colonies",
+  "unit": 2,
+  "topic": "2.3",
+  "title": "File:Map Thirteen Colonies 1775.svg",
+  "by": "Wikimedia Commons user Urban (modern map)",
+  "when": "2007",
+  "caption": "A modern map of the thirteen British colonies around 1775, with their main port cities (Boston, New York, Philadelphia, Baltimore and Charleston), the Appalachian Mountains, the Indian territories to the west and Spanish Louisiana beyond the Mississippi. Exam use: compare the New England, Middle and Southern colonies (economy, labor, religion), and note how the Appalachians and the Proclamation Line of 1763 limited legal settlement westward.",
+  "alt": "Map of eastern North America with the thirteen colonies shaded along the Atlantic coast, five numbered port cities, Indian territories to the west and Louisiana in yellow beyond the Mississippi River."
+ },
+ {
+  "id": "u3-north-america-1755",
+  "unit": 3,
+  "topic": "3.2",
+  "title": "File:An accurate map of North America. Describing and distinguishing the British, Spanish and French dominions on this great continent; exhibiting the present seat of war, and the French encroachments. LOC 73696975.jpg",
+  "by": "Emanuel Bowen and John Gibson; published by Robert Sayer",
+  "when": "1755",
+  "ev": "ev-seven-years-war",
+  "caption": "A British map published in 1755 that colors the British, French and Spanish claims in North America and marks \"the present seat of war, and the French encroachments.\" It shows the competing claims to the Ohio River valley that started the French and Indian War. Sourcing: a London publication made for British readers, so it presents French forts as encroachments on British land and largely ignores Native claims. Exam use: causes of the Seven Years' War.",
+  "alt": "Hand-colored eighteenth-century map of eastern North America with colored boundaries for British, French and Spanish territories and a decorative title cartouche."
+ },
+ {
+  "id": "u5-territorial-acquisitions",
+  "unit": 5,
+  "topic": "5.2",
+  "title": "File:U.S. territorial acquisitions-en.png",
+  "by": "National Atlas of the United States (U.S. Department of the Interior)",
+  "when": "undated",
+  "ev": "ev-manifest-destiny",
+  "caption": "How the United States reached its continental borders: the original states and the 1783 treaty lands, the Louisiana Purchase (1803), Florida (1819), Texas (1845), Oregon (1846), the Mexican Cession (1848) and the Gadsden Purchase (1853). Exam use: connect each addition to the debate over slavery in new territory, from the Missouri Compromise (1820) to the Compromise of 1850 and the Kansas-Nebraska Act (1854).",
+  "alt": "Map of the continental United States divided into colored regions for each territorial acquisition, each labeled with its name and year."
+ },
+ {
+  "id": "u9-katrina",
+  "unit": 9,
+  "topic": "9.6",
+  "title": "File:US Navy 050902-N-5328N-228 Four days after Hurricane Katrina made landfall on the Gulf Coast, many parts of New Orleans remain flooded.jpg",
+  "by": "Gary Nichols, U.S. Navy",
+  "when": "September 2, 2005",
+  "caption": "Flooded New Orleans neighborhoods four days after Hurricane Katrina struck in August 2005, when levees failed and about 80 percent of the city flooded. The slow federal, state and local response, which hit poor and Black residents hardest, became a national controversy. Exam use: debates over the role of government, racial and economic inequality, and environmental risk in the 21st century.",
+  "alt": "Aerial photograph of a residential area with houses and streets under brown floodwater up to the rooftops."
+ },
+ {
+  "id": "u9-naturalization",
+  "unit": 9,
+  "topic": "9.5",
+  "title": "File:Ellis Island Naturalization Ceremony (26809985083).jpg",
+  "by": "U.S. Department of Homeland Security",
+  "when": "May 27, 2016",
+  "ev": "ev-immigration-since-1965",
+  "caption": "Ellis Island, where about 12 million immigrants were processed between 1892 and 1954, photographed on May 27, 2016, the day 61 people from 39 countries became U.S. citizens there. Since the Immigration and Nationality Act of 1965 ended national-origin quotas, most immigrants have come from Latin America and Asia rather than Europe. Exam use: compare the \"new immigration\" of 1880-1920 with immigration since 1965 and the debates each produced.",
+  "alt": "Photograph from the water of the red-brick main building on Ellis Island with four domed towers and an American flag."
+ },
+ {
+  "id": "u7-atrocities-1898",
+  "unit": 7,
+  "topic": "7.3",
+  "title": "File:An historical and true account of the cruel massacre.png",
+  "by": "Unknown publisher, New York; engraving attributed by Wikimedia Commons to Theodor de Bry",
+  "when": "1898",
+  "ev": "",
+  "stim": "ush7-stimg3",
+  "stitle": "Pamphlet cover, New York, 1898",
+  "caption": "Cover of a New York pamphlet published in 1898, \"Horrible Atrocities of Spaniards in Cuba,\" reusing an engraving that Wikimedia Commons attributes to Theodor de Bry, whose sixteenth-century images illustrated Bartolomé de las Casas's account of Spanish cruelty toward Native peoples. Old \"Black Legend\" imagery was recycled to stir American anger at Spain during the Cuban war for independence. Exam use: yellow journalism, humanitarian and expansionist motives for the Spanish-American War.",
+  "alt": "Pamphlet cover titled Horrible Atrocities of Spaniards in Cuba, with an engraving of people being burned and beaten by armed men."
  }
 ]

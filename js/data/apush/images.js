@@ -1,6 +1,18 @@
 (function () {
   const H = window.HIST;
   H.images = {
+ "u1-cahokia": {
+  "f": "apush/u1-cahokia.jpg",
+  "w": 900,
+  "h": 822,
+  "u": 1,
+  "t": "1.2",
+  "cap": "Monks Mound, the largest earthwork at Cahokia, near present-day St. Louis, in an 1882 illustration made when the site was farmland. Cahokia, a Mississippian city that flourished from about 1050 to 1350 CE, supported thousands of people through maize agriculture and long-distance trade. Exam use: evidence of complex, hierarchical societies in North America before European contact.",
+  "alt": "Black-and-white illustration of a very large, flat-topped earthen mound with terraces, rising above a farm field with trees and a small house.",
+  "credit": "Published by W. R. Brink & Co., History of Madison County, Illinois; 1882. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3ACahokia_monks_mound_McAdams_1887.jpg",
+  "ev": "ev-cahokia"
+ },
  "u1-casta": {
   "f": "apush/u1-casta.jpg",
   "w": 900,
@@ -13,6 +25,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3ACasta_painting_all.jpg",
   "ev": "ev-casta-system"
  },
+ "u1-secotan": {
+  "f": "apush/u1-secotan.jpg",
+  "w": 900,
+  "h": 1351,
+  "u": 1,
+  "t": "1.2",
+  "cap": "John White's watercolor of Secotan, an Algonquian town near the Pamlico River in present-day North Carolina, painted during the English Roanoke expedition of 1585. It shows houses along a central path, fields of maize at different stages of growth, a ceremonial dance circle and a communal meal. Exam use: evidence that Eastern Woodlands peoples combined maize farming with hunting and fishing in settled villages. Sourcing: an English artist recorded the town for readers who might invest in or join colonization.",
+  "alt": "Watercolor seen from above of a village of arched, mat-covered houses lining a path, with rows of corn, people dancing in a circle and people eating together.",
+  "credit": "John White; about 1585. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AJohn_White_-_The_town_of_Secoton%2C_1906%2C0509.1.7.jpg",
+  "ev": "ev-eastern-woodlands-peoples"
+ },
  "u1-smallpox": {
   "f": "apush/u1-smallpox.jpg",
   "w": 900,
@@ -24,6 +48,18 @@
   "credit": "Nahua artists; compiled under Bernardino de Sahagún; about 1575-1577. via Wikimedia Commons. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3AFlorentineCodex_BK12_F54_smallpox.jpg",
   "ev": "ev-smallpox-epidemics"
+ },
+ "u1-taos-church": {
+  "f": "apush/u1-taos-church.jpg",
+  "w": 900,
+  "h": 1202,
+  "u": 1,
+  "t": "1.6",
+  "cap": "The church of San Gerónimo at Taos Pueblo, New Mexico, photographed by Ansel Adams in 1942. Franciscan missionaries founded a mission at Taos in the early 1600s; the present church replaced one destroyed in 1847. Its adobe walls use Pueblo building methods for a Catholic church. Exam use: cultural blending between Spanish colonizers and Pueblo peoples, and the limits of conversion shown by the Pueblo Revolt of 1680.",
+  "alt": "Black-and-white photograph through an adobe gateway topped by two wooden crosses, toward the doors of an adobe church.",
+  "credit": "Ansel Adams (National Park Service); 1942. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AAnsel_Adams_-_National_Archives_79-AA-Q01_restored.jpg",
+  "ev": "ev-spanish-missions"
  },
  "u1-waldseemuller": {
   "f": "apush/u1-waldseemuller.jpg",
@@ -85,6 +121,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AVirginia_-_discovered_and_discribed_%28sic%29_by_Captan_%28sic%29_John_Smith%2C_1606%3B_graven_by_William_Hole_LCCN2003670836.jpg",
   "ev": "ev-jamestown"
  },
+ "u2-thirteen-colonies": {
+  "f": "apush/u2-thirteen-colonies.jpg",
+  "w": 900,
+  "h": 619,
+  "u": 2,
+  "t": "2.3",
+  "cap": "A modern map of the thirteen British colonies around 1775, with their main port cities (Boston, New York, Philadelphia, Baltimore and Charleston), the Appalachian Mountains, the Indian territories to the west and Spanish Louisiana beyond the Mississippi. Exam use: compare the New England, Middle and Southern colonies (economy, labor, religion), and note how the Appalachians and the Proclamation Line of 1763 limited legal settlement westward.",
+  "alt": "Map of eastern North America with the thirteen colonies shaded along the Atlantic coast, five numbered port cities, Indian territories to the west and Louisiana in yellow beyond the Mississippi River.",
+  "credit": "Wikimedia Commons user Urban (modern map); 2007. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AMap_Thirteen_Colonies_1775.svg",
+  "ev": ""
+ },
  "u3-boston-massacre": {
   "f": "apush/u3-boston-massacre.jpg",
   "w": 900,
@@ -133,10 +181,22 @@
   "url": "https://commons.wikimedia.org/wiki/File%3ABenjamin_Franklin_-_Join_or_Die.jpg",
   "ev": "ev-albany-plan"
  },
+ "u3-north-america-1755": {
+  "f": "apush/u3-north-america-1755.jpg",
+  "w": 900,
+  "h": 782,
+  "u": 3,
+  "t": "3.2",
+  "cap": "A British map published in 1755 that colors the British, French and Spanish claims in North America and marks \"the present seat of war, and the French encroachments.\" It shows the competing claims to the Ohio River valley that started the French and Indian War. Sourcing: a London publication made for British readers, so it presents French forts as encroachments on British land and largely ignores Native claims. Exam use: causes of the Seven Years' War.",
+  "alt": "Hand-colored eighteenth-century map of eastern North America with colored boundaries for British, French and Spanish territories and a decorative title cartouche.",
+  "credit": "Emanuel Bowen and John Gibson; published by Robert Sayer; 1755. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AAn_accurate_map_of_North_America._Describing_and_distinguishing_the_British%2C_Spanish_and_French_dominions_on_this_great_continent%3B_exhibiting_the_present_seat_of_war%2C_and_the_French_encroachments._LOC_73696975.jpg",
+  "ev": "ev-seven-years-war"
+ },
  "u3-wedgwood": {
   "f": "apush/u3-wedgwood.jpg",
-  "w": 500,
-  "h": 555,
+  "w": 900,
+  "h": 998,
   "u": 3,
   "t": "3.6",
   "cap": "\"Am I Not a Man and a Brother?\" medallion made by Josiah Wedgwood's pottery (modelled by William Hackwood, about 1787) for the British antislavery movement. Copies circulated widely in Britain and America. Exam use: shows how Revolutionary-era ideals of liberty fed early abolitionism, including gradual emancipation laws in Northern states.",
@@ -265,6 +325,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AReynolds%27s_Political_Map_of_the_United_States_1856.jpg",
   "ev": "ev-bleeding-kansas"
  },
+ "u5-territorial-acquisitions": {
+  "f": "apush/u5-territorial-acquisitions.jpg",
+  "w": 900,
+  "h": 696,
+  "u": 5,
+  "t": "5.2",
+  "cap": "How the United States reached its continental borders: the original states and the 1783 treaty lands, the Louisiana Purchase (1803), Florida (1819), Texas (1845), Oregon (1846), the Mexican Cession (1848) and the Gadsden Purchase (1853). Exam use: connect each addition to the debate over slavery in new territory, from the Missouri Compromise (1820) to the Compromise of 1850 and the Kansas-Nebraska Act (1854).",
+  "alt": "Map of the continental United States divided into colored regions for each territorial acquisition, each labeled with its name and year.",
+  "credit": "National Atlas of the United States (U.S. Department of the Interior); undated. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AU.S._territorial_acquisitions-en.png",
+  "ev": "ev-manifest-destiny"
+ },
  "u5-white-mans-govt": {
   "f": "apush/u5-white-mans-govt.jpg",
   "w": 900,
@@ -372,6 +444,18 @@
   "credit": "Thomas Nast; 1871. Library of Congress cph.3a00744. Public domain.",
   "url": "https://commons.wikimedia.org/wiki/File%3ANast-The-Brains-Harper%27s-Weekly-1871.jpg",
   "ev": "ev-political-machines"
+ },
+ "u7-atrocities-1898": {
+  "f": "apush/u7-atrocities-1898.jpg",
+  "w": 900,
+  "h": 1185,
+  "u": 7,
+  "t": "7.3",
+  "cap": "Cover of a New York pamphlet published in 1898, \"Horrible Atrocities of Spaniards in Cuba,\" reusing an engraving that Wikimedia Commons attributes to Theodor de Bry, whose sixteenth-century images illustrated Bartolomé de las Casas's account of Spanish cruelty toward Native peoples. Old \"Black Legend\" imagery was recycled to stir American anger at Spain during the Cuban war for independence. Exam use: yellow journalism, humanitarian and expansionist motives for the Spanish-American War.",
+  "alt": "Pamphlet cover titled Horrible Atrocities of Spaniards in Cuba, with an engraving of people being burned and beaten by armed men.",
+  "credit": "Unknown publisher, New York; engraving attributed by Wikimedia Commons to Theodor de Bry; 1898. via Wikimedia Commons. Public domain.",
+  "url": "https://commons.wikimedia.org/wiki/File%3AAn_historical_and_true_account_of_the_cruel_massacre.png",
+  "ev": ""
  },
  "u7-big-stick": {
   "f": "apush/u7-big-stick.jpg",
@@ -577,6 +661,18 @@
   "url": "https://commons.wikimedia.org/wiki/File%3AUS_Navy_F-14A_Tomcat_flying_over_burning_Kuwaiti_oil_wells_during_Operation_Desert_Storm.JPEG",
   "ev": ""
  },
+ "u9-katrina": {
+  "f": "apush/u9-katrina.jpg",
+  "w": 900,
+  "h": 598,
+  "u": 9,
+  "t": "9.6",
+  "cap": "Flooded New Orleans neighborhoods four days after Hurricane Katrina struck in August 2005, when levees failed and about 80 percent of the city flooded. The slow federal, state and local response, which hit poor and Black residents hardest, became a national controversy. Exam use: debates over the role of government, racial and economic inequality, and environmental risk in the 21st century.",
+  "alt": "Aerial photograph of a residential area with houses and streets under brown floodwater up to the rooftops.",
+  "credit": "Gary Nichols, U.S. Navy; September 2, 2005. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AUS_Navy_050902-N-5328N-228_Four_days_after_Hurricane_Katrina_made_landfall_on_the_Gulf_Coast%2C_many_parts_of_New_Orleans_remain_flooded.jpg",
+  "ev": ""
+ },
  "u9-nafta": {
   "f": "apush/u9-nafta.jpg",
   "w": 900,
@@ -588,6 +684,18 @@
   "credit": "U.S. government photograph; 1992. via Wikimedia Commons. Public domain (U.S. government work).",
   "url": "https://commons.wikimedia.org/wiki/File%3APresident_Bush%2C_Canadian_Prime_Minister_Brian_Mulroney_and_Mexican_President_Carlos_Salinas_participate_in_the..._-_NARA_-_186460.jpg",
   "ev": "ev-nafta"
+ },
+ "u9-naturalization": {
+  "f": "apush/u9-naturalization.jpg",
+  "w": 900,
+  "h": 599,
+  "u": 9,
+  "t": "9.5",
+  "cap": "Ellis Island, where about 12 million immigrants were processed between 1892 and 1954, photographed on May 27, 2016, the day 61 people from 39 countries became U.S. citizens there. Since the Immigration and Nationality Act of 1965 ended national-origin quotas, most immigrants have come from Latin America and Asia rather than Europe. Exam use: compare the \"new immigration\" of 1880-1920 with immigration since 1965 and the debates each produced.",
+  "alt": "Photograph from the water of the red-brick main building on Ellis Island with four domed towers and an American flag.",
+  "credit": "U.S. Department of Homeland Security; May 27, 2016. via Wikimedia Commons. Public domain (U.S. government work).",
+  "url": "https://commons.wikimedia.org/wiki/File%3AEllis_Island_Naturalization_Ceremony_%2826809985083%29.jpg",
+  "ev": "ev-immigration-since-1965"
  },
  "u9-reagan-gorbachev": {
   "f": "apush/u9-reagan-gorbachev.jpg",
@@ -660,8 +768,22 @@
   "credit": "Original chart by PolyFive. Data: U.S. Department of Defense, year-end troop strength in South Vietnam.",
   "url": "",
   "ev": "ev-vietnamization"
+ },
+ "chart-foreign-born": {
+  "f": "apush/chart-foreign-born.svg",
+  "w": 800,
+  "h": 420,
+  "u": 9,
+  "t": "9.5",
+  "cap": "The foreign-born share of the population fell to a low of 4.7 percent in 1970, then rose to 13.7 percent by 2019, close to its peak of about 15 percent around 1890-1910. Exam use: effects of the Immigration and Nationality Act of 1965, which ended national-origin quotas, and context for the immigration debates of the 1990s and 2000s (IRCA, Proposition 187, DACA).",
+  "alt": "Bar chart: Foreign-born share of the U.S. population, 1960-2019. 1960: 5.4%; 1970: 4.7%; 1980: 6.2%; 1990: 7.9%; 2000: 11.1%; 2010: 12.9%; 2019: 13.7%.",
+  "credit": "Original chart by PolyFive. Data: U.S. Census Bureau, decennial censuses 1960-2000 and American Community Survey 2010 and 2019.",
+  "url": "",
+  "ev": "ev-immigration-since-1965"
  }
 };
+  H.stim({ id: "ush1-stimg2", kind: 'image', title: "Casta painting, New Spain, eighteenth century", img: "img/apush/u1-casta.jpg", alt: "Grid of sixteen small paintings, each showing a man, a woman and a child of different ancestry, with a caption beneath each scene.", text: "", credit: "Unknown artist, New Spain; 18th century. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ACasta_painting_all.jpg" });
+  H.stim({ id: "ush1-stimg1", kind: 'image', title: "John White, watercolor, about 1585", img: "img/apush/u1-secotan.jpg", alt: "Watercolor seen from above of a village of arched, mat-covered houses lining a path, with rows of corn, people dancing in a circle and people eating together.", text: "", credit: "John White; about 1585. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AJohn_White_-_The_town_of_Secoton%2C_1906%2C0509.1.7.jpg" });
   H.stim({ id: "ush2-stimg1", kind: 'image', title: "Plan of a British slave ship, 1788", img: "img/apush/u2-brookes.jpg", alt: "Diagram of a ship seen from above and in cross-section, with hundreds of small human figures packed tightly in rows.", text: "", credit: "Plymouth Chapter, Society for Effecting the Abolition of the Slave Trade; 1788. Library of Congress cph.3a34658. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ASlaveshipposter.jpg" });
   H.stim({ id: "ush3-stimg2", kind: 'image', title: "Engraving by Paul Revere, 1770", img: "img/apush/u3-boston-massacre.jpg", alt: "Hand-colored engraving of a line of British soldiers in red coats firing muskets at a crowd of colonists, with wounded men on the ground and buildings behind.", text: "", credit: "Paul Revere; 1770. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3APaul_Revere%2C_Jr._-_The_Bloody_Massacre_-_Google_Art_Project.jpg" });
   H.stim({ id: "ush3-stimg1", kind: 'image', title: "Woodcut, 1754", img: "img/apush/u3-join-or-die.jpg", alt: "Woodcut of a snake cut into eight pieces, each labeled with initials for colonies or regions, above the words Join, or Die.", text: "", credit: "Benjamin Franklin (attributed); 1754. Library of Congress cph.3g05315. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ABenjamin_Franklin_-_Join_or_Die.jpg" });
@@ -670,8 +792,10 @@
   H.stim({ id: "ush5-stimg2", kind: 'image', title: "Political cartoon by John L. Magee, 1856", img: "img/apush/u5-forcing-slavery.jpg", alt: "Cartoon of two politicians holding down a bound white settler on a platform while pushing an enslaved man into his mouth.", text: "", credit: "John L. Magee; 1856. Library of Congress cph.3b38367. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AForcing_slavery_down_the_throat_of_a_freesoiler_LCCN2008661578.tif" });
   H.stim({ id: "ush6-stimg1", kind: 'image', title: "Joseph Keppler, cartoon in Puck, 1889", img: "img/apush/u6-bosses-senate.jpg", alt: "Cartoon of the U.S. Senate chamber with giant top-hatted money bags labeled with trusts standing behind the senators and a sign reading This is a Senate of the Monopolists, by the Monopolists and for the Monopolists.", text: "", credit: "Joseph Keppler; 1889. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AThe_Bosses_of_the_Senate_by_Joseph_Keppler.jpg" });
   H.stim({ id: "ush6-stimg2", kind: 'image', title: "Cartoon in Frank Leslie's Illustrated Newspaper, 1882", img: "img/apush/u6-only-one-barred.jpg", alt: "Cartoon of a Chinese man seated outside a gate labeled Golden Gate of Liberty, with a sign saying that communists, nihilists, socialists, Fenians and hoodlums are welcome but no Chinese are admitted.", text: "", credit: "Frank Leslie's Illustrated Newspaper; 1882. Library of Congress cph.3b48680. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AThe_only_one_barred_out_cph.3b48680.jpg" });
+  H.stim({ id: "ush7-stimg3", kind: 'image', title: "Pamphlet cover, New York, 1898", img: "img/apush/u7-atrocities-1898.jpg", alt: "Pamphlet cover titled Horrible Atrocities of Spaniards in Cuba, with an engraving of people being burned and beaten by armed men.", text: "", credit: "Unknown publisher, New York; engraving attributed by Wikimedia Commons to Theodor de Bry; 1898. via Wikimedia Commons. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3AAn_historical_and_true_account_of_the_cruel_massacre.png" });
   H.stim({ id: "ush7-stimg1", kind: 'image', title: "Louis Dalrymple, cartoon in Puck, 1899", img: "img/apush/u7-school-begins.jpg", alt: "Cartoon of Uncle Sam as a stern teacher in a classroom, facing young students labeled with the names of newly acquired territories, with other children shown separately.", text: "", credit: "Louis Dalrymple, Puck; 1899. Library of Congress ppmsca.28668. Public domain.", url: "https://commons.wikimedia.org/wiki/File%3ASchool_Begins_%28Puck_Magazine_1-25-1899%29.jpg" });
   H.stim({ id: "ush8-stimg1", kind: 'image', title: "Photograph, Little Rock, Arkansas, September 1957", img: "img/apush/u8-little-rock.jpg", alt: "Black-and-white photograph of a group of Black teenage students walking with uniformed soldiers carrying rifles outside a school.", text: "", credit: "U.S. Army; 1957. via Wikimedia Commons. CC BY 2.0.", url: "https://commons.wikimedia.org/wiki/File%3AOperation_Arkansas%2C_Little_Rock_Nine.jpg" });
   H.stim({ id: "ush7-stimg2", kind: 'image', title: "U.S. unemployment rate, 1929-1941", img: "img/apush/chart-unemployment.svg", alt: "Bar chart: U.S. unemployment rate, 1929-1941. 1929: 3.2%; 1930: 8.7%; 1931: 15.9%; 1932: 23.6%; 1933: 24.9%; 1934: 21.7%; 1935: 20.1%; 1936: 16.9%; 1937: 14.3%; 1938: 19%; 1939: 17.2%; 1940: 14.6%; 1941: 9.9%.", text: "", credit: "Original chart by PolyFive. Data: U.S. Census Bureau, Historical Statistics of the United States (series D 86, Lebergott estimates).", url: "" });
   H.stim({ id: "ush8-stimg2", kind: 'image', title: "U.S. military personnel in South Vietnam, end of each year, 1964-1972", img: "img/apush/chart-vietnam-troops.svg", alt: "Bar chart: U.S. military personnel in South Vietnam, end of each year, 1964-1972. 1964: 23.3 thousands; 1965: 184.3 thousands; 1966: 385.3 thousands; 1967: 485.6 thousands; 1968: 536.1 thousands; 1969: 475.2 thousands; 1970: 334.6 thousands; 1971: 156.8 thousands; 1972: 24.2 thousands.", text: "", credit: "Original chart by PolyFive. Data: U.S. Department of Defense, year-end troop strength in South Vietnam.", url: "" });
+  H.stim({ id: "ush9-stimg1", kind: 'image', title: "Foreign-born share of the U.S. population, 1960-2019", img: "img/apush/chart-foreign-born.svg", alt: "Bar chart: Foreign-born share of the U.S. population, 1960-2019. 1960: 5.4%; 1970: 4.7%; 1980: 6.2%; 1990: 7.9%; 2000: 11.1%; 2010: 12.9%; 2019: 13.7%.", text: "", credit: "Original chart by PolyFive. Data: U.S. Census Bureau, decennial censuses 1960-2000 and American Community Survey 2010 and 2019.", url: "" });
 })();

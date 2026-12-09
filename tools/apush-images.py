@@ -127,6 +127,8 @@ def main(cmd):
                 try: img = Image.open(io.BytesIO(d)); img.load(); break
                 except Exception: img = None
         if img is None: print('DOWNLOAD FAIL', e['id'], t); continue
+        if img.mode in ('RGBA', 'LA', 'P'):  # transparent areas become white, not black
+            img = img.convert('RGBA'); bg = Image.new('RGB', img.size, 'white'); bg.paste(img, mask=img.split()[3]); img = bg
         img = img.convert('RGB')
         if img.width > 900: img = img.resize((900, round(img.height * 900 / img.width)), Image.LANCZOS)
         fn = e['id'] + '.jpg'

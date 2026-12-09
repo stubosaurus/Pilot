@@ -18,6 +18,10 @@ const C = [
     data: [[1964, 23300], [1965, 184300], [1966, 385300], [1967, 485600], [1968, 536100], [1969, 475200], [1970, 334600], [1971, 156800], [1972, 24200]],
     source: 'U.S. Department of Defense, year-end troop strength in South Vietnam',
     caption: 'U.S. forces grew from about 23,000 advisers in 1964 to more than 536,000 troops in 1968 after the Gulf of Tonkin Resolution, then fell under Nixon\'s policy of Vietnamization. Exam use: escalation under Johnson and withdrawal under Nixon; connect the 1968 peak to the Tet Offensive and rising antiwar protest.' },
+  { id: 'chart-foreign-born', ev: 'ev-immigration-since-1965', stim: 'ush9-stimg1', unit: 9, topic: '9.5', title: 'Foreign-born share of the U.S. population, 1960-2019', unitLabel: 'percent of total population', scale: 1, pct: true,
+    data: [[1960, 5.4], [1970, 4.7], [1980, 6.2], [1990, 7.9], [2000, 11.1], [2010, 12.9], [2019, 13.7]],
+    source: 'U.S. Census Bureau, decennial censuses 1960-2000 and American Community Survey 2010 and 2019',
+    caption: 'The foreign-born share of the population fell to a low of 4.7 percent in 1970, then rose to 13.7 percent by 2019, close to its peak of about 15 percent around 1890-1910. Exam use: effects of the Immigration and Nationality Act of 1965, which ended national-origin quotas, and context for the immigration debates of the 1990s and 2000s (IRCA, Proposition 187, DACA).' },
 ];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const meta = {};
