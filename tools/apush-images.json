@@ -496,7 +496,9 @@
   "title": "File:I Want You for U.S. Army by James Montgomery Flagg.jpg",
   "by": "James Montgomery Flagg; restoration by Adam Cuerden",
   "when": "1917",
-  "ev": "ev-wwi-mobilization"
+  "ev": "ev-wwi-mobilization",
+  "stim": "ush7-stimg13",
+  "stitle": "Recruiting poster, 1917"
  },
  {
   "id": "u7-migrant-mother",
@@ -533,7 +535,9 @@
   "title": "File:We Can Do It! NARA 535413 - Restoration 2.jpg",
   "by": "J. Howard Miller; restoration by Adam Cuerden",
   "when": "1942-1943",
-  "ev": "ev-wwii-mobilization"
+  "ev": "ev-wwii-mobilization",
+  "stim": "ush7-stimg14",
+  "stitle": "Westinghouse poster, 1942-1943"
  },
  {
   "id": "u7-internment-order",
@@ -587,7 +591,9 @@
   "title": "File:View of Crowd at 1963 March on Washington.jpg",
   "by": "U.S. Information Agency",
   "when": "1963",
-  "ev": "ev-march-on-washington"
+  "ev": "ev-march-on-washington",
+  "stim": "ush8-stimg10",
+  "stitle": "Washington, D.C., August 28, 1963"
  },
  {
   "id": "u8-vietnam-huey",
@@ -679,7 +685,9 @@
   "alt": "Photograph of a fighter jet flying above a desert landscape where columns of black smoke rise from burning oil wells.",
   "title": "File:US Navy F-14A Tomcat flying over burning Kuwaiti oil wells during Operation Desert Storm.JPEG",
   "by": "U.S. Navy",
-  "when": "1991"
+  "when": "1991",
+  "stim": "ush9-stimg7",
+  "stitle": "Kuwait, 1991"
  },
  {
   "id": "u7-nineteenth-picket",
@@ -716,7 +724,9 @@
   "when": "1882",
   "ev": "ev-cahokia",
   "caption": "Monks Mound, the largest earthwork at Cahokia, near present-day St. Louis, in an 1882 illustration made when the site was farmland. Cahokia, a Mississippian city that flourished from about 1050 to 1350 CE, supported thousands of people through maize agriculture and long-distance trade. Exam use: evidence of complex, hierarchical societies in North America before European contact.",
-  "alt": "Black-and-white illustration of a very large, flat-topped earthen mound with terraces, rising above a farm field with trees and a small house."
+  "alt": "Black-and-white illustration of a very large, flat-topped earthen mound with terraces, rising above a farm field with trees and a small house.",
+  "stim": "ush1-stimg5",
+  "stitle": "Monks Mound, Cahokia, illustration of 1882"
  },
  {
   "id": "u1-taos-church",
@@ -737,7 +747,9 @@
   "by": "Wikimedia Commons user Urban (modern map)",
   "when": "2007",
   "caption": "A modern map of the thirteen British colonies around 1775, with their main port cities (Boston, New York, Philadelphia, Baltimore and Charleston), the Appalachian Mountains, the Indian territories to the west and Spanish Louisiana beyond the Mississippi. Exam use: compare the New England, Middle and Southern colonies (economy, labor, religion), and note how the Appalachians and the Proclamation Line of 1763 limited legal settlement westward.",
-  "alt": "Map of eastern North America with the thirteen colonies shaded along the Atlantic coast, five numbered port cities, Indian territories to the west and Louisiana in yellow beyond the Mississippi River."
+  "alt": "Map of eastern North America with the thirteen colonies shaded along the Atlantic coast, five numbered port cities, Indian territories to the west and Louisiana in yellow beyond the Mississippi River.",
+  "stim": "ush2-stimg6",
+  "stitle": "Modern map of the British colonies, about 1775"
  },
  {
   "id": "u3-north-america-1755",
@@ -934,7 +946,9 @@
   "when": "1862",
   "ev": "",
   "caption": "A print celebrating Lincoln's preliminary Emancipation Proclamation of September 22, 1862, issued after the Union victory at Antietam; it shows Lincoln raising his hand above a kneeling formerly enslaved family. The final proclamation (January 1, 1863) freed enslaved people in areas still in rebellion, not in the loyal border states, and allowed Black men to enlist in the Union army. Exam use: emancipation as a war measure; note that the print shows freedom as Lincoln's gift, overlooking the enslaved people who fled to Union lines.",
-  "alt": "Print of Abraham Lincoln standing with one arm raised over a kneeling Black man and a Black woman and children."
+  "alt": "Print of Abraham Lincoln standing with one arm raised over a kneeling Black man and a Black woman and children.",
+  "stim": "ush5-stimg10",
+  "stitle": "Celebratory print, 1862"
  },
  {
   "id": "u6-haymarket",
@@ -971,7 +985,9 @@
   "when": "1913",
   "ev": "",
   "caption": "Workers on the assembly line at Ford's Highland Park plant in Michigan, 1913, the year Ford introduced the moving assembly line. It cut the time needed to build a Model T from hours to minutes, lowered the car's price and, with the $5 daily wage of 1914, helped make automobiles affordable to ordinary families. Exam use: mass production and the consumer economy of the 1920s.",
-  "alt": "Black-and-white photograph of workers in a long factory line assembling car parts, with machinery overhead."
+  "alt": "Black-and-white photograph of workers in a long factory line assembling car parts, with machinery overhead.",
+  "stim": "ush7-stimg15",
+  "stitle": "Ford Highland Park plant, Michigan, 1913"
  },
  {
   "id": "u7-klan-1926",
@@ -1030,7 +1046,9 @@
   "when": "1948",
   "ev": "",
   "caption": "A U.S. C-54 cargo plane lands at Tempelhof airport as Berliners watch during the Berlin Airlift. When the Soviet Union blockaded West Berlin in June 1948, the United States and Britain flew in food and fuel until the blockade ended in May 1949. Exam use: containment without direct war, the division of Germany and the founding of NATO in 1949.",
-  "alt": "Photograph of children and adults standing on a rubble hill watching a large four-engine plane descend over the rooftops."
+  "alt": "Photograph of children and adults standing on a rubble hill watching a large four-engine plane descend over the rooftops.",
+  "stim": "ush8-stimg11",
+  "stitle": "Tempelhof airport, West Berlin, 1948"
  },
  {
   "id": "u8-medicare",
@@ -1054,7 +1072,9 @@
   "when": "July 1973",
   "ev": "",
   "caption": "Cleveland's skyline in haze on a pollution alert day in July 1973, photographed for DOCUMERICA, an Environmental Protection Agency project to record environmental problems. Cleveland was also known for the 1969 fire on the polluted Cuyahoga River. Exam use: the environmental movement, Earth Day (1970), the creation of the EPA (1970) and the Clean Air Act (1970).",
-  "alt": "Color photograph of a city skyline faded behind brown-gray haze."
+  "alt": "Color photograph of a city skyline faded behind brown-gray haze.",
+  "stim": "ush8-stimg12",
+  "stitle": "Cleveland, Ohio, July 1973"
  },
  {
   "id": "u3-wheatley",
@@ -1065,7 +1085,9 @@
   "when": "1773",
   "ev": "",
   "caption": "Frontispiece of Phillis Wheatley's Poems on Various Subjects, Religious and Moral (London, 1773), the first published book of poetry by an African American woman. Wheatley, enslaved in Boston, needed prominent colonists to vouch that she had written the poems. Exam use: Revolutionary-era debates over slavery and natural rights, and the contradictions in early American identity.",
-  "alt": "Engraved portrait of a young Black woman seated at a desk with a quill pen, framed by an oval inscription with her name."
+  "alt": "Engraved portrait of a young Black woman seated at a desk with a quill pen, framed by an oval inscription with her name.",
+  "stim": "ush3-stimg9",
+  "stitle": "Frontispiece of a book of poems, London, 1773"
  },
  {
   "id": "u3-cotton-gin",
@@ -1098,7 +1120,9 @@
   "when": "1847-1852",
   "ev": "",
   "caption": "Frederick Douglass, photographed by Samuel J. Miller between 1847 and 1852. Douglass escaped slavery in 1838, published his Narrative in 1845 and founded the antislavery newspaper The North Star in 1847. He sat for many portraits to show a dignified image of Black Americans. Exam use: African American leadership in the abolition movement and the free Black communities of the North.",
-  "alt": "Daguerreotype portrait of a serious young man with thick dark hair, wearing a dark coat and vest."
+  "alt": "Daguerreotype portrait of a serious young man with thick dark hair, wearing a dark coat and vest.",
+  "stim": "ush4-stimg9",
+  "stitle": "Portrait photograph, 1847-1852"
  },
  {
   "id": "u6-cotton-states-expo",
@@ -1133,7 +1157,9 @@
   "when": "1873",
   "ev": "",
   "caption": "An 1873 print celebrating the Grange (Patrons of Husbandry) with a farmer at the center surrounded by scenes of rural life. The Grange began as a social organization for farmers and became a political force that pushed state laws regulating railroad and grain-elevator rates, upheld in Munn v. Illinois (1877). Exam use: farmers' protests against railroads and monopolies that led to the Populist movement.",
-  "alt": "Decorative print with a central farmer and smaller scenes of farm life and family, under the title Gift for the Grangers."
+  "alt": "Decorative print with a central farmer and smaller scenes of farm life and family, under the title Gift for the Grangers.",
+  "stim": "ush6-stimg11",
+  "stitle": "Print celebrating the Patrons of Husbandry, 1873"
  },
  {
   "id": "u7-naval-conference",

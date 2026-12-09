@@ -15,7 +15,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": "ev-cahokia"
+  "ev": "ev-cahokia",
+  "stim": "ush1-stimg5",
+  "stitle": "Monks Mound, Cahokia, illustration of 1882"
  },
  "u1-casta": {
   "file": "apush/u1-casta.jpg",
@@ -211,7 +213,9 @@
   "license": "PD-self",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush2-stimg6",
+  "stitle": "Modern map of the British colonies, about 1775"
  },
  "u2-triangular-trade": {
   "file": "apush/u2-triangular-trade.jpg",
@@ -445,7 +449,9 @@
   "license": "PD-old-100",
   "loc": "cph.3a40394",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush3-stimg9",
+  "stitle": "Frontispiece of a book of poems, London, 1773"
  },
  "u3-whiskey-rebellion": {
   "file": "apush/u3-whiskey-rebellion.jpg",
@@ -539,7 +545,9 @@
   "license": "PD-US",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush4-stimg9",
+  "stitle": "Portrait photograph, 1847-1852"
  },
  "u4-drunkards-progress": {
   "file": "apush/u4-drunkards-progress.jpg",
@@ -735,7 +743,9 @@
   "license": "PD-old-100-1923",
   "loc": "ppmsca.19391",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush5-stimg10",
+  "stitle": "Celebratory print, 1862"
  },
  "u5-forcing-slavery": {
   "file": "apush/u5-forcing-slavery.jpg",
@@ -1029,7 +1039,9 @@
   "license": "PD-old-100-1923",
   "loc": "pga.04170",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush6-stimg11",
+  "stitle": "Print celebrating the Patrons of Husbandry, 1873"
  },
  "u6-haymarket": {
   "file": "apush/u6-haymarket.jpg",
@@ -1241,7 +1253,9 @@
   "license": "PD-old-70-1923",
   "loc": "cph.3a20510",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush7-stimg15",
+  "stitle": "Ford Highland Park plant, Michigan, 1913"
  },
  "u7-hine-breaker": {
   "file": "apush/u7-hine-breaker.jpg",
@@ -1435,7 +1449,9 @@
   "license": "PD-Art",
   "loc": "ppmsc.03521",
   "nara": "",
-  "ev": "ev-wwi-mobilization"
+  "ev": "ev-wwi-mobilization",
+  "stim": "ush7-stimg13",
+  "stitle": "Recruiting poster, 1917"
  },
  "u7-we-can-do-it": {
   "file": "apush/u7-we-can-do-it.jpg",
@@ -1453,7 +1469,9 @@
   "license": "PD-US-no-notice",
   "loc": "",
   "nara": "",
-  "ev": "ev-wwii-mobilization"
+  "ev": "ev-wwii-mobilization",
+  "stim": "ush7-stimg14",
+  "stitle": "Westinghouse poster, 1942-1943"
  },
  "u7-yalta": {
   "file": "apush/u7-yalta.jpg",
@@ -1491,7 +1509,9 @@
   "license": "PD-USGov-Military-Air_Force",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg11",
+  "stitle": "Tempelhof airport, West Berlin, 1948"
  },
  "u8-cleveland-smog": {
   "file": "apush/u8-cleveland-smog.jpg",
@@ -1509,7 +1529,9 @@
   "license": "PD-USGov-EPA",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush8-stimg12",
+  "stitle": "Cleveland, Ohio, July 1973"
  },
  "u8-cuban-missiles": {
   "file": "apush/u8-cuban-missiles.jpg",
@@ -1585,7 +1607,9 @@
   "license": "PD-USGov-USIA",
   "loc": "",
   "nara": "542045",
-  "ev": "ev-march-on-washington"
+  "ev": "ev-march-on-washington",
+  "stim": "ush8-stimg10",
+  "stitle": "Washington, D.C., August 28, 1963"
  },
  "u8-mccarthy": {
   "file": "apush/u8-mccarthy.jpg",
@@ -1741,7 +1765,9 @@
   "license": "PD-USGov-Military",
   "loc": "",
   "nara": "",
-  "ev": ""
+  "ev": "",
+  "stim": "ush9-stimg7",
+  "stitle": "Kuwait, 1991"
  },
  "u9-katrina": {
   "file": "apush/u9-katrina.jpg",
