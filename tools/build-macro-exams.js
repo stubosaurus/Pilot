@@ -2,7 +2,8 @@
 global.window = global; const fs = require('fs'), vm = require('vm');
 vm.runInThisContext(fs.readFileSync('js/data/courses.js', 'utf8'));
 for (const f of COURSE_META['ap-macro'].files) vm.runInThisContext(fs.readFileSync(f, 'utf8'));
-const Q = QUESTIONS.filter(q => q.c === 'ap-macro' && !q.retired);
+const cap = { 1: 35, 2: 45, 3: 65, 4: 64, 5: 63, 6: 47 }; // items added after the exams were built (commit ccfafc1) are left out so rebuilds stay identical
+const Q = QUESTIONS.filter(q => q.c === 'ap-macro' && !q.retired && !(+q.id.slice(3, 4) in cap && +q.id.slice(-3) > cap[+q.id.slice(3, 4)]));
 const counts = [5, 9, 13, 12, 14, 7]; // 60 MCQ by CED unit weights (midpoints)
 const spread = (xs, n, k) => Array.from({ length: n }, (_, i) => xs[(Math.floor(i * xs.length / n) + k) % xs.length]);
 const frqs = [['mac3-f01', 'mac4-f02', 'mac6-f03'], ['mac5-f01', 'mac2-f01', 'mac4-f03'], ['mac4-f01', 'mac6-f02', 'mac5-f02']];

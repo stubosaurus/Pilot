@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-09: Exam builders fixed: the Macro builder no longer reproduced exams.js after the bank grew (pinned to the items that existed at ccfafc1), and the APUSH builder picked different SAQ/DBQ ids because of file order (FRQ lists pinned). Stored exams unchanged. check.js now fails if exams.js differs from any builder output (tested by altering a pin).
 - 2026-12-09: AP Psychology +5 AAQs (psy{1-5}-f03 on new hypothetical studies psy{1-5}-s11), varying the method: correlational (hearing, stress and colds), experiment (retroactive interference, overjustification), cross-sectional (conservation). Bank now 10 AAQ + 5 EBQ; exams unchanged. check.js, psych-status and browser-check pass.
 - 2026-12-09: AP Psychology +15 data-interpretation MCQs on 5 new hypothetical data tables (psy{1-5}-s10, m063-m065); bank 325 MCQ. Exam builder pinned to the first 62 items per unit so exams rebuild identically. check.js and browser-check pass.
 - 2026-12-09: AP Psychology third full-length exam (ap-psych-3: 75 MCQ, 15 per unit, + psy4-f01 AAQ and psy2-f02 EBQ); exams 1-2 unchanged; no MCQ overlap across the three. check.js and browser-check pass.

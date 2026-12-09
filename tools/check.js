@@ -124,5 +124,9 @@ for (const C of [{ c: 'ap-macro', p: 'mac', n: 6, pts: { long: 10, short: 5 }, l
     if (m.length >= 20 && lg > m.length * 0.4) bad(`${C.label} unit ${u + 1}: key is the longest choice in ${lg}/${m.length} MCQs (max 40%)`); }
   ok(`${C.c}: ${ms.filter(q => q.type !== 'frq').length} MCQ/numeric, ${ms.filter(q => q.type === 'frq').length} FRQ, ${ctx.HIST.cards.filter(x => x.c === C.c).length} cards, ${Object.keys(ctx.HIST.stims).filter(k => k.startsWith(C.p + '-')).length} figures`); }
 
+for (const b of ['apush', 'macro', 'psych']) { // exams.js must equal what each builder prints, so a growing bank cannot silently change an exam
+  const out = JSON.parse('[' + execFileSync('node', [path.join(__dirname, `build-${b}-exams.js`)], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }) + ']');
+  out.forEach(x => { if (JSON.stringify(x) !== JSON.stringify((ctx.EXAMS || []).find(e => e.id === x.id))) bad(`exam ${x.id}: differs from tools/build-${b}-exams.js output`); });
+}
 if (errs.length) { console.error(errs.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 console.log('All checks passed');
