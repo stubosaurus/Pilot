@@ -6,7 +6,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (private artifact, not a deployment): claude.ai artifact "PolyFive preview", version 1796798249-9deb (updated by Claude only).
+- Preview (private artifact, not a deployment): claude.ai artifact "PolyFive preview", version 1796798760-deb2 (updated by Claude only).
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
@@ -32,14 +32,14 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-No unblocked high-priority items remain for Macro or APUSH beyond expert review (owner). Options: Macro mixed-review set in outro (docs/ap-macro-drafts/outro.md) with worked FRQs; AP Bio maintenance (check.js warnings, distractor quality). Owner decides on other courses.
+Unblocked backlog is done. Optional next work: AP Bio per-choice explanations (split each `exp` into four `why` entries); Macro outro worked FRQs; APUSH Columbus translation once archive.org is reachable. Owner decisions pending: expert review, deployment, which course comes next.
 
 ## 5. Tests (latest run)
 - `node tools/check.js`: all passed (2026-12-09).
 - `node tools/macro-status.js`: 0 short; key-longest 20-37% per unit.
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
-- Verified commit: 0cbebdc (2026-12-09; check.js, macro-status, apush-status/quality, browser-check all passed).
+- Verified commit: 7a7782f (2026-12-09; check.js, macro-status, apush-status/quality, browser-check all passed).
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.
