@@ -13,7 +13,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 |---|---|---|---|
 | AP US History | draft (content-complete; awaiting human expert review) | 9 units, guide ~112k words, 684 MCQ, 72 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 385 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
 | AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~22.3k words, 364 MCQ/numeric (46 read graphs, 43 calculations), 20 FRQ (10 with model graphs), 15 graphs, 62 flashcards, 3 exams | macro-status 0 short; check.js key-length and schema |
-| AP Psychology | draft (content targets met; awaiting expert review) | 5 units, 35 topics, guide 21k words, 310 MCQ (79 stimulus/diagram), 5 AAQ + 5 EBQ, 18 diagrams, 107 cards, 3 exams | check.js, psych-status 0 short, browser-check |
+| AP Psychology | draft (content targets met; awaiting expert review) | 5 units, 35 topics, guide 21k words, 325 MCQ (94 stimulus/diagram), 5 AAQ + 5 EBQ, 18 diagrams, 107 cards, 3 exams | check.js, psych-status 0 short, browser-check |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | Others (Chem, Phys 1, Calc AB, Stats, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 

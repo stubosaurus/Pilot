@@ -164,7 +164,8 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [x] Diagrams (original SVG) as guide figures and MCQ stimuli; flashcards >= 15 per unit (18 diagrams via tools/psych-diagrams.js, rendered and checked; 107 cards, 2026-12-09).
 - [x] 2 full-length exams (tools/build-psych-exams.js; 75 MCQ + AAQ + EBQ each, no overlap; browser axe pass, 2026-12-09).
 - [x] Third full exam (tools/build-psych-exams.js; exams 1-2 unchanged, no MCQ overlap across 3; check.js, browser-check 2026-12-09).
-- [ ] Human expert review (owner); more data-interpretation items.
+- [x] 15 data-interpretation MCQs on 5 new original data tables (one per unit: sleep restriction, serial position, reinforcement schedules, bystander group size, depression treatment). Verified 2026-12-09: check.js, browser-check.
+- [ ] Human expert review (owner).
 - [x] APUSH Columbus excerpt: labeled paraphrase (2026-12-09; exact translation unverifiable from this network). Verified: check.js.
 
 ### Phase 2e: Visual refinement (owner, 2026-12-09; start at the next weekly usage reset)

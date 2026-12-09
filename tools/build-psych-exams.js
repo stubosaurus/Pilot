@@ -2,7 +2,7 @@
 global.window = global; const fs = require('fs'), vm = require('vm');
 vm.runInThisContext(fs.readFileSync('js/data/courses.js', 'utf8'));
 for (const f of COURSE_META['ap-psych'].files) vm.runInThisContext(fs.readFileSync(f, 'utf8'));
-const Q = QUESTIONS.filter(q => q.c === 'ap-psych' && !q.retired);
+const Q = QUESTIONS.filter(q => q.c === 'ap-psych' && !q.retired && +q.id.slice(-3) <= 62); // exams draw on the first 62 items per unit so rebuilds stay identical
 const counts = [15, 15, 15, 15, 15]; // 75 MCQ; each unit is 15-25% of the exam
 const spread = (xs, n, k) => Array.from({ length: n }, (_, i) => xs[(Math.floor(i * xs.length / n) + k) % xs.length]);
 const frqs = [['psy1-f01', 'psy3-f02'], ['psy2-f01', 'psy5-f02'], ['psy4-f01', 'psy2-f02']], offs = [0, 2, 1]; // exams 1-2 unchanged; offset 1 fits between them
