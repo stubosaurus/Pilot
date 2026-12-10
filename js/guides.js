@@ -4,7 +4,16 @@ const { R, A, on, ic, esc, pct, commit, day, int } = window.APX;
 const st = () => window.APX.S, $ = s => document.querySelector(s), app = $('#app');
 // ---------- guides ----------
 window.GUIDES = window.GUIDES || {};
-const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[\[(ev-[a-z0-9-]+)\]\]/g, (_, e) => `<a class="evl" href="#/evidence/apush?e=${e}">${esc(window.HIST?.evidence.find(x => x.id === e)?.name || e)}</a>`).replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(>"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?'’<]|$)/g, '$1<i>$2</i>');
+const evName = e => esc(window.HIST?.evidence.find(x => x.id === e)?.name || e);
+// Evidence-bank links ([[ev-id]]) are pulled out of the sentence and shown as chips after the block, so they never read as stray words.
+const evA = e => `<a class="evl" href="#/evidence/apush?e=${e}">${evName(e)}</a>`;
+const EVR = /(^|\S+)((?:[ ,]*\[\[ev-[a-z0-9-]+\]\])+),?/g, LEAD = /^(|see|and|or|with|compare|use|cite|also|the|a|an|of|in|by|to|from|for|-)$/i;
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(>"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?'’<]|$)/g, '$1<i>$2</i>');
+// Evidence-bank links ([[ev-id]]): a trailing citation is moved out of the sentence and shown as chips after the block,
+// so it never reads as stray words; a link used as a noun ("See [[ev-x]] and [[ev-y]].") stays in place as a chip.
+const inl = s => { const ev = []; s = String(s).replace(EVR, (m, w, links) => LEAD.test(w.replace(/\W/g, '')) ? m : (links.replace(/\[\[(ev-[a-z0-9-]+)\]\]/g, (_, e) => (ev.push(e), '')), w));
+  const h = fmt(s).replace(/\[\[(ev-[a-z0-9-]+)\]\]/g, (_, e) => evA(e));
+  return ev.length ? `${h} <span class="evs"><span class="sr-only">Evidence entries:</span>${[...new Set(ev)].map(evA).join('')}</span>` : h; };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 // Markdown subset: # unit/section (TOC), ## subsection (TOC), ### heading, - / 1. lists (2-space nesting),
 // | tables |, > [!key|example|warn|tip] Title callouts, ??? question + ": answer" lines, **bold**, *italic*, `code`.

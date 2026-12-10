@@ -301,3 +301,4 @@ details.model{margin-top:10px}details.model summary{cursor:pointer;font-weight:6
 .tl{position:relative;margin:16px 0}.tli{display:grid;grid-template-columns:6.5rem 1fr;gap:12px;border-left:2px solid var(--line);padding-left:16px}.tly{padding-top:12px;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
 .tld h2{margin:24px 0 4px;color:var(--acc)}.tlc{display:block;margin-top:2px}
 @media(max-width:640px){.tli{grid-template-columns:1fr;gap:0}.tly{padding-top:8px}}
+.guide article .evs{display:inline}.guide article a.evl{display:inline-block;margin:2px 4px 0 0;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:.8125rem;line-height:1.6;color:var(--muted);text-decoration:none;vertical-align:1px}.guide article a.evl:hover{border-color:var(--acc);color:var(--text)}
