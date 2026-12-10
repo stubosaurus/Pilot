@@ -156,6 +156,8 @@ The **distribution** of a variable tells what values it takes and how often. Des
 | **Variability** | How spread out the values are (range, IQR, standard deviation) |
 | **Unusual features** | **Outliers** (values unusually far from the rest), **gaps** (intervals with no data), **clusters** (groups of values separated by gaps) |
 
+!fig ap-stats/shapes.svg | Three common shapes. Skew is named for the side of the long tail. || Three histograms: a symmetric mound in the middle; a skewed-right histogram with tall bars on the left and a long tail to the right; a skewed-left histogram with tall bars on the right and a long tail to the left. || 440x300 || Original diagram by PolyFive.
+
 Skew is named for the **tail**, not the peak. Household incomes are skewed right: most values are moderate, and a few very large incomes stretch the right tail. Scores on an easy test are often skewed left: most students score high, and a few low scores form a left tail.
 
 > [!example] Describing a distribution
@@ -210,6 +212,8 @@ Removing 55 changes the mean from 22 to about 18.3 minutes and s from about 13.2
 ## 1.8 Graphical Representations of Summary Statistics for One Quantitative Variable
 
 A **boxplot** displays the **five-number summary**: minimum, Q1, median, Q3, maximum. The box runs from Q1 to Q3 (the middle 50% of the data) with a line at the median. Whiskers extend to the minimum and maximum, each covering about 25% of the data. When there are outliers, the whiskers stop at the most extreme values that are not outliers, and outliers are marked individually (often with an asterisk or dot).
+
+!fig ap-stats/boxplot.svg | Boxplot of the ten commute times from 1.7: the whisker stops at 30, the largest value inside the upper fence of 40, and 55 is plotted as an outlier. || Boxplot on a scale from 0 to 60 minutes: left whisker from 8 to 15, box from 15 to 25 with the median line at 19, right whisker from 25 to 30, a dashed upper fence at 40, and an asterisk marking an outlier at 55. || 440x270 || Original diagram by PolyFive.
 
 **Shape from summary statistics.** In a roughly symmetric distribution the mean and median are close. In a **right-skewed** distribution the long right tail pulls the mean **above** the median; in a **left-skewed** distribution the mean is usually **below** the median. On a boxplot, skew shows as a longer whisker and a longer side of the box on the side of the tail.
 
@@ -349,6 +353,8 @@ A **control group** gives a baseline. It may receive a **placebo**, an inactive 
 | **Randomized block** | Group units into **blocks** of similar units (by a variable that affects the response), then randomly assign treatments **within each block** | Separates variation due to the blocking variable, giving more precise comparisons |
 | **Matched pairs** | A block design with two treatments: pairs of similar units, one treatment each at random, or each unit gets both treatments in random order | Controls for individual differences; very precise for two treatments |
 
+!fig ap-stats/block-design.svg | A randomized block design for the fertilizer example: treatments are randomly assigned within each block. || Flowchart: 40 garden plots split into Block 1, 20 plots in full sun, and Block 2, 20 plots in shade. Within each block a random assignment sends 10 plots to fertilizer A and 10 to fertilizer B. Growth is compared within each block. || 440x300 || Original diagram by PolyFive.
+
 > [!example] Blocking
 > To compare two fertilizers on 40 plots, half in full sun and half in shade: form a sun block and a shade block, then randomly assign each fertilizer to 10 plots within each block. Sunlight's effect on growth is then separated from the fertilizer comparison.
 
@@ -388,6 +394,8 @@ A **two-way table** (contingency table) counts observational units by two catego
 - **Side-by-side bar chart**: bars for each category of one variable, grouped by the other.
 - **Segmented (stacked) bar chart**: one bar per group, each scaled to 100% and divided into segments by the other variable's categories. Best for comparing *proportions* across groups.
 - **Mosaic plot**: a segmented bar chart whose bar *widths* are proportional to group sizes, so it shows both the conditional proportions and how large each group is.
+
+!fig ap-stats/segmented-bar.svg | Segmented bar chart of the running example: 60% of 9th graders and 40% of 12th graders play a sport. || Two bars scaled to 100%. The 9th-grade bar is shaded 60% for plays a sport and 40% for does not; the 12th-grade bar is shaded 40% for plays and 60% for does not. || 440x275 || Original diagram by PolyFive.
 
 Two variables are **associated** if the distribution of one differs across the categories of the other. If the segmented bars for 9th and 12th graders were divided at the same height, grade and sport participation would show no association in this sample.
 
@@ -589,6 +597,8 @@ A **normal distribution** is continuous, unimodal, symmetric and bell-shaped, co
 
 **Empirical rule (68–95–99.7).** In a normal distribution about 68% of values lie within 1 standard deviation of the mean, about 95% within 2, and about 99.7% within 3.
 
+!fig ap-stats/normal-empirical.svg | The empirical rule for a normal distribution. || Bell-shaped normal curve with the mean in the center. The region within 1 standard deviation is shaded darkest and labeled 68%; lighter shading marks about 95% within 2 standard deviations and about 99.7% within 3. || 440x290 || Original diagram by PolyFive.
+
 **Calculations.** Use z = (x − mu)/sigma with a table, or technology (normalcdf for areas, invNorm for boundaries). Suppose adult heights in a population are modeled as N(64.5, 2.5) inches (a hypothetical model).
 - P(X > 68): z = (68 − 64.5)/2.5 = 1.4; the area to the right is about 0.081.
 - P(62 < X < 67): within 1 SD of the mean, about 0.68.
@@ -617,6 +627,8 @@ A **sampling distribution** is the distribution of a statistic (such as a sample
 **Randomization distribution.** In an experiment, re-randomize: repeatedly shuffle the observed responses between the treatment groups at random, recompute the statistic (for example, the difference in group means) each time, and graph the results. This approximates the sampling distribution of the statistic if the treatment had no effect; an observed difference far out in its tail is evidence of a real effect.
 
 **Central limit theorem (CLT).** The sampling distribution of the mean of a random sample is approximately normal in shape, and the approximation improves as the sample size grows, even when the population itself is not normal. (Units 3 and 4 give the mean and standard deviation of these sampling distributions: for example, the standard deviation of x-bar is sigma/sqrt(n).)
+
+!fig ap-stats/clt.svg | The central limit theorem: means of samples of 36 from a strongly skewed population have an approximately normal distribution with the same center and a much smaller spread. || Left: a strongly right-skewed population curve with its mean marked. Right: a narrow, symmetric, bell-shaped curve for the sample means, centered at the same mean. || 440x285 || Original diagram by PolyFive.
 
 > [!warn] Common confusions
 > - Three distributions are easy to mix up: the **population** distribution (all individuals), the distribution of **one sample's data**, and the **sampling distribution** of a statistic (one value per sample). The CLT is about the third.
@@ -700,6 +712,8 @@ This is the **one-sample z-interval for a proportion**.
 
 **Interpreting the confidence level:** "If we took many random samples of 500 voters and built a 95% interval from each, about 95% of those intervals would capture the true proportion." The 95% describes the **method**, not one interval.
 
+!fig ap-stats/ci-capture.svg | Twenty 95% intervals from twenty random samples. Each interval either captures p or misses it; in the long run about 95% capture it. || Twenty horizontal confidence intervals stacked vertically around a dashed vertical line marking the true proportion p. Nineteen intervals cross the line; one, shown in a different color, lies entirely to the right of it and misses p. || 440x290 || Original diagram by PolyFive.
+
 **Justifying a claim.** Values inside the interval are plausible; values outside are not. Because the whole interval (0.537, 0.623) lies above 0.50, the data give convincing evidence that a majority supports the measure. If the interval contained 0.50, a majority would be plausible but not established.
 
 **What changes the width.**
@@ -746,6 +760,8 @@ The **null distribution** is the distribution of the test statistic assuming H0 
 A p-value can also be estimated from a **simulated** null distribution: the proportion of simulated statistics as extreme as the observed one.
 
 **Interpretation template:** "Assuming the true proportion of all district students who walk is 0.30, there is a 0.010 probability of getting a sample proportion of 0.387 or higher in a random sample of 150 students."
+
+!fig ap-stats/p-value.svg | The p-value for the walking test in 3.7 is the area to the right of the observed z = 2.32 under the null distribution. || Standard normal curve labeled as the null distribution of z assuming H0: p = 0.30. A vertical line marks the observed z of 2.32, and the small area to its right is shaded and labeled p-value of about 0.010. || 440x275 || Original diagram by PolyFive.
 
 Small p-values mean the observed result would be **unusual** if H0 were true, so they give evidence for Ha; the smaller, the more convincing. A large p-value means the result is consistent with H0. It does **not** show H0 is true.
 
@@ -1141,6 +1157,8 @@ A **residual** is the prediction error for one point:
 residual = observed y − predicted y = y − y-hat
 
 A **positive** residual means the model **underpredicted** (the point lies above the line); a **negative** residual means it **overpredicted** (the point is below). For the student with 5 hours and a score of 71: y-hat is about 73.19, so the residual is 71 − 73.19, about −2.19 points: the model overestimated this student's score by about 2.2 points.
+
+!fig ap-stats/regression-residuals.svg | The running example with its least-squares line. Each dashed segment is a residual; the student at 5 hours lies 2.19 points below the line. || Scatterplot of test score (50 to 90) against hours of practice (0 to 8) for 8 students. The points rise steadily close to an upward-sloping line labeled y-hat = 53.79 + 3.881x. Short dashed vertical segments connect each point to the line; the point at 5 hours is labeled residual −2.19. || 440x300 || Original diagram by PolyFive.
 
 A **residual plot** graphs the residuals against x (or against the predicted values). It is the main check of whether a line is appropriate:
 - **No pattern** (random scatter around 0): a linear model is appropriate.
