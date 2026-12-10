@@ -20,7 +20,10 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
    - [x] Root cause 1: evidence citations rendered as stray inline text; renderer now shows chips after the sentence (verified: screenshot of APUSH 6.11, browser-check incl. axe passed 2026-12-10).
    - [x] Root cause 2: duplicated skeleton+expansion topics; APUSH 4.6, 4.8–4.13, 6.5–6.9, 6.11–6.13 rewritten, 6.1–6.4, 6.10, 3.9, 4.5, 4.7 edited (verified: check.js, guide-lint 0 errors, apush-status, render check).
    - [x] guide-lint fixed and enforced in check.js; standard added to AGENTS.md/CLAUDE.md.
-   - [ ] Full read-through and fact check: APUSH Units 1–3, 5, 7–9; then Bio, Macro, Psych (log each topic in docs/guide-quality.md).
+   - [x] APUSH Unit 5 read in full; Units 1–3, 7–9 fact-swept (scripted date check) and sampled (2026-12-10).
+   - [x] Macro: 15 graphs and 46 numeric answers verified; two duplicate items replaced; near-dupes.js covers numeric items (check.js, near-dupes 0 pairs >= 0.75).
+   - [x] Psych: 18 diagrams verified, disputed findings reviewed, ethics expanded, 14 MCQs sampled (check.js, psych-status).
+   - [ ] Line-by-line reads still open: APUSH 1–3 and 7–9, Macro Units 1 and 6, remaining Psych topics, Bio.
    - [ ] Propagation check of corrected facts into MCQs/FRQs/cards for each unit as it is read.
 -4. **Critical (owner, 2026-12-09)** [content targets met 2026-12-09; maintain] AP Psychology to the Bio/APUSH/Macro standard per docs/psych-plan.md (Phase 2d): 100% of the fall 2024 CED (5 units, 35 topics), guide, 300 MCQ, AAQ/EBQ FRQs, flashcards, diagrams, research-method examples, 2 exams. Also finish: [x] AP Bio per-choice explanations (2026-12-09, check.js), [x] per-choice explanations for every other legacy bank (171 MCQs, 2026-12-09, check.js rule), [x] Macro worked FRQs (2026-12-09, check.js + browser-check, render verified), [x] APUSH Columbus excerpt (labeled paraphrase, 2026-12-09).
 -3. **High (owner, 2026-12-09; next weekly usage cycle)** Site-wide visual refinement (Phase 2e): run /unslop; typography, spacing, navigation, layout and hierarchy; dashboards, course pages, guides, quizzes, progress; upgrade graphics and interactive visuals; mobile and theme consistency; a distinctive PolyFive identity (DESIGN.md wins). Judge rendered pages (screenshots at 1280/390), keep all functionality and content.
