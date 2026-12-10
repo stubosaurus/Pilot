@@ -6,7 +6,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796829749-c7e5 (218c07e) (updated by Claude only).
+- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796942751-c4fc (updated by Claude only).
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
@@ -32,6 +32,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Psychology (maintain; expert review pending) | Claude | done | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
 | AP Bio per-choice explanations (audit: 186 MCQs; 1 stale letter fixed, 10 explanations completed; every distractor now addressed; check.js flags stale key letters) | Claude | done | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
 | Macro worked FRQs in outro | Claude | done | docs/ap-macro-drafts/outro.md | — |
+| Guide quality audit (owner 2026-12-10; docs/guide-quality.md). Done: renderer fix, APUSH Units 4 and 6 rewrites, lint in CI. Next: read-through of APUSH Units 1–3, 5, 7–9, then Bio, Macro, Psych | Claude | in progress | docs/*-drafts/, js/guides/, tools/guide-lint.js, docs/guide-quality.md | integration |
 | AP Statistics rebuild to the Psych/Macro standard (owner, 2026-12-09). CB revised the course for 2026-27: 5 units (1 One-Variable Data and Collecting Data 20-30%; 2 Probability, Random Variables, Distributions 15-25%; 3 Inference: Proportions 15-25%; 4 Inference: Means 10-20%; 5 Regression Analysis 10-20%), per apcentral.collegeboard.org/courses/ap-statistics. Next: topic list from the Course at a Glance PDF, then docs/stats-plan.md | Claude | in progress | docs/stats-plan.md, docs/ap-stats-drafts/, js/data/stats/, js/data/courses.js (ap-stats rows), js/guides/ap-stats.js, img/ap-stats/ | integration |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
@@ -39,6 +40,8 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
+Guide quality audit (Task board): continue the APUSH read-through with Unit 5, logging each topic in docs/guide-quality.md; then Units 1–3, 7–9, Bio, Macro, Psych. Stats rebuild resumes afterwards.
+
 Unblocked backlog is done (2026-12-09): Bio and all older banks explain every choice; older banks have balanced key positions and no key-length give-aways; 15 near-duplicates retired; APUSH/Macro/Psych have no shared explanations; Macro worked FRQs and 13 graph MCQs added. check.js enforces all of these. Columbus excerpt is now a labeled paraphrase. Owner decisions pending: expert review, deployment, which course comes next.
 
 ## 5. Tests (latest run)
