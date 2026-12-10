@@ -184,6 +184,15 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 - [ ] Educational visuals upgraded (diagrams, charts, maps, interactive figures); consistent across courses.
 - [ ] Mobile responsiveness and theme consistency verified (browser-check, axe, contrast).
 
+### Phase 2f: AP Statistics rebuild (owner, 2026-12-09; spec docs/stats-plan.md)
+- [x] Plan: revised CED (effective fall 2026), 5 units, 55 topics, exam format, targets, schema (docs/stats-plan.md; topic list read from the CED PDF 2026-12-10).
+- [ ] Data scaffold: js/data/stats/core.js, courses.js units and files, old 9-unit items retired (ids kept), tools/stats-status.js, check.js rules.
+- [ ] Guide: 55 topics, worked examples, self-tests (docs/ap-stats-drafts).
+- [ ] Bank: >= 40 MCQ per unit with per-choice explanations, 2 sets of 3; >= 8 FRQs (10-point rubrics).
+- [ ] Diagrams (original SVG) and flashcards >= 15 per unit.
+- [ ] 2 full exams (42 MCQ + 4 FRQ).
+- [ ] Human expert review (owner).
+
 ### Phase 3: Pre-launch
 - Goal: the site can go public legally, technically and for accessibility.
 - Dependencies: Phase 2 content for any course shown as ready; docs/LAUNCH_CHECKLIST.md Unresolved section.

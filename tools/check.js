@@ -107,14 +107,14 @@ ok(`guides: ${COURSES.length} checked`);
     m.forEach(q => { const o = Math.max(...q.ch.filter((_, k) => k !== q.a).map(c => c.length)); if (q.ch[q.a].length > 1.5 * o) bad(`${q.id}: key over 1.5x the longest distractor`); }); }
   const kind = k => us.filter(q => q.kind === k).length;
   ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.filter(x => x.c === "apush").length} extra cards, ${Object.keys(H.stims).filter(k => !/^(mac|psy)-/.test(k)).length} stimuli`); }
-// AP Macroeconomics and AP Psychology: schema, duplicates, answer-length balance (docs/macro-plan.md, docs/psych-plan.md)
-for (const C of [{ c: 'ap-macro', p: 'mac', n: 6, pts: { long: 10, short: 5 }, label: 'Macro' }, { c: 'ap-psych', p: 'psy', n: 5, pts: { aaq: 7, ebq: 7 }, label: 'Psych' }]) {
+// AP Macroeconomics, AP Psychology and AP Statistics: schema, duplicates, answer-length balance (docs/macro-plan.md, docs/psych-plan.md, docs/stats-plan.md)
+for (const C of [{ c: 'ap-macro', p: 'mac', n: 6, pts: { long: 10, short: 5 }, label: 'Macro' }, { c: 'ap-psych', p: 'psy', n: 5, pts: { aaq: 7, ebq: 7 }, label: 'Psych' }, { c: 'ap-stats', p: 'sta', n: 5, pts: { fq1: 10, fq2: 10, fq3: 10, fq4: 10 }, label: 'Stats' }]) {
   const ms = QUESTIONS.filter(q => q.c === C.c && !q.retired), norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), seen = new Map(), ids = new Set();
-  if (!ms.length) continue;
+  if (!ms.some(q => q.id.startsWith(C.p))) continue; // course not rebuilt yet (only legacy items loaded)
   for (const q of ms) { const tag = q.id;
     if (!new RegExp(`^${C.p}[1-${C.n}]-(m\\d{3}|f\\d{2})$`).test(q.id) || +q.id[C.p.length] !== q.u + 1) bad(`${tag}: ids are ${C.p}<unit>-m### or ${C.p}<unit>-f##`);
     if (ids.has(q.id)) bad(`${tag}: duplicate id`); ids.add(q.id);
-    if (!new RegExp(`^${q.u + 1}\\.[1-9]$`).test(q.t)) bad(`${tag}: topic ${q.t} not in unit ${q.u + 1}`);
+    if (!new RegExp(`^${q.u + 1}\\.[1-9]\\d?$`).test(q.t)) bad(`${tag}: topic ${q.t} not in unit ${q.u + 1}`);
     const k = norm(q.q); if (seen.has(k)) bad(`${tag}: duplicate of ${seen.get(k)}`); else seen.set(k, tag);
     if (q.s && !ctx.HIST.stims[q.s]) bad(`${tag}: missing stimulus ${q.s}`);
     if (q.type === 'mcq') { if (q.ch.length !== 4 || q.why?.length !== 4 || q.why.some(w => String(w).trim().length < 20)) bad(`${tag}: needs 4 choices and 4 explanations`);
