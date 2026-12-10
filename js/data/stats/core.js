@@ -1,7 +1,7 @@
 // AP Statistics data helpers (see docs/stats-plan.md). Classic script; loaded before js/data/stats/u*.js.
 (function () {
   const Q = window.QUESTIONS = window.QUESTIONS || [], L = 'ABCD';
-  Q.forEach(q => { if (q.c === 'ap-stats') q.retired = true; }); // old 9-unit (pre-2026) items, kept so old bookmarks resolve
+  Q.forEach(q => { if (q.c === 'ap-stats') { q.retired = true; q.u = Math.min(q.u, 4); } }); // old 9-unit (pre-2026) items, kept so old bookmarks resolve; unit clamped to the 5-unit course
   const H = window.HIST = window.HIST || { stims: {}, evidence: [], cards: [] };
   const un = o => ({ c: 'ap-stats', u: o.u - 1, t: o.t, d: o.d || 2 });
   // MCQ: author the key anywhere; it moves to a position fixed by the id so keys stay balanced and stable.

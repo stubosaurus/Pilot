@@ -118,7 +118,7 @@ for (const C of [{ c: 'ap-macro', p: 'mac', n: 6, pts: { long: 10, short: 5 }, l
     const k = norm(q.q); if (seen.has(k)) bad(`${tag}: duplicate of ${seen.get(k)}`); else seen.set(k, tag);
     if (q.s && !ctx.HIST.stims[q.s]) bad(`${tag}: missing stimulus ${q.s}`);
     if (q.type === 'mcq') { if (q.ch.length !== 4 || q.why?.length !== 4 || q.why.some(w => String(w).trim().length < 20)) bad(`${tag}: needs 4 choices and 4 explanations`);
-      if (new Set(q.ch.map(norm)).size !== 4) bad(`${tag}: repeated choice`);
+      if (new Set(q.ch.map(c => c.toLowerCase().replace(/\s+/g, ' ').trim())).size !== 4) bad(`${tag}: repeated choice`); // symbols matter in math choices
       const o = Math.max(...q.ch.filter((_, k) => k !== q.a).map(c => c.length)); if (q.ch[q.a].length > 1.5 * o) bad(`${tag}: key over 1.5x the longest distractor`); }
     if (q.type === 'frq') { const pts = q.rubric.reduce((s, r) => s + r[0], 0); if (pts !== C.pts[q.kind]) bad(`${tag}: ${q.kind} worth ${pts} points`); if (String(q.sample || '').length < 300) bad(`${tag}: model response too short`); } }
   for (let u = 0; u < C.n; u++) { const m = ms.filter(q => q.type === 'mcq' && q.u === u), lg = m.filter(q => { const l = q.ch.map(c => c.length), x = Math.max(...l); return l[q.a] === x && l.filter(y => y === x).length === 1; }).length;
