@@ -2676,7 +2676,7 @@ Expanded democracy produced the mass parties that struggle over slavery's expans
 
 ### Exam angle
 - **Measure the change:** turnout in presidential elections rose from roughly a quarter of eligible voters in 1824 to over half in 1828 and about 80 percent in 1840, as property requirements fell and parties mobilized voters.
-- **Complexity:** a strong thesis says democracy expanded for white men while it narrowed for free Black men and stayed closed to women and Native peoples. Pennsylvania's 1838 constitution, which gave the vote to all adult white men while taking it from Black men, captures both trends in one document.
+- **Complexity:** a strong thesis says democracy expanded for white men while it narrowed for free Black men and stayed closed to women and Native peoples. Pennsylvania's 1838 constitution, which restricted voting to "white" men and so stripped the vote from Black men who had exercised it, shows how expansion for white men and exclusion of Black men went together.
 - **Comparison:** compare the Democrats (limited federal economic role, Western and Southern farmers, urban workers, immigrants) with the Whigs (American System, moral reform, business and evangelical voters).
 
 ### Evidence for essays
