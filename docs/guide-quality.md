@@ -41,8 +41,19 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | Endosymbiotic theory | edited | Ancestry of each organelle, order of acquisition, exam tip |
 | Rest | lint only | Concise review-sheet style; full read-through pending |
 
-### AP Macroeconomics, AP Psychology
-Lint only (0 errors; near-repeat warnings in Macro are deliberate parallel cases). Full read-through pending.
+### AP Macroeconomics (2026-12-10)
+| Item | Status | Notes |
+|---|---|---|
+| All 15 graphs | verified | Rendered contact sheet: axes, curve slopes, shift directions, equilibrium and gap labels all correct |
+| All 46 numeric items | verified | Each answer recomputed by hand from the stem |
+| Units 3, 4, 5 (5.2–5.3), Unit 2 data | reviewed | Accurate; current Fed framework (ample reserves 2019, 0% reserve requirement and M1 redefinition in 2020); worked examples recomputed |
+| FRQs mac4-f01, f02 | verified | Rubric math and directions correct |
+| mac2-m052, mac2-m053 | fixed | Near-identical to mac2-m034 and mac2-m007; rewritten to test nominal GDP from the deflator and solving for investment |
+| Root cause | fixed | tools/near-dupes.js ignored numeric items; now included |
+| Units 1, 6 | lint only | Sampled; full read pending |
+
+### AP Psychology
+Lint only (0 errors). Audit in progress.
 
 ## Unresolved
 - Line-by-line reading of APUSH Units 1–3, 7–9 (sampled and fact-swept only); Bio, Macro and Psych audits in progress.
