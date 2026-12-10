@@ -28,8 +28,8 @@ for (const id of ids) {
     if ((m = l.match(/^(#{1,6})([^#\s])/))) E(n, 'heading without space');
     if ((m = l.match(/^# (.*)/))) { closeTopic(); if (!/^Unit \d+ — /.test(m[1]) && !/^(Introduction|Overview|Exam|How|Appendix|Glossary|Final|Course|About|Review)/i.test(m[1])) W(n, `unit heading "${m[1]}" not "Unit N — Title"`); unit++; return; }
     if ((m = l.match(/^## (.*)/))) { closeTopic(); topic = { title: m[1], n, w: 0, ev: new Map(), sent: [], h3: new Set() }; return; }
-    if ((m = l.match(/^###+ (.*)/))) { closeSub(); if (topic) { const t = m[1].toLowerCase(); if (topic.h3.has(t)) E(n, `duplicate subheading "${m[1]}" in topic`); topic.h3.add(t); } sub = { title: m[1], n, prose: 0 }; return; }
-    if (/^\|/.test(l) && !/^\|[\s|:-]+\|?\s*$/.test(l)) { if (sub) sub.prose += words(l).length; return; }
+    if ((m = l.match(/^###+ (.*)/))) { closeSub(); if (topic) { const t = m[1].toLowerCase(); if (topic.h3.has(t)) E(n, `duplicate subheading "${m[1]}" in topic`); if (topic.h3.has('connections') && !/exam|evidence|key terms|quick|summary|connect|practice|self-test|common/i.test(t)) W(n, `content subsection "${m[1]}" after Connections: possible appended second pass`); topic.h3.add(t); } sub = { title: m[1], n, prose: 0 }; return; }
+    if (/^\|/.test(l) && !/^\|[\s|:-]+\|?\s*$/.test(l)) { const tw = words(l).length; if (sub) sub.prose += tw; if (topic) topic.w += tw; return; }
     if (/^(!fig|!img)/.test(l) || !l.trim()) return;
     if (/^\?\?\? /.test(l) && !/^: /.test(lines[k + 1] || '')) E(n, 'self-test question without ": answer" on next line');
     const body = l.replace(/^(> ?(\[![a-z]+(\|[a-z]+)?\])?|[-*] |\d+\. |\?\?\? |: )/, '');

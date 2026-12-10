@@ -1,0 +1,46 @@
+# Study guide quality: procedure and audit log
+
+Owner directive 2026-12-10: comprehensive editorial and accuracy audit of all developed guides (APUSH first, then Bio, Macro, Psych). Passing automated checks is not proof that a guide is error-free.
+
+## Procedure (every course, existing and new)
+1. **Automated pass.** `node tools/guide-lint.js <course>` (also run by check.js; errors fail CI). Errors: malformed or duplicate headings, doubled words, unbalanced bold, orphan self-tests, repeated sentences or paragraphs. Warnings, reviewed by hand: repeated evidence citations in one topic (the strongest sign of a duplicated second pass), content after a "Connections" subsection, near-repeat sentences, thin subsections, stock AI phrasing, short topics.
+2. **Structure.** Each topic is one coherent pass: Context (why it matters), content subsections, Common confusions, Exam angle (how it is tested, not a recap), Evidence, Summary, self-tests. Never append an expansion that repeats earlier subsections; merge and revise in place.
+3. **Accuracy.** Check each date, name, number, court case, law and quotation against the CED, OpenStax, government archives (Avalon, National Archives, Census) or standard references. Label approximate figures. Unverified quotations go to docs/apush-unverified-quotes.md.
+4. **Depth.** Ask whether a student could answer an SAQ/FRQ on the topic from the guide alone: causes, effects, significance, specific evidence, comparisons, misconceptions. Word count is not the measure.
+5. **Propagation.** When a fact changes, grep the course's MCQs, FRQs, evidence entries, cards and captions for the same claim and fix them.
+6. **Render check.** Open the changed section in the browser (evidence chips, tables, callouts, figures).
+
+## Root causes found (2026-12-10)
+| Cause | Effect | Fix |
+|---|---|---|
+| Renderer printed `[[ev-id]]` evidence citations as plain inline text | Sentences ended in stray labels ("...began the conservation movement Early conservation and preservation.") across 1,376 APUSH citations | js/guides.js now moves trailing citations out of the sentence and shows them as chips after the block; citations used as nouns ("See X and Y") stay in place |
+| Generation appended an "Analysis"/expansion pass after a short skeleton instead of revising | Duplicated subsections and facts, abrupt one-line sections, thin skeleton content (13 topics in APUSH Units 4 and 6, plus 6.2–6.4, 6.6 and 4.9 exam angles that restated the topic) | Topics merged and rewritten; guide-lint warns on repeated citations and content after "Connections" |
+| guide-lint bugs | 864 false "heading without space" errors hid real problems; tables and unit overviews counted as 0 words | Regex and counting fixed; lint wired into check.js |
+
+## Audit log
+Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted corrections or additions; **reviewed** = read, no change needed; **lint only** = automated pass, not yet read in full.
+
+### APUSH
+| Topics | Status | Notes |
+|---|---|---|
+| 4.6, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13 | rewritten | Merged duplicate passes. Added: Commonwealth v. Hunt, Lowell petitions, nativist riots; Exposition and Protest, Force Bill and its nullification, Biddle and early recharter, British credit and the Panic of 1837, Treaty of New Echota, Cherokee numbers; Webster, Whitman, Fuller, penny press, minstrelsy; Cane Ridge, Finney's measures, disestablishment, Mormon history, Methodist/Baptist splits; temperance results, ACS and Black opposition, Lovejoy, Liberty Party, Grimkés, Seneca Falls details; domestic trade numbers, Black conventions, Underground Railroad, Virginia 1832 debate; slaveholding share 1830–1860, Calhoun's "positive good" quotation, gang and task systems |
+| 4.5, 4.7 | edited | Erie Canal cost reduction, Gibbons v. Ogden, exam angles; turnout figures; corrected Pennsylvania 1838 example |
+| 3.9 | edited | Added context and Articles-to-Constitution table, common confusions, exam angle |
+| 3.11, 8.13 | reviewed | Accurate and well developed |
+| 6.5, 6.6, 6.7, 6.8, 6.9, 6.11, 6.12, 6.13 | rewritten | Merged duplicate passes. Conservation now distinguishes preservation (Muir) from conservation (Pinchot), adds Marsh, Yosemite 1890, Forest Reserve Act and Native dispossession. Added: Wabash, Pollock, In re Debs, Crime of '73 and silver acts, McKinley Tariff; close-election figures, Stalwarts and Mugwumps, subtreasury, Weaver, realignment; Knights vs AFL table, strike details; push and pull, chain migration, return migration; Kearney, Rock Springs, later restriction laws; Gospel of Wealth vs Social Darwinism, WCTU "Do Everything", Western suffrage dates, NACW, Pendleton details |
+| 6.1, 6.2, 6.3, 6.4, 6.10 | edited | Removed repeated exam angles; added Plains farm economics, Indian policy stages table and Native responses, disfranchisement mechanics, Williams v. Mississippi, Plessy details and Harlan quotation |
+| Units 1–3, 5, 7–9 (other topics) | lint only | No duplicate-pass structure detected; full read-through pending |
+
+### AP Biology
+| Topics | Status | Notes |
+|---|---|---|
+| Other mechanisms of evolution | edited | Bottleneck and founder effects with examples, misconceptions |
+| Endosymbiotic theory | edited | Ancestry of each organelle, order of acquisition, exam tip |
+| Rest | lint only | Concise review-sheet style; full read-through pending |
+
+### AP Macroeconomics, AP Psychology
+Lint only (0 errors; near-repeat warnings in Macro are deliberate parallel cases). Full read-through pending.
+
+## Unresolved
+- Full read-through of APUSH Units 1–3, 5, 7–9, Bio, Macro and Psych.
+- No human subject expert has reviewed any guide; courses stay `draft` (Bio is `ready` by earlier owner decision).

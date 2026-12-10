@@ -357,6 +357,9 @@ Mitochondria and chloroplasts came from free-living prokaryotes that were engulf
 - They have **70S ribosomes**, like bacteria.
 - They divide by a **fission**-like process.
 - Their inner-membrane proteins resemble bacterial ones.
+- Their DNA sequences are most similar to particular bacteria: mitochondria to aerobic proteobacteria, chloroplasts to cyanobacteria.
+
+Mitochondria were acquired first, which is why nearly all eukaryotes have them, while only plants and algae have chloroplasts. On the exam, a question may ask which observation supports endosymbiosis; pick the feature shared with prokaryotes (circular DNA, 70S ribosomes, fission), not one that all cells share.
 
 ## Surface area to volume ratio
 
@@ -1663,10 +1666,17 @@ Selection acts on **phenotypes**, and populations evolve, not individuals. **Fit
 - **Balancing selection** maintains variation. **Heterozygote advantage**: sickle-cell carriers resist malaria. **Frequency-dependent selection**: rare phenotypes are favored.
 
 ## Other mechanisms of evolution
-- **Genetic drift** is random change in allele frequency. It is strongest in **small populations**.
-- **Gene flow (migration)** moves alleles between populations and makes them more alike.
-- **Mutation** is the source of new alleles. It is slow but essential.
-- **Nonrandom mating**, such as inbreeding or assortative mating, changes genotype frequencies.
+- **Genetic drift** is random change in allele frequency from one generation to the next, caused by chance in which individuals survive and reproduce. It is strongest in **small populations**, it is not adaptive, and it tends to reduce genetic variation (alleles can be lost or become fixed by chance).
+  - **Bottleneck effect**: a disaster or overhunting shrinks a population, and the survivors' alleles are a random, unrepresentative sample. Northern elephant seals were hunted to perhaps 20 to 100 animals in the 1890s; today's large population has very little genetic variation.
+  - **Founder effect**: a few individuals start a new, isolated population, which carries only their alleles. Some rare recessive disorders are common in small founder communities, such as Ellis–van Creveld syndrome among the Old Order Amish of Pennsylvania.
+- **Gene flow (migration)** moves alleles between populations. It adds variation to a population and makes populations more alike, which works against speciation.
+- **Mutation** is the only source of brand-new alleles. It is slow and random with respect to need, but all other mechanisms act on the variation it creates.
+- **Nonrandom mating**, such as inbreeding or assortative mating, changes **genotype** frequencies (for example, more homozygotes) without by itself changing allele frequencies.
+
+> [!warn] Common mistakes
+> - Drift and selection both change allele frequencies, but only **natural selection** consistently produces adaptation. Drift is random.
+> - Individuals do not evolve during their lifetimes; populations evolve as allele frequencies change across generations.
+> - Organisms do not mutate "in order to" adapt. Mutations arise at random; selection then acts on them.
 
 ## Hardy–Weinberg equilibrium
 

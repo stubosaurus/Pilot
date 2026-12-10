@@ -7,6 +7,7 @@ Shared rules for every agent are in AGENTS.md (imported below). Keep this file t
 ## Fallback summary (if the import above did not load, read AGENTS.md first)
 - Address the owner as "stubosaurus"; proper grammar; concise, answer first.
 - Owner approval required for public deployment, real accounts or student data, paid services, credentials, legal agreements, production personal data, destructive actions outside the repo, a change of purpose.
+- Guide quality: one coherent pass per topic revised in place; specific, verified evidence and significance; propagate fact fixes to questions, cards and evidence; `node tools/guide-lint.js <course>` (docs/guide-quality.md).
 - Integration branch `claude/determined-pascal-32w6xk`; claim tasks in the HANDOFF.md Task board before editing; never force-push, reset or rebase shared history.
 
 ## Claude-specific

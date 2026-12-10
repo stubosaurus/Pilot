@@ -38,10 +38,12 @@ Static SPA, no build step, no runtime dependencies. Vanilla JS (classic scripts)
 ## Content rules
 - Guides: no backticks or `${`. `# Unit N — Title`, `## N.M Topic`; callouts `> [!key|example|warn|tip|note] Title` (no tables inside callouts); self-tests `??? Q` / `: A`; tables `|`; figures `!fig path | caption || alt || WxH || credit || url`.
 - Aligned to the current College Board CED; accurate; original wording.
+- Guide quality (owner, 2026-12-10; procedure and audit log in docs/guide-quality.md): write each topic once, as one coherent section (Context, content subsections, Common confusions, Exam angle, Evidence, Summary, self-tests); never append a second "analysis" pass that repeats the first; revise in place. Explain why things matter (causes, effects, significance), give specific evidence and dates, define terms on first use, compare commonly confused ideas. Depth is judged by examinable substance, not word count. Verify every date, name, number and quotation; label what cannot be verified. When a fact changes, update matching MCQs, FRQs, cards, evidence and captions. Evidence links `[[ev-id]]` are citations (the renderer moves them out of the sentence); never write them as words in a sentence unless introduced with "See".
 - MCQs: 4 choices, an explanation for every choice (>= 20 characters), plausible distractors similar in length to the key (key longest in <= 40% per unit; never > 1.5x the longest distractor).
 
 ## Commands (run before every push)
-- `node tools/check.js` (CI: syntax, schema, ids, duplicates, answer balance, exams, guides).
+- `node tools/check.js` (CI: syntax, schema, ids, duplicates, answer balance, exams, guides; fails on guide-lint errors).
+- `node tools/guide-lint.js <course>`: editorial lint; review every warning by hand. Passing lint is not proof of quality.
 - `node tools/macro-status.js`; `node tools/apush-status.js`; `node tools/apush-quality.js`.
 - Browser: `python3 -m http.server 8000` then `AXE=<path to axe.min.js> node tools/browser-check.js` (Playwright; install axe-core outside the repo).
 
