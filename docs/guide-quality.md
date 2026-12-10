@@ -29,7 +29,10 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | 3.11, 8.13 | reviewed | Accurate and well developed |
 | 6.5, 6.6, 6.7, 6.8, 6.9, 6.11, 6.12, 6.13 | rewritten | Merged duplicate passes. Conservation now distinguishes preservation (Muir) from conservation (Pinchot), adds Marsh, Yosemite 1890, Forest Reserve Act and Native dispossession. Added: Wabash, Pollock, In re Debs, Crime of '73 and silver acts, McKinley Tariff; close-election figures, Stalwarts and Mugwumps, subtreasury, Weaver, realignment; Knights vs AFL table, strike details; push and pull, chain migration, return migration; Kearney, Rock Springs, later restriction laws; Gospel of Wealth vs Social Darwinism, WCTU "Do Everything", Western suffrage dates, NACW, Pendleton details |
 | 6.1, 6.2, 6.3, 6.4, 6.10 | edited | Removed repeated exam angles; added Plains farm economics, Indian policy stages table and Native responses, disfranchisement mechanics, Williams v. Mississippi, Plessy details and Harlan quotation |
-| Units 1–3, 5, 7–9 (other topics) | lint only | No duplicate-pass structure detected; full read-through pending |
+| Unit 5 (5.2–5.11) | reviewed | Read in full 2026-12-10; dates, vote counts, election results and legal holdings checked; no errors found |
+| 1.6, 3.11, 8.13 | reviewed | Read in full; accurate and well developed |
+| 6.14 | edited | Merged one-line "Thesis templates" into the sample thesis |
+| Units 1–3, 7–9 (other topics) | fact sweep | Lint clean, no duplicate-pass structure; scripted date check of ~80 laws, cases and events across guide, MCQs, FRQs and evidence found no mismatches; sampled topics are accurate. Line-by-line reading still recommended for expert review |
 
 ### AP Biology
 | Topics | Status | Notes |
@@ -42,5 +45,5 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 Lint only (0 errors; near-repeat warnings in Macro are deliberate parallel cases). Full read-through pending.
 
 ## Unresolved
-- Full read-through of APUSH Units 1–3, 5, 7–9, Bio, Macro and Psych.
+- Line-by-line reading of APUSH Units 1–3, 7–9 (sampled and fact-swept only); Bio, Macro and Psych audits in progress.
 - No human subject expert has reviewed any guide; courses stay `draft` (Bio is `ready` by earlier owner decision).

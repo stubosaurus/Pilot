@@ -4568,9 +4568,6 @@ Continuity and change questions ask what stayed the same and what changed over a
 | Immigration | New sources, new restrictions | Nativism recurs |
 | Government | First federal regulation | Limited-government ideals remain strong |
 
-### Thesis templates
-- "Although ... changed because ..., ... remained largely the same."
-
 ### Building a continuity and change argument
 For Period 6, a strong argument identifies what changed and what stayed the same, then explains why.
 
@@ -4578,6 +4575,8 @@ For Period 6, a strong argument identifies what changed and what stayed the same
 - **Continuity**: Inequality and conflict between labor and capital persisted; racial hierarchy continued through Jim Crow laws, disfranchisement and Plessy v. Ferguson (1896) [[ev-jim-crow-disfranchisement]], [[ev-plessy-v-ferguson]]; expansion at the expense of American Indians, a pattern since the colonial era, reached its final stage with the Dawes Act and the end of armed resistance [[ev-dawes-act]], [[ev-wounded-knee]].
 
 ### Sample thesis
+A reliable frame is "Although [development] changed [what] because [cause], [what] remained largely the same because [cause]." For example:
+
 "Although industrialization between 1865 and 1898 transformed the American economy and drew millions of new immigrants into growing cities, it largely continued earlier patterns of inequality, as workers, farmers, African Americans and American Indians struggled against the power of corporations and of a government that mostly protected property and racial hierarchy."
 
 ### Common mistakes
