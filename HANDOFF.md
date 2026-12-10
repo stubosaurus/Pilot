@@ -2,11 +2,11 @@
 
 Update at every milestone and before stopping. Keep it short; history goes in PROGRESS.md, backlog in ROADMAP.md.
 
-## 1. State (2026-12-09)
+## 1. State (2026-12-10)
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796943681-dabc (updated by Claude only).
+- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796945635-f5b4 (updated by Claude only).
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
@@ -15,7 +15,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~22.3k words, 382 MCQ/numeric (46 read graphs, 43 calculations), 22 FRQ (10 with model graphs), 15 graphs, 62 flashcards, 4 exams | macro-status 0 short; check.js key-length and schema |
 | AP Psychology | draft (content targets met; awaiting expert review) | 5 units, 35 topics, guide 21.4k words, 349 MCQ (94 stimulus/diagram), 10 AAQ + 10 EBQ, 18 diagrams, 115 cards, 4 exams | check.js, psych-status 0 short, browser-check |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
-| AP Statistics | draft (active, owner 2026-12-09; being rebuilt for the 2026-27 revised course) | old 9-unit guide and 21 MCQ; replacement in progress | — |
+| AP Statistics | draft (rebuilt for the revised 2026-27 CED; awaiting expert review) | 5 units, 55 topics, guide ~17k words, 221 MCQ (2 sets of 3 per exam), 8 FRQ (fq1-fq4, 10-point rubrics), 9 diagrams, 86 cards, 2 exams; old 9-unit items retired (ids kept) | check.js, stats-status 0 short, guide-lint 0 errors, near-dupes none >= 0.75, worked numbers script-checked |
 | Others (Chem, Phys 1, Calc AB, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
 ## 3. Task board (claim before editing; one owner per row)
@@ -33,14 +33,14 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Bio per-choice explanations (audit: 186 MCQs; 1 stale letter fixed, 10 explanations completed; every distractor now addressed; check.js flags stale key letters) | Claude | done | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
 | Macro worked FRQs in outro | Claude | done | docs/ap-macro-drafts/outro.md | — |
 | Guide quality audit (owner 2026-12-10; docs/guide-quality.md). Done: renderer fix, APUSH Units 4 and 6 rewrites, Unit 5 review, fact sweep of Units 1–3 and 7–9, Macro graphs and all numeric items verified, Psych diagrams, disputed claims and ethics. Remaining (lower priority): line-by-line reads of APUSH 1–3 and 7–9, Macro Units 1 and 6, Psych topics, Bio | Claude | in progress | docs/*-drafts/, js/guides/, tools/guide-lint.js, docs/guide-quality.md | integration |
-| AP Statistics rebuild to the Psych/Macro standard (owner, 2026-12-09). CB revised the course for 2026-27: 5 units (1 One-Variable Data and Collecting Data 20-30%; 2 Probability, Random Variables, Distributions 15-25%; 3 Inference: Proportions 15-25%; 4 Inference: Means 10-20%; 5 Regression Analysis 10-20%), per apcentral.collegeboard.org/courses/ap-statistics. Next: topic list from the Course at a Glance PDF, then docs/stats-plan.md | Claude | in progress | docs/stats-plan.md, docs/ap-stats-drafts/, js/data/stats/, js/data/courses.js (ap-stats rows), js/guides/ap-stats.js, img/ap-stats/ | integration |
+| AP Statistics rebuild to the Psych/Macro standard (owner, 2026-12-09). CB revised the course for 2026-27: 5 units (1 One-Variable Data and Collecting Data 20-30%; 2 Probability, Random Variables, Distributions 15-25%; 3 Inference: Proportions 15-25%; 4 Inference: Means 10-20%; 5 Regression Analysis 10-20%), per apcentral.collegeboard.org/courses/ap-statistics. Next: topic list from the Course at a Glance PDF, then docs/stats-plan.md | Claude | done (2026-12-10; expert review is the owner\'s) | docs/stats-plan.md, docs/ap-stats-drafts/, js/data/stats/, js/data/courses.js (ap-stats rows), js/guides/ap-stats.js, img/ap-stats/ | integration |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-Priority audits of APUSH, Macro and Psych are done (docs/guide-quality.md lists what remains, all lower priority). Resume the AP Statistics rebuild: Course at a Glance PDF, then docs/stats-plan.md. Continue remaining line-by-line guide reads between Stats milestones.
+AP Statistics rebuild done (ROADMAP Phase 2f; only owner expert review remains). Next: remaining line-by-line guide reads (docs/guide-quality.md: APUSH Units 1-3 and 7-9, Macro Units 1 and 6, remaining Psych topics, Bio). Optional: more Stats FRQs beyond 2 per type. Next weekly cycle: Phase 2e visual refinement.
 
 Unblocked backlog is done (2026-12-09): Bio and all older banks explain every choice; older banks have balanced key positions and no key-length give-aways; 15 near-duplicates retired; APUSH/Macro/Psych have no shared explanations; Macro worked FRQs and 13 graph MCQs added. check.js enforces all of these. Columbus excerpt is now a labeled paraphrase. Owner decisions pending: expert review, deployment, which course comes next.
 
@@ -50,7 +50,8 @@ Unblocked backlog is done (2026-12-09): Bio and all older banks explain every ch
 - `node tools/apush-status.js`: 0 short.
 - `AXE=... node tools/browser-check.js`: all passed (2026-12-09).
 - Verified commit: see git log (2026-12-09; check.js, psych-status, browser-check passed).
-- Next task: AP Statistics rebuild (Claude, claimed; see Task board). Otherwise none required; optional depth: more Psych/Macro items beyond targets (exam builders pin earlier items, so new items never change existing exams). Next weekly cycle: Phase 2e visual refinement (/unslop).
+- `node tools/stats-status.js`: 0 short. Stats commit 3ce7c8d (2026-12-10; check.js and guide-lint passed; browser-check passed after the switchover).
+- Next task: see section 4.
 
 ## 6. Known issues and open items
 - No human expert has reviewed APUSH or Macro; both stay `draft`.

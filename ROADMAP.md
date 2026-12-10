@@ -186,11 +186,11 @@ Single source of truth for development progress. Audited 2026-12-07 (static prot
 
 ### Phase 2f: AP Statistics rebuild (owner, 2026-12-09; spec docs/stats-plan.md)
 - [x] Plan: revised CED (effective fall 2026), 5 units, 55 topics, exam format, targets, schema (docs/stats-plan.md; topic list read from the CED PDF 2026-12-10).
-- [ ] Data scaffold: js/data/stats/core.js, courses.js units and files, old 9-unit items retired (ids kept), tools/stats-status.js, check.js rules.
-- [ ] Guide: 55 topics, worked examples, self-tests (docs/ap-stats-drafts).
-- [ ] Bank: >= 40 MCQ per unit with per-choice explanations, 2 sets of 3; >= 8 FRQs (10-point rubrics).
-- [ ] Diagrams (original SVG) and flashcards >= 15 per unit.
-- [ ] 2 full exams (42 MCQ + 4 FRQ).
+- [x] Data scaffold: js/data/stats/core.js, courses.js units and files, old 9-unit items retired (ids kept), tools/stats-status.js, check.js rules.
+- [x] Guide: 55 topics, worked examples, self-tests (docs/ap-stats-drafts). Verified 2026-12-10: guide-lint 0 errors; worked numbers script-checked.
+- [x] Bank: >= 40 MCQ per unit with per-choice explanations, 2 sets of 3; >= 8 FRQs (10-point rubrics).
+- [x] Diagrams (original SVG) and flashcards >= 15 per unit. Done 2026-12-10: 9 SVGs (tools/stats-diagrams.js), 86 cards; stats-status 0 short.
+- [x] 2 full exams (42 MCQ + 4 FRQ). tools/build-stats-exams.js; check.js enforces the builder match.
 - [ ] Human expert review (owner).
 
 ### Phase 3: Pre-launch
