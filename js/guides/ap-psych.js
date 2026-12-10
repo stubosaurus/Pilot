@@ -54,9 +54,18 @@ AP Psychology was redesigned for the 2024–25 school year. It now has **five un
 - **Percentile rank**: the percentage of scores at or below a score.
 
 ## Ethics
-- **Institutional review boards (IRBs)** approve research.
-- **Informed consent** (and assent for minors), **protection from harm**, **confidentiality**, **debriefing** (especially after **deception**), the right to withdraw.
-- Animal research is also regulated.
+Psychologists follow the American Psychological Association's ethics code, and studies at universities and hospitals must be approved in advance by an **institutional review board (IRB)**, which weighs risks against benefits.
+- **Informed consent**: participants learn what the study involves and agree to take part. Minors need a parent's or guardian's consent and, when possible, their own **assent**.
+- **Protection from harm**: physical and psychological risks must be minimized and justified by the study's value.
+- **Right to withdraw** at any time without penalty.
+- **Confidentiality**: personal information and responses are kept private; data are often anonymous.
+- **Deception** is allowed only when the question cannot be studied otherwise and the deception is not likely to cause serious harm; participants must then be **debriefed**: told the true purpose and given a chance to ask questions.
+- **Animal research** is reviewed by a separate committee (in the United States, an institutional animal care and use committee) and must minimize pain and use animals only when necessary.
+
+These rules grew partly out of earlier studies that would not be approved today, such as Watson's conditioning of "Little Albert" (Unit 3) and the stress placed on participants in Milgram's obedience studies (Unit 4).
+
+> [!tip] On the exam
+> Ethics questions usually describe a study and ask which principle it violates or what must happen next. If a study used deception, the answer is almost always debriefing; if participants were minors, look for parental consent and child assent.
 
 ## Thinking errors that make research necessary
 - **Hindsight bias** ("I knew it all along"), **overconfidence**, **confirmation bias** (seeking supporting evidence).
@@ -1315,7 +1324,7 @@ Combining medication with psychotherapy is often more effective than either alon
 | Asch | Conformity |
 | Milgram | Obedience |
 | Festinger | Cognitive dissonance |
-| Zimbardo | Stanford Prison Experiment |
+| Zimbardo | Stanford Prison Experiment (1971); now criticized for coaching guards and demand characteristics, so cite it as a cautionary example, not proof that roles alone cause abuse |
 | Freud | Psychoanalysis |
 | Rogers | Client-centered therapy |
 | Maslow | Hierarchy of needs |

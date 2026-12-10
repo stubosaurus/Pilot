@@ -52,8 +52,16 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | Root cause | fixed | tools/near-dupes.js ignored numeric items; now included |
 | Units 1, 6 | lint only | Sampled; full read pending |
 
-### AP Psychology
-Lint only (0 errors). Audit in progress.
+### AP Psychology (2026-12-10)
+| Item | Status | Notes |
+|---|---|---|
+| All 18 diagrams | verified | Rendered contact sheet: action potential values, schedule curves, serial position, sleep stages, normal-curve percentages, Yerkes-Dodson all correct |
+| Disputed and outdated claims | reviewed | Guide already qualifies repression, mirror neurons, polygraphs, Maslow's ordering, positive-psychology replication, psychodynamic testability; no learning-styles, left/right-brain or 10% myths present |
+| Outro key-people table | edited | Stanford Prison Experiment now carries the coaching and demand-characteristics critique |
+| Research methods: Ethics | expanded | APA code, IRB risk-benefit review, each principle defined, deception conditions, animal-care committees, historical cases, exam tip |
+| 14 randomly sampled MCQs (all units) | verified | Keys and distractors correct |
+| Social psychology (Asch, Milgram, bystander) | reviewed | Figures correct (about a third; 65 percent) |
+| Remaining topics | lint only | Full line-by-line read pending |
 
 ## Unresolved
 - Line-by-line reading of APUSH Units 1–3, 7–9 (sampled and fact-swept only); Bio, Macro and Psych audits in progress.

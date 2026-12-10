@@ -29,7 +29,7 @@
 | Asch | Conformity |
 | Milgram | Obedience |
 | Festinger | Cognitive dissonance |
-| Zimbardo | Stanford Prison Experiment |
+| Zimbardo | Stanford Prison Experiment (1971); now criticized for coaching guards and demand characteristics, so cite it as a cautionary example, not proof that roles alone cause abuse |
 | Freud | Psychoanalysis |
 | Rogers | Client-centered therapy |
 | Maslow | Hierarchy of needs |
