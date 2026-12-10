@@ -237,7 +237,7 @@ z = (x − mu) / sigma
 
 using the population mean mu and standard deviation sigma (or x-bar and s when the parameters are unknown). Positive z means above the mean; negative means below. Z-scores compare relative positions across distributions measured on different scales.
 
-**Worked example.** Ana scores 88 on a history test (mean 75, SD 8) and 31 on a chemistry test (mean 26, SD 3). Her z-scores are (88 − 75)/8 = 1.625 and (31 − 26)/3, about 1.67. Relative to classmates, her chemistry score is very slightly better, although the raw history score is far higher.
+**Worked example.** Ana scores 88 on a history test (mean 75, SD 8) and 31 on a chemistry test (mean 26, SD 3). Her z-scores are (88 − 75)/8 = 1.625 and (31 − 26)/3, about 1.67. Relative to classmates, Ana's chemistry score is very slightly better, although the raw history score is far higher.
 
 > [!warn] Common confusions
 > - Listing each distribution's features separately is a description, not a comparison. Use comparative language for each feature.
@@ -565,7 +565,7 @@ mu_X = np, sigma_X = sqrt( np(1 − p) )
 - P(X ≥ 1) = 1 − P(X = 0) = 1 − 0.7^10, about 0.972.
 - mu_X = 10(0.3) = 3 shots made; sigma_X = sqrt(2.1), about 1.45 shots.
 
-**Interpretation:** "If this player took many sets of 10 shots, she would make 3 per set on average, and the number made would typically vary from 3 by about 1.45 shots."
+**Interpretation:** "If this player took many sets of 10 shots, the player would make 3 per set on average, and the number made would typically vary from 3 by about 1.45 shots."
 
 **Sampling without replacement.** Draws without replacement are not independent, but if the sample is less than **10%** of the population, the probabilities barely change and the binomial model is a good approximation.
 
