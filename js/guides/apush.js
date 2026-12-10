@@ -2014,6 +2014,19 @@ Delaware ratified first (December 1787) and New Hampshire was the ninth state (J
 
 ## 3.9 The Constitution
 
+### Context
+The Constitution (written 1787, in effect 1789) answered the failures of the Articles of Confederation (3.7) while trying to prevent the tyranny Americans had fought against. Its framers balanced two fears: a central government too weak to tax, defend the country or regulate trade, and one strong enough to threaten liberty. How it was built, and the questions it left open, shaped American politics for the next two centuries.
+
+### How the Constitution fixed the Articles' weaknesses
+| Problem under the Articles | Constitutional answer |
+|---|---|
+| Congress could not tax; it could only request money from states | Congress may "lay and collect taxes" (Article I, Section 8) |
+| No power to regulate interstate or foreign trade | The commerce clause gives Congress that power |
+| No executive to enforce laws | An elected president heads the executive branch (Article II) |
+| No national courts | A Supreme Court and lower federal courts (Article III) |
+| Amendments required every state's consent | Amendments need two-thirds of Congress and three-fourths of the states (Article V) |
+| States ignored treaties and printed their own money | The supremacy clause; states may not coin money or make treaties |
+
 ### Principles
 - **Popular sovereignty:** "We the People" establish the government; power comes from the people.
 - **Federalism:** power is divided between the national and state governments. The national government has enumerated (listed) powers; the **supremacy clause** makes the Constitution and federal laws the supreme law of the land; the Tenth Amendment reserves other powers to the states or the people.
@@ -2046,6 +2059,16 @@ The ambiguities of the Constitution drive later conflict: strict versus loose co
 
 > [!tip] Use the Constitution's text as evidence for continuity
 > Phrases like the elastic clause and Tenth Amendment can anchor CCOT essays that run from the 1790s to the New Deal or the civil rights era.
+
+### Common confusions
+- **Federalism versus the Federalist Party.** Federalism is the division of power between nation and states; the Federalists of 1788 supported ratification, and the Federalist Party of the 1790s followed Hamilton (3.10).
+- **Judicial review is not in the text.** The Court claimed it in *Marbury v. Madison* (1803).
+- **The Bill of Rights originally restrained only Congress,** which is why the Fourteenth Amendment and later incorporation cases matter.
+
+### Exam angle
+- **MCQ:** expect a Federalist or Anti-Federalist excerpt and a question about which feature of the Constitution it addresses (a large republic, the absence of a bill of rights, federal taxing power).
+- **SAQ:** "Explain one way the Constitution addressed a weakness of the Articles" is answered with a specific clause from the table above.
+- **LEQ:** for continuity and change in federal power, start with the elastic clause and Tenth Amendment, then trace debates through the Bank of the United States, nullification and the New Deal.
 
 ### Evidence for essays
 - [[ev-constitutional-convention]]: the framework created.
@@ -2550,7 +2573,7 @@ Between about 1800 and 1850 the economy shifted from mostly local, household pro
 !fig apush/u4-erie-canal.jpg | The Erie Canal at Lockport, New York, from an engraving after W. H. Bartlett published in the late 1830s. The canal (completed 1825) connected the Great Lakes to the Hudson River, sharply cutting shipping costs and helping make New York City the nation's leading port. Exam use: key evidence for the market revolution and internal improvements. || Engraving of a canal climbing a hillside through a series of stone locks, with boats and buildings along the banks. || 900x592 || Engraving after W. H. Bartlett, 1839. Public domain, via Wikimedia Commons || https://commons.wikimedia.org/wiki/File%3ALockport_bartlett_color.jpg
 ### Transportation
 - **Steamboats**: Robert Fulton's *Clermont* (1807) showed that steam could carry goods upstream, cutting costs on the Mississippi and Ohio rivers [[ev-steamboat]].
-- **Roads and canals**: The National Road (begun 1811) ran west from Maryland. The **Erie Canal** (1825) linked the Hudson River to the Great Lakes, lowered freight prices sharply, and made New York City the nation's commercial center [[ev-erie-canal]].
+- **Roads and canals**: The National Road (begun 1811) ran west from Maryland. The **Erie Canal** (1825) linked the Hudson River to the Great Lakes, cut the cost of shipping a ton of goods between Buffalo and New York City by roughly 90 percent, and made New York City the nation's commercial center [[ev-erie-canal]].
 - **Railroads**: Starting in the 1830s, rail lines spread, especially in the Northeast and Midwest, and by 1850 tied the Old Northwest to the Atlantic coast instead of to the Mississippi and New Orleans [[ev-railroads]].
 - **Telegraph**: Samuel Morse's 1844 line made instant long-distance communication possible and helped coordinate business and newspapers.
 
@@ -2564,13 +2587,15 @@ Eli Whitney's **cotton gin** (1793) made short-staple cotton profitable, and cot
 Work moved from households and artisan workshops to factories, and the division of labor and wage labor expanded [[ev-early-labor]]. Early workers, including skilled craftsmen and Lowell women, organized protests and strikes against falling wages and long hours; courts sometimes treated unions as illegal conspiracies until *Commonwealth v. Hunt* (1842) held that unions were legal.
 
 ### Government's role
-The federal government and states promoted growth through tariffs, a national bank, land policy and state-funded canals. Debates over whether the federal government should fund "internal improvements" followed party and regional lines (see 4.3).
+The federal government and states promoted growth through tariffs, a national bank, land policy and state-funded canals. States chartered corporations and banks and paid for most canals; Congress funded the National Road; and in *Gibbons v. Ogden* (1824) the Supreme Court struck down a New York steamboat monopoly, ruling that Congress's power over interstate commerce overrode state grants and opening rivers to competition. Debates over whether the federal government should fund "internal improvements" followed party and regional lines (see 4.3).
 
 > [!warn] Not everyone gained equally
 > The Market Revolution raised average living standards but also created new dependence on wages and distant markets. Panics in 1819 and 1837 caused widespread unemployment and bank failures [[ev-panic-of-1819]] [[ev-panic-of-1837]]. In the South it strengthened the demand for enslaved labor.
 
-### Connections
-The Market Revolution sets up the Northern-Southern economic divergence that drives Unit 5, and it begins the industrialization that accelerates after the Civil War (Unit 6).
+### Exam angle
+- **Causation:** build chains from a specific innovation to a broad effect. Example: the Erie Canal lowered shipping costs, which let Midwestern farmers sell to Eastern markets, which tied the Northwest to the Northeast economically and later politically (Unit 5).
+- **Regional comparison:** the North industrialized and urbanized; the West specialized in commercial grain farming; the South expanded cotton and slavery. All three were linked by the market.
+- **Continuity and change:** contrast this first industrialization (textiles, water power, canals) with the Gilded Age (steel, oil, electricity, giant corporations; Unit 6).
 
 ### Evidence for essays
 - [[ev-market-revolution]], [[ev-erie-canal]], [[ev-railroads]], [[ev-steamboat]]: transportation
