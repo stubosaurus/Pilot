@@ -3,6 +3,17 @@
 const { R, A, on, ic, esc, pct, day, addDays, totals, cfgLabel, save, commit, render, earn, toast, SHOP, POWER, ACH } = window.APX;
 const st = () => window.APX.S, app = document.getElementById('app');
 // ---------- dashboard ----------
+// Next learning action: missed questions, then the weakest practiced unit, then a read-but-unpracticed unit, then the next unread unit.
+window.nextStep = () => {
+  const miss = st().miss.length;
+    if (miss >= 5) return [`Retry your ${Math.min(miss, 20)} most recent missed questions`, `<button class="btn pri" data-click="missTest">Retry missed questions</button>`];
+    const weak = []; for (const c of COURSES) for (const [u, s] of Object.entries(st().units[c.id] || {})) if (s.a >= 5 && pct(s.c, s.a) < 70) weak.push([pct(s.c, s.a), c, +u, s]);
+    weak.sort((a, b) => a[0] - b[0]);
+    if (weak.length) { const [p, c, u, s] = weak[0]; return [`Review ${esc(c.name)} Unit ${u + 1}: ${esc(c.units[u])}. You have ${p}% correct over ${s.a} questions.`, `<a class="btn pri" href="#/guides/${c.id}?u=${u}">Reread the unit</a> <button class="btn" ${on('click','quiz',c.id,u)}>Quiz this unit</button>`]; }
+    for (const c of COURSES) for (const k of st().gread[c.id] || []) if (k >= 1 && k <= c.units.length && !(st().units[c.id] || {})[k - 1]) return [`You read ${esc(c.name)} Unit ${k}: ${esc(c.units[k - 1])} but have not practiced it yet.`, `<button class="btn pri" ${on('click','quiz',c.id,k - 1)}>Quiz this unit</button>`];
+    const c = COURSES.find(c => st().courses[c.id] || (st().gread[c.id] || []).length) || courseById('ap-bio'), u = c.units.findIndex((_, i) => !(st().gread[c.id] || []).includes(i + 1));
+    return u < 0 ? [`You have visited every ${esc(c.name)} unit. Try a full-length practice exam.`, `<a class="btn pri" href="#/course/${c.id}">Open ${esc(c.name)}</a>`] : [`Start ${esc(c.name)} Unit ${u + 1}: ${esc(c.units[u])}.`, `<a class="btn pri" href="#/guides/${c.id}?u=${u}">Read the unit</a>`];
+  };
 R.dashboard = () => {
   const t = st().daily[day()] || { a: 0, c: 0 }, tot = totals();
   const range = A.range || 30, chartMode = A.chartMode || 'heat';
@@ -11,16 +22,7 @@ R.dashboard = () => {
   const favs = st().favs.map((f, i) => `<li><button class="link-btn" ${on('click','startCfg',i)}>${esc(courseById(f.course)?.name || 'Practice')}</button> <span class="muted small">${cfgLabel(f)}</span></li>`).join('');
   const visited = c => c.units.filter((_, i) => (st().gread[c.id] || []).includes(i + 1)).length;
   const mastery = COURSES.filter(c => st().courses[c.id] || visited(c)).map(c => { const s = st().courses[c.id] || { a: 0, c: 0 }; return `<li><div class="row between small wrap"><a class="link" href="#/course/${c.id}">${esc(c.name)}</a><span class="muted">Guide: ${visited(c)} of ${c.units.length} units visited · Practice: ${s.a ? `${s.c} of ${s.a} correct (${pct(s.c, s.a)}%)` : 'no attempts yet'}</span></div><div class="bar" role="progressbar" aria-label="${esc(c.name)} accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(s.c, s.a)}"><i style="width:${pct(s.c, s.a)}%"></i></div></li>`; }).join('');
-  // Next learning action: missed questions, then the weakest practiced unit, then a read-but-unpracticed unit, then the next unread unit.
-  const next = (() => {
-    if (miss >= 5) return [`Retry your ${Math.min(miss, 20)} most recent missed questions`, `<button class="btn pri" data-click="missTest">Retry missed questions</button>`];
-    const weak = []; for (const c of COURSES) for (const [u, s] of Object.entries(st().units[c.id] || {})) if (s.a >= 5 && pct(s.c, s.a) < 70) weak.push([pct(s.c, s.a), c, +u, s]);
-    weak.sort((a, b) => a[0] - b[0]);
-    if (weak.length) { const [p, c, u, s] = weak[0]; return [`Review ${esc(c.name)} Unit ${u + 1}: ${esc(c.units[u])}. You have ${p}% correct over ${s.a} questions.`, `<a class="btn pri" href="#/guides/${c.id}?u=${u}">Reread the unit</a> <button class="btn" ${on('click','quiz',c.id,u)}>Quiz this unit</button>`]; }
-    for (const c of COURSES) for (const k of st().gread[c.id] || []) if (k >= 1 && k <= c.units.length && !(st().units[c.id] || {})[k - 1]) return [`You read ${esc(c.name)} Unit ${k}: ${esc(c.units[k - 1])} but have not practiced it yet.`, `<button class="btn pri" ${on('click','quiz',c.id,k - 1)}>Quiz this unit</button>`];
-    const c = COURSES.find(c => st().courses[c.id] || (st().gread[c.id] || []).length) || courseById('ap-bio'), u = c.units.findIndex((_, i) => !(st().gread[c.id] || []).includes(i + 1));
-    return u < 0 ? [`You have visited every ${esc(c.name)} unit. Try a full-length practice exam.`, `<a class="btn pri" href="#/course/${c.id}">Open ${esc(c.name)}</a>`] : [`Start ${esc(c.name)} Unit ${u + 1}: ${esc(c.units[u])}.`, `<a class="btn pri" href="#/guides/${c.id}?u=${u}">Read the unit</a>`];
-  })();
+  const next = window.nextStep();
   app.innerHTML = `<h1>Your progress</h1><p class="muted">Everything here is stored only in this browser.</p>
   <section class="nextstep" aria-labelledby="ns"><h2 id="ns">Next step</h2><p>${next[0]}</p><div class="row wrap">${next[1]}</div>${st().last.h ? `<p class="small cont">Or continue where you left off: <a class="link" href="${esc(st().last.h)}">${esc(st().last.l)}</a></p>` : ''}</section>
   <p class="metaline"><span>Attempted today: <b>${t.a}</b></span><span>Accuracy today: <b>${t.a ? pct(t.c, t.a) + '%' : '–'}</b></span><span>Study streak: <b>${st().streak.days} day${st().streak.days === 1 ? '' : 's'}</b></span><span>All time: <b>${tot.a}</b>${tot.a ? ` (${pct(tot.c, tot.a)}% correct)` : ''}</span></p>

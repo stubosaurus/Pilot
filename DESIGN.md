@@ -17,7 +17,8 @@ PolyFive is a temporary name. Change the name, tagline and logo in `js/brand.js`
 - One level of containers. Never put a card inside a card. Lists use plain rows with a single hairline between them.
 - Avoid gradients, decorative backgrounds, eyebrow labels, section numbering, emoji in headings or titles, and badge clutter. Show status as plain muted text, for example "(draft)".
 - Headings never end with a period. Keep interface text short and specific, and say each thing once.
-- Spacing: 4px grid via `--s1` to `--s9`. Page padding 56px 40px (main max 1280px), 104px between home sections, 24px grid gaps, 28px card padding (22px under 640px). Guide prose max 44rem.
+- Home is the start page (owner request 2026-12-11): pick up where you left off (continue link, suggested next step, today's numbers), every maintained course's guide with its units as direct links (current course expanded), early drafts as links, then practice and review tools. No marketing hero.
+- Spacing: 4px grid via `--s1` to `--s9`. Page padding 56px 40px (main max 1280px), 56px between home sections, 24px grid gaps, 28px card padding (22px under 640px). Guide prose max 44rem.
 - Borders: cards use `--card-line` (a quiet hairline); prefer space and surface steps over borders. Active nav and toggle states are tonal (`--acc-soft` fill, accent text), not solid.
 - Breakpoints: 900px (one column; the guide sidebar is replaced by a unit select) and 640px (the header wraps).
 

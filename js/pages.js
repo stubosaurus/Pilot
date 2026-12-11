@@ -12,25 +12,35 @@ const draftNote = '<p class="note-draft">Draft. This course has not been reviewe
 // ---------- home ----------
 const kpis = rows => `<p class="metaline">${rows.map(([v, l]) => /^Your/.test(l) ? `<span>${l}: <b>${v}</b></span>` : `<span><b>${v}</b> ${l.toLowerCase()}</span>`).join('')}</p>`;
 const exams = c => (window.EXAMS || []).filter(x => x.course === c);
+// Home is the start page: pick up where you left off, then every study guide with its units one click away.
 R.home = () => {
-  const bio = courseById('ap-bio'), us = S().units['ap-bio'] || {}, others = COURSES.filter(c => c.status !== 'ready').sort((x, y) => !!y.files - !!x.files), started = !!S().courses['ap-bio'];
-  app.innerHTML = `<section class="hero" aria-labelledby="ht">
-    <div><h1 id="ht">AP study guides that explain, and practice that <em>sticks</em></h1>
-    <p class="lead">Guides organized by the official course framework, exam-style questions with full explanations, and unit-by-unit tracking. Free, with no account.</p>
-    <div class="row wrap">${S().last.h ? `<a class="btn pri lg" href="${esc(S().last.h)}">Continue studying ${ic('arrow')}</a>` : `<a class="btn pri lg" href="#/course/ap-bio">${started ? 'Continue' : 'Start'} AP Biology ${ic('arrow')}</a>`}<a class="btn lg" href="#/practice">Practice questions</a></div>${S().last.h ? `<p class="small muted cont">Last opened: ${esc(S().last.l)}</p>` : ''}
-    ${kpis([[bio.units.length, 'Units'], [qCount('ap-bio'), 'Practice questions'], [bio.figures, 'Diagrams and photos'], [exams('ap-bio').length, 'Full-length exams']])}</div>
-    <figure class="hero-fig"><img src="img/ap-bio/cell-compare.svg" alt="Labeled diagram comparing a prokaryotic cell with a eukaryotic animal cell" width="720" height="440"><figcaption class="small muted">From Unit 2 of the AP Biology guide.</figcaption></figure>
-  </section>
-  <section aria-labelledby="fb"><div class="shead"><h2 id="fb">AP Biology units</h2><a class="link" href="#/course/ap-bio">Course overview</a></div>
-    <ol class="plain utiles">${bio.units.map((u, i) => { const s = us[i]; return `<li><a class="card utile" href="#/guides/ap-bio?u=${i}"><span class="mk${s && pct(s.c, s.a) >= 85 && s.a >= 5 ? ' done' : ''}">${i + 1}</span><h3>${esc(u)}</h3>${s ? meter(pct(s.c, s.a), `Unit ${i + 1} accuracy`) : ''}<span class="meta">${bio.weights[i]} of exam${s ? ` · ${pct(s.c, s.a)}% correct` : ''}</span></a></li>`; }).join('')}</ol></section>
-  <section aria-labelledby="hw"><div class="shead"><h2 id="hw">How it works</h2></div><div class="steps">
-    <div>${ic('book')}<h3>Read a unit</h3><p>Each AP Biology unit page covers every topic in the framework with labeled diagrams, worked examples, common mistakes, and self-check questions.</p></div>
-    <div>${ic('target')}<h3>Practice</h3><p>Take a unit quiz, a full-length timed exam, or answer one question at a time. Every answer has an explanation, and free-response questions come with rubrics.</p></div>
-    <div>${ic('chart')}<h3>Track progress</h3><p>See accuracy for each unit so you know what to review next. Your progress stays in your browser.</p></div></div></section>
-  <section aria-labelledby="dv"><div class="shead"><h2 id="dv">More courses in development</h2><span class="small muted">Not yet reviewed by a subject expert</span></div>
-    <ul class="plain cgrid2">${others.map(c => `<li><a class="card ccard" href="#/course/${c.id}"><b>${esc(c.name)}</b><span class="small muted">${courseLabel(c)}</span></a></li>`).join('')}</ul></section>
-  <section class="privacy" aria-labelledby="pv">${ic('shield')}<div><h2 id="pv">Private by design</h2><p>No sign-up, ads, analytics, or cookies, and ${esc(BRAND.name)} never asks for a school login. <a class="link" href="#/legal/privacy">Read the privacy policy</a>.</p>
-  <p class="small muted" style="margin:0">Practice scores are for studying only and do not predict your AP score.</p></div></section>`;
+  const st = S(), visited = c => c.units.filter((_, i) => (st.gread[c.id] || []).includes(i + 1)).length;
+  const main = COURSES.filter(c => c.status === 'ready' || c.files), early = COURSES.filter(c => !main.includes(c));
+  const lastC = (st.last.h || '').match(/^#\/\w+\/([\w-]+)/)?.[1], curC = main.find(c => c.id === lastC) || main.find(c => visited(c) || st.courses[c.id]) || main[0];
+  const active = !!(st.last.h || Object.keys(st.daily).length || Object.keys(st.gread).length), t = st.daily[window.APX.day()] || { a: 0 }, next = window.nextStep();
+  const unitRow = (c, i) => { const v = (st.gread[c.id] || []).includes(i + 1), s = (st.units[c.id] || {})[i];
+    return `<li><a href="#/guides/${c.id}?u=${i}"><span class="mk${v ? ' done' : ''}" aria-hidden="true">${i + 1}</span><span class="un">Unit ${i + 1}: ${esc(c.units[i])}<span class="small muted">${c.weights?.[i] ? c.weights[i] + ' of exam' : ''}${v ? ' · visited' : ''}${s?.a ? ` · ${s.c} of ${s.a} correct` : ''}</span></span></a></li>`; };
+  const course = c => { const v = visited(c), n = c.units.length, cur = c === curC;
+    return `<li class="gcourse"><div class="gc-head"><div><h3><a href="#/guides/${c.id}">${esc(c.name)}</a></h3><p class="small muted">${courseLabel(c)} · ${n} units · ${v ? `${v} of ${n} units visited` : 'not started'}</p></div>
+      <div class="row wrap"><a class="btn sm ${cur ? 'pri' : ''}" href="#/guides/${c.id}">Open the guide</a><a class="btn sm" href="#/course/${c.id}">Practice and exams</a></div></div>
+      <details class="gc-units"${cur ? ' open' : ''}><summary>${cur ? 'Units' : `Show the ${n} units`}</summary><ol class="plain gunits">${c.units.map((_, i) => unitRow(c, i)).join('')}</ol></details></li>`; };
+  const nb = st.bookmarks.length, nm = st.miss.length;
+  app.innerHTML = `<div class="pagehead"><h1>What are you studying today?</h1><p class="lead">Free AP study guides organized by the official course framework, with practice questions that explain every answer. No account: your progress stays in this browser.</p></div>
+  ${active ? `<section class="resume-home" aria-labelledby="pk"><h2 id="pk">Pick up where you left off</h2>
+    ${st.last.h ? `<div class="row wrap cont"><a class="btn pri" href="${esc(st.last.h)}">Continue studying ${ic('arrow')}</a><span>${esc(st.last.l)}</span></div>` : ''}
+    <p class="small"><b>Suggested next:</b> ${next[0]}</p><div class="row wrap">${next[1].replace(/btn pri/g, 'btn sm').replace(/class="btn"/g, 'class="btn sm"')}</div>
+    <p class="metaline"><span>Attempted today: <b>${t.a}</b></span><span>Study streak: <b>${st.streak.days} day${st.streak.days === 1 ? '' : 's'}</b></span><span>Missed questions to review: <b>${nm}</b></span><span><a class="link" href="#/dashboard">All progress</a></span></p></section>`
+  : `<section class="resume-home" aria-labelledby="pk"><h2 id="pk">How to start</h2><ol class="startsteps"><li><b>Open a study guide</b> below and read one unit.</li><li><b>Take the unit quiz</b> from the end of the unit to see what stuck.</li><li><b>Read the explanations</b>; each one links back to the section it tests. Missed questions wait for you on the Progress page.</li></ol></section>`}
+  <section aria-labelledby="sg"><div class="shead"><h2 id="sg">Study guides</h2><a class="link" href="#/guides">All guides</a></div>
+    <ol class="plain gclist">${main.map(course).join('')}</ol></section>
+  <section aria-labelledby="ed"><div class="shead"><h2 id="ed">Early drafts</h2><span class="small muted">Shorter guides with fewer questions; not being expanded right now</span></div>
+    <p class="drafts">${early.map(c => `<a class="link" href="#/guides/${c.id}">${esc(c.name)}</a>`).join('')}</p></section>
+  <section aria-labelledby="tl"><div class="shead"><h2 id="tl">Practice and review</h2></div><ul class="plain tools">
+    <li><a href="#/practice">${ic('target')}<span><b>Build a practice session</b><span class="small muted">Pick a course, units and question type; timed test or one question at a time</span></span></a></li>
+    <li><a href="#/archive">${ic('file')}<span><b>Full-length exams and test history</b><span class="small muted">Timed by section, like the real exam; reopen any finished test</span></span></a></li>
+    <li><a href="#/bookmarks">${ic('star')}<span><b>Bookmarks</b><span class="small muted">${nb ? `${nb} saved question${nb === 1 ? '' : 's'}` : 'Questions you starred'}</span></span></a></li>
+    <li><a href="#/evidence/apush">${ic('book')}<span><b>APUSH evidence bank and timeline</b><span class="small muted">Events, people and sources to use in SAQ, DBQ and LEQ answers</span></span></a></li></ul></section>
+  <p class="small muted homefoot">No sign-up, ads, analytics or cookies. Practice scores are for studying only and do not predict AP scores. Courses are drafts until a subject expert reviews them. <a class="link" href="#/legal/privacy">Privacy policy</a></p>`;
 };
 
 // ---------- course dashboard ----------
