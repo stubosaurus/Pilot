@@ -142,6 +142,14 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
     ok(await p.evaluate(() => localStorage.getItem('apexly-state-v1')) === null, 'no progress is written while storage is off');
     await p.close(); }
 
+  // 11. Rendered text never shows undefined/NaN: every evidence entry and timeline event opened.
+  { const p = await fresh(); await go(p, '#/evidence/apush'); await p.waitForTimeout(800);
+    const n = await p.evaluate(async () => { for (let k = 0; k < 12 && document.querySelector('[data-click=evMore]'); k++) { document.querySelector('[data-click=evMore]').click(); await new Promise(r => setTimeout(r, 80)); }
+      document.querySelectorAll('.evlist details').forEach(d => d.open = true); return [document.querySelectorAll('.evlist details').length, (document.querySelector('main').innerText.match(/undefined|NaN|\[object/g) || []).length]; });
+    ok(n[0] >= 500 && n[1] === 0, `all ${n[0]} evidence entries render without undefined or NaN`);
+    await go(p, '#/timeline/apush'); ok(await p.evaluate(() => { document.querySelectorAll('main details').forEach(d => d.open = true); return !/undefined|NaN|\[object/.test(document.querySelector('main').innerText); }), 'timeline renders without undefined or NaN');
+    await p.close(); }
+
   // 10. An unfinished test survives a reload and can be resumed or discarded.
   { const p = await fresh();
     await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).nth(1).click(); await p.waitForTimeout(300);

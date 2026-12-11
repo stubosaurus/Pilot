@@ -119,9 +119,10 @@ const ACH = [
   ['challenge', 'target', 'Daily Challenger', 'Complete a daily challenge', () => !!S.challenge, 50],
 ];
 function checkAch() {
-  let n = 0;
-  for (const [id, , name, , fn, rew] of ACH) if (!S.ach[id] && fn()) { S.ach[id] = day(); S.sparks += rew; S.earned += rew; if (S.game) toast(`Achievement unlocked: <b>${name}</b> · +${rew} Sparks`); n++; }
-  if (n) checkAch();
+  const got = [];
+  for (let more = true; more;) { more = false; for (const [id, , name, , fn, rew] of ACH) if (!S.ach[id] && fn()) { S.ach[id] = day(); S.sparks += rew; S.earned += rew; got.push([name, rew]); more = true; } }
+  // One quiet toast per batch, so rewards never stack over the result.
+  if (got.length && S.game) toast(got.length === 1 ? `Achievement: <b>${got[0][0]}</b> · +${got[0][1]} Sparks` : `${got.length} achievements: ${got.map(g => `<b>${g[0]}</b>`).join(', ')} · +${got.reduce((a, g) => a + g[1], 0)} Sparks`);
 }
 const commit = () => { checkAch(); save(); };
 

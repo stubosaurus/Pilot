@@ -28,7 +28,7 @@ function md(src, toc = [], depth = 0) {
       const lvl = m[1].length, txt = m[2], um = txt.match(/^Unit (\d+)\b/);
       const tm = txt.match(/^(\d+)\.(\d+) /), id = um ? 'u' + (um[1] - 1) : tm ? `t${tm[1]}-${tm[2]}` : slug(txt) + '-' + toc.length;
       if (lvl < 3 && !depth) toc.push([id, txt, lvl]);
-      html += `<h${lvl + 1} id="${id}">${inl(txt)}</h${lvl + 1}>`; i++; continue;
+      html += `<h${lvl + 1} id="${id}">${inl(txt.replace(/\s*\(supplementary\)\s*$/i, ''))}${/\(supplementary\)\s*$/i.test(txt) ? ' <span class="supl">Supplementary</span>' : ''}</h${lvl + 1}>`; i++; continue;
     }
     if (l.startsWith('> ')) {
       const head = l.match(/^> \[!(\w+)\]\s*(.*)$/); const inner = [];
@@ -40,7 +40,7 @@ function md(src, toc = [], depth = 0) {
     if ((m = l.match(/^!fig ([\w/.-]+\.(?:svg|jpg|png))\s*\|\s*(.+)$/))) {
       const [cap, alt, size, credit, url] = m[2].split(' || '), wh = /^(\d+)x(\d+)$/.exec(size || '');
       const src = credit ? `<span class="fig-credit">${esc(credit)}${/^https:\/\//.test(url || '') ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Source</a>` : ''}</span>` : '';
-      html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(alt || cap)}" loading="lazy" decoding="async"${wh ? ` width="${wh[1]}" height="${wh[2]}"` : ''}><figcaption>${inl(cap)}${src}</figcaption></figure>`; i++; continue;
+      html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(alt || cap)}" loading="lazy" decoding="async"${wh ? ` width="${wh[1]}" height="${wh[2]}"` : ''}><figcaption>${inl(cap)}${src} <a class="fig-full" href="img/${m[1]}" target="_blank" rel="noopener">Open full size<span class="sr-only"> (new tab)</span></a></figcaption></figure>`; i++; continue;
     }
     if (l.startsWith('??? ')) {
       const q = l.slice(4), ans = []; i++;

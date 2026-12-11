@@ -305,7 +305,7 @@ html[data-text=lg]{font-size:112.5%}html[data-text=xl]{font-size:125%}
 .stim{margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2)}.stim blockquote{margin:8px 0;padding:0;border:0;font-style:normal}.stim figure{margin:8px 0}.stim img{max-width:100%;height:auto;border-radius:6px}
 details.model{margin-top:10px}details.model summary{cursor:pointer;font-weight:600;min-height:32px}
 .evf select,.evf input{width:auto;min-width:10rem;flex:1 1 10rem}
-.evlist li{border-bottom:1px solid var(--line)}.evlist summary,.tl summary{cursor:pointer;padding:12px 0;min-height:44px}.evlist details>:not(summary){margin-left:4px}
+.evlist>li{border-bottom:1px solid var(--line)}.evlist summary,.tl summary{cursor:pointer;padding:12px 0;min-height:44px}.evlist details>:not(summary){margin-left:4px}
 .evd{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0}.evd dt{font-weight:600;color:var(--muted)}.evd dd{margin:0}
 @media(max-width:640px){.evd{grid-template-columns:1fr}.evd dd{margin-bottom:8px}}
 .thc{display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:.8125rem;color:var(--muted);white-space:nowrap}.thc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--thc,var(--muted))}
@@ -332,3 +332,11 @@ details.model{margin-top:10px}details.model summary{cursor:pointer;font-weight:6
 main>section+section{margin-top:56px}
 @media(max-width:1060px){.gunits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.gunits,.tools{grid-template-columns:1fr}.resume-home{padding-left:14px;margin-bottom:40px}}
+main{min-height:calc(100vh - 260px)}
+.supl{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.8125rem;font-weight:500;color:var(--muted)}
+.fig-full{display:inline-block;margin-left:8px;font-size:.8125rem;color:var(--acc)}
+@media(max-width:640px){.evf select,.evf input{min-width:0;flex:1 1 9.5rem}.evf input[type=search]{flex-basis:100%}}
+.argq{margin:0;padding-left:1.25rem}.argq li{margin:0 0 4px}
+.evd a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+main [id]{scroll-margin-top:calc(var(--hdr) + 16px)}main .q[id]{scroll-margin-top:calc(var(--hdr) + 88px)}
+.fig-full{padding:4px 0}.evcolnew>summary{min-height:32px;display:flex;align-items:center}.link-btn{min-height:24px}.cgrid .row a.link{display:inline-block;padding:2px 0}

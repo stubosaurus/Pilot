@@ -19,11 +19,12 @@ const years = e => e.y2 ? `${e.y}–${e.y2}` : String(e.y);
 
 function detail(id, e, all) {
   const saved = X.S.evs.includes(e.id), byId = x => all.find(y => y.id === x);
-  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  const row = (k, v) => v && v !== 'undefined' ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   const cols = Object.keys(X.S.evcol);
-  return `<p>${esc(e.def)}</p>${figs(e)}<dl class="evd">${row('Context', esc(e.ctx))}${row('Significance', esc(e.sig))}${row('Causes', esc(e.causes))}${row('Effects', esc(e.effects))}
-  ${row('Themes', chips(e.th))}${row('Use it in an essay', esc(e.use))}${row('Essay topics', (e.essays || []).map(esc).join(' · '))}
+  return `<p>${esc(e.def)}</p>${figs(e)}<dl class="evd">${row('Context', (e.ctx ? esc(e.ctx) : ''))}${row('Significance', (e.sig ? esc(e.sig) : ''))}${row('Causes', (e.causes ? esc(e.causes) : ''))}${row('Effects', (e.effects ? esc(e.effects) : ''))}
+  ${row('Themes', chips(e.th))}${row('Use it in an essay', (e.use ? esc(e.use) : ''))}${row('Essay topics', (e.essays || []).map(esc).join(' · '))}
   ${row('Related', (e.rel || []).map(byId).filter(Boolean).map(r => `<a href="#/evidence/${id}?e=${r.id}">${esc(r.name)}</a>`).join(' · '))}
+  ${row('Build an argument', `<ol class="argq"><li><b>Claim:</b> which essay topic above, or which prompt you are answering, does this support?</li><li><b>Evidence:</b> name it with its date (${esc(e.date)}) and one specific detail from the description.</li><li><b>Significance:</b> explain how it caused, changed or compares with something, using the significance above in your own words.</li><li><b>Limits:</b> what does it not show? ${(e.rel || []).length ? `Check a related entry for a different region, group or outcome: ${(e.rel || []).slice(0, 2).map(byId).filter(Boolean).map(r => `<a href="#/evidence/${id}?e=${r.id}">${esc(r.name)}</a>`).join(' or ')}.` : 'Look for a group or region it leaves out.'}</li></ol><p class="small muted">Practice with Unit ${e.u + 1}: <button class="link-btn" ${on('click','frqKind',id,'saq',e.u)}>short-answer question</button> · <button class="link-btn" ${on('click','frqKind',id,'leq',e.u)}>long essay</button> · <button class="link-btn" ${on('click','frqKind',id,'dbq',e.u)}>DBQ</button></p>`)}
   ${row('Sources', (e.src || []).map(s => s.url ? `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.t)}</a>` : esc(s.t)).join(' · '))}</dl>
   <div class="row wrap"><button type="button" class="btn sm" aria-pressed="${saved}" ${on('click','evSave',e.id)}>${ic('star')} ${saved ? 'Saved' : 'Save'}</button>
   ${cols.length ? `<label class="sr-only" for="ac-${e.id}">Add ${esc(e.name)} to a collection</label><select id="ac-${e.id}" class="sm" ${on('change','evAdd',e.id,'$v')}>${opt('', 'Add to collection…', '')}${cols.map(c => opt(c, (X.S.evcol[c].includes(e.id) ? 'Remove from ' : 'Add to ') + c, '')).join('')}</select>` : ''}
@@ -65,7 +66,7 @@ R.timeline = (args, id) => {
   let last = null;
   const item = e => { const yr = Math.floor(e.y / 10) * 10, head = yr !== last ? `<li class="tld"><h2 class="small">${yr}s</h2></li>` : ''; last = yr;
     return head + `<li class="tli"><span class="tly">${years(e)}</span><details id="${e.id}" ${e.id === args.e ? 'open' : ''}><summary><b>${esc(e.name)}</b><span class="tlc">${chips(e.th)}</span></summary>
-    <p>${esc(e.def)}</p>${figs(e)}${e.sig ? `<p class="small"><b>Significance:</b> ${esc(e.sig)}</p>` : ''}${e.effects ? `<p class="small"><b>Led to:</b> ${esc(e.effects)}</p>` : ''}
+    <p>${esc(e.def)}</p>${figs(e)}${e.sig ? `<p class="small"><b>Significance:</b> ${(e.sig ? esc(e.sig) : '')}</p>` : ''}${e.effects ? `<p class="small"><b>Led to:</b> ${(e.effects ? esc(e.effects) : '')}</p>` : ''}
     <div class="row wrap"><a class="btn sm" href="#/evidence/${id}?e=${e.id}">${ic('file')} Evidence entry</a><a class="btn sm" href="${guideHref(id, e)}">${ic('book')} Study guide</a></div></details></li>`; };
   const tsel = (idd, label, key, all2, l) => `<label class="sr-only" for="${idd}">${label}</label><select id="${idd}" ${on('change','tlf',key,'$v')}>${opt('', all2, T[key])}${l.map(([v, x]) => opt(v, x, T[key])).join('')}</select>`;
   app.innerHTML = `<p class="crumb"><a href="#/course/${id}">${esc(c.name)}</a></p><h1>${u == null ? 'Course timeline' : `Unit ${u + 1} timeline`}</h1>

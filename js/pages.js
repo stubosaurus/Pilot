@@ -6,7 +6,8 @@ const qCount = id => QUESTIONS.filter(q => q.c === id && !q.retired).length;
 
 // ---------- reusable components ----------
 const meter = (p, label) => `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="${esc(label)}"><i style="width:${p}%"></i></div>`;
-const mastery = s => !s || s.a < 5 ? ['Not enough answers yet', 'muted'] : pct(s.c, s.a) >= 85 ? ['Strong', 'good'] : pct(s.c, s.a) >= 60 ? ['Developing', 'warnc'] : ['Needs review', 'bad'];
+// Accuracy bands, not mastery: a band needs at least 5 answers and only describes the questions answered so far.
+const mastery = s => !s || s.a < 5 ? ['too few answers to judge', 'muted'] : pct(s.c, s.a) >= 85 ? ['high so far', 'good'] : pct(s.c, s.a) >= 60 ? ['mixed so far', 'warnc'] : ['review suggested', 'bad'];
 const draftNote = '<p class="note-draft">Draft. This course has not been reviewed by a subject expert yet, so check facts against official College Board materials.</p>';
 
 // ---------- home ----------
@@ -71,7 +72,8 @@ R.course = (args, id) => {
 const go = (c, cfg, title) => { A.cfg = Object.assign(defCfg(c), cfg); A.generate(); Object.assign(A.test, { title, back: '#/course/' + c }); };
 A.quiz = (c, u) => go(c, { units: [u], n: 10, time: 15 }, `${courseById(c).name}: Unit ${u + 1} quiz`);
 A.fullTest = c => go(c, { n: 20, time: 30, type: 'mix' }, `${courseById(c).name}: mixed practice`);
-A.frqKind = (c, k) => go(c, { n: 1, time: { saq: 14, dbq: 60, leq: 40, aaq: 25, ebq: 45, fq1: 22, fq2: 22, fq3: 25, fq4: 22 }[k], type: 'frq', kind: k }, `${courseById(c).name}: ${{ saq: 'short-answer question', dbq: 'document-based question', leq: 'long essay question', aaq: 'article analysis question', ebq: 'evidence-based question', fq1: 'free-response question 1', fq2: 'free-response question 2', fq3: 'inference free-response question', fq4: 'free-response question 4' }[k]}`);
+// An optional unit (from an evidence entry) narrows the pool when that unit has a question of this kind.
+A.frqKind = (c, k, u) => go(c, { n: 1, units: u != null && QUESTIONS.some(q => q.c === c && q.kind === k && q.u === +u) ? [+u] : [], time: { saq: 14, dbq: 60, leq: 40, aaq: 25, ebq: 45, fq1: 22, fq2: 22, fq3: 25, fq4: 22 }[k], type: 'frq', kind: k }, `${courseById(c).name}: ${{ saq: 'short-answer question', dbq: 'document-based question', leq: 'long essay question', aaq: 'article analysis question', ebq: 'evidence-based question', fq1: 'free-response question 1', fq2: 'free-response question 2', fq3: 'inference free-response question', fq4: 'free-response question 4' }[k]}`);
 A.frqSet = c => go(c, { n: 2, time: 25, type: 'frq' }, `${courseById(c).name}: free response`);
 // Official section structure of each exam (College Board course pages and CEDs; see docs/exam-specs.md).
 const EXAM_SPEC = {
