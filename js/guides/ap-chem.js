@@ -2363,51 +2363,475 @@ Experimental detection of an intermediate is strong evidence for a mechanism; co
 
 # Unit 6 — Thermochemistry
 
-## Energy and heat
-- **Endothermic** processes absorb heat (ΔH > 0); the surroundings cool. **Exothermic** processes release heat (ΔH < 0); the surroundings warm.
-- **Temperature** measures the average KE of the particles. **Heat** is energy transferred because of a temperature difference. Heat flows from hot to cold until **thermal equilibrium**.
-- **Calorimetry**:
-  - q = mcΔT. For water, c = 4.18 J/g·°C.
-  - In a coffee-cup calorimeter, **q_reaction = −q_solution**.
-  - ΔH_rxn = q_rxn / mol of the limiting reactant.
+> [!key] Unit at a glance
+> **Exam weight:** 7–9% of the multiple-choice section (College Board CED, Fall 2024). Calorimetry, Hess's law and enthalpy calculations appear often in free-response questions, frequently inside a larger lab setting. **Reading time:** about 50 minutes. **Prerequisites:** Unit 3 (intermolecular forces), Unit 4 (balanced equations, moles and stoichiometry), Unit 5 (energy profiles and activation energy).
+> **The big idea:** energy is conserved. When a reaction or physical change occurs, energy moves between the *system* (the substances changing) and the *surroundings* (everything else). Breaking attractions absorbs energy; forming attractions releases it. The enthalpy change, ΔH, measures the net heat exchanged at constant pressure, and it can be measured (calorimetry) or calculated (bond enthalpies, enthalpies of formation, Hess's law).
 
-> [!example] Calorimetry
-> 50.0 mL of 1.0 M HCl and 50.0 mL of 1.0 M NaOH are mixed. The temperature rises 6.8 °C. Assume 100.0 g of solution with c = 4.18 J/g·°C.
+**Learning objectives (paraphrased from the CED):**
+- 6.1.A Explain the relationship between experimental temperature changes and whether a process is endothermic or exothermic.
+- 6.2.A Represent a chemical or physical change with an energy diagram.
+- 6.3.A Explain, at the particle level, how heat transfers between systems at different temperatures until thermal equilibrium.
+- 6.4.A Calculate heat transfer using specific heat, mass and temperature change, including calorimetry data.
+- 6.5.A Explain the energy changes of phase transitions and calculate the heat involved.
+- 6.6.A Calculate the enthalpy change of a reaction from the amount of substance that reacts.
+- 6.7.A Calculate an enthalpy of reaction from bond enthalpies and relate it to bonds broken and formed.
+- 6.8.A Calculate an enthalpy of reaction from standard enthalpies of formation.
+- 6.9.A Calculate an enthalpy of reaction by combining reactions (Hess's law).
+
+| Term | Meaning |
+|---|---|
+| System / surroundings | The substances being studied / everything else that can exchange energy with them |
+| Heat (q) | Energy transferred because of a temperature difference; positive when the system gains heat |
+| Temperature | A measure of the average kinetic energy of the particles |
+| Endothermic | The system absorbs energy; ΔH > 0; the surroundings cool |
+| Exothermic | The system releases energy; ΔH < 0; the surroundings warm |
+| Specific heat capacity (c) | Energy needed to raise 1 g of a substance by 1 °C, in J/(g·°C) |
+| Enthalpy change (ΔH) | Heat exchanged by a reaction at constant pressure, in kJ per mole of reaction as written |
+| Bond enthalpy | Average energy needed to break one mole of a given bond in the gas phase; always positive |
+| Standard enthalpy of formation (ΔH°f) | ΔH for forming one mole of a compound from its elements in their standard states |
+| Hess's law | ΔH for an overall reaction is the sum of ΔH for any set of steps that add up to it |
+
+**Equation-sheet relationships used in this unit:** q = mcΔT; ΔH°rxn = ΣΔH°f(products) − ΣΔH°f(reactants); ΔH°rxn = Σ(bond enthalpies of bonds broken) − Σ(bond enthalpies of bonds formed). The specific heat of water, 4.18 J/(g·°C), is supplied on the exam.
+
+> [!note] Sign conventions in one place
+> - **q** is from the point of view of whatever you are calculating it for. Water that warms has q > 0.
+> - **q(reaction) = −q(surroundings).** Energy lost by one is gained by the other.
+> - **ΔH < 0** means exothermic (energy leaves the system); **ΔH > 0** means endothermic.
+> - Units: q in J or kJ; ΔH in kJ/mol of reaction (per mole of the reaction as the equation is written).
+
+## 6.1 Endothermic and Exothermic Processes
+
+**Why it matters.** Whether a process releases or absorbs energy decides practical things: a hand warmer must be exothermic, a cold pack endothermic, and a fuel is useful because its combustion releases a lot of energy per gram. In the lab you never measure "the energy of a reaction" directly; you measure a temperature change of the surroundings and infer the sign from it.
+
+**Reading a temperature change.** Put a thermometer in the solution where a reaction happens. The thermometer measures the surroundings (mostly the water), not the reacting particles.
+- **Temperature rises:** the system released energy into the water → **exothermic**, ΔH < 0. Examples: combustion, neutralization of a strong acid by a strong base, dissolving NaOH or CaCl₂ in water, freezing and condensation.
+- **Temperature falls:** the system absorbed energy from the water → **endothermic**, ΔH > 0. Examples: dissolving NH₄NO₃ or KNO₃ in water (cold packs), melting, boiling, decomposing CaCO₃ by heating, photosynthesis.
+
+**Physical changes count too.** Phase changes and dissolving are processes with enthalpy changes. Melting, vaporization and sublimation require energy to overcome intermolecular attractions, so they are endothermic; freezing, condensation and deposition are exothermic.
+
+**The particle explanation.** Energy is absorbed when attractions are *broken* (bonds, ion–ion attractions, intermolecular forces) and released when attractions are *formed*. Whether a process is endothermic or exothermic depends on which is larger. That idea returns in topics 6.7 to 6.9.
+
+> [!example] Classifying from data
+> **Given:** 2.0 g of solid KOH dissolves in 50 mL of water and the temperature rises from 21.5 °C to 31.8 °C. **Asked:** is dissolving KOH endothermic or exothermic? What is the sign of ΔH?
 >
-> 1. q_solution = 100.0 × 4.18 × 6.8 = 2,842 J.
-> 2. q_rxn = −2,842 J, from 0.050 mol of reaction.
-> 3. ΔH = −2.842 kJ / 0.050 mol = **−57 kJ/mol**.
+> **Answer:** the water warmed, so it gained energy that the dissolving process released. Dissolving KOH is exothermic and ΔH < 0. **Check:** the energy released forming ion–dipole attractions must exceed the energy needed to separate the ions in the solid. ✓
 
-## Phase changes
-Heating curves have **flat plateaus** at phase changes: the added energy goes into overcoming IMFs, not into kinetic energy.
-- q = n·ΔH_fus at melting; q = n·ΔH_vap at boiling.
-- ΔH_vap > ΔH_fus, because vaporizing must separate the particles completely.
+> [!warn] Common confusions
+> - **"The thermometer measures the reaction's temperature."** It measures the solution, which is the surroundings. If the solution gets colder, the reaction absorbed energy.
+> - **"Breaking bonds releases energy."** Breaking any attraction always requires energy. Energy is released only when new attractions form.
+> - **"Endothermic reactions cannot happen on their own."** Many do (an ice pack, ice melting on a warm day). Favorability is a Unit 9 question that depends on entropy too.
 
-## Bond enthalpies
-**ΔH = Σ(bonds broken) − Σ(bonds formed)**. Breaking bonds **requires** energy; forming bonds **releases** it.
+??? A student mixes two solutions and the beaker feels cold. Which way did energy move, and what is the sign of ΔH for the process?
+: Energy moved from the surroundings (the water and the beaker) into the reacting system, so the process is endothermic and ΔH > 0.
 
-> [!example] Bond enthalpy calculation
-> H₂ + Cl₂ → 2HCl. Bond enthalpies: H–H 436, Cl–Cl 242, H–Cl 431 kJ/mol.
+??? Is condensation of steam endothermic or exothermic? Explain at the particle level.
+: Exothermic. Intermolecular attractions form between water molecules as they come together, and forming attractions releases energy.
+
+## 6.2 Energy Diagrams
+
+**Why it matters.** An energy diagram turns the sign of ΔH into a picture you can reason with, and the exam asks you to draw and label one.
+
+**How to draw one.** Draw a vertical axis labeled potential energy (or enthalpy). Draw a horizontal level for the reactants and another for the products. The vertical gap from reactants to products is ΔH.
+- **Exothermic:** products lower than reactants; ΔH < 0; the energy difference is released to the surroundings.
+- **Endothermic:** products higher than reactants; ΔH > 0; the energy difference is absorbed from the surroundings.
+
+!fig ap-chem/exo-endo.svg | Products below reactants means energy was released (ΔH < 0); products above reactants means energy was absorbed (ΔH > 0). || Two energy diagrams side by side. In the exothermic one the products level lies below the reactants level; in the endothermic one it lies above. Double arrows mark ΔH. || 480x262 || Original diagram by PolyFive.
+
+**Connecting to Unit 5.** A reaction energy profile adds the path between reactants and products: a hump whose top is the transition state. The activation energy is measured from reactants to the top; ΔH is still reactants to products. A catalyst lowers the hump but leaves both levels, and so ΔH, unchanged.
+
+**Why products can sit lower.** Lower potential energy means stronger attractions overall. Products of an exothermic reaction are held together by stronger bonds (or more of them) than the reactants were.
+
+> [!warn] Common confusions
+> - **"A larger activation energy means a larger ΔH."** They are separate quantities: one is the barrier, the other is the difference between the start and end levels.
+> - **"Exothermic products have more energy because energy was produced."** Energy left the system, so the products have *less* potential energy.
+
+> [!tip] Exam angle
+> When asked to draw a diagram, label the axis, the reactant and product levels, and ΔH with its sign. If the question involves kinetics, also show the transition state and Eₐ from the reactant level.
+
+??? On an energy diagram the products lie 92 kJ below the reactants. State ΔH and whether the surroundings warm or cool.
+: ΔH = −92 kJ; the reaction is exothermic, so the surroundings warm.
+
+## 6.3 Heat Transfer and Thermal Equilibrium
+
+**Why it matters.** Calorimetry works only because energy moves predictably from a hotter object to a colder one until their temperatures match. Explaining this at the particle level is a common short-answer question.
+
+**The particle picture.** Temperature is proportional to the average kinetic energy of the particles. When a hot object touches a cold one, particles collide at the boundary. In those collisions faster particles tend to lose kinetic energy and slower particles tend to gain it. The hot object's particles slow down on average and the cold object's speed up, so energy flows from hot to cold as heat.
+
+**Thermal equilibrium.** Heat flows until both objects reach the same temperature. After that, collisions still transfer energy in both directions, but the net transfer is zero.
+
+**Conservation of energy.** In an isolated system the energy lost by the hot object equals the energy gained by the cold one:
+$$ q_{\text{lost}} = -q_{\text{gained}} \quad\text{or}\quad q_{\text{hot}} + q_{\text{cold}} = 0
+
+!fig ap-chem/thermal-equilibrium.svg | The metal's temperature falls a long way and the water's rises only slightly, because the water has a much larger heat capacity. Both end at 25.2 °C. || Temperature versus time: the metal curve falls steeply from 95 °C and the water curve rises slowly from 22 °C; both level off at 25.2 °C. || 440x280 || Original diagram by PolyFive; computed curve.
+
+**Why the temperature changes differ.** Equal amounts of energy flow out of the metal and into the water, but water needs far more energy per degree (higher specific heat, and here twice the mass). So the metal's temperature drops about 70 °C while the water's rises about 3 °C.
+
+> [!example] Mixing hot and cold water
+> **Given:** 50.0 g of water at 80.0 °C is mixed with 100.0 g of water at 20.0 °C in an insulated container. **Asked:** the final temperature.
+> Heat lost by the hot water equals heat gained by the cold water; c is the same on both sides and cancels.
+> $$ 50.0(80.0 - T_f) & = 100.0(T_f - 20.0)
+> $$ 4000 - 50.0\,T_f & = 100.0\,T_f - 2000
+> $$ 150.0\,T_f & = 6000
+> $$ T_f & = 40.0\ ^\circ\text{C}
 >
-> ΔH = (436 + 242) − 2(431) = **−184 kJ**. The reaction is exothermic because the bonds formed are stronger than the bonds broken.
+> **Answer:** 40.0 °C. The specific heat cancels because both samples are water. **Check:** the final temperature lies between 20.0 and 80.0 °C, closer to the larger sample's starting temperature. ✓
 
-## Enthalpies of formation and Hess's law
-- ΔH°_rxn = ΣnΔH°f(products) − ΣnΔH°f(reactants). ΔH°f of an element in its standard state is **0** (O₂(g), C(graphite), and so on).
-- **Hess's law**: ΔH is a state function, so it can be found by adding steps.
-  - If you **reverse** a reaction, change the sign of ΔH.
-  - If you **multiply** a reaction by n, multiply ΔH by n.
+> [!warn] Common confusions
+> - **"Cold flows into the warm object."** Only energy flows, and always from hotter to colder.
+> - **"At equilibrium the particles stop exchanging energy."** Exchanges continue in both directions; the *net* transfer is zero.
+> - **"Equal energy transfer means equal temperature change."** The temperature change depends on each object's mass and specific heat.
 
-> [!warn] Pitfall: bond enthalpies are "reactants minus products"
-> The bond-enthalpy formula is **reactants − products** (bonds broken − bonds formed). The formation-enthalpy formula is **products − reactants**. Mixing them up flips the sign.
+??? A 10 g iron nail at 200 °C is dropped into 1.0 kg of water at 20 °C. Which object's temperature changes more, and why?
+: The nail's. Both exchange the same amount of energy, but the water has a far larger heat capacity (more mass and a higher specific heat), so its temperature hardly changes.
 
-## Energy of dissolution
-Dissolving is the sum of three steps: separating the solute particles (endothermic), separating the solvent particles (endothermic), and forming solute–solvent interactions (exothermic). The net ΔH_soln can have either sign. Cold packs (NH₄NO₃) are endothermic; hot packs (CaCl₂) are exothermic.
+## 6.4 Heat Capacity and Calorimetry
 
-??? A thermometer in a reaction mixture shows a temperature drop. What is the sign of ΔH for the reaction?
-: Positive (endothermic). The reaction absorbed heat from the solution, which is the surroundings.
+**Why it matters.** Calorimetry is the main laboratory method for measuring ΔH, and q = mcΔT appears in almost every thermochemistry free-response question.
 
-??? Why is the melting plateau shorter than the boiling plateau on water's heating curve?
-: ΔH_fus is much smaller than ΔH_vap. Melting only loosens the hydrogen bonds; boiling must break them completely to separate the molecules.
+**Specific heat and heat capacity.**
+- **Specific heat capacity, c:** energy to raise 1 g by 1 °C. Water: 4.18 J/(g·°C), unusually high because of hydrogen bonding. Metals are low (copper 0.385, iron 0.449, aluminum 0.897 J/(g·°C)).
+- **Heat capacity, C:** energy to raise a whole object by 1 °C (C = mc), in J/°C.
+- **Molar heat capacity:** energy to raise 1 mol by 1 °C.
+
+$$ q = mc\Delta T \qquad \Delta T = T_{\text{final}} - T_{\text{initial}}
+
+A change of 1 °C equals a change of 1 K, so ΔT has the same value in either unit.
+
+**Coffee-cup calorimetry.** A reaction runs in water inside an insulated cup at constant (atmospheric) pressure, so the heat measured is ΔH. The solution absorbs (or supplies) the heat:
+$$ q_{\text{rxn}} = -q_{\text{soln}} = -m_{\text{soln}}\,c\,\Delta T
+
+!fig ap-chem/calorimeter.svg | A simple constant-pressure calorimeter: nested foam cups and a lid reduce heat loss; the thermometer reads the solution temperature. || A foam cup inside a second foam cup, with a lid, a thermometer and a stirrer dipping into the solution. || 440x292 || Original diagram by PolyFive.
+
+**The steps for ΔH from calorimetry data.**
+1. Find the mass of the solution (volume × density; assume 1.00 g/mL for dilute aqueous solutions unless told otherwise). Include the mass of any dissolved solid.
+2. Compute q(solution) = mcΔT with the sign of ΔT.
+3. q(reaction) = −q(solution).
+4. Divide by the moles of the limiting reactant (scaled to the coefficients) to get ΔH in kJ/mol.
+
+**Assumptions and error.** The method assumes no heat is lost to the cup or the air, the solution's density and specific heat equal water's, and the reaction is complete. Heat loss to the surroundings makes the measured |ΔT|, and so |ΔH|, too small for both exothermic and endothermic processes.
+
+> [!example] Heat to warm water
+> **Given:** 250.0 g of water is heated from 21.0 °C to 34.5 °C. **Asked:** the heat absorbed.
+> $$ q = (250.0\ \text{g})(4.184\ \text{J/(g·°C)})(13.5\ ^\circ\text{C}) = 1.41 \times 10^4\ \text{J} = 14.1\ \text{kJ}
+>
+> **Answer:** 14.1 kJ, positive because the water gained energy. **Check:** about 1 kJ per degree for 250 g, which matches 250 × 4.18 ≈ 1050 J/°C. ✓
+
+> [!example] Identifying a metal by its specific heat
+> **Given:** 50.0 g of a metal at 95.0 °C is placed in 100.0 g of water at 22.0 °C; the final temperature is 25.2 °C. **Asked:** the metal's specific heat.
+> $$ q_{\text{water}} & = (100.0)(4.184)(25.2 - 22.0) = 1.34 \times 10^3\ \text{J}
+> $$ q_{\text{metal}} & = -1.34 \times 10^3\ \text{J}
+> $$ c_{\text{metal}} & = \frac{-1.34 \times 10^3\ \text{J}}{(50.0\ \text{g})(25.2 - 95.0)\ ^\circ\text{C}} = 0.38\ \text{J/(g·°C)}
+>
+> **Answer:** 0.38 J/(g·°C), consistent with copper (0.385). ΔT of the water, 3.2 °C, has two significant figures, which limits the answer. **Check:** a metal's specific heat is far below water's, as expected. ✓
+
+> [!example] Enthalpy of neutralization
+> **Given:** 50.0 mL of 1.00 M HCl and 50.0 mL of 1.00 M NaOH, both at 21.0 °C, are mixed in a coffee-cup calorimeter. The temperature rises to 27.7 °C. Assume the solution's density is 1.00 g/mL and c = 4.184 J/(g·°C). **Asked:** ΔH for H⁺(aq) + OH⁻(aq) → H₂O(l).
+> $$ q_{\text{soln}} & = (100.0\ \text{g})(4.184)(6.7\ ^\circ\text{C}) = 2.8 \times 10^3\ \text{J}
+> $$ q_{\text{rxn}} & = -2.8 \times 10^3\ \text{J}
+> $$ n(\ce{H2O}) & = (0.0500\ \text{L})(1.00\ \text{M}) = 0.0500\ \text{mol}
+> $$ \Delta H & = \frac{-2.8\ \text{kJ}}{0.0500\ \text{mol}} = -56\ \text{kJ/mol}
+>
+> **Answer:** about −56 kJ/mol. **Check:** the mass is the combined 100.0 g of solution, not 50.0 g; the sign is negative because the solution warmed. Accepted values for strong acid–strong base neutralization are close to −56 kJ/mol. ✓
+
+> [!example] Enthalpy of solution (a cold pack)
+> **Given:** 5.00 g of NH₄NO₃ (molar mass 80.04 g/mol) dissolves in 100.0 g of water and the temperature falls by 3.6 °C. Use c = 4.184 J/(g·°C). **Asked:** ΔH of solution in kJ/mol.
+> $$ q_{\text{soln}} & = (105.0\ \text{g})(4.184)(-3.6\ ^\circ\text{C}) = -1.6 \times 10^3\ \text{J}
+> $$ q_{\text{rxn}} & = +1.6 \times 10^3\ \text{J}
+> $$ n & = 5.00\ \text{g} \div 80.04\ \text{g/mol} = 0.0625\ \text{mol}
+> $$ \Delta H & = \frac{+1.58\ \text{kJ}}{0.0625\ \text{mol}} = +25\ \text{kJ/mol}
+>
+> **Answer:** about +25 kJ/mol (the reference value is about +25.7). The mass includes the dissolved solid. **Check:** the water cooled, so the process is endothermic and ΔH is positive. ✓
+
+> [!warn] Common confusions
+> - **Using the mass of the solid instead of the solution.** The temperature change is the solution's, so m is the solution's mass.
+> - **Forgetting the sign flip.** The solution and the reaction have heats of opposite sign.
+> - **Dividing by the wrong moles.** Use the limiting reactant. If 50.0 mL of 1.00 M HCl reacts with excess NaOH, n = 0.0500 mol, whatever the total volume.
+> - **"More solution means a larger ΔH."** A larger mass of water gives a smaller ΔT for the same q; ΔH per mole is unchanged.
+
+> [!tip] Exam angle
+> Lab-based FRQs ask for the effect of an error. Heat lost to the cup or air → measured |ΔT| too small → |ΔH| too small. Spilled solid → fewer moles reacted, but the calculation still uses the weighed mass → |ΔH| too small. A thermometer that reads high at every point does not change ΔT. The CED's hand-warmer lab (an exothermic process measured with a calorimeter) uses exactly this reasoning.
+
+??? Why does a coffee-cup calorimeter measure ΔH rather than some other kind of energy change?
+: It is open to the atmosphere, so the reaction occurs at constant pressure, and heat at constant pressure is ΔH.
+
+??? 100.0 g of solution warms by 4.0 °C when 0.020 mol of a solid dissolves. What is ΔH of solution? (c = 4.18 J/(g·°C))
+: q(soln) = 100.0 × 4.18 × 4.0 = 1.67 × 10³ J, so q(rxn) = −1.67 kJ and ΔH = −1.67 kJ ÷ 0.020 mol ≈ −84 kJ/mol.
+
+## 6.5 Energy of Phase Changes
+
+**Why it matters.** Steam burns are worse than boiling-water burns, and sweating cools the body: both come from the large energies of phase changes. Heating-curve questions combine q = mcΔT with these energies.
+
+**During a phase change the temperature is constant.** The energy added overcomes intermolecular attractions (potential energy rises), not the average kinetic energy, so temperature does not rise until the change is complete.
+- **Enthalpy of fusion, ΔH_fus:** energy to melt 1 mol of solid at its melting point. Water: 6.01 kJ/mol.
+- **Enthalpy of vaporization, ΔH_vap:** energy to vaporize 1 mol of liquid at its boiling point. Water: 40.7 kJ/mol at 100 °C.
+- Freezing and condensation release the same amounts: ΔH_freeze = −ΔH_fus and ΔH_cond = −ΔH_vap.
+
+**Why ΔH_vap is much larger than ΔH_fus.** Melting only loosens the structure; molecules in the liquid still touch and attract one another. Vaporizing separates the molecules almost completely, so nearly all attractions must be overcome.
+
+**Stronger intermolecular forces → larger ΔH_vap and higher boiling point.** This links Unit 3 to Unit 6.
+
+!fig ap-chem/heating-curve.svg | Sloped segments: q = mcΔT for one phase. Flat segments: q = n × ΔH for the phase change. Boiling takes by far the most energy. || Heating curve of 1.00 mol of water: a short rise for ice, a short flat segment at 0 °C, a rise for liquid water, a long flat segment at 100 °C and a short rise for steam. || 480x296 || Original diagram by PolyFive; computed from the data in the text.
+
+> [!example] Melting ice
+> **Given:** 36.0 g of ice at 0 °C. ΔH_fus = 6.01 kJ/mol. **Asked:** the heat needed to melt it.
+> $$ n = \frac{36.0\ \text{g}}{18.02\ \text{g/mol}} = 2.00\ \text{mol} \qquad q = (2.00\ \text{mol})(6.01\ \text{kJ/mol}) = 12.0\ \text{kJ}
+>
+> **Answer:** 12.0 kJ absorbed. **Check:** no ΔT appears, because the temperature stays at 0 °C while the ice melts. ✓
+
+> [!example] A multi-step heating calculation
+> **Given:** 18.0 g of ice at −10.0 °C is heated to liquid water at 25.0 °C. c(ice) = 2.09 J/(g·°C), c(water) = 4.184 J/(g·°C), ΔH_fus = 6.01 kJ/mol. **Asked:** the total heat.
+> $$ q_1 & = (18.0)(2.09)(10.0) = 376\ \text{J}
+> $$ q_2 & = (0.999\ \text{mol})(6010\ \text{J/mol}) = 6.00 \times 10^3\ \text{J}
+> $$ q_3 & = (18.0)(4.184)(25.0) = 1.88 \times 10^3\ \text{J}
+> $$ q & = 376 + 6003 + 1883 = 8.26 \times 10^3\ \text{J}
+>
+> **Answer:** 8.26 kJ. Step 1 warms the ice to 0 °C, step 2 melts it, step 3 warms the liquid. **Check:** melting is the largest step, as the heating curve shows. Use one unit (J here) throughout. ✓
+
+> [!warn] Common confusions
+> - **"Adding heat always raises the temperature."** Not during a phase change.
+> - **"Boiling breaks covalent bonds in water."** Boiling separates molecules; the O–H bonds stay intact.
+> - **Using q = mcΔT across a phase change.** Split the problem into separate steps at each phase boundary.
+
+??? Why does steam at 100 °C cause a worse burn than the same mass of water at 100 °C?
+: Steam that condenses on the skin releases ΔH_vap (40.7 kJ/mol) before the resulting water even begins to cool, so it delivers much more energy.
+
+??? Substance X has a larger ΔH_vap than substance Y. What does that suggest about their intermolecular forces and boiling points?
+: X has stronger intermolecular attractions, so it likely has the higher boiling point.
+
+## 6.6 Introduction to Enthalpy of Reaction
+
+**Why it matters.** A thermochemical equation tells you exactly how much energy accompanies a given amount of reaction, so energy can be treated like any other stoichiometric quantity.
+
+**Reading a thermochemical equation.**
+$$ \ce{N2(g) + 3H2(g) -> 2NH3(g)} \qquad \Delta H = -92.2\ \text{kJ}
+
+This means 92.2 kJ is released for every 1 mol N₂ and 3 mol H₂ that react, forming 2 mol NH₃. The value is "per mole of reaction" as written.
+
+**Rules for manipulating ΔH** (used again in Hess's law):
+- **Reverse the equation:** change the sign of ΔH. 2NH₃ → N₂ + 3H₂ has ΔH = +92.2 kJ.
+- **Multiply the coefficients by a factor:** multiply ΔH by the same factor. ½N₂ + ³⁄₂H₂ → NH₃ has ΔH = −46.1 kJ.
+- **States matter:** forming H₂O(l) releases more energy than forming H₂O(g), because condensation is also exothermic.
+
+**Enthalpy as a stoichiometric quantity.** Treat the ΔH as "kJ per the moles shown in the equation" and use it as a conversion factor.
+
+> [!example] Heat released when ammonia forms
+> **Given:** N₂ + 3H₂ → 2NH₃, ΔH = −92.2 kJ. **Asked:** the heat released when 10.0 g of NH₃ (17.03 g/mol) forms.
+> $$ n(\ce{NH3}) & = 10.0\ \text{g} \div 17.03\ \text{g/mol} = 0.587\ \text{mol}
+> $$ q & = 0.587\ \text{mol}\ \ce{NH3} \times \frac{-92.2\ \text{kJ}}{2\ \text{mol}\ \ce{NH3}} = -27.1\ \text{kJ}
+>
+> **Answer:** 27.1 kJ is released. **Check:** 0.587 mol is about 0.3 of the 2 mol in the equation, and 0.3 × 92.2 ≈ 27. ✓
+
+> [!example] Energy from burning methane
+> **Given:** CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), ΔH = −890.5 kJ (calculated in 6.8). **Asked:** the heat released by burning 8.00 g of CH₄ (16.04 g/mol).
+> $$ n = 8.00 \div 16.04 = 0.499\ \text{mol} \qquad q = 0.499 \times (-890.5\ \text{kJ}) = -444\ \text{kJ}
+>
+> **Answer:** 444 kJ is released. **Check:** half a mole releases about half of 890 kJ. ✓
+
+> [!warn] Common confusions
+> - **"ΔH is per gram."** It is per mole of reaction as written; convert grams to moles first.
+> - **Forgetting to divide by the coefficient** of the substance you are given.
+> - **Ignoring states.** The same equation with H₂O(g) instead of H₂O(l) has a different ΔH.
+
+??? For 2H₂(g) + O₂(g) → 2H₂O(l), ΔH = −571.6 kJ. What is ΔH for H₂O(l) → H₂(g) + ½O₂(g)?
+: Reverse and halve: +285.8 kJ.
+
+## 6.7 Bond Enthalpies
+
+**Why it matters.** Bond enthalpies explain *why* a reaction is exothermic or endothermic, and they let you estimate ΔH when no formation data are available.
+
+**The idea.** Imagine the reaction in two steps: break every bond in the reactants (energy absorbed, positive), then form every bond in the products (energy released, negative).
+$$ \Delta H \approx \sum D(\text{bonds broken}) - \sum D(\text{bonds formed})
+
+A reaction is exothermic when the bonds formed are stronger, in total, than the bonds broken.
+
+**Bond enthalpy facts.**
+- Always positive: breaking a bond always takes energy.
+- Multiple bonds between the same atoms are stronger than single bonds (C≡C > C=C > C–C), and shorter.
+- Tabulated values are *averages* over many compounds, so the result is an estimate. It assumes all species are gases.
+
+!fig ap-chem/bond-enthalpy-steps.svg | Breaking all the bonds in CH₄ and 2O₂ absorbs 2642 kJ; forming all the bonds in CO₂ and 2H₂O releases 3466 kJ, so the reaction releases about 824 kJ overall. || Energy diagram: an upward arrow from reactants to separated atoms (+2642 kJ), a downward arrow from separated atoms to products (−3466 kJ), and ΔH ≈ −824 kJ between reactants and products. || 480x246 || Original diagram by PolyFive; values from the worked example.
+
+> [!example] Combustion of methane from bond enthalpies
+> **Given (typical average bond enthalpies, kJ/mol, as supplied with a problem):** C–H 413, O=O 495, C=O 799, O–H 467. Reaction: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g). **Asked:** an estimate of ΔH.
+> $$ \text{broken} & = 4(413) + 2(495) = 2642\ \text{kJ}
+> $$ \text{formed} & = 2(799) + 4(467) = 3466\ \text{kJ}
+> $$ \Delta H & \approx 2642 - 3466 = -824\ \text{kJ}
+>
+> **Answer:** about −824 kJ. **Check:** the value from enthalpies of formation (topic 6.8, with H₂O(g)) is −802.5 kJ. The difference shows that average bond enthalpies give an estimate. Count the bonds: CH₄ has 4 C–H; each CO₂ has 2 C=O; each H₂O has 2 O–H. ✓
+
+> [!example] Hydrogen chloride
+> **Given:** H–H 436, Cl–Cl 243, H–Cl 431 kJ/mol. **Asked:** ΔH for H₂(g) + Cl₂(g) → 2HCl(g).
+> $$ \Delta H \approx (436 + 243) - 2(431) = -183\ \text{kJ}
+>
+> **Answer:** about −183 kJ, close to 2 × ΔH°f(HCl) = 2(−92.3) = −184.6 kJ. **Check:** two H–Cl bonds form, so 431 is doubled. ✓
+
+**Physical processes follow the same logic.** Dissolving an ionic solid means separating the ions (absorbs energy), separating some water molecules (absorbs energy) and forming ion–dipole attractions (releases energy). The sign of the enthalpy of solution depends on the balance.
+
+!fig ap-chem/dissolution-energy.svg | For NH₄NO₃ the energy released by hydration is slightly less than the energy needed to separate the ions and the water molecules, so dissolving is endothermic overall. || Energy diagram: upward steps for separating ions and separating water molecules, a downward step for forming hydrated ions, ending slightly above the starting level. || 480x246 || Original diagram by PolyFive; schematic, not to scale.
+
+> [!warn] Common confusions
+> - **Writing formed − broken.** The bond-enthalpy equation is broken − formed; the formation equation is products − reactants. Mixing them flips the sign.
+> - **"Bonds store energy that is released when they break."** Breaking a bond always absorbs energy; the energy released in a reaction comes from forming new, stronger bonds.
+> - **Counting bonds in a formula rather than in a structure.** Draw the Lewis structure: O₂ has one O=O double bond, CO₂ has two C=O double bonds.
+
+> [!tip] Exam angle
+> "Explain why the reaction is exothermic in terms of bonds" → "More energy is released forming the bonds in the products than is absorbed breaking the bonds in the reactants." Name the specific bonds when you can.
+
+??? Using bond enthalpies, why is the combustion of hydrocarbons strongly exothermic?
+: The products contain very strong C=O and O–H bonds; the energy released forming them exceeds the energy absorbed breaking the C–H, C–C and O=O bonds of the reactants.
+
+## 6.8 Enthalpy of Formation
+
+**Why it matters.** A single table of standard enthalpies of formation lets you calculate ΔH for thousands of reactions without measuring each one.
+
+**Definition.** The standard enthalpy of formation, ΔH°f, is ΔH for forming **1 mol** of a compound from its elements **in their standard states** (the most stable form at 1 bar and the stated temperature, usually 25 °C). Example:
+$$ \ce{C(s) + 2H2(g) -> CH4(g)} \qquad \Delta H^\circ_f = -74.6\ \text{kJ/mol}
+
+- ΔH°f of an element in its standard state is **zero**: O₂(g), N₂(g), C(graphite), Fe(s), Br₂(l).
+- O₃(g), C(diamond) and Br₂(g) are not standard states, so their ΔH°f is not zero.
+
+**The equation.**
+$$ \Delta H^\circ_{\text{rxn}} = \sum n\,\Delta H^\circ_f(\text{products}) - \sum n\,\Delta H^\circ_f(\text{reactants})
+
+Multiply each ΔH°f by the substance's coefficient n.
+
+!fig ap-chem/formation-path.svg | The formation equation is Hess's law: take the reactants apart into elements (−ΣΔH°f of reactants), then build the products (+ΣΔH°f of products). || Diagram with reactants, products and elements in standard states as three levels; arrows from reactants down to elements and from elements up to products; a direct arrow from reactants to products labeled ΔH°rxn. || 480x252 || Original diagram by PolyFive.
+
+| Substance | ΔH°f (kJ/mol, 25 °C, rounded standard values) |
+|---|---|
+| CH₄(g) | −74.6 |
+| CO(g) | −110.5 |
+| CO₂(g) | −393.5 |
+| H₂O(l) | −285.8 |
+| H₂O(g) | −241.8 |
+| HCl(g) | −92.3 |
+| O₂(g), H₂(g), C(graphite) | 0 |
+
+> [!example] Combustion of methane from formation data
+> **Given:** the table above. **Asked:** ΔH°rxn for CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l).
+> $$ \text{products} & = (-393.5) + 2(-285.8) = -965.1\ \text{kJ}
+> $$ \text{reactants} & = (-74.6) + 2(0) = -74.6\ \text{kJ}
+> $$ \Delta H^\circ_{\text{rxn}} & = -965.1 - (-74.6) = -890.5\ \text{kJ}
+>
+> **Answer:** −890.5 kJ. With H₂O(g) instead, products = −877.1 kJ and ΔH° = −802.5 kJ; the 88 kJ difference is the energy released when 2 mol of steam condenses (2 × 44.0 kJ at 25 °C). **Check:** O₂ contributes zero. ✓
+
+> [!example] Burning carbon monoxide
+> **Given:** the table above. **Asked:** ΔH° for 2CO(g) + O₂(g) → 2CO₂(g).
+> $$ \Delta H^\circ = 2(-393.5) - [2(-110.5) + 0] = -787.0 + 221.0 = -566.0\ \text{kJ}
+>
+> **Answer:** −566.0 kJ, which is 2 × (−283.0 kJ), the value used in the Hess's law cycle in 6.9. ✓
+
+> [!example] Working backward to an unknown ΔH°f
+> **Given:** C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l), ΔH° = −1366.8 kJ. **Asked:** ΔH°f of ethanol.
+> $$ -1366.8 & = [2(-393.5) + 3(-285.8)] - [\Delta H^\circ_f + 0]
+> $$ \Delta H^\circ_f & = -1644.4 + 1366.8 = -277.6\ \text{kJ/mol}
+>
+> **Answer:** −277.6 kJ/mol, matching the tabulated value for liquid ethanol (about −277.6 to −277.7 kJ/mol). **Check:** solving for one unknown in the sum is just algebra. ✓
+
+> [!warn] Common confusions
+> - **Reactants − products.** It is products − reactants for formation data.
+> - **Forgetting coefficients**, especially for water.
+> - **Giving elements a nonzero ΔH°f**, or giving a non-standard form (O₃, diamond) a zero.
+> - **Writing a formation equation for 2 mol.** A formation equation always makes exactly 1 mol of product, so fractional coefficients are fine (H₂ + ½O₂ → H₂O).
+
+??? Write the formation equation for NH₃(g).
+: ½N₂(g) + ³⁄₂H₂(g) → NH₃(g). One mole of product, elements in their standard states.
+
+## 6.9 Hess's Law
+
+**Why it matters.** Many reactions cannot be measured directly: they are too slow, give mixtures of products, or are dangerous. Hess's law calculates their ΔH from reactions that can be measured.
+
+**The law.** If a reaction can be written as the sum of steps, its ΔH is the sum of the steps' ΔH values. Enthalpy depends only on the starting and ending states, not on the path.
+
+**The three moves** (the same rules as in 6.6):
+1. **Reverse** a step → change the sign of its ΔH.
+2. **Multiply** a step by a factor → multiply its ΔH by the factor.
+3. **Add** the steps → add their ΔH values. Species that appear on both sides cancel.
+
+!fig ap-chem/hess-cycle.svg | Whether carbon burns straight to CO₂ or stops at CO first, the total enthalpy change is the same. || Enthalpy levels for C + O₂, CO + ½O₂ and CO₂. A single arrow of −393.5 kJ matches two arrows of −110.5 and −283.0 kJ. || 480x260 || Original diagram by PolyFive.
+
+**Strategy.** Look at the target equation. For each substance that appears in only one given equation, choose the direction and factor that puts it on the correct side with the correct coefficient. Then check that everything else cancels.
+
+> [!example] Enthalpy of formation of carbon monoxide
+> **Given:**
+> - (1) C(s) + O₂(g) → CO₂(g), ΔH = −393.5 kJ
+> - (2) CO(g) + ½O₂(g) → CO₂(g), ΔH = −283.0 kJ
+>
+> **Asked:** ΔH for C(s) + ½O₂(g) → CO(g). (This cannot be measured directly, because burning carbon in limited oxygen gives a mixture of CO and CO₂.)
+> - Keep (1): C is a reactant in the target. ΔH = −393.5 kJ.
+> - Reverse (2): CO must be a product. CO₂(g) → CO(g) + ½O₂(g), ΔH = +283.0 kJ.
+> - Add: CO₂ cancels, and O₂ (1 on the left, ½ on the right) leaves ½O₂ on the left.
+> $$ \Delta H = -393.5 + 283.0 = -110.5\ \text{kJ}
+>
+> **Answer:** −110.5 kJ, the tabulated ΔH°f of CO. ✓
+
+> [!example] Acetylene from combustion data
+> **Given:**
+> - (1) C(s) + O₂(g) → CO₂(g), ΔH = −393.5 kJ
+> - (2) H₂(g) + ½O₂(g) → H₂O(l), ΔH = −285.8 kJ
+> - (3) C₂H₂(g) + ⁵⁄₂O₂(g) → 2CO₂(g) + H₂O(l), ΔH = −1299.6 kJ
+>
+> **Asked:** ΔH for 2C(s) + H₂(g) → C₂H₂(g).
+> - Double (1): 2C + 2O₂ → 2CO₂, ΔH = −787.0 kJ.
+> - Keep (2): ΔH = −285.8 kJ.
+> - Reverse (3): 2CO₂ + H₂O → C₂H₂ + ⁵⁄₂O₂, ΔH = +1299.6 kJ.
+> - O₂: 2 + ½ on the left cancels ⁵⁄₂ on the right; CO₂ and H₂O cancel.
+> $$ \Delta H = -787.0 - 285.8 + 1299.6 = +226.8\ \text{kJ}
+>
+> **Answer:** +226.8 kJ, so acetylene is less stable than its elements. **Check:** list every species after adding; only 2C, H₂ and C₂H₂ remain. ✓
+
+> [!warn] Common confusions
+> - **Reversing a step but not changing the sign**, or multiplying the equation but not ΔH.
+> - **Assuming every given equation is used once as written.** Each may need to be reversed or scaled.
+> - **Stopping before checking.** Always add the adjusted equations and confirm they give exactly the target.
+
+> [!tip] Exam angle
+> Show each adjusted equation with its adjusted ΔH, then the sum. Free-response scoring usually gives credit for correct manipulation even if an arithmetic slip follows. Hess's law, bond enthalpies and formation enthalpies are three routes to the same quantity; a question may ask you to compare the bond-enthalpy estimate with a formation-enthalpy value and explain why they differ (bond enthalpies are averages, and they assume gas-phase species).
+
+??? Reaction A → B has ΔH = +40 kJ and B → C has ΔH = −65 kJ. What is ΔH for C → A?
+: A → C is +40 + (−65) = −25 kJ, so C → A is +25 kJ.
+
+??? Why can Hess's law be used at all?
+: Enthalpy depends only on the initial and final states, so any route between the same reactants and products has the same total ΔH.
+
+## Choosing a method
+
+| You are given | Use | Watch for |
+|---|---|---|
+| Masses, ΔT, a calorimeter | q = mcΔT, then q(rxn) = −q(soln), then ÷ moles | mass of the solution; sign; limiting reactant |
+| A phase change | q = n × ΔH_fus or ΔH_vap | no ΔT during the change; split multi-step problems |
+| A thermochemical equation and an amount | ΔH as a conversion factor | per mole of reaction as written |
+| Bond enthalpies | broken − formed | count bonds from Lewis structures; gas phase; estimate |
+| ΔH°f values | products − reactants | coefficients; elements are zero |
+| Several reactions with ΔH | Hess's law | reverse → change sign; multiply → multiply ΔH |
+
+## Unit 6 review
+
+**Review checklist.** Can you:
+- decide from a temperature change whether a process is endothermic or exothermic, and give the sign of ΔH?
+- draw and label energy diagrams for both cases?
+- explain heat flow and thermal equilibrium in terms of particle collisions?
+- use q = mcΔT, find a final temperature or a specific heat, and get ΔH (kJ/mol) from calorimetry data?
+- explain why temperature stays constant during a phase change, and calculate the heat for a multi-step heating process?
+- use ΔH as a stoichiometric conversion factor and adjust it when an equation is reversed or scaled?
+- estimate ΔH from bond enthalpies and explain the sign in terms of bonds broken and formed?
+- calculate ΔH° from enthalpies of formation, and write formation equations?
+- combine equations with Hess's law?
+
+**Last-minute review.**
+- Temperature of the solution rises → exothermic, ΔH < 0. Falls → endothermic, ΔH > 0.
+- q = mcΔT; q(rxn) = −q(soln); ΔH = q(rxn) ÷ mol. m is the solution's mass.
+- Heat flows hot → cold until equal temperatures; q(hot) + q(cold) = 0.
+- Phase change: constant T; q = nΔH; ΔH_vap ≫ ΔH_fus.
+- Breaking attractions absorbs energy; forming them releases energy.
+- Bond enthalpies: broken − formed. Formation: products − reactants; elements in standard states = 0.
+- Hess: reverse → flip sign; ×n → ΔH × n; add.
+
+**Connections.** Intermolecular forces (Unit 3) explain the sizes of ΔH_vap and ΔH_fus. Stoichiometry (Unit 4) supplies the moles. Energy profiles (Unit 5) show ΔH together with activation energy. In Unit 9, ΔH combines with entropy in ΔG° = ΔH° − TΔS° to decide thermodynamic favorability, and galvanic cells convert chemical energy into electrical work.
+
+**Practice.** Use *Practice → AP Chemistry → Unit 6* for the unit quiz, or the flashcards for this unit.
+
+**Sources.** College Board, *AP Chemistry Course and Exam Description* (Fall 2024), Unit 6 (topic list, learning objectives, equation-sheet relationships, exclusions and the hand-warmer lab; paraphrased). OpenStax, *Chemistry 2e*, chapter 5 (thermochemistry: specific heat, calorimetry, enthalpy, Hess's law and standard enthalpies of formation), chapter 7 (bond energies) and chapter 10 (phase changes and heating curves), CC BY 4.0. Enthalpies of formation, fusion and vaporization and specific heats are rounded standard values from those tables; average bond enthalpies vary slightly between textbooks and are labeled as given with each problem. Calorimetry data in the worked examples are hypothetical but chosen to match accepted values.
 
 # Unit 7 — Equilibrium
 
