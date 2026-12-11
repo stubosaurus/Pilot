@@ -772,7 +772,7 @@ The three phases of the Calvin cycle (fixation, reduction, regeneration) and its
 
 ### Poisons and uncouplers (favorite FRQ scenarios)
 - **Cyanide** and **carbon monoxide** block **complex IV**: electrons can't reach O₂, so H⁺ pumping and ATP synthesis stop.
-- **Oligomycin** blocks **ATP synthase**: the H⁺ gradient builds up, and electron transport slows because pumping against the steep gradient becomes impossible.
+- **Oligomycin** blocks **ATP synthase**: the H⁺ gradient builds up, and electron transport and O₂ use slow sharply because pumping H⁺ against the steepened gradient becomes energetically unfavorable.
 - **Uncouplers** (DNP; **thermogenin** in brown fat) make the inner membrane **leaky to H⁺**: electron transport and O₂ consumption continue or increase, but ATP synthesis drops and the energy is released as **heat**. Brown fat uses this to keep hibernating mammals and newborns warm.
 
 ### Anaerobic respiration and fermentation
@@ -989,7 +989,7 @@ The steps of the epinephrine (GPCR–cAMP) pathway are in the core example above
 
 ### When signaling goes wrong
 - **Cholera toxin** keeps a G protein permanently active, so cAMP stays high and intestinal cells secrete chloride and water: severe diarrhea.
-- **Ras** mutations that keep the protein locked "on" cause constant growth signaling and contribute to about 30% of cancers.
+- **Ras** mutations that keep the protein locked "on" cause constant growth signaling; they are among the most common mutations in human cancer (estimates range from about a fifth to a third of tumors).
 - **Type 1 diabetes**: no insulin is made. **Type 2**: cells respond poorly to insulin (receptor or pathway defects).
 
 ??? A mutation prevents a G protein from hydrolyzing GTP. Predict the effect on the cell's response to epinephrine.
@@ -1977,7 +1977,7 @@ No mutation, random mating, no selection, large population, no migration. If any
   - **Resource partitioning** divides the niche (anoles using different perches), which can lead to **character displacement**.
   - A species' **fundamental niche** is what it could use; its **realized niche** is what it actually uses.
 - **Simpson's diversity index**: D = 1 − Σ(n/N)². Higher D means more diversity, which reflects both richness and evenness.
-- **Keystone species** have an effect far larger than their abundance suggests (sea otters keep sea urchins in check, which protects kelp forests; removing *Pisaster* sea stars lowered tide-pool diversity). **Trophic cascades** follow when they are removed or restored (wolves reintroduced to Yellowstone reduced elk browsing, so willows and aspens recovered).
+- **Keystone species** have an effect far larger than their abundance suggests (sea otters keep sea urchins in check, which protects kelp forests; removing *Pisaster* sea stars lowered tide-pool diversity). **Trophic cascades** follow when they are removed or restored (the 1995 reintroduction of wolves to Yellowstone is the textbook example: elk numbers and browsing fell and some willow and aspen stands recovered, though ecologists still debate how much of the recovery the wolves caused).
 - **Ecological succession** (primary vs. secondary): see the deep dive below.
 - **Defenses**: camouflage, aposematic (warning) coloration, **Batesian mimicry** (a harmless species copies a harmful one), **Müllerian mimicry** (two harmful species converge on the same signal).
 
@@ -2294,7 +2294,7 @@ Each worked FRQ below is modeled on the six official FRQ types. Try each one bef
 
 # Lab skills and data analysis
 ## The 13 investigations behind the exam
-The CED's recommended labs are a frequent source of FRQ scenarios. Know the setup and the biological principle for each:
+The 13 investigations in College Board's lab manual (*AP Biology Investigative Labs*) are a frequent source of FRQ scenarios; Investigation 7 (cell division) appears below as two rows, mitosis and meiosis. Know the setup and the biological principle for each:
 
 | Lab | What's measured | Principle |
 |---|---|---|

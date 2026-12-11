@@ -39,7 +39,8 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 |---|---|---|
 | Other mechanisms of evolution | edited | Bottleneck and founder effects with examples, misconceptions |
 | Endosymbiotic theory | edited | Ancestry of each organelle, order of acquisition, exam tip |
-| Rest | lint only | Concise review-sheet style; full read-through pending |
+| Whole guide (all 8 units, exam info, FRQ and lab sections) | reviewed line by line (2026-12-11, AI-assisted) | Every worked number recomputed; 4 fixes: oligomycin effect no longer called "impossible"; Ras cancer frequency given as a range (about a fifth to a third); Yellowstone wolf cascade labeled as debated; lab table identified as the 13 *Investigative Labs* (cell division split into two rows) |
+| All 186 MCQs and 14 numeric items | verified (2026-12-11) | Every key and calculation checked (chi-square, Hardy-Weinberg, water potential, agar-cube percentages, Simpson's index, logistic growth) |
 
 ### AP Macroeconomics (2026-12-10)
 | Item | Status | Notes |
@@ -71,5 +72,5 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 ## Unresolved
 - APUSH: AI-assisted line-by-line review complete for all nine units (Units 4–6 by 2026-12-10, 1–3 and 7–9 on 2026-12-11). Three quotations (Garrison 1831, Carnegie 1889, Anti-Imperialist platform 1899) remain flagged for human checking (docs/apush-unverified-quotes.md). Remaining: human subject-expert review. - Macro: AI-assisted review complete (all units, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
 - Psych: AI-assisted review complete (all units, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
-- Bio line-by-line read in progress.
+- Bio: AI-assisted review complete (guide, all MCQ keys and numeric items, 2026-12-11). Remaining: human subject-expert review.
 - No human subject expert has reviewed any guide; courses stay `draft` (Bio is `ready` by earlier owner decision).

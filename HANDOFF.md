@@ -6,7 +6,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796956992-c5c8 (updated by Claude only).
+- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796957316-5f5b (updated by Claude only).
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
@@ -35,8 +35,9 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | APUSH line-by-line audit of Units 1–3 and 7–9 + remaining quotations (owner 2026-12-11) | Claude | done (6 fixes; quotations flagged, sources blocked by network policy; docs/guide-quality.md) |
 | Macro line-by-line accuracy and content refinement (owner 2026-12-11) | Claude | done 2026-12-11 (no factual errors; 3 pronoun fixes; all keys and FRQs verified) | docs/ap-macro-drafts/, js/data/macro/ | integration |
 | Psych line-by-line accuracy and content refinement (owner 2026-12-11) | Claude | done 2026-12-11 (7 fixes, 4 rubric concepts added; all keys and FRQs verified) | docs/ap-psych-drafts/, js/data/psych/ | integration |
-| Bio improvements (owner 2026-12-11), then Stats, platform | Claude | in progress | js/data/bank*.js (Bio), docs/ap-bio-coverage.md, docs/guide-quality.md | integration |
-| Guide quality audit (owner 2026-12-10; docs/guide-quality.md). Done: renderer fix, APUSH Units 4 and 6 rewrites, Unit 5 review, fact sweep of Units 1–3 and 7–9, Macro graphs and all numeric items verified, Psych diagrams, disputed claims and ethics. Remaining (lower priority): line-by-line read of Bio (APUSH, Macro and Psych done 2026-12-11) | Claude | in progress | docs/*-drafts/, js/guides/, tools/guide-lint.js, docs/guide-quality.md | integration |
+| Bio line-by-line review (owner 2026-12-11) | Claude | done 2026-12-11 (4 fixes; all keys and numeric items verified) | js/guides/ap-bio.js | integration |
+| Stats remaining items, then platform bugs and usability (owner 2026-12-11) | Claude | in progress | see ROADMAP | integration |
+| Guide quality audit (owner 2026-12-10; docs/guide-quality.md). Done: renderer fix, APUSH Units 4 and 6 rewrites, Unit 5 review, fact sweep of Units 1–3 and 7–9, Macro graphs and all numeric items verified, Psych diagrams, disputed claims and ethics. Remaining (lower priority): none: AI-assisted line-by-line reads of APUSH, Macro, Psych and Bio done 2026-12-11; human expert review remains | Claude | in progress | docs/*-drafts/, js/guides/, tools/guide-lint.js, docs/guide-quality.md | integration |
 | AP Statistics rebuild to the Psych/Macro standard (owner, 2026-12-09). CB revised the course for 2026-27: 5 units (1 One-Variable Data and Collecting Data 20-30%; 2 Probability, Random Variables, Distributions 15-25%; 3 Inference: Proportions 15-25%; 4 Inference: Means 10-20%; 5 Regression Analysis 10-20%), per apcentral.collegeboard.org/courses/ap-statistics. Next: topic list from the Course at a Glance PDF, then docs/stats-plan.md | Claude | done (2026-12-10; expert review is the owner's) | docs/stats-plan.md, docs/ap-stats-drafts/, js/data/stats/, js/data/courses.js (ap-stats rows), js/guides/ap-stats.js, img/ap-stats/ | integration |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
