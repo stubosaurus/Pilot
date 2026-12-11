@@ -79,7 +79,7 @@ window.briefing = (T, head) => {
   <ul><li>This practice exam: ${nm} multiple-choice and ${nf} free-response questions, ${T.untimed ? 'untimed' : `one timer for the total of ${hm(T.cfg.time)}`}. The real exam times each section separately; budget your time by the table above.</li>
   <li>Scoring: multiple choice is graded automatically. After you submit, you score each free response yourself against its rubric; nothing is pre-checked. Unanswered questions score zero.</li>
   <li>Navigation: use the question navigator to jump between questions and flag any to revisit. Before submitting you will see which are unanswered or flagged.</li>
-  <li>Saving: answers are kept only while this tab stays open. Reloading or leaving the page loses this attempt. The finished result is saved ${APX.consent === 'save' ? 'in this browser' : 'only for this session (storage is off)'}.</li></ul>
+  <li>Saving: ${APX.consent === 'save' ? 'answers are saved in this browser as you go. If you reload or leave, you can resume from the banner at the top of any page; the timer keeps running while you are away.' : 'storage is off, so answers are kept only while this tab stays open; reloading loses this attempt.'}</li></ul>
   <button class="btn pri" ${on('click','begin')}>Start exam</button></section>`;
 };
 A.exam = (id, untimed) => { const x = EXAMS.find(e => e.id === id), qids = [...x.mcq, ...x.frq]; A.test = { cfg: { course: x.course, n: qids.length, time: x.time, type: 'mix' }, qids, ans: {}, phase: 'brief', exam: id, untimed: !!untimed, end: null, title: x.title + (untimed ? ' (untimed)' : ''), back: '#/course/' + x.course }; location.hash = '#/test'; };

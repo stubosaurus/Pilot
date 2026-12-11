@@ -1,5 +1,5 @@
 // Regression checks for scoring, omissions, progress aggregation, rubric self-scoring, exam flow,
-// guide anchors, search snippets, flashcards, evidence filters, theme persistence and storage consent.
+// guide anchors, search snippets, flashcards, evidence filters, theme persistence, storage consent and resuming an unfinished test.
 // Dev-only (needs Playwright): node tools/flow-check.js
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -133,6 +133,25 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
     await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).first().click(); await p.locator('.q .choice').first().click();
     await p.getByRole('button', { name: 'Submit test' }).click(); await p.getByRole('button', { name: 'Submit now' }).click(); await p.waitForTimeout(200);
     ok(await p.evaluate(() => localStorage.getItem('apexly-state-v1')) === null, 'no progress is written while storage is off');
+    await p.close(); }
+
+  // 10. An unfinished test survives a reload and can be resumed or discarded.
+  { const p = await fresh();
+    await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).nth(1).click(); await p.waitForTimeout(300);
+    await p.locator('.q').nth(1).locator('.choice').nth(2).click(); await p.waitForTimeout(600);
+    const ids = await p.evaluate(() => A.test.qids);
+    await p.reload(); await p.waitForTimeout(500); await go(p, '#/dashboard');
+    ok(await p.locator('.resume').count() === 1, 'resume banner appears after reload');
+    await p.locator('.resume').getByRole('button', { name: 'Resume' }).click(); await p.waitForTimeout(400);
+    const st = await p.evaluate(() => ({ q: A.test.qids, a: A.test.ans, sel: document.querySelectorAll('.q')[1].querySelectorAll('.choice')[2].getAttribute('aria-pressed') || document.querySelectorAll('.q')[1].querySelectorAll('.choice')[2].className }));
+    ok(JSON.stringify(st.q) === JSON.stringify(ids) && st.a[ids[1]] === 2, 'resumed test keeps question order and answer');
+    ok(/true|sel/.test(st.sel), 'resumed test shows the saved choice as selected');
+    await p.getByRole('button', { name: 'Submit test' }).click(); await p.getByRole('button', { name: 'Submit now' }).click(); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => localStorage.getItem('apexly-test')) === null, 'submitting clears the saved test');
+    await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).nth(1).click(); await p.waitForTimeout(300);
+    await p.locator('.q .choice').first().click(); await p.waitForTimeout(600); await p.reload(); await p.waitForTimeout(500);
+    await p.locator('.resume').getByRole('button', { name: 'Discard' }).click(); await p.waitForTimeout(200);
+    ok(await p.locator('.resume').count() === 0 && await p.evaluate(() => localStorage.getItem('apexly-test')) === null, 'Discard removes the banner and saved test');
     await p.close(); }
 
   ok(!errs.length, 'no page errors' + (errs.length ? ': ' + [...new Set(errs)].join('; ') : ''));

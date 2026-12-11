@@ -173,6 +173,12 @@ const cfgLabel = c => `${c.n} qs · ${c.time} min · ${{ mcq: 'MCQ', mix: 'MCQ+F
 // ================= renderers =================
 const R = {};
 const A = window.A = {};
+// Unfinished tests are saved as you go (only when storage is allowed) and can be resumed after a reload.
+const TKEY = 'apexly-test';
+const saveTest = () => { if (consent !== 'save') return; const T = A.test; if (T && T.phase !== 'done') ls.set(TKEY, JSON.stringify(T)); else ls.del(TKEY); };
+A.pending = (() => { try { const t = JSON.parse(ls.get(TKEY)); return t && Array.isArray(t.qids) && t.qids.length && ['brief', 'answer', 'grade'].includes(t.phase) && t.ans && typeof t.ans === 'object' ? t : null; } catch { return null; } })();
+A.resume = () => { A.test = A.pending; A.pending = null; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
+A.discardTest = () => { A.pending = null; ls.del(TKEY); render(); };
 A.look = () => { const d = document.createElement('dialog'); d.className = 'dlg look'; d.id = 'look'; d.setAttribute('aria-labelledby', 'lookT'); d.innerHTML = lookHTML(); const back = document.activeElement; document.body.append(d); d.showModal(); d.addEventListener('close', () => { d.remove(); back?.focus?.(); }); };
 const relook = sel => { const d = $('#look'); if (!d) return; d.innerHTML = lookHTML(); d.querySelector(sel)?.focus(); };
 A.palette = id => { S.palette = id; save(); relook(`[data-args='["${id}"]']`); };
@@ -186,7 +192,7 @@ const on = (t, name, ...args) => `data-${t}="${name}"` + (args.length ? ` data-a
 const ARG = { $v: el => el.value, $n: el => +el.value, $c: el => el.checked, $f: el => el.files[0], $el: el => el };
 const ACT = {
   chart: m => { A.chartMode = m; render(); }, range: r => { A.range = r; render(); }, filter: x => { A.filter = x; render(); },
-  ans: (id, v) => { A.test.ans[id] = v; }, utext: v => { A.U.text = v; }, hash: v => { location.hash = v; },
+  ans: (id, v) => { A.test.ans[id] = v; clearTimeout(A.st); A.st = setTimeout(saveTest, 400); }, utext: v => { A.U.text = v; }, hash: v => { location.hash = v; },
   pickGo: id => { A.pick(id); location.hash = '#/practice'; },
   skip: () => document.getElementById('app').focus(),
   top: () => { scrollTo(0, 0); document.getElementById('app').focus({ preventScroll: true }); },
@@ -250,7 +256,8 @@ R.test = () => {
   clearInterval(timer);
   const qs = T.qids.map(qById);
   const head = `<div class="pagehead" style="margin-bottom:16px"><a class="link small" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'Back to practice'}</a><h1 style="margin-top:6px">${esc(T.title)}</h1></div>`;
-  if (T.phase === 'done') return reviewTest(T, head);
+  if (T.phase === 'done') { ls.del(TKEY); return reviewTest(T, head); }
+  A.pending = null; saveTest();
   if (T.phase === 'brief') return briefing(T, head);
   const done = qs.filter(q => !isBlank(T.ans[q.id])).length;
   const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>Submit</button></div>
@@ -317,7 +324,7 @@ A.navT = () => { A.test.navOpen = !A.test.navOpen; };
 A.flagQ = id => { const T = A.test; (T.flag ||= {})[id] = !T.flag[id]; render(); };
 A.goQ = i => { const el = document.getElementById('q' + i); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
 A.begin = () => { const T = A.test; T.phase = 'answer'; T.end = T.untimed ? null : Date.now() + T.cfg.time * 60000; render(); scrollTo(0, 0); };
-A.rub = (id, k, v) => { A.test.rub[id][k] = v; };
+A.rub = (id, k, v) => { A.test.rub[id][k] = v; saveTest(); };
 const isBlank = v => v == null || String(v).trim() === '';
 A.submit = force => {
   const T = A.test;
@@ -470,8 +477,8 @@ A.copyReports = () => { const t = Object.entries(S.reports).map(([id, r]) => id 
 A.clearReports = () => dialog({ title: 'Delete all question reports?', ok: 'Delete', danger: true }, () => { S.reports = {}; save(); render(); });
 A.exportData = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'polyfive-progress.json'; a.click(); };
 A.importData = f => f && f.size < 5e6 && f.text().then(t => { const o = load(t); if (!Object.keys(o).length) return toast('That file is not valid.'); S = shape(o); save(); render(); toast('Progress imported'); });
-A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); ls.del('apexly-session'); consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
-A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else { ls.del(KEY); ls.del('apexly-session'); } render(); };
+A.reset = () => dialog({ title: `Delete all your ${BRAND.name} data?`, body: 'This erases progress, test history, bookmarks, and your storage choice from this browser. It cannot be undone.', ok: 'Delete everything', danger: true }, () => { ls.del(KEY); ls.del(CKEY); ls.del('apexly-session'); ls.del(TKEY); A.pending = null; consent = null; S = structuredClone(DEF); A.test = A.U = null; toast('All data deleted from this browser.'); render(); });
+A.consent = v => { consent = v; ls.set(CKEY, v); if (v === 'save') persist(); else { ls.del(KEY); ls.del('apexly-session'); ls.del(TKEY); } render(); };
 
 // ================= router =================
 // Large courses (COURSE_META files) load on demand; ordered, parallel downloads. Started after the first render.
@@ -485,6 +492,7 @@ function render() {
   const args = Object.fromEntries(new URLSearchParams(qs || ''));
   if (!lazyDone && path && r !== 'home') { app.innerHTML = '<p class="muted">Loading…</p>'; lazyAll().then(render, () => (app.innerHTML = '<p class="bad">Could not load course data. Check your connection and reload.</p>')); return; }
   (R[r] || R.home || R.dashboard)(args, id);
+  if (A.pending && r !== 'test') app.insertAdjacentHTML('afterbegin', `<div class="note-draft resume" role="region" aria-label="Unfinished test"><b>Unfinished test:</b> ${esc(A.pending.title || 'Practice test')}${A.pending.end ? ' (the timer kept running)' : ''}. <button class="btn sm pri" data-click="resume">Resume</button> <button class="btn sm" data-click="discardTest">Discard</button></div>`);
   chrome(); window.APX.afterRender?.();
   if (inApp) { const el = (fid && document.getElementById(fid)) || (fact && [...app.querySelectorAll(`[data-click="${CSS.escape(fact)}"]`)].find(x => x.dataset.args === fargs)); (el && !el.disabled ? el : app).focus({ preventScroll: true }); }
 }
