@@ -60,3 +60,4 @@ College Board AP Chemistry CED (Fall 2024), equation sheet (2025), CED clarifica
 - 2026-12-11: Unit 6 guide rewritten (9 topics, 14 worked examples, method table, review) with 8 diagrams; lint 0 errors (Unit 6 warnings are intentional parallel lines); 390 px overflow 0.
 - 2026-12-11: Unit 7 guide rewritten (14 topics, 18 worked examples, review) with 8 diagrams; lint 0 errors; 390 px overflow 0.
 - 2026-12-11: Unit 8 guide rewritten (10 topics, 20 worked examples, method table, review) with 8 diagrams (titration curves computed from the charge balance); lint 0 errors; 390 px overflow 0.
+- 2026-12-11: Unit 9 guide rewritten (9.1–9.11, 13 worked examples, 9 diagrams in tools/chem-dia/u9.js); 7.13/7.14 renumbered to 8.11 and 9.6 per CED. All 9 unit guides drafted (~59.9k words). Lint 0 errors; check.js passed; no raw TeX or overflow at 1280/390 on Units 6–9.
