@@ -16,7 +16,8 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Psychology | draft (ready for human expert review: AI-assisted line-by-line review of guide, all MCQ keys and FRQs done 2026-12-11) | 5 units, 35 topics, guide 21.9k words, 349 MCQ (94 stimulus/diagram), 10 AAQ + 10 EBQ, 18 diagrams, 115 cards, 4 exams | check.js, psych-status 0 short, browser-check |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | AP Statistics | draft (ready for human expert review: rebuilt for the revised 2026-27 CED; AI-assisted line-by-line review of guide, all MCQ keys and FRQs done 2026-12-11) | 5 units, 55 topics, guide 17.0k words, 221 MCQ (2 sets of 3 per exam), 12 FRQ (3 each of fq1-fq4, 10-point rubrics), 9 diagrams, 86 cards, 2 exams; old 9-unit items retired (ids kept) | check.js, stats-status 0 short, guide-lint 0 errors, near-dupes none >= 0.75, worked numbers script-checked |
-| Others (Chem, Phys 1, Calc AB, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
+| AP Chemistry | draft (in development; owner 2026-12-11) | 9 unit guides + course review drafted (~62.4k words, 95 diagrams); banks for Units 1–3 only (209 MCQ/numeric, 26 FRQ, 118 cards). Next: Unit 4–9 banks, exams, interactives, QA (docs/chem-plan.md Deferred) | check.js, guide-lint 0 errors, 390 px overflow 0 |
+| Others (Phys 1, Calc AB, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
 ## 3. Task board (claim before editing; one owner per row)
 | Task | Owner | Status | Files | Branch |
