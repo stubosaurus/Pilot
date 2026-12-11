@@ -272,11 +272,19 @@ function qCard(q, i, T) {
 }
 // Stimulus (passage, image, table) and DBQ documents for history items; plain prompt otherwise.
 const paras = t => String(t || '').split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+// Table stimuli give rows, or a markdown pipe table in text (APUSH).
+function tableParts(s) {
+  if (s.rows) return [s.rows, s.text || ''];
+  const L = String(s.text || '').split('\n'), rows = [], rest = [];
+  for (const l of L) { if (/^\s*\|/.test(l)) { if (!/^\s*\|[\s:|-]+\|?\s*$/.test(l)) rows.push(l.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim())); } else rest.push(l); }
+  return [rows, rest.join('\n').trim()];
+}
 function stimHTML(s, n) {
   if (!s) return '';
+  const [rows, ttext] = s.kind === 'table' ? tableParts(s) : [];
   const head = `${n ? `<b>Document ${n}</b> ` : ''}${s.title ? `<span class="small">${esc(s.title)}</span>` : ''}`;
   const body = s.kind === 'image' ? `<figure><img src="${esc(s.img)}" alt="${esc(s.alt || '')}" loading="lazy">${s.text ? `<figcaption class="small muted">${esc(s.text)}</figcaption>` : ''}</figure>`
-    : s.kind === 'table' ? `<div class="tw"><table class="t">${s.rows.map((r, i) => `<tr>${r.map(x => i ? `<td>${esc(x)}</td>` : `<th scope="col">${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>${s.text ? paras(s.text) : ''}`
+    : s.kind === 'table' ? `<div class="tw"><table class="t">${rows.map((r, i) => `<tr>${r.map(x => i ? `<td>${esc(x)}</td>` : `<th scope="col">${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>${ttext ? paras(ttext) : ''}`
     : `<blockquote>${paras(s.text)}</blockquote>`;
   return `<div class="stim">${head ? `<div>${head}</div>` : ''}${body}${s.credit ? `<div class="faint small">${esc(s.credit)}</div>` : ''}</div>`;
 }
