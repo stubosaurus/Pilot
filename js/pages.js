@@ -10,7 +10,7 @@ const mastery = s => !s || s.a < 5 ? ['Not enough answers yet', 'muted'] : pct(s
 const draftNote = '<p class="note-draft">Draft. This course has not been reviewed by a subject expert yet, so check facts against official College Board materials.</p>';
 
 // ---------- home ----------
-const kpis = rows => `<dl class="kpis">${rows.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const kpis = rows => `<p class="metaline">${rows.map(([v, l]) => /^Your/.test(l) ? `<span>${l}: <b>${v}</b></span>` : `<span><b>${v}</b> ${l.toLowerCase()}</span>`).join('')}</p>`;
 const exams = c => (window.EXAMS || []).filter(x => x.course === c);
 R.home = () => {
   const bio = courseById('ap-bio'), us = S().units['ap-bio'] || {}, others = COURSES.filter(c => c.status !== 'ready').sort((x, y) => !!y.files - !!x.files), started = !!S().courses['ap-bio'];
@@ -28,7 +28,7 @@ R.home = () => {
     <div>${ic('target')}<h3>Practice</h3><p>Take a unit quiz, a full-length timed exam, or answer one question at a time. Every answer has an explanation, and free-response questions come with rubrics.</p></div>
     <div>${ic('chart')}<h3>Track progress</h3><p>See accuracy for each unit so you know what to review next. Your progress stays in your browser.</p></div></div></section>
   <section aria-labelledby="dv"><div class="shead"><h2 id="dv">More courses in development</h2><span class="small muted">Not yet reviewed by a subject expert</span></div>
-    <ul class="plain cgrid2">${others.map(c => `<li><a class="card ccard" href="#/course/${c.id}"><b>${esc(c.name)}</b><span class="small muted">${c.files ? 'Full draft' : 'Early draft'}</span></a></li>`).join('')}</ul></section>
+    <ul class="plain cgrid2">${others.map(c => `<li><a class="card ccard" href="#/course/${c.id}"><b>${esc(c.name)}</b><span class="small muted">${courseLabel(c)}</span></a></li>`).join('')}</ul></section>
   <section class="privacy" aria-labelledby="pv">${ic('shield')}<div><h2 id="pv">Private by design</h2><p>No sign-up, ads, analytics, or cookies, and ${esc(BRAND.name)} never asks for a school login. <a class="link" href="#/legal/privacy">Read the privacy policy</a>.</p>
   <p class="small muted" style="margin:0">Practice scores are for studying only and do not predict your AP score.</p></div></section>`;
 };
@@ -47,7 +47,7 @@ R.course = (args, id) => {
   const acc = cs ? pct(cs.c, cs.a) : 0, ex = exams(c.id);
   app.innerHTML = `<div class="chead"><div><h1>${esc(c.name)}</h1><p class="muted lead2" style="margin:0">${esc(c.blurb)}</p></div>
     <div class="row wrap"><a class="btn" href="#/guides/${c.id}">${ic('book')} Open the guide</a><button class="btn pri" ${n ? '' : 'disabled'} ${on('click','fullTest',c.id)}>${ic('target')} Mixed test</button></div>
-    ${kpis([[c.units.length, 'Units'], [n, 'Questions in the bank'], [ex.length, 'Full-length exams'], [cs ? acc + '%' : '–', cs ? `Your accuracy (${cs.a} answered)` : 'Your accuracy']])}</div>
+    ${kpis([[c.units.length, 'Units'], [n, 'Questions in the bank'], [ex.length, 'Full-length exams'], [cs ? acc + '%' : '–', cs ? `Your accuracy (${cs.a} attempted)` : 'Your accuracy']])}</div>
   ${c.status !== 'ready' ? draftNote : ''}
   <div class="grid cgrid"><section aria-labelledby="units"><div class="shead"><h2 id="units">Units</h2><span class="small muted">${seen.filter(x => x > 0 && x <= c.units.length).length} of ${c.units.length} guide units visited</span></div><ol class="units plain">${units}</ol></section>
   <aside class="stack side"><div class="card"><h2>${ic('chart')} Your progress</h2>${cs ? `<div class="row" style="gap:16px"><div class="ring" style="--p:${acc}"><b>${acc}%</b></div><p class="muted small" style="margin:0">${cs.c} of ${cs.a} answers correct across all units</p></div>` : '<p class="muted small" style="margin:0">Take a unit quiz to start tracking.</p>'}</div>

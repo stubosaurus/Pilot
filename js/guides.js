@@ -78,15 +78,21 @@ function guideParts(id) {
   const src = GUIDES[id], units = [...src.matchAll(/^# Unit \d+\b.*$/gm)].map(m => m.index), last = units.at(-1);
   const tm = last == null ? null : /^# (?!Unit \d).*$/m.exec(src.slice(last + 1)), cuts = tm ? [...units, last + 1 + tm.index] : units;
   const parts = [src.slice(0, cuts[0] ?? src.length), ...cuts.map((st, k) => { const p = src.slice(st, cuts[k + 1] ?? src.length); return k < units.length ? p.replace(/^# .*\n/, '') : p; })];
-  const P = parts.map(p => { const g = md(p); return { html: g.html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)),
+  // Unit pages drop the '# Unit' heading (the page h1 names the unit), so their headings move up one level: topics are h2.
+  const P = parts.map((p, k) => { const g = md(p), html = k >= 1 && k <= units.length ? g.html.replace(/<(\/?)h([3-6])\b/g, (_, s, n) => `<${s}h${n - 1}`) : g.html; return { html, toc: g.toc, min: Math.max(1, Math.round(p.split(/\s+/).length / 230)),
     cards: [...p.matchAll(/^\?\?\? (.+)\n((?:[ \t]*: .*(?:\n|$))+)/gm)].map(m => ({ q: inl(m[1]), a: md(m[2].split('\n').map(x => x.trim().replace(/^: /, '')).join('\n')).html })) }; });
   P.nU = units.length; return (gcache[id] = P);
+}
+// Text for search snippets: table cells joined with " · ", rows, headings and list items ended as sentences.
+function plainText(el) {
+  const c = el.cloneNode(true); c.querySelectorAll('td,th').forEach(x => x.append(' · ')); c.querySelectorAll('tr,li,p,h3,h4,h5,dt,dd,figcaption,summary,blockquote').forEach(x => x.append('. '));
+  return c.textContent.replace(/\s+/g, ' ').replace(/\s*·\s*\./g, '.').replace(/([.!?:;])(\s*\.)+/g, '$1').replace(/\s+\./g, '.').trim();
 }
 function guideIndex(id) {
   const P = guideParts(id); if (P.idx) return P.idx;
   const idx = [];
   P.forEach((p, u) => { let cur = null; for (const el of new DOMParser().parseFromString(p.html, 'text/html').body.children) {
-    if (/^H[23]$/.test(el.tagName) && el.id) idx.push(cur = { u, id: el.id, t: el.textContent, x: '' }); else if (cur) cur.x += ' ' + el.textContent.replace(/\s+/g, ' '); } });
+    if (/^H[23]$/.test(el.tagName) && el.id) idx.push(cur = { u, id: el.id, t: el.textContent, x: '' }); else if (cur) cur.x += ' ' + plainText(el); } });
   return (P.idx = idx);
 }
 // Part index -> URL and label (0 overview, 1..nU units, nU+1 exam review).
@@ -131,7 +137,7 @@ R.guides = (args, id) => {
   const ap = COURSES.filter(c => c.exam === 'AP' && c.status !== 'ready'), sat = COURSES.filter(c => c.exam === 'SAT'), bio = courseById('ap-bio');
   app.innerHTML = `<div class="pagehead"><h1>Study guides</h1><p class="muted">Guides follow the official course framework, one unit per page, with diagrams, worked examples and self-checks.</p></div>
   <section class="feature"><div class="shead"><h2><a class="link" href="#/guides/ap-bio">AP Biology</a></h2><a class="link small" href="#/course/ap-bio">Course overview</a></div><p class="muted">${esc(bio.blurb)}</p><ol class="plain gcards">${bio.units.map((u, i) => { const v = st().gread['ap-bio']?.includes(i + 1); return `<li><a class="card" href="#/guides/ap-bio?u=${i}"><span class="mk${v ? ' done' : ''}" aria-hidden="true">${i + 1}</span><span><b>${esc(u)}</b><span class="small">${bio.weights[i]} of exam${v ? ' · visited' : ''}</span></span></a></li>`; }).join('')}</ol></section>
-  <section style="margin-top:56px"><h2>In development</h2><p class="muted small">Early drafts that have not been reviewed yet. Check facts against official College Board materials.</p><ul class="plain cgrid2">${[...ap, ...sat].map(c => `<li><a class="card ccard" href="#/guides/${c.id}"><b>${esc(c.name)}</b><span class="small muted">Early draft</span></a></li>`).join('')}</ul></section>`;
+  <section style="margin-top:56px"><h2>In development</h2><p class="muted small">Not yet reviewed by a subject expert. Check facts against official College Board materials.</p><ul class="plain cgrid2">${[...ap, ...sat].sort((x, y) => !!y.files - !!x.files).map(c => `<li><a class="card ccard" href="#/guides/${c.id}"><b>${esc(c.name)}</b><span class="small muted">${courseLabel(c)}</span></a></li>`).join('')}</ul></section>`;
 };
 // Topic links: jump without re-rendering, record the topic in the URL (direct links), close the mobile menu.
 A.goto = id => { const el = document.getElementById(id); if (!el) return; el.scrollIntoView(); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
@@ -156,22 +162,30 @@ R.cards = (args, id) => {
   const c = courseById(id); if (!c) return (location.hash = '#/guides');
   if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading cards…</p>'; loadGuide(id).then(() => R.cards(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
   const P = guideParts(id), u = int(args.u, 0, P.nU - 1, 0), cards = [...P[u + 1].cards, ...histCards(id, u)];
-  let d = A.deck; if (!d || d.id !== id || d.u !== u) d = A.deck = { id, u, left: cards.map((_, i) => i).sort(() => Math.random() - 0.5), shown: false, again: new Set(), done: 0 };
   const back = `<a class="small toc-back" href="#/guides/${id}?u=${u}">${ic('back')} Unit ${u + 1}: ${esc(c.units[u])}</a>`;
+  const how = '<p class="small muted">Show the answer, then choose <b>Got it</b> to clear the card or <b>Again</b> to send it to the end of this session. Cleared means only that you marked it Got it this session; nothing is saved between sessions.</p>';
+  let d = A.deck;
+  if (!d || d.id !== id || d.u !== u) {
+    const sizes = [10, 20].filter(n => n < cards.length);
+    app.innerHTML = `${back}<h1>Unit ${u + 1} flashcards</h1><p class="muted">${cards.length} cards in this unit. How many for this session?</p><div class="row wrap">${sizes.map(n => `<button class="btn" ${on('click','cardStart',id,u,n)}>${n} cards</button>`).join('')}<button class="btn pri" ${on('click','cardStart',id,u,cards.length)}>All ${cards.length}</button></div>${how}`;
+    return;
+  }
   if (!d.left.length) {
-    app.innerHTML = `${back}<h1>Flashcards done</h1><p class="muted">${cards.length} card${cards.length === 1 ? '' : 's'}; ${d.again.size} needed another look.</p>
-    <div class="row wrap"><button class="btn pri" id="crestart" data-click="cardsRestart">Go again</button><button class="btn" ${on('click','quiz',id,u)}>Quiz yourself on this unit</button></div>`;
+    app.innerHTML = `${back}<h1>Session done</h1><p class="muted">${d.total} card${d.total === 1 ? '' : 's'} cleared; ${d.again.size} needed another look.</p>
+    <div class="row wrap">${d.again.size ? `<button class="btn pri" id="crestart" ${on('click','cardRetry')}>Review the ${d.again.size} marked Again</button>` : ''}<button class="btn ${d.again.size ? '' : 'pri'}" ${d.again.size ? '' : 'id="crestart"'} data-click="cardsRestart">New session</button><button class="btn" ${on('click','quiz',id,u)}>Quiz yourself on this unit</button></div>`;
     return;
   }
   const x = cards[d.left[0]];
-  app.innerHTML = `${back}<h1>Unit ${u + 1} flashcards</h1><p class="muted small" aria-live="polite">${d.left.length} left · ${d.done} cleared</p>
+  app.innerHTML = `${back}<h1>Unit ${u + 1} flashcards</h1><p class="muted small" aria-live="polite">${d.left.length} left · ${d.done} of ${d.total} cleared</p>
   <div class="card fcard"><div class="fq">${x.q}</div>${d.shown ? `<div class="fa">${x.a}</div>` : ''}</div>
   <div class="row wrap fbtns">${d.shown ? `<button class="btn" id="cagain" data-click="cardAgain">Again</button><button class="btn pri" id="cgot" data-click="cardGot">Got it</button>` : `<button class="btn pri" id="cshow" data-click="cardShow">Show answer</button>`}</div>`;
 };
 const cardGo = f => { const d = A.deck; if (!d) return; f(d); window.APX.render(); const b = $(d.shown ? '#cgot' : '#cshow') || $('#crestart'); b?.focus(); };
+A.cardStart = (id, u, n) => { const P = guideParts(id), N = P[u + 1].cards.length + histCards(id, u).length, all = Array.from({ length: N }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, n); A.deck = { id, u, left: all, total: all.length, shown: false, again: new Set(), done: 0 }; window.APX.render(); $('#cshow')?.focus(); };
+A.cardRetry = () => { const d = A.deck; d.left = [...d.again]; d.total = d.left.length; d.again = new Set(); d.done = 0; d.shown = false; window.APX.render(); $('#cshow')?.focus(); };
 A.cardShow = () => cardGo(d => (d.shown = true));
 A.cardGot = () => cardGo(d => { d.left.shift(); d.done++; d.shown = false; });
 A.cardAgain = () => cardGo(d => { const i = d.left.shift(); d.again.add(i); d.left.push(i); d.shown = false; });
-A.cardsRestart = () => { const d = A.deck; A.deck = null; if (d) { window.APX.render(); $('#cshow')?.focus(); } };
+A.cardsRestart = () => { A.deck = null; window.APX.render(); app.querySelector('.btn')?.focus(); };
 Object.assign(window.APX, { md, loadGuide });
 })();

@@ -46,6 +46,7 @@ Static SPA, no build step, no runtime dependencies. Vanilla JS (classic scripts)
 - `node tools/guide-lint.js <course>`: editorial lint; review every warning by hand. Passing lint is not proof of quality.
 - `node tools/macro-status.js`; `node tools/apush-status.js`; `node tools/apush-quality.js`.
 - Browser: `python3 -m http.server 8000` then `AXE=<path to axe.min.js> node tools/browser-check.js` (Playwright; install axe-core outside the repo).
+- Flows: `node tools/flow-check.js` (Playwright regression checks: scoring, omissions, progress aggregation, rubric self-scoring, exam navigation, guide anchors, search, flashcards, evidence filters, theme and storage consent).
 
 ## Doc index (load only when relevant)
 HANDOFF.md (start here), ROADMAP.md, PROGRESS.md, docs/macro-plan.md, docs/apush-plan.md, docs/apush-coverage.md, docs/apush-unverified-quotes.md, DESIGN.md (UI; wins over generic style advice), docs/ap-bio-coverage.md, docs/LAUNCH_CHECKLIST.md, SCIOLY_NOTES.md.

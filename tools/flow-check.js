@@ -1,0 +1,140 @@
+// Regression checks for scoring, omissions, progress aggregation, rubric self-scoring, exam flow,
+// guide anchors, search snippets, flashcards, evidence filters, theme persistence and storage consent.
+// Dev-only (needs Playwright): node tools/flow-check.js
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const root = path.join(__dirname, '..');
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const f = path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
+
+(async () => {
+  await new Promise(r => server.listen(0, r)); const base = `http://localhost:${server.address().port}/`;
+  const b = await chromium.launch(), errs = [];
+  const fresh = async (w = 1280, h = 900, consent = 'save') => {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } }), p = await ctx.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(base + '#/'); if (consent) await p.evaluate(c => { localStorage.setItem('apexly-consent', c); }, consent);
+    await p.reload(); await p.waitForTimeout(500); return p;
+  };
+  const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(450); };
+  const S = p => p.evaluate(() => JSON.parse(JSON.stringify(APX.S)));
+  const today = p => p.evaluate(() => APX.day());
+
+  // 1. Omissions: a 10-question quiz with one correct answer.
+  { const p = await fresh();
+    await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).nth(1).click(); await p.waitForTimeout(300);
+    const first = await p.evaluate(() => { const id = A.test.qids[0]; return QUESTIONS.find(q => q.id === id).a; });
+    await p.locator('.q').first().locator('.choice').nth(first).click();
+    await p.getByRole('button', { name: 'Submit test' }).click(); await p.waitForTimeout(200);
+    ok(/9 unanswered/.test(await p.locator('dialog p').innerText()), 'submit warns about 9 unanswered questions');
+    await p.getByRole('button', { name: 'Submit now' }).click(); await p.waitForTimeout(300);
+    const sum = await p.locator('.score .muted.small').first().innerText();
+    ok(/1 attempted · 1 correct · 0 incorrect · 9 unanswered/.test(sum), 'result separates attempted, correct, incorrect, unanswered: ' + sum);
+    const s = await S(p), d = await today(p);
+    ok(s.daily[d].a === 1 && s.daily[d].c === 1, 'daily activity counts 1 attempt, not 10');
+    ok(s.units['ap-bio'][1].a === 1, 'unit aggregation counts only attempted');
+    ok(s.miss.length === 0, 'blanks are not added to the mistake queue');
+    ok(s.tests[0].blank.length === 9 && s.tests[0].score === 1 && s.tests[0].max === 10, 'exam score counts blanks as zero (1/10)');
+    await p.getByRole('button', { name: /^Unanswered/ }).click(); ok(await p.locator('.q').count() === 9, 'Unanswered filter shows 9 questions');
+    await p.getByRole('button', { name: /^Incorrect/ }).click(); ok(await p.locator('.q').count() === 0, 'Incorrect filter shows 0 questions');
+    ok(!/self-assessed free responses/.test(await p.locator('main').innerText()), 'MCQ-only result has no free-response boilerplate');
+    await go(p, '#/dashboard'); ok(/Attempted today: 1/.test(await p.locator('main').innerText()), 'dashboard says 1 attempted today');
+    await p.close(); }
+
+  // 2. One wrong answer goes to the mistake queue; a blank does not.
+  { const p = await fresh();
+    await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).nth(1).click(); await p.waitForTimeout(300);
+    const [id, a] = await p.evaluate(() => { const id = A.test.qids[0]; return [id, QUESTIONS.find(q => q.id === id).a]; });
+    await p.locator('.q').first().locator('.choice').nth((a + 1) % 4).click();
+    await p.getByRole('button', { name: 'Submit test' }).click(); await p.getByRole('button', { name: 'Submit now' }).click(); await p.waitForTimeout(300);
+    const s = await S(p); ok(s.miss.length === 1 && s.miss[0] === id, 'mistake queue holds exactly the wrong answer');
+    await p.close(); }
+
+  // 3. Rubric self-scoring starts unchecked; hints are tentative and quote the response.
+  { const p = await fresh();
+    await p.evaluate(() => { A.test = { cfg: { course: 'ap-bio', n: 1, time: 10, type: 'frq' }, qids: ['bio4-ap-bio-4'], ans: {}, phase: 'answer', end: null, title: 'FRQ' }; location.hash = '#/test'; }); await p.waitForTimeout(300);
+    const txt = 'Secondary active transport uses the sodium gradient maintained by the sodium-potassium pump.';
+    await p.locator('textarea').fill(txt); await p.getByRole('button', { name: 'Submit test' }).click(); await p.waitForTimeout(300);
+    ok(await p.locator('.rubric input:checked').count() === 0, 'no rubric item is pre-checked');
+    const hints = await p.locator('.rubric .hint').allInnerTexts();
+    ok(hints.length > 0 && hints.every(h => /^Tentative match/.test(h) && h.includes(txt)), 'hints are labeled tentative and quote the exact response text');
+    ok(await p.locator('.parts li').count() === 4, 'FRQ prompt shows 4 labeled parts');
+    await p.getByRole('button', { name: 'Finish grading' }).click(); await p.waitForTimeout(300);
+    ok((await S(p)).tests[0].score === 0, 'no points without explicit confirmation');
+    await p.close(); }
+
+  // 4. Exam briefing, navigator, flags, review before submit.
+  { const p = await fresh();
+    await go(p, '#/course/ap-stats'); await p.getByRole('button', { name: /full-length practice exam 1/ }).click(); await p.waitForTimeout(300);
+    const brief = await p.locator('main').innerText();
+    ok(/Before you start/.test(brief) && /42 questions/.test(brief) && /3 hr/.test(brief) && /Saving/.test(brief), 'exam briefing shows sections, timing and save behavior');
+    await p.getByRole('button', { name: 'Start exam' }).click(); await p.waitForTimeout(300);
+    ok(/^179:5\d|^180:00/.test(await p.locator('#clock').innerText()), 'timer starts at 3 hours');
+    await p.locator('.qnav summary').click(); ok(await p.locator('.qnav ol button').count() === 46, 'navigator lists all 46 questions');
+    await p.locator('#q4').getByRole('button', { name: 'Flag for review' }).click();
+    ok(/flagged/.test(await p.locator('.qnav ol button').nth(4).getAttribute('aria-label')), 'flag shows in navigator label');
+    await p.locator('.qnav ol button').nth(10).click(); ok(await p.evaluate(() => document.activeElement.id) === 'q10', 'navigator moves focus to the question');
+    await p.getByRole('button', { name: 'Submit test' }).click(); await p.waitForTimeout(200);
+    ok(/46 unanswered/.test(await p.locator('dialog p').innerText()) && /1 flagged/.test(await p.locator('dialog p').innerText()), 'review dialog lists unanswered and flagged');
+    await p.getByRole('button', { name: 'Go back and review' }).click(); ok(await p.evaluate(() => A.test.phase) === 'answer', 'review keeps the exam open');
+    await p.close(); }
+
+  // 5. Guide anchors, topic menu, direct links and reading position.
+  { const p = await fresh(390, 844);
+    await go(p, '#/guides/apush?u=5&s=t6-8'); await p.waitForTimeout(1500);
+    const top = await p.evaluate(() => document.getElementById('t6-8').getBoundingClientRect().top);
+    ok(top >= -2 && top < 120, `direct topic link lands on the heading after images load (top ${Math.round(top)}px)`);
+    await go(p, '#/guides/apush?u=5'); await p.locator('details.otp summary').click();
+    await p.locator('details.otp a').nth(3).click(); await p.waitForTimeout(200);
+    ok(/[?&]s=t6-4/.test(await p.evaluate(() => location.hash)), 'On this page link records the topic in the URL');
+    ok(!(await p.locator('details.otp').evaluate(d => d.open)), 'topic menu closes after choosing');
+    const y = await p.evaluate(() => scrollY); await go(p, '#/dashboard'); await go(p, '#/guides/apush?u=5'); await p.waitForTimeout(200);
+    ok(Math.abs(await p.evaluate(() => scrollY) - y) < 40, 'reading position restored when returning to the unit');
+    await p.close(); }
+
+  // 6. Search snippets separate table cells.
+  { const p = await fresh();
+    await go(p, '#/guides/ap-stats?u=0'); await p.locator('#gq').fill('relative frequency'); await p.waitForTimeout(300);
+    const sn = (await p.locator('#gres p.small').allInnerTexts()).join(' | ');
+    ok(/ · /.test(sn) && !/Bus84|FrequencyRelative/.test(sn), 'search snippets separate table cells and headings');
+    await p.close(); }
+
+  // 7. Flashcards: session size and cleared count.
+  { const p = await fresh();
+    await go(p, '#/cards/ap-bio?u=1'); ok(await p.getByRole('button', { name: '10 cards' }).count() === 1, 'flashcards offer a 10-card session');
+    ok(/Cleared means/.test(await p.locator('main').innerText()), 'flashcards explain what cleared means');
+    await p.getByRole('button', { name: '10 cards' }).click(); await p.getByRole('button', { name: 'Show answer' }).click(); await p.getByRole('button', { name: 'Got it' }).click();
+    ok(/9 left · 1 of 10 cleared/.test(await p.locator('main').innerText()), 'cleared count updates (9 left, 1 of 10)');
+    await p.close(); }
+
+  // 8. Evidence bank filters keep entry detail; collections are optional.
+  { const p = await fresh();
+    await go(p, '#/evidence/apush'); await p.waitForTimeout(800);
+    await p.selectOption('#evu', '5'); await p.waitForTimeout(300);
+    const units = await p.locator('.evlist summary .muted').allInnerTexts();
+    ok(units.length > 0 && units.every(u => /Unit 6$/.test(u)), 'unit filter shows only Unit 6 entries');
+    ok(!(await p.locator('details.evcolnew').evaluate(d => d.open)), 'collection creation is collapsed by default');
+    await p.locator('.evlist details').first().locator('summary').click();
+    const det = await p.locator('.evlist details').first().innerText();
+    ok(/Significance/.test(det) && /Context/.test(det), 'entry keeps context and significance');
+    await p.close(); }
+
+  // 9. Theme persistence and storage consent.
+  { const p = await fresh();
+    await p.evaluate(() => A.palette('blue')); await p.reload(); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => document.documentElement.dataset.palette) === 'blue', 'theme persists after reload with storage allowed');
+    await p.evaluate(() => A.consent('none')); await p.waitForTimeout(100);
+    ok(await p.evaluate(() => localStorage.getItem('apexly-state-v1')) === null, 'choosing not to save removes stored progress');
+    await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).first().click(); await p.locator('.q .choice').first().click();
+    await p.getByRole('button', { name: 'Submit test' }).click(); await p.getByRole('button', { name: 'Submit now' }).click(); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => localStorage.getItem('apexly-state-v1')) === null, 'no progress is written while storage is off');
+    await p.close(); }
+
+  ok(!errs.length, 'no page errors' + (errs.length ? ': ' + [...new Set(errs)].join('; ') : ''));
+  await b.close(); server.close(); console.log(fails ? `${fails} check(s) failed` : 'All flow checks passed'); process.exit(fails ? 1 : 0);
+})();

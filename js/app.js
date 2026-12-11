@@ -152,7 +152,7 @@ function chrome() {
 }
 $('#themeBtn').innerHTML = ic('palette') + '<span>Theme</span>';
 $('#themeBtn').onclick = () => A.look();
-const lookHTML = () => `<h2 id="lookT">Appearance</h2><p class="muted small">Changes apply right away and are saved in this browser, and to your account if you sign in.</p>
+const lookHTML = () => `<h2 id="lookT">Appearance</h2><p class="muted small">Changes apply right away and are saved in this browser if you allowed storage.</p>
   <span class="f" id="lookM">Mode</span><div class="seg" role="group" aria-labelledby="lookM">${[[true, 'Light'], [false, 'Dark']].map(([v, l]) => `<button type="button" aria-pressed="${S.light === v}" class="${S.light === v ? 'on' : ''}" ${on('click','mode',v)}>${l}</button>`).join('')}</div>
   <span class="f" id="lookP">Color</span><div class="swgrid" role="group" aria-labelledby="lookP">${PALETTES.map(([id, n, h, c]) => `<button type="button" class="sw" style="--h:${h};--c:${c}" aria-pressed="${palette() === id}" ${on('click','palette',id)}><span class="swd" aria-hidden="true">${palette() === id ? ic('check') : ''}</span><span>${n}</span></button>`).join('')}</div>
   <span class="f" id="lookS">Text size</span><div class="seg" role="group" aria-labelledby="lookS">${[['md', 'Standard'], ['lg', 'Large'], ['xl', 'Larger']].map(([v, l]) => `<button type="button" aria-pressed="${S.text === v}" class="${S.text === v ? 'on' : ''}" ${on('click','textSize',v)}>${l}</button>`).join('')}</div>
@@ -254,7 +254,7 @@ R.test = () => {
   if (T.phase === 'brief') return briefing(T, head);
   const done = qs.filter(q => !isBlank(T.ans[q.id])).length;
   const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>Submit</button></div>
-    <details class="qnav"><summary>Question navigator <span class="muted small">(${qs.length - done} unanswered${Object.values(T.flag || {}).filter(Boolean).length ? `, ${Object.values(T.flag).filter(Boolean).length} flagged` : ''})</span></summary><ol class="plain">${qs.map((q, i) => { const a = !isBlank(T.ans[q.id]), f = T.flag?.[q.id]; return `<li><button class="qn-b ${a ? 'ans' : ''} ${f ? 'flg' : ''}" aria-label="Question ${i + 1}, ${a ? 'answered' : 'unanswered'}${f ? ', flagged' : ''}" ${on('click','goQ',i)}>${i + 1}${f ? '<span aria-hidden="true">⚑</span>' : ''}${a ? '' : '<span aria-hidden="true" class="un">○</span>'}</button></li>`; }).join('')}</ol><p class="small muted">○ unanswered · ⚑ flagged</p></details>` : '';
+    <details class="qnav" ${T.navOpen ? 'open' : ''}><summary ${on('click','navT')}>Question navigator <span class="muted small">(${qs.length - done} unanswered${Object.values(T.flag || {}).filter(Boolean).length ? `, ${Object.values(T.flag).filter(Boolean).length} flagged` : ''})</span></summary><ol class="plain">${qs.map((q, i) => { const a = !isBlank(T.ans[q.id]), f = T.flag?.[q.id]; return `<li><button class="qn-b ${a ? 'ans' : ''} ${f ? 'flg' : ''}" aria-label="Question ${i + 1}, ${a ? 'answered' : 'unanswered'}${f ? ', flagged' : ''}" ${on('click','goQ',i)}>${i + 1}${f ? '<span aria-hidden="true">⚑</span>' : ''}${a ? '' : '<span aria-hidden="true" class="un">○</span>'}</button></li>`; }).join('')}</ol><p class="small muted">○ unanswered · ⚑ flagged</p></details>` : '';
   app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish. Keyword hints are tentative.' : `${qs.length} questions · answer, then submit.`}</p>` +
     qs.map((q, i) => qCard(q, i, T)).join('') +
     `<button class="btn pri" style="width:100%" ${on('click',T.phase === 'grade' ? 'finish' : 'submit')}>${T.phase === 'grade' ? 'Finish grading' : 'Submit test'}</button>`;
@@ -294,13 +294,26 @@ function stimHTML(s, n) {
     : `<blockquote>${paras(s.text)}</blockquote>`;
   return `<div class="stim">${head ? `<div>${head}</div>` : ''}${body}${s.credit ? `<div class="faint small">${esc(s.credit)}</div>` : ''}</div>`;
 }
-const qText = q => { const H = window.HIST?.stims || {}; return stimHTML(H[q.s]) + (q.docs || []).map((d, k) => stimHTML(H[d], k + 1)).join('') + (q.kind ? paras(q.q) : `<p>${esc(q.q)}</p>`); };
-const sampleHTML = q => q.kind ? `<details class="model"><summary>Model response and scoring notes</summary>${paras(q.sample)}${q.sg && window.HIST?.stims[q.sg] ? `<b>Model graph</b>${stimHTML(window.HIST.stims[q.sg])}` : ''}${q.notes ? `<b>Scoring notes</b>${paras(q.notes)}` : ''}</details>` : `<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div>`;
+// FRQ prompt: scenario first, then each labeled part on its own line. Parts are found in order (a), (b), ... so units like "(g)" are not split.
+function frqParts(text) {
+  const s = String(text || ''), parts = []; let pos = -1, up = null;
+  for (let i = 0; i < 12; i++) {
+    const L = 'abcdefghijkl'[i], re = up === null ? new RegExp('(^|\\s)\\(([' + L + L.toUpperCase() + '])\\)\\s') : new RegExp('(^|\\s)\\((' + (up ? L.toUpperCase() : L) + ')\\)\\s');
+    const m = re.exec(s.slice(pos + 1)); if (!m) break; const at = pos + 1 + m.index + m[1].length; if (up === null) up = m[2] === m[2].toUpperCase(); parts.push(at); pos = at;
+  }
+  if (parts.length < 2) return null;
+  return { scen: s.slice(0, parts[0]).trim(), parts: parts.map((p, i) => s.slice(p, parts[i + 1] ?? s.length).trim().replace(/^\(([a-lA-L])\)\s*/, (_, l) => l + '\u0001')).map(x => x.split('\u0001')) };
+}
+const frqHTML = q => { const f = frqParts(q.q); if (!f) return q.kind ? paras(q.q) : `<p>${esc(q.q)}</p>`;
+  return `${f.scen ? `<div class="scen">${paras(f.scen)}</div>` : ''}<ol class="parts plain">${f.parts.map(([l, x]) => `<li><b class="pl">Part (${esc(l)})</b> ${esc(x)}</li>`).join('')}</ol>`; };
+const qText = q => { const H = window.HIST?.stims || {}; return stimHTML(H[q.s]) + (q.docs || []).map((d, k) => stimHTML(H[d], k + 1)).join('') + (q.type === 'frq' ? frqHTML(q) : q.kind ? paras(q.q) : `<p>${esc(q.q)}</p>`); };
+const sampleHTML = q => q.kind ? `<details class="model"><summary>Model response and scoring notes (not the scoring guide)</summary>${paras(q.sample)}${q.sg && window.HIST?.stims[q.sg] ? `<b>Model graph</b>${stimHTML(window.HIST.stims[q.sg])}` : ''}${q.notes ? `<b>Scoring notes</b>${paras(q.notes)}` : ''}</details>` : `<details class="model"><summary>Sample response (one way to earn the points; not the scoring guide)</summary><p>${esc(q.sample)}</p></details>`;
 function rubricBox(q, checks, cb, text) {
   const hints = rubricHints(q, text);
-  return `<div class="exp rubric"><b>Score your response</b><p class="small muted">Every item starts unchecked. Check an item only if your response clearly earns it.</p>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}${typeof r[2] === 'string' ? `<span class="muted small" style="display:block">${esc(r[2])}</span>` : ''}${r[3] ? `<span class="muted small" style="display:block">${esc(r[3])}</span>` : ''}${hints[k] ? `<span class="hint small" style="display:block">Tentative: your response mentions "${esc(hints[k].k)}" in: <q>${esc(hints[k].s)}</q> A keyword match is not proof; confirm only if this text meets the criterion.</span>` : ''}</span></label>`).join('')}${sampleHTML(q)}</div>`;
+  return `<div class="exp rubric"><b>Score your response</b><p class="small muted">Every item starts unchecked. Check an item only if your response clearly earns it. A tentative match only shows where your response uses a keyword; it is not proof the point is earned.</p>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}${typeof r[2] === 'string' ? `<span class="muted small" style="display:block">${esc(r[2])}</span>` : ''}${r[3] ? `<span class="muted small" style="display:block">${esc(r[3])}</span>` : ''}${hints[k] ? `<span class="hint small" style="display:block"><b>Tentative match</b> on "${esc(hints[k].k)}": <q>${esc(hints[k].s)}</q></span>` : ''}</span></label>`).join('')}${sampleHTML(q)}</div>`;
 }
 A.choose = (id, k) => { A.test.ans[id] = k; render(); };
+A.navT = () => { A.test.navOpen = !A.test.navOpen; };
 A.flagQ = id => { const T = A.test; (T.flag ||= {})[id] = !T.flag[id]; render(); };
 A.goQ = i => { const el = document.getElementById('q' + i); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
 A.begin = () => { const T = A.test; T.phase = 'answer'; T.end = T.untimed ? null : Date.now() + T.cfg.time * 60000; render(); scrollTo(0, 0); };
@@ -381,7 +394,7 @@ R.unlimited = () => {
   if (!U.q) nextQ();
   const q = U.q, c = courseById(q.c);
   let body = '';
-  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button class="choice ${U.done ? (k === q.a ? 'right' : U.sel === k ? 'wrong' : '') : ''} ${U.hidden.includes(k) ? 'gone' : ''}" ${U.done || U.hidden.includes(k) ? 'disabled' : ''} ${on('click','uPick',k)}><span class="dot">${'ABCDEF'[k]}</span>${esc(ch)}</button>`).join('');
+  if (q.type === 'mcq') body = q.ch.map((ch, k) => `<button class="choice ${U.done ? (k === q.a ? 'right' : U.sel === k ? 'wrong' : '') : ''} ${U.hidden.includes(k) ? 'gone' : ''}" ${U.done || U.hidden.includes(k) ? 'disabled' : ''} ${on('click','uPick',k)}><span class="dot">${'ABCDEF'[k]}</span><span>${esc(ch)}${U.done && k === q.a ? ' <b class="ctag">✓ Correct answer</b>' : ''}${U.done && U.sel === k && k !== q.a ? ' <b class="ctag">✗ Your answer</b>' : ''}</span></button>`).join('');
   else if (q.type === 'num') body = `<input id="uin" aria-label="Your answer" inputmode="decimal" placeholder="Enter a number" value="${esc(U.text)}" ${U.done ? 'disabled' : ''} ${on('input','utext','$v')}><button class="btn pri" style="margin-top:10px" ${U.done ? 'disabled' : ''} data-click="uNum">Check</button>`;
   else {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
@@ -389,12 +402,12 @@ R.unlimited = () => {
   }
   const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
-  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row${S.game ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
+  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row${S.game && Math.min(S.run, 10) * 0.5 > 0 ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
   <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div>${qText(q)}${body}${res}</div>
   <div class="row">${q.type === 'mcq' && !U.done && S.game ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} data-click="uHint">50/50 hint (${S.inv.hint} left)</button>` : ''}
   <button class="btn pri" style="flex:1" data-click="uNext">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
 };
-const uDone = (frac) => { const U = A.U; U.done = true; U.pts = Math.round(frac * maxPts(U.q)); U.ok = frac >= 0.999; U.partial = frac > 0 && !U.ok; U.got = record(U.q, frac); commit(); render(); };
+const uDone = (frac) => { const U = A.U; U.done = true; U.pts = Math.round(frac * maxPts(U.q)); U.ok = frac >= 0.999; U.partial = frac > 0 && !U.ok; U.got = record(U.q, frac); commit(); render(); const L = document.getElementById('live'); if (L) L.textContent = U.ok ? 'Correct.' : U.partial ? 'Partial credit.' : 'Not quite. The correct answer is shown.'; };
 A.uPick = k => { const U = A.U; if (U.done) return; U.sel = k; uDone(k === U.q.a ? 1 : 0); };
 A.uNum = () => uDone(numOk(A.U.q, A.U.text) ? 1 : 0);
 A.uFrq = () => { A.U.rub = autoRubric(A.U.q, A.U.text); render(); };

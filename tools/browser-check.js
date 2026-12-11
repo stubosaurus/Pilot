@@ -1,6 +1,7 @@
 // Browser checks: axe (WCAG 2.2 AA) on routes and interactive states in both themes, 390px overflow,
 // malformed-import test, 0 page errors. Dev-only; needs Playwright and axe-core:
 //   AXE=/path/to/axe-core/axe.min.js node tools/browser-check.js
+const submitNow = async p => { await p.waitForTimeout(100); const s = p.getByRole('button', { name: 'Submit now' }); if (await s.count()) await s.click(); };
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..'), axeSrc = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -14,11 +15,14 @@ const routes = ['#/', '#/guides', '#/guides/ap-bio', '#/guides/ap-bio?u=2', '#/c
 // Interactive states: [name, start route, steps]
 const states = [
   ['unlimited answered', '#/practice', async p => { await p.getByRole('button', { name: 'One at a time' }).click(); await p.waitForSelector('.q'); const c = p.locator('.choice'); if (await c.count()) await c.first().click(); else { await p.locator('#uin').fill('1'); await p.getByRole('button', { name: 'Check' }).click(); } }],
-  ['test grading', '#/course/ap-bio', async p => { await p.getByRole('button', { name: 'Free-response practice' }).click(); await p.getByRole('button', { name: 'Submit test' }).click(); }],
-  ['test review', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.locator('.q .choice').first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); }],
+  ['test grading', '#/course/ap-bio', async p => { await p.getByRole('button', { name: 'Free-response practice' }).click(); await p.getByRole('button', { name: 'Submit test' }).click(); await submitNow(p); }],
+  ['test review', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.locator('.q .choice').first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); await submitNow(p); }],
   ['report dialog', '#/practice', async p => { await p.getByRole('button', { name: 'One at a time' }).click(); await p.getByRole('button', { name: 'Report a problem with this question' }).first().click(); }],
-  ['archive detail', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); await p.evaluate(() => (location.hash = '#/archive')); await p.waitForTimeout(200); await p.locator('table.t a').first().click(); }],
-  ['full-length exam', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /full-length practice exam 2/ }).click(); }],
+  ['archive detail', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); await submitNow(p); await p.evaluate(() => (location.hash = '#/archive')); await p.waitForTimeout(200); await p.locator('table.t a').first().click(); }],
+  ['exam briefing', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /full-length practice exam 2/ }).click(); }],
+  ['full-length exam', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /full-length practice exam 2/ }).click(); await p.getByRole('button', { name: 'Start exam' }).click(); await p.locator('.qnav summary').click(); }],
+  ['submit review dialog', '#/course/ap-bio', async p => { await p.getByRole('button', { name: /Quiz/ }).first().click(); await p.getByRole('button', { name: 'Submit test' }).click(); }],
+  ['flashcard chooser', '#/cards/ap-bio?u=2', async () => {}],
 ];
 const fails = [], log = m => console.log(m);
 (async () => {
@@ -45,6 +49,9 @@ const fails = [], log = m => console.log(m);
   { const errs = [], p = await page(390, errs);
     for (const r of routes) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`overflow at 390: ${r}`); }
     if (errs.length) fails.push(`page errors (390): ${errs.join(' | ')}`); log(`ok   overflow 390: ${routes.length} routes`); }
+  for (const w of [768, 1440]) { const errs = [], p = await page(w, errs);
+    for (const r of [...routes, '#/guides/apush?u=5', '#/evidence/apush']) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`overflow at ${w}: ${r}`); }
+    if (errs.length) fails.push(`page errors (${w}): ${errs.join(' | ')}`); log(`ok   overflow ${w}: ${routes.length + 2} routes`); }
   { const errs = [], p = await page(390, errs); await p.goto(base + '#/'); await settle(p); await p.evaluate(() => { A.textSize('xl'); A.motion('reduce'); A.lookClose(); });
     for (const r of routes) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.documentElement.dataset.text !== 'xl')) fails.push(`overflow at 390 (text xl): ${r}`); }
     if (errs.length) fails.push(`page errors (390 xl): ${errs.join(' | ')}`); log(`ok   overflow 390 at largest text: ${routes.length} routes`); }
