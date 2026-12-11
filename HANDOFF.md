@@ -6,7 +6,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796957614-b6a3 (updated by Claude only).
+- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1796958574-04b3 (updated by Claude only).
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
@@ -45,7 +45,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-All five maintained courses (APUSH, Macro, Psych, Bio, Stats) have AI-assisted line-by-line reviews of guide, keys and FRQs (2026-12-11); only human expert review remains. Next: platform-wide bugs, usability and educational improvements (owner directive 2026-12-11), excluding visual refinement. Optional: more Stats FRQs beyond 2 per type. Next weekly cycle: Phase 2e visual refinement.
+All five maintained courses (APUSH, Macro, Psych, Bio, Stats) have AI-assisted line-by-line reviews of guide, keys and FRQs (2026-12-11); only human expert review remains. Platform pass started 2026-12-11: APUSH table-stimulus crash fixed (check.js now guards it); home distinguishes full drafts; deep Playwright smoke of all 12 courses clean (script idea: answer and submit every quiz and exam, FRQ sets, cards, unlimited, archive; watch pageerror and "undefined"/"NaN" text). Next: Stats FRQs to 3 per type (educational), then further usability fixes; visual refinement stays reserved for the weekly cycle. Next weekly cycle: Phase 2e visual refinement.
 
 Unblocked backlog is done (2026-12-09): Bio and all older banks explain every choice; older banks have balanced key positions and no key-length give-aways; 15 near-duplicates retired; APUSH/Macro/Psych have no shared explanations; Macro worked FRQs and 13 graph MCQs added. check.js enforces all of these. Columbus excerpt is now a labeled paraphrase. Owner decisions pending: expert review, deployment, which course comes next.
 
