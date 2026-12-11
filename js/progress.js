@@ -21,11 +21,11 @@ R.dashboard = () => {
   const chDone = st().challenge === day(), miss = st().miss.length;
   const favs = st().favs.map((f, i) => `<li><button class="link-btn" ${on('click','startCfg',i)}>${esc(courseById(f.course)?.name || 'Practice')}</button> <span class="muted small">${cfgLabel(f)}</span></li>`).join('');
   const visited = c => c.units.filter((_, i) => (st().gread[c.id] || []).includes(i + 1)).length;
-  const mastery = COURSES.filter(c => st().courses[c.id] || visited(c)).map(c => { const s = st().courses[c.id] || { a: 0, c: 0 }; return `<li><div class="row between small wrap"><a class="link" href="#/course/${c.id}">${esc(c.name)}</a><span class="muted">Guide: ${visited(c)} of ${c.units.length} units visited · Practice: ${s.a ? `${s.c} of ${s.a} correct (${pct(s.c, s.a)}%)` : 'no attempts yet'}</span></div><div class="bar" role="progressbar" aria-label="${esc(c.name)} accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(s.c, s.a)}"><i style="width:${pct(s.c, s.a)}%"></i></div></li>`; }).join('');
+  const mastery = COURSES.filter(c => st().courses[c.id] || visited(c)).map(c => { const s = st().courses[c.id] || { a: 0, c: 0 }; return `<li><div class="row between small wrap"><a class="link" href="#/course/${c.id}">${esc(c.name)}</a><span class="muted">Guide: ${visited(c)} of ${c.units.length} units visited · Practice: ${s.a ? `${s.c} of ${s.a} correct (${pct(s.c, s.a)}%)` : 'no attempts yet'}</span></div><div class="bar" role="progressbar" aria-label="${esc(c.name)} accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(s.c, s.a)}"><i data-bar="cacc-${c.id}" data-from="0" style="width:${pct(s.c, s.a)}%"></i></div></li>`; }).join('');
   const next = window.nextStep();
   app.innerHTML = `<h1>Your progress</h1><p class="muted">Everything here is stored only in this browser.</p>
   <section class="nextstep" aria-labelledby="ns"><h2 id="ns">Next step</h2><p>${next[0]}</p><div class="row wrap">${next[1]}</div>${st().last.h ? `<p class="small cont">Or continue where you left off: <a class="link" href="${esc(st().last.h)}">${esc(st().last.l)}</a></p>` : ''}</section>
-  <p class="metaline"><span>Attempted today: <b>${t.a}</b></span><span>Accuracy today: <b>${t.a ? pct(t.c, t.a) + '%' : '–'}</b></span><span>Study streak: <b>${st().streak.days} day${st().streak.days === 1 ? '' : 's'}</b></span><span>All time: <b>${tot.a}</b>${tot.a ? ` (${pct(tot.c, tot.a)}% correct)` : ''}</span></p>
+  <p class="metaline"><span>Attempted today: <b data-num="today" data-from="0">${t.a}</b></span><span>Accuracy today: <b data-num="todayp" data-from="0">${t.a ? pct(t.c, t.a) + '%' : '–'}</b></span><span>Study streak: <b><span data-num="streak" data-from="0">${st().streak.days}</span> day${st().streak.days === 1 ? '' : 's'}</b></span><span>All time: <b data-num="all" data-from="0">${tot.a}</b>${tot.a ? ` (${pct(tot.c, tot.a)}% correct)` : ''}</span></p>
   <div class="grid cgrid">
     <section class="card" aria-labelledby="cm"><h2 id="cm">Courses</h2>${mastery ? `<ul class="plain mastery">${mastery}</ul><p class="small muted">Open a course to see accuracy by unit.</p>` : `<p class="muted">Nothing to track yet. A good first session:</p><ol class="startlist"><li><a class="link" href="#/guides/ap-bio">Read Unit 1 of the AP Biology guide</a></li><li><a class="link" href="#/course/ap-bio">Take a unit quiz</a> to see where you stand</li><li>Review the explanations for anything you missed</li></ol>`}</section>
     <div class="stack">
@@ -61,20 +61,28 @@ function accChart(n) {
   const X = i => 40 + i * (W - 50) / (n - 1), Y = p => 10 + (H - 20) * (1 - p / 100);
   const pts = [], avg = [];
   days.forEach((d, i) => {
-    const x = st().daily[d]; if (x?.a) pts.push([X(i), Y(pct(x.c, x.a))]);
+    const x = st().daily[d]; if (x?.a) pts.push([X(i), Y(pct(x.c, x.a)), d, x.c, x.a]);
     let a = 0, c = 0; for (let k = 0; k < 7; k++) { const y = st().daily[addDays(d, -k)]; if (y) { a += y.a; c += y.c; } }
     if (a) avg.push([X(i), Y(100 * c / a)]);
   });
   let a7 = 0, c7 = 0; for (let k = 0; k < 7; k++) { const y = st().daily[addDays(day(), -k)]; if (y) { a7 += y.a; c7 += y.c; } }
   const grid = [0, 25, 50, 75, 100].map(p => `<line x1="40" x2="${W}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="0" y="${Y(p) + 4}" font-size="12" fill="var(--muted)">${p}%</text>`).join('');
+  const lbl = p => `${p[2]}: ${pct(p[3], p[4])}% correct (${p[3]} of ${p[4]})`;
+  // Keyboard: focus the chart, then Left/Right read one day at a time. Hover or tap a point for the same readout. The table below has every value.
   return `<div class="chips"><span>7-day accuracy ${a7 ? pct(c7, a7) + '%' : '—'}</span><span>${pts.length} active days</span><span style="border-color:var(--acc2)">● Daily</span><span style="border-color:var(--warn)">— 7-day avg</span></div>
-  <svg viewBox="0 0 ${W} ${H}" width="100%" height="220">${grid}
-  ${pts.length > 1 ? `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--acc2)" stroke-width="2"/>` : ''}
-  ${avg.length > 1 ? `<polyline points="${avg.join(' ')}" fill="none" stroke="var(--warn)" stroke-width="2"/>` : ''}
-  ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--acc2)"/>`).join('')}</svg>
-  ${pts.length ? '' : '<p class="muted small">No answers in this range yet.</p>'}`;
+  <svg class="accsvg" viewBox="0 0 ${W} ${H}" width="100%" height="220" ${pts.length ? `tabindex="0" role="group" aria-label="Daily accuracy chart. Use the left and right arrow keys to read each day."` : 'aria-hidden="true"'}>${grid}
+  ${pts.length > 1 ? `<polyline class="draw" data-once="acc${n}" pathLength="1" points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="var(--acc2)" stroke-width="2"/>` : ''}
+  ${avg.length > 1 ? `<polyline class="draw" data-once="avg${n}" pathLength="1" points="${avg.join(' ')}" fill="none" stroke="var(--warn)" stroke-width="2"/>` : ''}
+  ${pts.map((p, i) => `<g class="pt" data-i="${i}" data-l="${lbl(p)}"><circle cx="${p[0]}" cy="${p[1]}" r="10" fill="transparent"/><circle class="dotp" cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--acc2)"/><title>${lbl(p)}</title></g>`).join('')}</svg>
+  ${pts.length ? `<p class="small muted accread" aria-live="polite">Hover, tap or use the arrow keys on the chart to read a day.</p><details class="model"><summary>Show the data as a table</summary><table class="t"><tr><th>Date</th><th class="r">Correct</th><th class="r">Answered</th><th class="r">Accuracy</th></tr>${pts.map(p => `<tr><td class="num">${p[2]}</td><td class="r num">${p[3]}</td><td class="r num">${p[4]}</td><td class="r num">${pct(p[3], p[4])}%</td></tr>`).join('')}</table></details>` : '<p class="muted small">No answers in this range yet.</p>'}`;
 }
 
+
+const accShow = (svg, i) => { const g = svg.querySelectorAll('.pt'); i = Math.max(0, Math.min(g.length - 1, i)); g.forEach((x, k) => x.classList.toggle('cur', k === i)); svg.dataset.cur = i;
+  const r = svg.parentNode.querySelector('.accread'); if (r && g[i]) r.textContent = g[i].dataset.l; };
+document.addEventListener('pointerover', e => { const g = e.target.closest?.('.accsvg .pt'); if (g) accShow(g.ownerSVGElement, +g.dataset.i); });
+document.addEventListener('keydown', e => { const svg = e.target.closest?.('.accsvg'); if (!svg) return; const n = svg.querySelectorAll('.pt').length, c = svg.dataset.cur == null ? -1 : +svg.dataset.cur;
+  const i = { ArrowRight: c + 1, ArrowLeft: c < 0 ? n - 1 : c - 1, Home: 0, End: n - 1 }[e.key]; if (i == null) return; e.preventDefault(); accShow(svg, i); });
 
 // ---------- archive ----------
 R.archive = (args, id) => {

@@ -40,7 +40,8 @@ function md(src, toc = [], depth = 0) {
     if ((m = l.match(/^!fig ([\w/.-]+\.(?:svg|jpg|png))\s*\|\s*(.+)$/))) {
       const [cap, alt, size, credit, url] = m[2].split(' || '), wh = /^(\d+)x(\d+)$/.exec(size || '');
       const src = credit ? `<span class="fig-credit">${esc(credit)}${/^https:\/\//.test(url || '') ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Source</a>` : ''}</span>` : '';
-      html += `<figure class="fig"><img src="img/${m[1]}" alt="${esc(alt || cap)}" loading="lazy" decoding="async"${wh ? ` width="${wh[1]}" height="${wh[2]}"` : ''}><figcaption>${inl(cap)}${src} <a class="fig-full" href="img/${m[1]}" target="_blank" rel="noopener">Open full size<span class="sr-only"> (new tab)</span></a></figcaption></figure>`; i++; continue;
+      const dim = wh ? [wh[1], wh[2]] : window.FIGSIZE?.[m[1]], tour = window.FIGSTEPS?.[m[1]], img = `<img src="img/${m[1]}" alt="${esc(alt || cap)}" loading="lazy" decoding="async"${dim ? ` width="${dim[0]}" height="${dim[1]}"` : ''}>`;
+      html += `<figure class="fig${tour ? ' tour' : ''}">${tour ? `<span class="figwrap">${img}<span class="fhl" hidden></span></span>` : img}<figcaption>${inl(cap)}${src} <a class="fig-full" href="img/${m[1]}" target="_blank" rel="noopener">Open full size<span class="sr-only"> (new tab)</span></a></figcaption>${tour ? tourHTML(m[1], tour) : ''}</figure>`; i++; continue;
     }
     if (l.startsWith('??? ')) {
       const q = l.slice(4), ans = []; i++;
@@ -70,6 +71,39 @@ function md(src, toc = [], depth = 0) {
   }
   return { html, toc };
 }
+// ---------- diagram step-throughs (js/data/fig-steps.js): user-started, pausable; every step is also readable as text ----------
+const tourHTML = (key, t) => `<div class="fsteps" data-fig="${esc(key)}"><div class="row wrap fs-ctl"><button type="button" class="btn sm pri" data-fs="play">${ic('play')}<span>Step through the diagram</span></button><button type="button" class="btn sm" data-fs="prev" disabled>Previous</button><button type="button" class="btn sm" data-fs="next">Next</button></div>
+  <ol class="plain fs-list">${t.steps.map((x, i) => `<li><button type="button" class="fs-b" data-fs="go" data-i="${i}" aria-pressed="false"><span class="fs-n">${i + 1}</span>${esc(x[0])}</button></li>`).join('')}</ol><p class="fs-text" aria-live="polite">Select a step to highlight it on the diagram.</p></div>`;
+const tours = new WeakMap();
+const tourAt = (box, i, preview) => {
+  const fig = box.closest('figure'), t = window.FIGSTEPS[box.dataset.fig], img = fig.querySelector('img'), hl = fig.querySelector('.fhl'), st = tours.get(box) || {};
+  if (i == null || i < 0) { hl.hidden = true; return; }
+  const [x, y, w, h] = t.steps[i][1], cw = img.clientWidth - 16, ch = img.clientHeight - 16, sx = cw / t.w, sy = ch / t.h;
+  Object.assign(hl.style, { left: img.offsetLeft + 9 + x * sx + 'px', top: img.offsetTop + 9 + y * sy + 'px', width: w * sx + 'px', height: h * sy + 'px' }); hl.hidden = false;
+  if (preview) return;
+  st.i = i; tours.set(box, st);
+  box.querySelectorAll('.fs-b').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  box.querySelector('.fs-text').innerHTML = `<b>${i + 1}. ${esc(t.steps[i][0])}.</b> ${esc(t.steps[i][2])}`;
+  box.querySelector('[data-fs=prev]').disabled = i === 0; box.querySelector('[data-fs=next]').disabled = i === t.steps.length - 1;
+};
+const tourStop = box => { const st = tours.get(box); if (!st?.timer) return; clearInterval(st.timer); st.timer = 0; const b = box.querySelector('[data-fs=play]'); b.innerHTML = `${ic('play')}<span>${st.i === window.FIGSTEPS[box.dataset.fig].steps.length - 1 ? 'Replay' : 'Play'}</span>`; b.setAttribute('aria-pressed', 'false'); };
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('.fsteps [data-fs]'); if (!b) return;
+  const box = b.closest('.fsteps'), n = window.FIGSTEPS[box.dataset.fig].steps.length, st = tours.get(box) || {}, a = b.dataset.fs;
+  if (a === 'play') {
+    if (st.timer) return tourStop(box);
+    tourAt(box, st.i == null || st.i >= n - 1 ? 0 : st.i + 1); const s2 = tours.get(box);
+    b.innerHTML = `${ic('pause')}<span>Pause</span>`; b.setAttribute('aria-pressed', 'true');
+    s2.timer = setInterval(() => { const s3 = tours.get(box); if (!box.isConnected) return clearInterval(s3.timer); if (document.hidden) return; if (s3.i >= n - 1) return tourStop(box); tourAt(box, s3.i + 1); }, 4500);
+    return;
+  }
+  tourStop(box);
+  if (a === 'go') tourAt(box, +b.dataset.i); else tourAt(box, Math.max(0, Math.min(n - 1, (st.i ?? -1) + (a === 'next' ? 1 : -1))));
+});
+// Hovering or focusing a step label previews its highlight; leaving returns to the selected step.
+const tourHover = e => { const b = e.target.closest?.('.fs-b'); if (!b) return; const box = b.closest('.fsteps'); tourAt(box, e.type === 'pointerout' || e.type === 'focusout' ? tours.get(box)?.i : +b.dataset.i, true); };
+['pointerover', 'pointerout', 'focusin', 'focusout'].forEach(t => document.addEventListener(t, tourHover));
+addEventListener('resize', () => document.querySelectorAll('.fsteps').forEach(box => { const i = tours.get(box)?.i; if (i != null) tourAt(box, i, true); }));
 const loadGuide = id => GUIDES[id] ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/guides/${id}.js`; s.onload = ok; s.onerror = no; document.head.append(s); });
 // Guides render one unit per page (part 0 = overview, part k = unit k). A search index over ## / ### sections is built on first use.
 const gcache = {};
@@ -109,7 +143,7 @@ A.gsearch = (id, v) => {
 R.guides = (args, id) => {
   if (id) {
     const c = courseById(id); if (!c) return (location.hash = '#/guides');
-    if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading guide…</p>'; loadGuide(id).then(() => R.guides(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
+    if (!GUIDES[id]) { app.innerHTML = Motion.skel('Loading the guide…', 'guide'); loadGuide(id).then(() => window.APX.render(), () => { app.innerHTML = Motion.fail('This guide did not load', 'rerender'); }); return; }
     const P = guideParts(id), k = args.x && P.length > P.nU + 1 ? P.nU + 1 : args.u == null ? 0 : int(args.u, 0, P.nU - 1, 0) + 1, cur = P[k];
     if (!st().guides[id]) st().guides[id] = day();
     const rd = st().gread[id] ||= []; if (!rd.includes(k)) { rd.push(k); commit(); }
@@ -166,7 +200,7 @@ const histCards = (id, u) => { const H = window.HIST; if (!H) return [];
     ...H.cards.filter(x => x.c === id && x.u === u).map(x => ({ q: esc(x.f), a: esc(x.b) }))]; };
 R.cards = (args, id) => {
   const c = courseById(id); if (!c) return (location.hash = '#/guides');
-  if (!GUIDES[id]) { app.innerHTML = '<p class="muted">Loading cards…</p>'; loadGuide(id).then(() => R.cards(args, id), () => (app.innerHTML = '<p class="bad">Could not load this guide.</p>')); return; }
+  if (!GUIDES[id]) { app.innerHTML = Motion.skel('Loading flashcards…'); loadGuide(id).then(() => window.APX.render(), () => { app.innerHTML = Motion.fail('These flashcards did not load', 'rerender'); }); return; }
   const P = guideParts(id), u = int(args.u, 0, P.nU - 1, 0), cards = [...P[u + 1].cards, ...histCards(id, u)];
   const back = `<a class="small toc-back" href="#/guides/${id}?u=${u}">${ic('back')} Unit ${u + 1}: ${esc(c.units[u])}</a>`;
   const how = '<p class="small muted">Show the answer, then choose <b>Got it</b> to clear the card or <b>Again</b> to send it to the end of this session. Cleared means only that you marked it Got it this session; nothing is saved between sessions.</p>';
@@ -177,21 +211,21 @@ R.cards = (args, id) => {
     return;
   }
   if (!d.left.length) {
-    app.innerHTML = `${back}<h1>Session done</h1><p class="muted">${d.total} card${d.total === 1 ? '' : 's'} cleared; ${d.again.size} needed another look.</p>
+    app.innerHTML = `${back}<div class="donehead"><span class="donemark" data-celebrate="fc${d.t}"${d.again.size ? '' : ' data-burst'} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7.5" pathLength="1"/></svg></span><h1>Session done</h1></div><p class="muted">${d.total} card${d.total === 1 ? '' : 's'} cleared; ${d.again.size} needed another look.</p>
     <div class="row wrap">${d.again.size ? `<button class="btn pri" id="crestart" ${on('click','cardRetry')}>Review the ${d.again.size} marked Again</button>` : ''}<button class="btn ${d.again.size ? '' : 'pri'}" ${d.again.size ? '' : 'id="crestart"'} data-click="cardsRestart">New session</button><button class="btn" ${on('click','quiz',id,u)}>Quiz yourself on this unit</button></div>`;
     return;
   }
   const x = cards[d.left[0]];
-  app.innerHTML = `${back}<h1>Unit ${u + 1} flashcards</h1><p class="muted small" aria-live="polite">${d.left.length} left · ${d.done} of ${d.total} cleared</p>
-  <div class="card fcard"><div class="fq">${x.q}</div>${d.shown ? `<div class="fa">${x.a}</div>` : ''}</div>
+  app.innerHTML = `${back}<h1>Unit ${u + 1} flashcards</h1><p class="muted small fcount" aria-live="polite"><span data-num="fcl">${d.left.length}</span> left · <span data-num="fcd">${d.done}</span> of ${d.total} cleared</p><div class="meter fcbar" aria-hidden="true"><i data-bar="fc" data-sync="fcd" style="width:${d.total ? 100 * d.done / d.total : 0}%"></i></div>
+  <div class="card fcard" data-appear="fc${d.t}-${d.n || 0}"><div class="fq">${x.q}</div>${d.shown ? `<div class="fa" data-appear="fa${d.t}-${d.n || 0}">${x.a}</div>` : ''}</div>
   <div class="row wrap fbtns">${d.shown ? `<button class="btn" id="cagain" data-click="cardAgain">Again</button><button class="btn pri" id="cgot" data-click="cardGot">Got it</button>` : `<button class="btn pri" id="cshow" data-click="cardShow">Show answer</button>`}</div>`;
 };
 const cardGo = f => { const d = A.deck; if (!d) return; f(d); window.APX.render(); const b = $(d.shown ? '#cgot' : '#cshow') || $('#crestart'); b?.focus(); };
-A.cardStart = (id, u, n) => { const P = guideParts(id), N = P[u + 1].cards.length + histCards(id, u).length, all = Array.from({ length: N }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, n); A.deck = { id, u, left: all, total: all.length, shown: false, again: new Set(), done: 0 }; window.APX.render(); $('#cshow')?.focus(); };
-A.cardRetry = () => { const d = A.deck; d.left = [...d.again]; d.total = d.left.length; d.again = new Set(); d.done = 0; d.shown = false; window.APX.render(); $('#cshow')?.focus(); };
+A.cardStart = (id, u, n) => { const P = guideParts(id), N = P[u + 1].cards.length + histCards(id, u).length, all = Array.from({ length: N }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, n); A.deck = { id, u, left: all, total: all.length, shown: false, again: new Set(), done: 0, t: Date.now() }; window.APX.render(); $('#cshow')?.focus(); };
+A.cardRetry = () => { const d = A.deck; d.t = Date.now(); d.left = [...d.again]; d.total = d.left.length; d.again = new Set(); d.done = 0; d.shown = false; window.APX.render(); $('#cshow')?.focus(); };
 A.cardShow = () => cardGo(d => (d.shown = true));
-A.cardGot = () => cardGo(d => { d.left.shift(); d.done++; d.shown = false; });
-A.cardAgain = () => cardGo(d => { const i = d.left.shift(); d.again.add(i); d.left.push(i); d.shown = false; });
+A.cardGot = () => cardGo(d => { d.left.shift(); d.done++; d.shown = false; d.n = (d.n || 0) + 1; });
+A.cardAgain = () => cardGo(d => { const i = d.left.shift(); d.again.add(i); d.left.push(i); d.shown = false; d.n = (d.n || 0) + 1; });
 A.cardsRestart = () => { A.deck = null; window.APX.render(); app.querySelector('.btn')?.focus(); };
 Object.assign(window.APX, { md, loadGuide });
 })();

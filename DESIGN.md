@@ -13,14 +13,24 @@ PolyFive is a temporary name. Change the name, tagline and logo in `js/brand.js`
 ## Layout
 - Components: KPI strip (`.kpis`, one bordered row of numbers), unit marker (`.mk`, numbered square; filled when the unit is strong or visited), progress ring (`.ring`, `--p` percent) and meters. Cards may lift 2px on hover only when the whole card is a link.
 - Only the site header (`body>header`) is sticky, plus the test progress bar (`.tbar`) below it. Page-level `<header>` elements are never sticky.
-- Motion: route changes fade in (about 280ms); hovers and toggles use 120–200ms transitions. Everything is disabled under `prefers-reduced-motion`.
+- Motion: see the Motion section below.
 - One level of containers. Never put a card inside a card. Lists use plain rows with a single hairline between them.
-- Avoid gradients, decorative backgrounds, eyebrow labels, section numbering, emoji in headings or titles, and badge clutter. Show status as plain muted text, for example "(draft)".
+- Gradients only as a small tone shift inside one hue (the primary button's top highlight, the home motif's soft accent glow). No hue-to-hue gradients, glows or color blobs. Avoid decorative backgrounds, eyebrow labels, section numbering, emoji in headings or titles, and badge clutter. Show status as plain muted text, for example "(draft)".
 - Headings never end with a period. Keep interface text short and specific, and say each thing once.
-- Home is the start page (owner request 2026-12-11): pick up where you left off (continue link, suggested next step, today's numbers), every maintained course's guide with its units as direct links (current course expanded), early drafts as links, then practice and review tools. No marketing hero.
+- Home is the start page (owner request 2026-12-11): pick up where you left off (continue link, suggested next step, today's numbers), every maintained course's guide with its units as direct links (current course expanded), early drafts as links, then practice and review tools. The hero is one headline, one lead, "Explore courses" plus labeled section links, and the study-loop pentagon motif (hidden under 900px). No marketing claims.
 - Spacing: 4px grid via `--s1` to `--s9`. Page padding 56px 40px (main max 1280px), 56px between home sections, 24px grid gaps, 28px card padding (22px under 640px). Guide prose max 44rem.
 - Borders: cards use `--card-line` (a quiet hairline); prefer space and surface steps over borders. Active nav and toggle states are tonal (`--acc-soft` fill, accent text), not solid.
 - Breakpoints: 900px (one column; the guide sidebar is replaced by a unit select) and 640px (the header wraps).
+
+## Motion (owner, 2026-12-11)
+The restrained style is the foundation, not a ban: motion confirms an action, shows a change or marks an achievement. Home and completion moments may be more expressive; reading, writing, quizzes and exams stay stable.
+- Tokens (`css/style.css`): `--ease-std` cubic-bezier(.2,0,0,1), `--ease-exit` cubic-bezier(.4,0,1,1), `--ease-out` for number and bar tweens, `--ease-spring` (a damped `linear()` spring, one small overshoot). Durations: press 90ms, hover 120–180ms, menus, dialogs and disclosures 180–250ms (exits faster), page change 170ms, home entrances 300–450ms with a 50–70ms stagger, numbers 180–800ms.
+- Name transitioned properties; never `transition: all`. Animate transform and opacity; the only size animation is the native disclosure height (`::details-content`).
+- Controls: primary buttons lift 1px on hover and press to 0.97 with a spring back; secondary buttons only press; arrow icons shift 3px. Hover effects only under `@media (hover:hover)`; focus rings appear at once; disabled controls do not move. Segmented controls and the main nav use a sliding tonal indicator.
+- Numbers (`js/motion.js`, `data-num`): the state updates at once; the display tweens from the last shown value (count-up from 0 only with `data-from`), duration 180 + 110 x log10(1 + change) ms, capped at 800ms, always ending on the exact formatted text. Interruptions continue from the displayed value. Bars and rings (`data-bar`, `data-ring`) share the number's duration (`data-sync`). Screen readers get only the final value. Never animate dates, ids, timers or inputs.
+- Celebrations play once per result (`data-celebrate`): a checkmark or ring pulse, plus a small 10-piece burst at 80% or better. Never replayed on re-render; no shaking on wrong answers.
+- Loading states only for real waits: course data, guide and flashcard files, practice-start buttons and images. Indicators appear after 150ms; failures say what failed and offer Try again.
+- Reduced motion (OS setting or Appearance > Motion) removes travel, scaling, tweening, smooth scrolling and shimmer; colors still change and statuses stay visible. No scroll hijacking; content is visible if scripts fail.
 
 ## Course template (AP Biology is the reference)
 - Course page: unit rows (title links to the guide unit; exam weight, accuracy and mastery; Read and Quiz buttons) and a sidebar with progress, practice and guide.

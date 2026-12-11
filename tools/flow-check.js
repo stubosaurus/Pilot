@@ -115,7 +115,7 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
   { const p = await fresh();
     await go(p, '#/cards/ap-bio?u=1'); ok(await p.getByRole('button', { name: '10 cards' }).count() === 1, 'flashcards offer a 10-card session');
     ok(/Cleared means/.test(await p.locator('main').innerText()), 'flashcards explain what cleared means');
-    await p.getByRole('button', { name: '10 cards' }).click(); await p.getByRole('button', { name: 'Show answer' }).click(); await p.getByRole('button', { name: 'Got it' }).click();
+    await p.getByRole('button', { name: '10 cards' }).click(); await p.getByRole('button', { name: 'Show answer' }).click(); await p.getByRole('button', { name: 'Got it' }).click(); await p.waitForTimeout(900);
     ok(/9 left · 1 of 10 cleared/.test(await p.locator('main').innerText()), 'cleared count updates (9 left, 1 of 10)');
     await p.close(); }
 
@@ -189,6 +189,57 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
     await p.locator('.resume').getByRole('button', { name: 'Discard' }).click(); await p.waitForTimeout(200);
     ok(await p.locator('.resume').count() === 0 && await p.evaluate(() => localStorage.getItem('apexly-test')) === null, 'Discard removes the banner and saved test');
     await p.close(); }
+
+  // 12. Motion: number tweens end exactly, survive interruption, hide moving digits; reduced motion is instant.
+  { const p = await fresh();
+    await go(p, '#/cards/ap-bio?u=1'); await p.getByRole('button', { name: '10 cards' }).click();
+    const got = async () => { await p.getByRole('button', { name: 'Show answer' }).click(); await p.getByRole('button', { name: 'Got it' }).click(); };
+    await got(); await p.waitForTimeout(40);
+    const mid = await p.evaluate(() => { const e = document.querySelector('[data-num="fcd"]'); return { hid: e.getAttribute('aria-hidden'), sr: e.nextElementSibling?.className === 'sr-only' && e.nextElementSibling.textContent }; });
+    ok(mid.hid === 'true' && mid.sr === '1', 'moving digits are hidden from screen readers, which get the final value');
+    await got(); await p.waitForTimeout(900);
+    const end = await p.evaluate(() => { const e = document.querySelector('[data-num="fcd"]'); return [e.textContent, e.hasAttribute('aria-hidden'), document.querySelectorAll('.fcount .sr-only').length, document.querySelector('[data-num="fcl"]').textContent]; });
+    ok(end[0] === '2' && !end[1] && end[2] === 0 && end[3] === '8', 'interrupted counter ends on the exact value (2 cleared, 8 left): ' + end);
+    ok(Math.abs(parseFloat(await p.locator('.fcbar i').evaluate(e => getComputedStyle(e).width)) / parseFloat(await p.locator('.fcbar').evaluate(e => getComputedStyle(e).width)) - .2) < .02, 'progress bar ends in sync with the counter (20%)');
+    await p.close(); }
+  { const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }), p = await ctx.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(base + '#/'); await p.evaluate(() => localStorage.setItem('apexly-consent', 'save')); await p.reload(); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => document.documentElement.classList.contains('rm')), 'reduced motion preference is applied');
+    await go(p, '#/cards/ap-bio?u=1'); await p.getByRole('button', { name: '10 cards' }).click();
+    await p.getByRole('button', { name: 'Show answer' }).click(); await p.getByRole('button', { name: 'Got it' }).click();
+    ok(await p.locator('[data-num="fcd"]').evaluate(e => e.textContent === '1' && !e.hasAttribute('aria-hidden')), 'reduced motion updates numbers immediately');
+    await ctx.close(); }
+
+  // 13. Scroll progress line, dialog focus return, diagram step-through.
+  { const p = await fresh();
+    await go(p, '#/guides/ap-bio?u=2'); await p.waitForTimeout(400);
+    const sx = () => p.locator('.sprog i').evaluate(e => { const m = getComputedStyle(e).transform; return m === 'none' ? 0 : +m.slice(7).split(',')[0]; });
+    const s0 = await sx(); await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(300); const s1 = await sx();
+    ok(s0 < .05 && s1 > .95, `scroll progress follows the page (${s0.toFixed(2)} → ${s1.toFixed(2)})`);
+    await p.evaluate(() => scrollTo(0, 0));
+    const tour = p.locator('.fsteps').first(); await tour.getByRole('button', { name: 'Next' }).click(); await p.waitForTimeout(100);
+    ok(await tour.locator('.fs-b').nth(0).getAttribute('aria-pressed') === 'true' && /RNA polymerase|glycolysis|ligand/i.test(await tour.locator('.fs-text').innerText()), 'diagram step-through selects a step and explains it');
+    await tour.getByRole('button', { name: 'Next' }).click(); await p.waitForTimeout(100);
+    ok(await tour.locator('.fs-b').nth(1).getAttribute('aria-pressed') === 'true' && await tour.locator('.fs-b[aria-pressed="true"]').count() === 1, 'Next moves to step 2 only');
+    await p.locator('#themeBtn').click(); await p.waitForTimeout(250); await p.keyboard.press('Escape'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => !document.querySelector('dialog[open]') && document.activeElement?.id === 'themeBtn'), 'Appearance dialog closes on Escape and returns focus');
+    await p.close(); }
+
+  // 14. Loading: failed loads say so and retry; slow course data shows a status.
+  { const p = await fresh();
+    await p.route('**/js/guides/ap-bio.js', r => r.abort()); await go(p, '#/guides/ap-bio?u=1'); await p.waitForTimeout(300);
+    ok(await p.locator('main [role="alert"], main .loadfail').count() > 0 || /did not load/.test(await p.locator('main').innerText()), 'a failed guide load says so');
+    await p.unroute('**/js/guides/ap-bio.js'); await p.getByRole('button', { name: 'Try again' }).click(); await p.waitForTimeout(800);
+    ok(await p.locator('main h1').count() === 1 && !/did not load/.test(await p.locator('main').innerText()), 'Try again loads the guide');
+    await p.close(); }
+  { const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await ctx.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    await p.route('**/js/data/stats/core.js', async r => { await new Promise(x => setTimeout(x, 1200)); r.continue(); });
+    await p.goto(base + '#/course/ap-stats', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(300);
+    ok(await p.locator('main [data-loading][role="status"]').count() === 1, 'slow course data shows a loading status');
+    await p.waitForTimeout(2000); ok(await p.locator('main [data-loading]').count() === 0 && /Statistics/.test(await p.locator('main h1').innerText()), 'course page renders after the slow load');
+    await ctx.close(); }
 
   ok(!errs.length, 'no page errors' + (errs.length ? ': ' + [...new Set(errs)].join('; ') : ''));
   await b.close(); server.close(); console.log(fails ? `${fails} check(s) failed` : 'All flow checks passed'); process.exit(fails ? 1 : 0);

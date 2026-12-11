@@ -48,8 +48,8 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const qById = id => QUESTIONS.find(q => q.id === id);
 const toast = m => { const d = document.createElement('div'); d.innerHTML = m; $('#toast').append(d); setTimeout(() => d.remove(), 3500); };
 const pct = (c, a) => a ? Math.round(100 * c / a) : 0;
-const ICONS = { user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/>', star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>', flag: '<path d="M5 21V4h12l-2 4.5L17 13H5"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
-const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
+const ICONS = { play: '<path d="M8 5.5v13l10-6.5z"/>', pause: '<path d="M9 5.5v13M15 5.5v13"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/>', star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>', flag: '<path d="M5 21V4h12l-2 4.5L17 13H5"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>', chart: '<path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', file: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', layers: '<path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>' };
+const ic = n => `<svg class="i i-${n}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
 
 // ================= economy =================
 function touchStreak() {
@@ -150,7 +150,8 @@ function chrome() {
   const lg = $('#logo'); if (!lg.dataset.b) { lg.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; lg.setAttribute('aria-label', BRAND.name + ' home'); lg.dataset.b = 1; const fb = $('#fbrand'); if (fb) fb.innerHTML = BRAND.mark + `<span>${esc(BRAND.name)}</span>`; }
   document.querySelectorAll('[data-game]').forEach(a => { a.hidden = !S.game; });
   const r = (location.hash.split('/')[1] || '').split('?')[0], sec = { course: 'guides', test: 'practice', unlimited: 'practice' }[r] || r;
-  document.querySelectorAll('nav .links>a').forEach(a => { const on = a.getAttribute('href') === '#/' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav .links>a,.more>div a').forEach(a => { const on = a.getAttribute('href') === '#/' + sec; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  document.querySelector('.more')?.classList.toggle('on', !!document.querySelector('.more>div a.on'));
 }
 $('#themeBtn').innerHTML = ic('palette') + '<span>Theme</span>';
 $('#themeBtn').onclick = () => A.look();
@@ -160,7 +161,7 @@ const lookHTML = () => `<h2 id="lookT">Appearance</h2><p class="muted small">Cha
   <span class="f" id="lookS">Text size</span><div class="seg" role="group" aria-labelledby="lookS">${[['md', 'Standard'], ['lg', 'Large'], ['xl', 'Larger']].map(([v, l]) => `<button type="button" aria-pressed="${S.text === v}" class="${S.text === v ? 'on' : ''}" ${on('click','textSize',v)}>${l}</button>`).join('')}</div>
   <span class="f" id="lookA">Motion</span><div class="seg" role="group" aria-labelledby="lookA">${[['auto', 'Device setting'], ['reduce', 'Reduce']].map(([v, l]) => `<button type="button" aria-pressed="${S.motion === v}" class="${S.motion === v ? 'on' : ''}" ${on('click','motion',v)}>${l}</button>`).join('')}</div>
   <div class="row" style="justify-content:flex-end;margin-top:24px"><button type="button" class="btn pri" data-click="lookClose">Done</button></div>`;
-const toTop = $('#toTop'); addEventListener('scroll', () => { toTop.hidden = scrollY < 1200; document.body.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
+const toTop = $('#toTop'); toTop.hidden = false; addEventListener('scroll', () => { toTop.classList.toggle('show', scrollY > 1200); document.body.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
 
 // ================= question pool =================
 function pool(cfg) {
@@ -181,13 +182,13 @@ const saveTest = () => { if (consent !== 'save') return; const T = A.test; if (T
 A.pending = (() => { try { const t = JSON.parse(ls.get(TKEY)); return t && Array.isArray(t.qids) && t.qids.length && ['brief', 'answer', 'grade'].includes(t.phase) && t.ans && typeof t.ans === 'object' ? t : null; } catch { return null; } })();
 A.resume = () => { if (A.pending) A.test = A.pending; A.pending = null; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
 A.discardTest = () => { A.pending = null; if (A.test?.phase !== 'done') A.test = null; clearInterval(timer); ls.del(TKEY); render(); };
-A.look = () => { const d = document.createElement('dialog'); d.className = 'dlg look'; d.id = 'look'; d.setAttribute('aria-labelledby', 'lookT'); d.innerHTML = lookHTML(); const back = document.activeElement; document.body.append(d); d.showModal(); d.addEventListener('close', () => { d.remove(); back?.focus?.(); }); };
-const relook = sel => { const d = $('#look'); if (!d) return; d.innerHTML = lookHTML(); d.querySelector(sel)?.focus(); };
-A.palette = id => { S.palette = id; save(); relook(`[data-args='["${id}"]']`); };
-A.mode = v => { S.light = v; save(); relook(`[data-args='[${v}]']`); };
+A.look = () => { const d = document.createElement('dialog'); d.className = 'dlg look'; d.id = 'look'; d.setAttribute('aria-labelledby', 'lookT'); d.innerHTML = lookHTML(); const back = document.activeElement; document.body.append(d); d.showModal(); Motion.dlg(d); d.addEventListener('close', () => { d.remove(); back?.focus?.(); }); };
+const relook = sel => { const d = $('#look'); if (!d) return; d.innerHTML = lookHTML(); Motion.segs(d); d.querySelector(sel)?.focus(); };
+A.palette = id => { Motion.theming(); S.palette = id; save(); relook(`[data-args='["${id}"]']`); };
+A.mode = v => { Motion.theming(); S.light = v; save(); relook(`[data-args='[${v}]']`); };
 A.textSize = v => { S.text = v; save(); relook(`[data-args='["${v}"]']`); };
-A.motion = v => { S.motion = v; save(); relook(`[data-args='["${v}"]']`); };
-A.lookClose = () => $('#look')?.close();
+A.motion = v => { S.motion = v; save(); Motion.sync(); relook(`[data-args='["${v}"]']`); };
+A.lookClose = () => { const d = $('#look'); d && Motion.close(d); };
 // Delegated events (CSP without 'unsafe-inline'): data-click/change/input="action", data-args='[JSON]'.
 // Arg tokens: $v value, $n numeric value, $c checked, $f first file, $el element.
 const on = (t, name, ...args) => `data-${t}="${name}"` + (args.length ? ` data-args='${JSON.stringify(args).replace(/&/g, '&amp;').replace(/'/g, '&#39;')}'` : '');
@@ -197,14 +198,19 @@ const ACT = {
   ans: (id, v) => { A.test.ans[id] = v; clearTimeout(A.st); A.st = setTimeout(saveTest, 400); }, utext: v => { A.U.text = v; }, hash: v => { location.hash = v; },
   pickGo: id => { A.pick(id); location.hash = '#/practice'; },
   skip: () => document.getElementById('app').focus(),
-  top: () => { scrollTo(0, 0); document.getElementById('app').focus({ preventScroll: true }); },
+  top: () => { scrollTo({ top: 0, behavior: Motion.reduced() ? 'auto' : 'smooth' }); document.getElementById('app').focus({ preventScroll: true }); },
+  reload: () => location.reload(), rerender: () => render(), jump: id => Motion.jump(id),
 };
 ['click', 'change', 'input'].forEach(t => document.addEventListener(t, e => {
   const el = e.target.closest?.(`[data-${t}]`); if (!el) return;
   if (el.hasAttribute('data-prevent')) e.preventDefault();
   const args = JSON.parse(el.dataset.args || '[]').map(a => typeof a === 'string' && ARG[a] ? ARG[a](el) : a);
-  (ACT[el.dataset[t]] || A[el.dataset[t]])(...args);
+  const run = () => (ACT[el.dataset[t]] || A[el.dataset[t]])(...args);
+  // Starting practice before the large course files have arrived: show the wait on the button, then continue.
+  if (t === 'click' && !lazyDone && NEEDS.has(el.dataset.click)) { Motion.busy(el, 'Loading…'); lazyAll().then(() => { Motion.idle(el); run(); }, () => { Motion.idle(el); toast('The questions did not load. Check your connection, then reload the page.'); }); return; }
+  run();
 }));
+const NEEDS = new Set(['quiz', 'missTest', 'bmTest', 'challenge', 'exam', 'startCfg', 'generate', 'unlimited', 'retake']);
 
 // ---------- practice ----------
 R.practice = (args) => {
@@ -262,7 +268,7 @@ R.test = () => {
   A.pending = null; saveTest();
   if (T.phase === 'brief') return briefing(T, head);
   const [lo, hi] = secRange(T), vis = qs.slice(lo, hi), done = vis.filter(q => !isBlank(T.ans[q.id])).length, sec = T.secs && T.phase === 'answer' ? T.secs[T.sec] : null;
-  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${vis.length} answered${sec ? ' in this section' : ''}</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, vis.length)}"><i style="width:${pct(done, vis.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>${sec && !lastSec(T) ? 'End section' : 'Submit'}</button></div>
+  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b data-num="tb-done">${done}</b> of ${vis.length} answered${sec ? ' in this section' : ''}</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, vis.length)}"><i data-bar="tb" data-sync="tb-done" style="width:${pct(done, vis.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>${sec && !lastSec(T) ? 'End section' : 'Submit'}</button></div>
     <details class="qnav" ${T.navOpen ? 'open' : ''}><summary ${on('click','navT')}>Question navigator <span class="muted small">(${vis.length - done} unanswered${Object.values(T.flag || {}).filter(Boolean).length ? `, ${Object.values(T.flag).filter(Boolean).length} flagged` : ''})</span></summary><ol class="plain">${vis.map((q, j) => { const i = lo + j, a = !isBlank(T.ans[q.id]), f = T.flag?.[q.id]; return `<li><button class="qn-b ${a ? 'ans' : ''} ${f ? 'flg' : ''}" aria-label="Question ${i + 1}, ${a ? 'answered' : 'unanswered'}${f ? ', flagged' : ''}" ${on('click','goQ',i)}>${i + 1}${f ? '<span aria-hidden="true">⚑</span>' : ''}${a ? '' : '<span aria-hidden="true" class="un">○</span>'}</button></li>`; }).join('')}</ol><p class="small muted">○ unanswered · ⚑ flagged</p></details>` : '';
   app.innerHTML = head + bar + (sec ? `<h2 class="sech" tabindex="-1">${esc(sec.name)} <span class="muted small">(section ${T.sec + 1} of ${T.secs.length}, ${sec.min} min)</span></h2>` : '') + `<p class="muted">${T.phase === 'grade' ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish. Keyword hints are tentative.' : `${vis.length} questions · answer, then ${sec && !lastSec(T) ? 'end the section' : 'submit'}.`}</p>` +
     vis.map((q, j) => qCard(q, lo + j, T)).join('') +
@@ -385,7 +391,7 @@ function reviewTest(T, head) {
   const n = k => qs.filter(q => st(q) === k).length, F = T.filter || 'all';
   const show = qs.map((q, i) => [q, i]).filter(([q]) => F === 'all' || (F === 'incorrect' ? ['incorrect', 'partial'].includes(st(q)) : F === 'unanswered' ? st(q) === 'unanswered' : S.bookmarks.includes(q.id)));
   const fb = (k, l) => `<button class="btn sm ${F === k ? 'on' : ''}" aria-pressed="${F === k}" ${on('click','revFilter',k)}>${l}</button>`;
-  app.innerHTML = head + `<div class="card score"><div class="ring" style="--p:${pct(T.score, T.max)}"><b>${pct(T.score, T.max)}%</b></div><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${qs.length - blank.size} attempted · ${n('correct')} correct${n('partial') ? ` · ${n('partial')} partly correct` : ''} · ${n('incorrect')} incorrect · ${blank.size} unanswered${blank.size ? ' (scored as zero)' : ''}</div><div class="muted small">${S.game && T.got ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
+  app.innerHTML = head + `<div class="card score"><div class="ring" data-ring="r${T.id}" data-from="0" data-sync="p${T.id}" data-celebrate="t${T.id}"${pct(T.score, T.max) >= 80 ? ' data-burst' : ''} style="--p:${pct(T.score, T.max)}"><b data-num="p${T.id}" data-from="0">${pct(T.score, T.max)}%</b></div><div><div class="stat"><span data-num="s${T.id}" data-from="0">${T.score}</span> / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${qs.length - blank.size} attempted · ${n('correct')} correct${n('partial') ? ` · ${n('partial')} partly correct` : ''} · ${n('incorrect')} incorrect · ${blank.size} unanswered${blank.size ? ' (scored as zero)' : ''}</div><div class="muted small">${S.game && T.got ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
   <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` + breakdown(T, qs) +
     `<div class="row wrap revf" role="group" aria-label="Show questions">${fb('all', `All (${qs.length})`)}${fb('incorrect', `Incorrect (${n('incorrect') + n('partial')})`)}${fb('unanswered', `Unanswered (${blank.size})`)}${fb('bookmarked', `Bookmarked (${qs.filter(q => S.bookmarks.includes(q.id)).length})`)}</div>` +
     (show.length ? '' : '<p class="muted">No questions match this filter.</p>') +
@@ -420,12 +426,12 @@ R.unlimited = args => {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, ['uRub'], U.text) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
+  const res = U.done ? `<div class="exp" role="status" data-appear="r${U.used.length}-${q.id}"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `<span class="delta">+${U.got} Sparks</span>` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
-  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0">${S.run} correct in a row${S.game && Math.min(S.run, 10) * 0.5 > 0 ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
-  <div class="q"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div>${qText(q)}${body}${res}</div>
+  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0"><span data-num="run">${S.run}</span> correct in a row${S.game && Math.min(S.run, 10) * 0.5 > 0 ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
+  <div class="q" data-appear="q${U.used.length}-${q.id}"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div>${qText(q)}${body}${res}</div>
   <div class="row">${q.type === 'mcq' && !U.done && S.game ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} data-click="uHint">50/50 hint (${S.inv.hint} left)</button>` : ''}
-  <button class="btn pri" style="flex:1" data-click="uNext">${U.done ? 'Next question →' : 'Skip question'}</button></div></div></div>`;
+  <button class="btn pri" style="flex:1" data-click="uNext">${U.done ? `Next question ${ic('arrow')}` : 'Skip question'}</button></div></div></div>`;
 };
 const uDone = (frac) => { const U = A.U; U.done = true; U.pts = Math.round(frac * maxPts(U.q)); U.ok = frac >= 0.999; U.partial = frac > 0 && !U.ok; U.got = record(U.q, frac); commit(); render(); const L = document.getElementById('live'); if (L) L.textContent = U.ok ? 'Correct.' : U.partial ? 'Partial credit.' : 'Not quite. The correct answer is shown.'; };
 A.uPick = k => { const U = A.U; if (U.done) return; U.sel = k; uDone(k === U.q.a ? 1 : 0); };
@@ -453,7 +459,7 @@ function dialog({ title, body = '', input = false, ok = 'OK', cancel = 'Cancel',
   const d = document.createElement('dialog'); d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dlgT');
   d.innerHTML = `<form method="dialog"><h2 id="dlgT">${esc(title)}</h2>${body ? `<p>${esc(body)}</p>` : ''}${input ? '<label class="f" for="dlgI">Describe the problem</label><textarea id="dlgI" maxlength="1000" required></textarea>' : ''}
   <div class="row wrap" style="margin-top:14px;justify-content:flex-end"><button class="btn" value="cancel" formnovalidate>${esc(cancel)}</button><button class="btn ${danger ? 'danger' : 'pri'}" value="ok">${esc(ok)}</button></div></form>`;
-  const back = document.activeElement; document.body.append(d); d.showModal();
+  const back = document.activeElement; document.body.append(d); d.showModal(); Motion.dlg(d);
   d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? (input ? d.querySelector('textarea').value.trim() : true) : null; d.remove(); back?.focus?.(); if (v) cb(v); else onCancel?.(); });
 }
 A.report = id => dialog({ title: 'Report a problem with this question', body: 'Your report is saved only in this browser (nothing is sent anywhere). You can copy your reports later from Privacy & your data.', input: true, ok: 'Save report' }, r => { S.reports[id] = r.slice(0, 1000); save(); toast('Thanks, report saved in this browser.'); });
@@ -510,12 +516,12 @@ function render() {
   const fid = inApp && ae.id, fact = inApp && ae.dataset.click, fargs = inApp && ae.dataset.args;
   const [path, qs] = location.hash.slice(2).split('?'), [r, id] = (path || 'home').split('/');
   const args = Object.fromEntries(new URLSearchParams(qs || ''));
-  if (!lazyDone && path && r !== 'home') { app.innerHTML = '<p class="muted">Loading…</p>'; lazyAll().then(render, () => (app.innerHTML = '<p class="bad">Could not load course data. Check your connection and reload.</p>')); return; }
+  if (!lazyDone && path && r !== 'home') { app.innerHTML = Motion.skel('Loading course data…', r === 'guides' && id ? 'guide' : 'page'); lazyAll().then(render, () => { app.innerHTML = Motion.fail('Course data did not load', 'reload'); }); return; }
   (R[r] || R.home || R.dashboard)(args, id);
   if (['cards', 'evidence', 'timeline'].includes(r) && courseById(id)) { S.last = { h: location.hash.replace(/[?&]e=[^&]*/, ''), l: `${courseById(id).name} · ${app.querySelector('h1')?.textContent.trim() || r}` }; persist(); }
   const open = A.pending || (A.test && A.test.phase !== 'done' ? A.test : null);
   if (open && r !== 'test') app.insertAdjacentHTML('afterbegin', `<div class="note-draft resume" role="region" aria-label="Unfinished test"><b>Unfinished test:</b> ${esc(open.title || 'Practice test')}${open.end ? ' (the timer keeps running)' : ''}. <button class="btn sm pri" data-click="resume">Resume</button> <button class="btn sm" data-click="discardTest">Discard</button></div>`);
-  chrome(); window.APX.afterRender?.();
+  chrome(); window.APX.afterRender?.(); Motion.after(r);
   if (inApp) { const el = (fid && document.getElementById(fid)) || (fact && [...app.querySelectorAll(`[data-click="${CSS.escape(fact)}"]`)].find(x => x.dataset.args === fargs)); (el && !el.disabled ? el : app).focus({ preventScroll: true }); }
 }
 window.render = render;

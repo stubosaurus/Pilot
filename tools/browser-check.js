@@ -31,7 +31,8 @@ const fails = [], log = m => console.log(m);
   const T = 5000; // fail fast on a missing control
   const page = async (w, errs) => { const ctx = await b.newContext({ bypassCSP: true, viewport: { width: w, height: 850 } }), p = await ctx.newPage(); p.setDefaultTimeout(T); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); return p; };
   const axe = async (p, tag) => { await p.addScriptTag({ content: axeSrc }); const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map(v => `${v.id} (${v.nodes.length})`)); if (v.length) fails.push(`axe ${tag}: ${v.join(', ')}`); };
-  const settle = p => p.waitForTimeout(300);
+  // Let entrance motion finish (sections below the fold reveal when scrolled to), so contrast is measured on final colors.
+  const settle = async p => { await p.waitForTimeout(150); await p.evaluate(() => { document.querySelectorAll('.rv-wait').forEach(e => e.classList.remove('rv-wait')); return Promise.all(document.getAnimations().filter(a => isFinite(a.effect?.getComputedTiming().endTime)).map(a => a.finished.catch(() => {}))); }); };
   for (const theme of ['default', 'toggled']) {
     const errs = [], p = await page(1280, errs);
     const go = async r => { await p.goto('about:blank'); await p.goto(base + r); await settle(p); if (theme === 'toggled') { await p.click('#themeBtn'); await p.click('#look [data-args="[false]"]'); await p.click('#look [data-click=lookClose]'); await settle(p); } };
@@ -47,9 +48,9 @@ const fails = [], log = m => console.log(m);
     const testSteps = [['exam answering', () => { A.exam('ap-bio-2'); }, () => { A.begin(); const T = A.test; T.ans[T.qids[0]] = 0; T.flag = { [T.qids[1]]: true }; T.navOpen = true; render(); }],
       ['exam grading', () => { const T = A.test; T.sec = T.secs.length - 1; A.submit(true); }], ['exam review', () => A.finish()]];
     for (const mode of [true, false]) for (const pal of pals) { const tag = `${pal} ${mode ? 'light' : 'dark'}`; await p.evaluate(([pl, m]) => { A.palette(pl); A.mode(m); A.pending = { title: 'Contrast check', qids: ['x'], ans: {}, phase: 'answer' }; }, [pal, mode]);
-      for (const r of ['#/', '#/course/ap-bio', '#/guides/ap-bio?u=2', '#/dashboard']) { await p.evaluate(h => { location.hash = h; }, r); await p.waitForTimeout(250); await cc(`${tag} ${r}`); }
+      for (const r of ['#/', '#/course/ap-bio', '#/guides/ap-bio?u=2', '#/dashboard']) { await p.evaluate(h => { location.hash = h; }, r); await settle(p); await cc(`${tag} ${r}`); }
       await p.evaluate(() => { A.pending = null; });
-      for (const [name, ...fs] of testSteps) { for (const f of fs) { await p.evaluate(f); await p.waitForTimeout(250); } await cc(`${tag} ${name}`); } }
+      for (const [name, ...fs] of testSteps) { for (const f of fs) { await p.evaluate(f); await settle(p); } await cc(`${tag} ${name}`); } }
     if (bad.length || errs.length) fails.push(`palette contrast: ${bad.concat(errs).join(' | ')}`); log(`ok   contrast: ${pals.length} palettes x 2 modes x 4 routes (with resume banner) and 3 test states`); }
   { const errs = [], p = await page(390, errs);
     for (const r of routes) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`overflow at 390: ${r}`); }
