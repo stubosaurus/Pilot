@@ -46,11 +46,12 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
-All five maintained courses (APUSH, Macro, Psych, Bio, Stats) have AI-assisted line-by-line reviews of guide, keys and FRQs (2026-12-11); only human expert review remains. Platform pass started 2026-12-11: APUSH table-stimulus crash fixed (check.js now guards it); home distinguishes full drafts; deep Playwright smoke of all 12 courses clean (script idea: answer and submit every quiz and exam, FRQ sets, cards, unlimited, archive; watch pageerror and "undefined"/"NaN" text). Stats FRQs now 3 per type (12). Next: further usability and educational fixes; visual refinement stays reserved for the weekly cycle. Next weekly cycle: Phase 2e visual refinement.
+All five maintained courses (APUSH, Macro, Psych, Bio, Stats) have AI-assisted line-by-line reviews of guide, keys and FRQs (2026-12-11); only human expert review remains. Platform pass started 2026-12-11: APUSH table-stimulus crash fixed (check.js now guards it); home distinguishes full drafts; deep Playwright smoke of all 12 courses clean (script idea: answer and submit every quiz and exam, FRQ sets, cards, unlimited, archive; watch pageerror and "undefined"/"NaN" text). Stats FRQs now 3 per type (12). Astra audit (15 items) done 2026-12-11; since then: unfinished tests resume after reload (storage on), timed exams run per-section clocks, palette contrast covers test states, Garrison quote verified. Next: further usability and educational fixes (keyword-hint relevance; Carnegie and Anti-Imperialist platform quotes need a scan or human check); visual refinement stays reserved for the weekly cycle. Next weekly cycle: Phase 2e visual refinement.
 
 Unblocked backlog is done (2026-12-09): Bio and all older banks explain every choice; older banks have balanced key positions and no key-length give-aways; 15 near-duplicates retired; APUSH/Macro/Psych have no shared explanations; Macro worked FRQs and 13 graph MCQs added. check.js enforces all of these. Columbus excerpt is now a labeled paraphrase. Owner decisions pending: expert review, deployment, which course comes next.
 
 ## 5. Tests (latest run)
+- 2026-12-11 (commit 7914f85 and later): check.js, flow-check (10 sections), browser-check (axe, 12-palette contrast incl. test states, overflow), deep smoke through all exam sections: all passed.
 - `node tools/check.js`: all passed (2026-12-09).
 - `node tools/macro-status.js`: 0 short; key-longest 20-37% per unit.
 - `node tools/apush-status.js`: 0 short.
