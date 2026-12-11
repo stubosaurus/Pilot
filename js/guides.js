@@ -43,6 +43,11 @@ function md(src, toc = [], depth = 0) {
       const dim = wh ? [wh[1], wh[2]] : window.FIGSIZE?.[m[1]], tour = window.FIGSTEPS?.[m[1]], img = `<img src="img/${m[1]}" alt="${esc(alt || cap)}" loading="lazy" decoding="async"${dim ? ` width="${dim[0]}" height="${dim[1]}"` : ''}>`;
       html += `<figure class="fig${tour ? ' tour' : ''}">${tour ? `<span class="figwrap">${img}<span class="fhl" hidden></span></span>` : img}<figcaption>${inl(cap)}${src} <a class="fig-full" href="img/${m[1]}" target="_blank" rel="noopener">Open full size<span class="sr-only"> (new tab)</span></a></figcaption>${tour ? tourHTML(m[1], tour) : ''}</figure>`; i++; continue;
     }
+    if (l.startsWith('$$ ')) { // display math: consecutive rows; rows with " & " align on that point (calculation steps)
+      const rows = []; while (i < lines.length && lines[i].trim().startsWith('$$ ')) { rows.push(lines[i].trim().slice(3)); i++; }
+      const al = rows.some(r => r.includes(' & '));
+      html += `<div class="mblock${al ? ' al' : ''}" tabindex="0" role="group" aria-label="Equation">${rows.map(r => al ? `<span class="ml">${r.includes(' & ') ? '\\(' + esc(r.split(' & ')[0]) + '\\)' : ''}</span><span class="mr">\\(${esc(r.includes(' & ') ? r.split(' & ').slice(1).join(' ') : r)}\\)</span>` : `<div class="mrow">\\(${esc(r)}\\)</div>`).join('')}</div>`; continue;
+    }
     if (l.startsWith('??? ')) {
       const q = l.slice(4), ans = []; i++;
       while (i < lines.length && lines[i].trim().startsWith(': ')) { ans.push(lines[i].trim().slice(2)); i++; }
@@ -66,7 +71,7 @@ function md(src, toc = [], depth = 0) {
       html += out + (ord ? '</ol>' : '</ul>'); continue;
     }
     const para = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |> |\?\?\? |!fig |\||\s*([-*]|\d+\.) )/.test(lines[i].trim())) { para.push(lines[i].trim()); i++; }
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3} |> |\?\?\? |!fig |\$\$ |\||\s*([-*]|\d+\.) )/.test(lines[i].trim())) { para.push(lines[i].trim()); i++; }
     html += `<p>${inl(para.join(' '))}</p>`;
   }
   return { html, toc };
@@ -120,13 +125,13 @@ function guideParts(id) {
 // Text for search snippets: table cells joined with " · ", rows, headings and list items ended as sentences.
 function plainText(el) {
   const c = el.cloneNode(true); c.querySelectorAll('td,th').forEach(x => x.append(' · ')); c.querySelectorAll('tr,li,p,h3,h4,h5,dt,dd,figcaption,summary,blockquote').forEach(x => x.append('. '));
-  return c.textContent.replace(/\s+/g, ' ').replace(/\s*·\s*\./g, '.').replace(/([.!?:;])(\s*\.)+/g, '$1').replace(/\s+\./g, '.').trim();
+  return TeX.plain(c.textContent).replace(/\s+/g, ' ').replace(/\s*·\s*\./g, '.').replace(/([.!?:;])(\s*\.)+/g, '$1').replace(/\s+\./g, '.').trim();
 }
 function guideIndex(id) {
   const P = guideParts(id); if (P.idx) return P.idx;
   const idx = [];
   P.forEach((p, u) => { let cur = null; for (const el of new DOMParser().parseFromString(p.html, 'text/html').body.children) {
-    if (/^H[23]$/.test(el.tagName) && el.id) idx.push(cur = { u, id: el.id, t: el.textContent, x: '' }); else if (cur) cur.x += ' ' + plainText(el); } });
+    if (/^H[23]$/.test(el.tagName) && el.id) idx.push(cur = { u, id: el.id, t: TeX.plain(el.textContent), x: '' }); else if (cur) cur.x += ' ' + plainText(el); } });
   return (P.idx = idx);
 }
 // Part index -> URL and label (0 overview, 1..nU units, nU+1 exam review).

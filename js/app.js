@@ -521,7 +521,7 @@ function render() {
   if (['cards', 'evidence', 'timeline'].includes(r) && courseById(id)) { S.last = { h: location.hash.replace(/[?&]e=[^&]*/, ''), l: `${courseById(id).name} · ${app.querySelector('h1')?.textContent.trim() || r}` }; persist(); }
   const open = A.pending || (A.test && A.test.phase !== 'done' ? A.test : null);
   if (open && r !== 'test') app.insertAdjacentHTML('afterbegin', `<div class="note-draft resume" role="region" aria-label="Unfinished test"><b>Unfinished test:</b> ${esc(open.title || 'Practice test')}${open.end ? ' (the timer keeps running)' : ''}. <button class="btn sm pri" data-click="resume">Resume</button> <button class="btn sm" data-click="discardTest">Discard</button></div>`);
-  chrome(); window.APX.afterRender?.(); Motion.after(r);
+  chrome(); window.APX.afterRender?.(); TeX.scan(app); Motion.after(r);
   if (inApp) { const el = (fid && document.getElementById(fid)) || (fact && [...app.querySelectorAll(`[data-click="${CSS.escape(fact)}"]`)].find(x => x.dataset.args === fargs)); (el && !el.disabled ? el : app).focus({ preventScroll: true }); }
 }
 window.render = render;
