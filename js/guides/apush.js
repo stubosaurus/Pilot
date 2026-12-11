@@ -791,7 +791,7 @@ Catholic missionaries, especially Franciscans, Dominicans and later Jesuits, sou
 Enslaved Africans brought languages, religious practices, music, foodways and farming knowledge (for example, rice cultivation skills). Under slavery they kept and adapted these traditions, often combining them with Catholicism and Native practices [[ev-cultural-syncretism]].
 
 ### Cultural blending
-Spanish America became a society of mixing: intermarriage produced mestizo and other mixed populations, and religion and art blended European, Native and African elements. Devotion to the Virgin of Guadalupe, rooted in a tradition dated to 1531 near Mexico City, became a powerful symbol joining Catholic and Indigenous identity. The written account of the apparition dates from the mid-1600s, so present the 1531 date as tradition [[ev-cultural-syncretism]].
+Spanish America became a society of mixing: intermarriage produced mestizo and other mixed populations, and religion and art blended European, Native and African elements. Devotion to the Virgin of Guadalupe, rooted in a tradition dated to 1531 near Mexico City, became a powerful symbol joining Catholic and Indigenous identity. The written account of the apparition dates from the mid-1600s, so present the 1531 date as tradition.
 
 ### Other Europeans
 The French explored the St. Lawrence with Jacques Cartier in the 1530s and 1540s and, in Period 2, built a fur-trade empire that depended on alliances and intermarriage with Native peoples [[ev-jacques-cartier]]. The English attempted settlement at Roanoke (1585, 1587); the 1587 colony vanished, leaving only the word "CROATOAN" carved on a post. Its fate is unknown [[ev-roanoke-colony]]. Spain founded St. Augustine (1565) to guard Florida and its treasure fleets [[ev-st-augustine]].
@@ -964,7 +964,7 @@ Period 2 runs from the founding of Jamestown to the outbreak of the Seven Years'
 | 1636–1637 | Rhode Island founded; Pequot War |
 | 1639 | Fundamental Orders of Connecticut |
 | 1649 | Maryland Toleration Act |
-| 1651–1673 | Main Navigation Acts |
+| 1651–1696 | Main Navigation Acts |
 | 1664 | English seize New Netherland, which becomes New York |
 | 1675–1676 | King Philip's War; Bacon's Rebellion |
 | 1680 | Pueblo Revolt |
@@ -2251,7 +2251,7 @@ Continuity and change over time questions ask what changed and what stayed the s
 | Economy | National debt, bank and tariffs; growing western agriculture; cotton | Mostly agricultural economy tied to Atlantic trade |
 
 ### Interpretations
-Historians have debated this question for a century. Some (sometimes called "consensus" or ideological historians, such as Bernard Bailyn and Gordon Wood) emphasize ideas and argue that the Revolution transformed American society by undermining monarchy and deference. Others (Progressive historians such as Charles Beard, and later social historians) stress economic interests and class conflict, or show how limited the Revolution was for women, enslaved people and Native peoples. Present these as interpretations, and use evidence to argue your own position.
+Historians have debated this question for a century. Some (often called ideological or neo-Whig historians, such as Bernard Bailyn and Gordon Wood) emphasize ideas and argue that the Revolution transformed American society by undermining monarchy and deference. Others (Progressive historians such as Charles Beard, and later social historians) stress economic interests and class conflict, or show how limited the Revolution was for women, enslaved people and Native peoples. Present these as interpretations, and use evidence to argue your own position.
 
 > [!tip] Template for a CCOT thesis
 > "Although the American Revolution transformed government by replacing monarchy with written republican constitutions based on popular sovereignty, it maintained existing social hierarchies, as slavery persisted and expanded in the South and women remained excluded from political rights."
@@ -4787,7 +4787,7 @@ Two events in February 1898 pushed the country toward war. A private letter by t
 
 !fig apush/u7-atrocities-1898.jpg | Cover of a New York pamphlet published in 1898, "Horrible Atrocities of Spaniards in Cuba," reusing an engraving that Wikimedia Commons attributes to Theodor de Bry, whose sixteenth-century images illustrated Bartolomé de las Casas's account of Spanish cruelty toward Native peoples. Old "Black Legend" imagery was recycled to stir American anger at Spain during the Cuban war for independence. Exam use: yellow journalism, humanitarian and expansionist motives for the Spanish-American War. || Pamphlet cover titled Horrible Atrocities of Spaniards in Cuba, with an engraving of people being burned and beaten by armed men. || 900x1185 || Unknown publisher, New York; engraving attributed by Wikimedia Commons to Theodor de Bry, 1898. Public domain, via Wikimedia Commons || https://commons.wikimedia.org/wiki/File%3AAn_historical_and_true_account_of_the_cruel_massacre.png
 ### The war
-The war lasted about four months; Secretary of State John Hay called it a "splendid little war" [[ev-spanish-american-war]].
+The war lasted about four months; John Hay, then ambassador to Britain and soon secretary of state, called it a "splendid little war" in a letter to Theodore Roosevelt [[ev-spanish-american-war]].
 - **Pacific:** Commodore George Dewey destroyed the Spanish fleet at Manila Bay (May 1, 1898). American troops, with help from Filipino rebels led by Emilio Aguinaldo, took Manila.
 - **Caribbean:** American forces, including Theodore Roosevelt's volunteer Rough Riders and African American regiments of the regular army, won at San Juan Hill and Kettle Hill near Santiago; the U.S. Navy destroyed Spain's Caribbean fleet. Puerto Rico was also taken.
 - Disease killed far more American soldiers than combat did.
@@ -4870,7 +4870,7 @@ Investigative journalists, whom Theodore Roosevelt called "muckrakers," exposed 
 - Signed the Hepburn Act (1906), strengthening the Interstate Commerce Commission, and the Meat Inspection Act and Pure Food and Drug Act (1906).
 - Conservation: with forester Gifford Pinchot he set aside vast national forests and supported the Newlands Reclamation Act (1902). Roosevelt and Pinchot favored conservation, the efficient, managed use of resources; John Muir and the Sierra Club favored preservation of wilderness. The two sides clashed over damming the Hetch Hetchy Valley in Yosemite, approved in 1913 [[ev-conservation-movement]].
 
-**William Howard Taft (1909–1913)** brought more antitrust suits than Roosevelt (including the 1911 breakup of Standard Oil) but angered progressives with the high Payne–Aldrich Tariff and by firing Pinchot in the Ballinger–Pinchot dispute.
+**William Howard Taft (1909–1913)** brought more antitrust suits than Roosevelt, and in 1911 the Supreme Court ordered the breakup of Standard Oil in a suit begun under Roosevelt, but angered progressives with the high Payne–Aldrich Tariff and by firing Pinchot in the Ballinger–Pinchot dispute.
 
 **The election of 1912** [[ev-election-of-1912]]: Roosevelt ran on the Progressive ("Bull Moose") ticket with his New Nationalism (accept big business but regulate it with a strong federal government and add social welfare). Wilson's New Freedom promised to restore competition by breaking up monopolies and lowering tariffs. Socialist Eugene Debs won about 6 percent of the vote. The Republican split let Wilson win.
 
@@ -6719,7 +6719,7 @@ The 1990s had been a decade of relative peace and prosperity for the United Stat
 
 ### Domestic challenges
 - **Economy**: the Great Recession [[ev-great-recession]] (see 9.4).
-- **Health care**: the **Affordable Care Act** (2010) [[ev-affordable-care-act]], signed by Barack Obama [[ev-obama-election]], expanded Medicaid, created insurance marketplaces with subsidies, barred denial of coverage for preexisting conditions and required most people to have insurance. It sharply reduced the uninsured rate but remained politically divisive; the Supreme Court upheld most of it in 2012.
+- **Health care**: the **Affordable Care Act** (2010) [[ev-affordable-care-act]], signed by Barack Obama, expanded Medicaid, created insurance marketplaces with subsidies, barred denial of coverage for preexisting conditions and required most people to have insurance. It sharply reduced the uninsured rate but remained politically divisive; the Supreme Court upheld most of it in 2012.
 - **Energy and environment** [[ev-climate-change]]: dependence on imported oil shaped Middle East policy, while scientific evidence of human-caused climate change led to international agreements (the Kyoto Protocol, 1997, which the Senate never ratified; the Paris Agreement, 2015). Debates over fossil fuels, regulation and renewable energy became partisan. Hurricane Katrina (2005) exposed weaknesses in disaster response and the vulnerability of poor, largely Black neighborhoods in New Orleans.
 - **Civil rights and identity**: Obama's 2008 election as the first African American president [[ev-obama-election]] was a landmark, but racial disparities persisted. After police killings of unarmed Black Americans, the Black Lives Matter movement [[ev-black-lives-matter]] (from 2013) organized national protests, which peaked in 2020. The Supreme Court legalized same-sex marriage nationwide in **Obergefell v. Hodges** (2015) [[ev-obergefell]], after decades of activism and state-level fights.
 - **Democracy and polarization**: divided government, partisan media, campaign finance (Citizens United v. FEC, 2010, allowed unlimited independent political spending by corporations and unions) and contested elections deepened distrust between parties [[ev-culture-wars]].

@@ -2,7 +2,7 @@
 
 Update at every milestone and before stopping. Keep it short; history goes in PROGRESS.md, backlog in ROADMAP.md.
 
-## 1. State (2026-12-10)
+## 1. State (2026-12-11)
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
@@ -11,7 +11,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 ## 2. Courses and counts
 | Course | Status | Content | Verification |
 |---|---|---|---|
-| AP US History | draft (content-complete; awaiting human expert review) | 9 units, guide ~112k words, 684 MCQ, 72 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 385 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
+| AP US History | draft (ready for human expert review: AI-assisted line-by-line review of all 9 units done 2026-12-11; 3 quotations flagged for human check) | 9 units, guide ~112k words, 684 MCQ, 72 SAQ, 14 DBQ, 33 LEQ, 500 evidence, 109 extra cards, 385 stimuli, 105 images/charts, 3 exams | apush-status 0 short; coverage 105/105; quotes per docs/apush-unverified-quotes.md |
 | AP Macroeconomics | draft (active; awaiting expert review) | 6 units, 42 CED topics, guide ~22.3k words, 382 MCQ/numeric (46 read graphs, 43 calculations), 22 FRQ (10 with model graphs), 15 graphs, 62 flashcards, 4 exams | macro-status 0 short; check.js key-length and schema |
 | AP Psychology | draft (content targets met; awaiting expert review) | 5 units, 35 topics, guide 21.4k words, 349 MCQ (94 stimulus/diagram), 10 AAQ + 10 EBQ, 18 diagrams, 115 cards, 4 exams | check.js, psych-status 0 short, browser-check |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
@@ -32,7 +32,8 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Psychology (maintain; expert review pending) | Claude | done | docs/psych-plan.md, docs/ap-psych-drafts/, js/data/psych/, img/ap-psych/ | integration |
 | AP Bio per-choice explanations (audit: 186 MCQs; 1 stale letter fixed, 10 explanations completed; every distractor now addressed; check.js flags stale key letters) | Claude | done | js/data/bank-bio*.js, js/data/questions.js, js/data/bank2.js, tools/check.js | integration |
 | Macro worked FRQs in outro | Claude | done | docs/ap-macro-drafts/outro.md | — |
-| APUSH line-by-line audit of Units 1–3 and 7–9 + remaining quotations (owner 2026-12-11), then Macro, Psych, Bio, Stats, platform | Claude | in progress | docs/apush-drafts/, js/data/apush/, js/guides/apush.js, docs/guide-quality.md, docs/apush-unverified-quotes.md | integration |
+| APUSH line-by-line audit of Units 1–3 and 7–9 + remaining quotations (owner 2026-12-11) | Claude | done (6 fixes; quotations flagged, sources blocked by network policy; docs/guide-quality.md) |
+| Macro line-by-line accuracy and content refinement (owner 2026-12-11), then Psych, Bio, Stats, platform | Claude | in progress | docs/apush-drafts/, js/data/apush/, js/guides/apush.js, docs/guide-quality.md, docs/apush-unverified-quotes.md | integration |
 | Guide quality audit (owner 2026-12-10; docs/guide-quality.md). Done: renderer fix, APUSH Units 4 and 6 rewrites, Unit 5 review, fact sweep of Units 1–3 and 7–9, Macro graphs and all numeric items verified, Psych diagrams, disputed claims and ethics. Remaining (lower priority): line-by-line reads of APUSH 1–3 and 7–9, Macro Units 1 and 6, Psych topics, Bio | Claude | in progress | docs/*-drafts/, js/guides/, tools/guide-lint.js, docs/guide-quality.md | integration |
 | AP Statistics rebuild to the Psych/Macro standard (owner, 2026-12-09). CB revised the course for 2026-27: 5 units (1 One-Variable Data and Collecting Data 20-30%; 2 Probability, Random Variables, Distributions 15-25%; 3 Inference: Proportions 15-25%; 4 Inference: Means 10-20%; 5 Regression Analysis 10-20%), per apcentral.collegeboard.org/courses/ap-statistics. Next: topic list from the Course at a Glance PDF, then docs/stats-plan.md | Claude | done (2026-12-10; expert review is the owner's) | docs/stats-plan.md, docs/ap-stats-drafts/, js/data/stats/, js/data/courses.js (ap-stats rows), js/guides/ap-stats.js, img/ap-stats/ | integration |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |

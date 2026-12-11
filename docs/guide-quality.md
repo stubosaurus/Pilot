@@ -32,7 +32,7 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | Unit 5 (5.2–5.11) | reviewed | Read in full 2026-12-10; dates, vote counts, election results and legal holdings checked; no errors found |
 | 1.6, 3.11, 8.13 | reviewed | Read in full; accurate and well developed |
 | 6.14 | edited | Merged one-line "Thesis templates" into the sample thesis |
-| Units 1–3, 7–9 (other topics) | fact sweep | Lint clean, no duplicate-pass structure; scripted date check of ~80 laws, cases and events across guide, MCQs, FRQs and evidence found no mismatches; sampled topics are accurate. Line-by-line reading still recommended for expert review |
+| Units 1–3, 7–9 (all topics) | reviewed line by line (2026-12-11, AI-assisted) | Every topic read in full; dates, names, numbers, holdings and interpretations checked. Fixed: Hay was ambassador, not yet secretary of state, when he wrote "splendid little war" (7.3); Standard Oil breakup credited to a 1911 Court ruling in a suit begun under Roosevelt (7.4); Bailyn and Wood labeled ideological (neo-Whig), not consensus, historians (3.13); Navigation Acts dated 1651–1696 consistently (Unit 2); two duplicate citations removed (1.6, 9.6). No other errors found; depth judged adequate (each topic has context, causes and effects, confusions, exam angle, evidence, summary, self-tests). Bank, cards and evidence cross-checked for the changed facts: no other occurrences |
 
 ### AP Biology
 | Topics | Status | Notes |
@@ -64,5 +64,5 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | Remaining topics | lint only | Full line-by-line read pending |
 
 ## Unresolved
-- Line-by-line reading of APUSH Units 1–3, 7–9 (sampled and fact-swept only); Bio, Macro and Psych audits in progress.
+- APUSH: AI-assisted line-by-line review complete for all nine units (Units 4–6 by 2026-12-10, 1–3 and 7–9 on 2026-12-11). Three quotations (Garrison 1831, Carnegie 1889, Anti-Imperialist platform 1899) remain flagged for human checking (docs/apush-unverified-quotes.md). Remaining: human subject-expert review. Macro, Psych and Bio line-by-line reads in progress.
 - No human subject expert has reviewed any guide; courses stay `draft` (Bio is `ready` by earlier owner decision).
