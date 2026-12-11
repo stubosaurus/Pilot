@@ -73,17 +73,21 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 > [!example] Atoms in a sample of carbon dioxide
 > **Given:** 11.0 g of CO₂. Molar mass of CO₂ = 12.01 + 2(16.00) = 44.01 g/mol. **Asked:** the number of oxygen atoms.
+>
 > **Method:** mass → moles (divide by molar mass), moles of CO₂ → moles of O (2 O per molecule), moles → atoms (multiply by N_A). The formula, not a reaction, supplies the 2 : 1 ratio.
 > $$ n_{\ce{CO2}} & = \frac{11.0\ \text{g}}{44.01\ \text{g/mol}} = 0.2499\ \text{mol}
 > $$ n_{\ce{O}} & = 0.2499\ \text{mol }\ce{CO2} \times \frac{2\ \text{mol O}}{1\ \text{mol }\ce{CO2}} = 0.4999\ \text{mol O}
 > $$ \text{O atoms} & = 0.4999\ \text{mol} \times 6.022 \times 10^{23}\ \text{mol}^{-1} = 3.01 \times 10^{23}
+>
 > **Answer:** 3.01 × 10²³ oxygen atoms (three significant figures, set by 11.0 g). **Check:** 11 g is a quarter of a mole of CO₂, and a quarter of N_A is 1.5 × 10²³ molecules, each with two O atoms: about 3 × 10²³. ✓
 
 > [!example] Mass of a counted number of molecules
 > **Given:** 2.50 × 10²² molecules of water; M(H₂O) = 18.02 g/mol. **Asked:** the mass in grams.
+>
 > **Method:** particles → moles (divide by N_A), then moles → grams (multiply by molar mass).
 > $$ m & = \frac{2.50 \times 10^{22}}{6.022 \times 10^{23}\ \text{mol}^{-1}} \times 18.02\ \frac{\text{g}}{\text{mol}}
 > $$ & = 0.04151\ \text{mol} \times 18.02\ \text{g/mol} = 0.748\ \text{g}
+>
 > **Answer:** 0.748 g. **Check:** 2.5 × 10²² is about 1/24 of a mole; 18 g ÷ 24 ≈ 0.75 g. ✓
 
 > [!warn] Common confusions
@@ -113,18 +117,22 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 > [!example] Average atomic mass from a mass spectrum
 > **Given:** the magnesium spectrum: ²⁴Mg (23.985 amu, 78.99%), ²⁵Mg (24.986 amu, 10.00%), ²⁶Mg (25.983 amu, 11.01%). **Asked:** the average atomic mass.
+>
 > **Method:** weighted average; convert each percentage to a fraction first.
 > $$ \bar{m} & = 0.7899(23.985) + 0.1000(24.986) + 0.1101(25.983)
 > $$ & = 18.946 + 2.499 + 2.861 = 24.31\ \text{amu}
+>
 > **Answer:** 24.31 amu, which matches the periodic table. **Check:** most atoms are ²⁴Mg, so the average should be a little above 24. ✓
 
 !fig ap-chem/ms-magnesium.svg | Mass spectrum of magnesium: three isotopes, dominated by magnesium-24. || Bar graph with bars at m/z 24 (79.0 percent), 25 (10.0 percent) and 26 (11.0 percent). || 440x290 || Original diagram by PolyFive. Abundances: IUPAC representative isotopic composition.
 
 > [!example] Working backward to an abundance
 > **Given:** gallium has two isotopes, ⁶⁹Ga (68.926 amu) and ⁷¹Ga (70.925 amu); its average atomic mass is 69.723. **Asked:** the percent abundance of ⁶⁹Ga.
+>
 > **Method:** let x be the fraction of ⁶⁹Ga; the other fraction is 1 − x, because the fractions must sum to 1.
 > $$ 69.723 & = 68.926x + 70.925(1 - x)
 > $$ x & = \frac{70.925 - 69.723}{70.925 - 68.926} = \frac{1.202}{1.999} = 0.6013
+>
 > **Answer:** about 60.1% ⁶⁹Ga and 39.9% ⁷¹Ga. **Check:** 69.723 is closer to 68.926 than to 70.925, so ⁶⁹Ga must be the majority. ✓
 
 > [!warn] Common confusions
@@ -148,26 +156,31 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 > [!example] Empirical and molecular formula from percent composition
 > **Given:** 40.0% C, 6.71% H and 53.3% O by mass; molar mass 180.2 g/mol. **Asked:** the empirical and molecular formulas.
+>
 > **Method:** assume 100 g so each percent becomes grams, convert to moles, then divide by the smallest number of moles.
 > $$ n_{\ce{C}} & = \frac{40.0\ \text{g}}{12.01\ \text{g/mol}} = 3.33\ \text{mol}
 > $$ n_{\ce{H}} & = \frac{6.71\ \text{g}}{1.008\ \text{g/mol}} = 6.66\ \text{mol}
 > $$ n_{\ce{O}} & = \frac{53.3\ \text{g}}{16.00\ \text{g/mol}} = 3.33\ \text{mol}
 > $$ \text{ratio} & = 3.33 : 6.66 : 3.33 = 1 : 2.00 : 1 \Rightarrow \ce{CH2O}\ (30.03\ \text{g/mol})
 > $$ \text{multiple} & = \frac{180.2}{30.03} = 6.00 \Rightarrow \ce{C6H12O6}
+>
 > **Answer:** empirical CH₂O, molecular C₆H₁₂O₆ (glucose). **Check:** 6 × 30.03 = 180.2. ✓
 
 > [!example] Percent composition of a fertilizer
 > **Given:** ammonium sulfate, (NH₄)₂SO₄. **Asked:** the mass percent of nitrogen.
 > $$ M & = 2(14.01) + 8(1.008) + 32.07 + 4(16.00) = 132.15\ \text{g/mol}
 > $$ \%\ce{N} & = \frac{2(14.01)}{132.15} \times 100\% = 21.20\%
+>
 > **Answer:** 21.20% N. **Check:** nitrogen (28 g) is about a fifth of 132 g. ✓
 
 > [!example] Formula of a hydrate
 > **Given:** heating 2.50 g of blue copper(II) sulfate hydrate, CuSO₄·xH₂O, to constant mass leaves 1.60 g of white anhydrous CuSO₄ (159.61 g/mol). **Asked:** x.
+>
 > **Method:** the mass lost is water; compare moles of water to moles of CuSO₄.
 > $$ n_{\ce{H2O}} & = \frac{2.50 - 1.60\ \text{g}}{18.02\ \text{g/mol}} = 0.0499\ \text{mol}
 > $$ n_{\ce{CuSO4}} & = \frac{1.60\ \text{g}}{159.61\ \text{g/mol}} = 0.01002\ \text{mol}
 > $$ x & = \frac{0.0499}{0.01002} = 4.98 \approx 5
+>
 > **Answer:** CuSO₄·5H₂O. **Check:** heating "to constant mass" means all water was driven off; if some water remained, the mass lost would be too small and x would come out low.
 
 > [!warn] Common confusions
@@ -192,15 +205,18 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 > [!example] Purity of a salt sample
 > **Given:** a 2.00 g sample contains NaCl and sand (which contains no chlorine). Analysis finds 0.500 g of Cl. **Asked:** the mass percent of NaCl in the sample.
+>
 > **Method:** all of the chlorine is in NaCl, so convert mass of Cl to mass of NaCl with the mass ratio from the formula.
 > $$ m_{\ce{NaCl}} & = 0.500\ \text{g Cl} \times \frac{58.44\ \text{g NaCl}}{35.45\ \text{g Cl}} = 0.824\ \text{g}
 > $$ \%\ce{NaCl} & = \frac{0.824\ \text{g}}{2.00\ \text{g}} \times 100\% = 41.2\%
+>
 > **Answer:** 41.2% NaCl. **Check:** pure NaCl is 60.66% Cl and this sample is 25.0% Cl, so the NaCl fraction should be 25.0 ÷ 60.66 = 0.412. ✓
 
 > [!example] Telling two salts apart by composition
 > **Given:** a white solid is pure NaCl or pure KCl. A 1.000 g sample contains 0.476 g of Cl. **Asked:** which salt?
 > $$ \%\ce{Cl}\ \text{in NaCl} & = \frac{35.45}{58.44} \times 100\% = 60.66\%
 > $$ \%\ce{Cl}\ \text{in KCl} & = \frac{35.45}{74.55} \times 100\% = 47.55\%
+>
 > **Answer:** 47.6% Cl matches KCl. A mixture of the two would give a value between 47.55% and 60.66%.
 
 > [!warn] Common confusion
@@ -235,11 +251,13 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 > - S²⁻ (18 electrons): [Ne] 3s² 3p⁶, the same as argon (isoelectronic with Ar).
 > - Fe (26 electrons): [Ar] 4s² 3d⁶.
 > - Fe²⁺ (24 electrons): [Ar] 3d⁶, **not** [Ar] 4s² 3d⁴, because the 4s electrons are removed first.
+>
 > **Check:** count electrons: for Fe²⁺, 18 (argon core) + 6 = 24 = 26 − 2. ✓
 
 > [!example] Comparing attractions with Coulomb's law
 > **Asked:** how does the attraction between Mg²⁺ and O²⁻ compare with that between Na⁺ and F⁻ if the ion separations were equal?
 > $$ \frac{F_{\ce{Mg^{2+}}, \ce{O^{2-}}}}{F_{\ce{Na^+}, \ce{F^-}}} & = \frac{(2)(2)/r^2}{(1)(1)/r^2} = 4
+>
 > **Answer:** about four times stronger. In reality the Mg²⁺–O²⁻ distance is also slightly smaller, which makes the difference larger still. This is why MgO melts near 2800 °C while NaF melts near 990 °C.
 
 > [!warn] Common confusions
@@ -269,12 +287,15 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 > [!example] Identifying an element from a spectrum
 > **Given:** a spectrum with five peaks of relative heights 2 : 2 : 6 : 2 : 3, from highest to lowest binding energy. **Asked:** the element.
+>
 > **Method:** match each peak to a subshell in filling order and add the electrons.
 > $$ 1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^3 \Rightarrow 2 + 2 + 6 + 2 + 3 = 15\ \text{electrons}
+>
 > **Answer:** phosphorus (Z = 15). **Check:** the last peak (3p) has the smallest binding energy and holds the valence electrons. ✓
 
 > [!example] Reading a transition-metal spectrum
 > **Given:** the scandium spectrum below has seven peaks; the two lowest-energy peaks have heights 1 and 2. **Asked:** which subshells they are and which electrons scandium loses first when it ionizes.
+>
 > **Answer:** the smallest peak (height 1) is 3d¹ and the lowest-energy peak (height 2) is 4s². The 4s peak has the *lowest* binding energy, which is the experimental reason that transition metals lose 4s electrons first.
 
 !fig ap-chem/pes-scandium.svg | Photoelectron spectrum of scandium, [Ar] 4s² 3d¹. The 4s electrons have a lower binding energy than the 3d electron. || Spectrum with seven peaks: 1s, 2s, 2p, 3s, 3p with heights 2, 2, 6, 2, 6; then a small 3d peak of height 1 and a 4s peak of height 2 at the lowest binding energy. || 480x276 || Original diagram by PolyFive. Binding energies: approximate published PES values.
@@ -322,12 +343,15 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 > [!example] Explaining a trend the way the exam expects
 > **Asked:** explain why the first ionization energy of chlorine (1251 kJ/mol) is greater than that of sulfur (1000 kJ/mol).
+>
 > **Answer:** Chlorine has 17 protons and sulfur 16. Their valence electrons are in the same shell (n = 3), at a similar distance from the nucleus and shielded by the same 10 core electrons. Chlorine's valence electrons therefore feel a greater effective nuclear charge, so by Coulomb's law they are attracted more strongly and more energy is needed to remove one.
 > **Why this earns the point:** it names the particle-level cause (more protons, same shell, same shielding) and links it to Coulombic attraction. "Chlorine is farther right" only restates the trend.
 
 > [!example] Using successive ionization energies
 > **Given:** an element's first four ionization energies are 578, 1817, 2745 and 11,577 kJ/mol. **Asked:** its group.
+>
 > **Method:** look for the largest jump: IE₄ ÷ IE₃ = 11,577 ÷ 2745 ≈ 4.2, much larger than any other ratio (IE₂/IE₁ ≈ 3.1, IE₃/IE₂ ≈ 1.5).
+>
 > **Answer:** three valence electrons, so group 13 (this is aluminum).
 
 > [!warn] Common confusions
@@ -361,12 +385,15 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 > [!example] Predicting a formula from ion charges
 > **Asked:** the formula of the compound of aluminum and oxygen.
+>
 > **Method:** Al forms Al³⁺ (three valence electrons) and O forms O²⁻. The total charge must be zero; the lowest common multiple of 3 and 2 is 6.
 > $$ 2(+3) + 3(-2) & = 0 \Rightarrow \ce{Al2O3}
+>
 > **Answer:** Al₂O₃. **Check:** 2 × (+3) = +6 and 3 × (−2) = −6. ✓
 
 > [!example] Predicting by analogy
 > **Given:** magnesium nitride is Mg₃N₂. **Asked:** the formula of calcium phosphide.
+>
 > **Answer:** Ca₃P₂. Ca is in the same group as Mg (+2) and P is in the same group as N (−3), so the same 3 : 2 ratio balances the charges.
 
 > [!warn] Common confusion
@@ -406,77 +433,415 @@ Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphi
 
 # Unit 2 — Compound Structure and Properties
 
-## Types of chemical bonds
-- **Ionic**: a metal plus a nonmetal; electrons are transferred. The ions form a **lattice**. The **lattice energy** (strength of the lattice) increases with **greater ion charge** and **smaller ion size** (Coulomb's law). Example: MgO has a much higher lattice energy than NaCl (charges 2+ and 2− versus 1+ and 1−).
-- **Covalent**: nonmetals share electrons.
-  - **Nonpolar**: little or no electronegativity difference.
-  - **Polar**: an electronegativity difference gives partial charges (δ+ and δ−).
-- **Metallic**: a lattice of cations in a "sea" of delocalized electrons. This explains conductivity, malleability, and luster.
-  - **Interstitial alloys**: small atoms fill the holes between larger ones (carbon in steel); harder and less malleable.
-  - **Substitutional alloys**: atoms of similar size replace each other (brass, Cu/Zn).
+> [!key] Unit at a glance
+> **Exam weight:** 7–9% of the multiple-choice section (College Board CED, Fall 2024). **Reading time:** about 40 minutes. **Prerequisites:** Unit 1 (electronegativity, Coulomb's law, valence electrons, ion charges).
+> **The big idea:** the way atoms hold their valence electrons decides the bond, the bond decides the structure, and the structure decides the properties. Every explanation in this unit is a chain from electrons to properties: electronegativity → bond type → Lewis diagram → shape → polarity → behavior.
 
-## Potential energy and bond length
-On a graph of potential energy against internuclear distance:
-- The **minimum** of the curve is at the **bond length**.
-- The **depth** of the well is the **bond energy**.
-- Bonds of **higher order** are shorter and stronger: triple < double < single in length.
-- Bonds between **smaller atoms** are shorter.
+**Learning objectives (paraphrased from the CED):**
+- 2.1.A Explain how the type of bond (ionic, polar or nonpolar covalent, metallic) follows from the properties of the bonded elements.
+- 2.2.A Represent the potential energy of two atoms as a function of distance, and connect bond length and strength to atom size, bond order and ion charge.
+- 2.3.A Represent an ionic solid with a particle model consistent with Coulomb's law.
+- 2.4.A Represent metals and alloys with particle models that show their structure and interactions.
+- 2.5.A Represent molecules and polyatomic ions with Lewis diagrams.
+- 2.6.A Use resonance and formal charge to refine or choose among Lewis diagrams, and recognize the model's limits.
+- 2.7.A Use Lewis diagrams and VSEPR theory to explain geometry, bond angles, bond order, polarity and hybridization.
 
-## Lewis structures and formal charge
-1. Count the total valence electrons. Adjust for charge: add electrons for anions, subtract for cations.
-2. Put the least electronegative atom in the center (H is never central).
-3. Complete the octets of the outer atoms, then the central atom; form multiple bonds if needed.
-4. **Formal charge** = valence electrons − nonbonding electrons − ½(bonding electrons). The best structure has formal charges closest to zero, with any negative formal charge on the more electronegative atom.
+| Term | Meaning |
+|---|---|
+| Electronegativity (EN) | The tendency of an atom in a bond to attract shared electrons (Pauling scale; F is highest at 3.98) |
+| Bond dipole | Separation of partial charges (δ+ and δ−) in a bond between atoms of different EN |
+| Lattice | A repeating three-dimensional array of particles in a solid |
+| Bond length | The internuclear distance at which the potential energy of two bonded atoms is lowest |
+| Bond energy | The energy needed to separate two bonded atoms completely (the depth of the potential energy well) |
+| Bond order | The number of shared electron pairs between two atoms (1, 2 or 3; fractional with resonance) |
+| Formal charge | Valence electrons − nonbonding electrons − ½(bonding electrons); a bookkeeping charge for choosing Lewis diagrams |
+| Electron domain | A region of electron density around a central atom: a lone pair or a bond (single, double and triple bonds each count once) |
+| Hybridization | A label (sp, sp², sp³) for the arrangement of electron domains around an atom |
+| σ and π bonds | Head-on overlap on the bond axis (σ) versus side-by-side overlap above and below it (π) |
 
-**Exceptions to the octet rule**:
-- An **incomplete octet**: B and Be (BF₃ has 6 electrons around B).
-- An **expanded octet**: elements in period 3 and below (PCl₅, SF₆, XeF₄).
-- **Odd-electron species**: NO.
+## 2.1 Types of Chemical Bonds
 
-**Resonance**: the true structure is an *average* of the resonance forms. In O₃ and NO₃⁻ all bonds are **equal**, with fractional bond order. NO₃⁻ has bond order 4/3.
+**Why it matters.** Salt dissolves and conducts electricity in water; sugar dissolves but does not conduct; copper conducts as a solid. These differences come from how the atoms share or transfer valence electrons, which depends on how strongly each atom attracts electrons. Knowing the bond type lets you predict melting point, conductivity, brittleness and solubility before you look anything up.
 
-## VSEPR shapes
-| Electron domains | Bonding / lone pairs | Molecular shape | Angle | Hybridization | Example |
-|---|---|---|---|---|---|
-| 2 | 2/0 | Linear | 180° | sp | CO₂ |
-| 3 | 3/0 | Trigonal planar | 120° | sp² | BF₃ |
-| 3 | 2/1 | Bent | <120° | sp² | SO₂ |
-| 4 | 4/0 | Tetrahedral | 109.5° | sp³ | CH₄ |
-| 4 | 3/1 | Trigonal pyramidal | ~107° | sp³ | NH₃ |
-| 4 | 2/2 | Bent | ~104.5° | sp³ | H₂O |
-| 5 | 5/0 | Trigonal bipyramidal | 90°, 120° | sp³d | PCl₅ |
-| 5 | 4/1 | Seesaw | | | SF₄ |
-| 5 | 3/2 | T-shaped | | | ClF₃ |
-| 5 | 2/3 | Linear | | | XeF₂ |
-| 6 | 6/0 | Octahedral | 90° | sp³d² | SF₆ |
-| 6 | 5/1 | Square pyramidal | | | BrF₅ |
-| 6 | 4/2 | Square planar | | | XeF₄ |
+**Electronegativity sets the bond type.** Electronegativity rises across a period and falls down a group for the same reasons as ionization energy (Unit 1): more protons in the same shell pull harder; more shells put the bonding electrons farther away. The difference in EN (ΔEN) between two bonded atoms tells you how evenly the electrons are shared.
 
-- **Lone pairs repel more strongly** than bonding pairs, so they compress bond angles.
-- A **double bond = 1 σ + 1 π**; a **triple bond = 1 σ + 2 π**.
-- **Molecular polarity**: a molecule is polar if its bond dipoles do not cancel. Asymmetric shapes (bent, trigonal pyramidal, seesaw) with polar bonds are polar. CO₂, BF₃, CCl₄, and SF₆ are nonpolar because their shapes are symmetric.
+- **Nonpolar covalent bond:** electrons shared about equally. Bonds between identical atoms (H–H, Cl–Cl) and C–H bonds (ΔEN = 0.35) are treated as nonpolar.
+- **Polar covalent bond:** electrons shared unequally. The more electronegative atom carries a partial negative charge (δ−). For single bonds, a larger ΔEN gives a larger bond dipole: H–F (1.78) is more polar than H–Cl (0.96).
+- **Ionic bond:** electrons effectively transferred from a metal to a nonmetal, giving cations and anions held together by Coulombic attraction (Na–Cl, ΔEN = 2.23).
+- **Metallic bond:** metal atoms pool their valence electrons, which become **delocalized** across the whole solid around a lattice of cations.
 
-> [!example] Shape of ClF₃
-> Cl has 7 valence electrons and each F has 7, for 28 total. Three Cl–F bonds use 6 electrons and the F atoms' lone pairs use 18, leaving 4 electrons (2 lone pairs) on Cl.
->
-> That gives 5 electron domains (trigonal bipyramidal electron geometry). The lone pairs go to equatorial positions, so the molecular shape is **T-shaped** and the molecule is **polar**.
+!fig ap-chem/bond-continuum.svg | Bond character is a continuum. The electronegativity differences shown use Pauling values; the labels are guides, not sharp boundaries. || A shaded bar of electronegativity difference from 0 to 3.2, labeled nonpolar covalent at the low end, polar covalent in the middle and mostly ionic at the high end, with H–H, C–H, H–Cl, H–F, Na–Cl and Na–F marked. || 440x270 || Original diagram by PolyFive.
 
-## Structure of solids
-| Solid | Particles | Forces | Properties | Example |
+**There is no sharp line between ionic and covalent.** Every polar bond has some ionic character. ΔEN is a guide, not a rule: metal–nonmetal bonds are generally treated as ionic and nonmetal–nonmetal bonds as covalent, and the *properties* of a compound are the best evidence of its bonding.
+
+| Property (typical) | Ionic | Molecular (covalent) | Metallic | Covalent network |
 |---|---|---|---|---|
-| Ionic | Ions | Ionic bonds | High melting point, brittle; conducts when molten or dissolved | NaCl |
-| Covalent network | Atoms | Covalent bonds throughout | Very high melting point, hard; nonconducting (except graphite) | Diamond, SiO₂ |
-| Molecular | Molecules | IMFs | Low melting point, soft; nonconducting | Ice, I₂ |
-| Metallic | Cations + delocalized e⁻ | Metallic bonds | Conducts as a solid, malleable | Cu |
+| Particles | Cations and anions | Molecules | Cations in delocalized electrons | Atoms joined by covalent bonds |
+| Melting point | High | Low | Wide range, often high | Very high |
+| Conducts as a solid? | No | No | Yes | No (graphite is the exception) |
+| Conducts when melted or dissolved? | Yes | No (unless it ionizes, like HCl) | Yes (melted) | Does not melt or dissolve easily |
+| Mechanical | Hard, brittle | Soft | Malleable, ductile | Very hard |
+| Examples | NaCl, MgO | H₂O, CO₂, C₆H₁₂O₆ | Cu, Fe | Diamond, SiO₂ |
 
-??? Why does MgO have a much higher melting point than NaF, even though the ions are similar in size?
-: Mg²⁺ and O²⁻ carry twice the charges of Na⁺ and F⁻. Coulombic attraction (∝ q₁q₂) is about four times stronger, so the lattice energy is far greater.
+> [!example] Identifying bonding from properties
+> **Given:** Solid X melts at 801 °C, does not conduct as a solid, and conducts when melted. Solid Y melts at 186 °C and does not conduct in any state. Solid Z melts at 1085 °C and conducts as a solid. **Asked:** the bonding in each.
+>
+> **Method:** conductivity needs mobile charged particles. Match each pattern to the property table instead of guessing from the melting point alone.
+>
+> **Answer:** X is ionic: ions are locked in place in the solid but free to move in the liquid. Y is molecular: it has no ions or delocalized electrons, and its low melting point shows only weak forces between molecules have to be overcome. Z is metallic: delocalized electrons carry current even in the solid. (These are the melting points of sodium chloride, sucrose and copper, rounded; sucrose decomposes as it melts.) **Check:** a high melting point alone does not separate ionic from metallic; the solid-state conductivity does. ✓
 
-??? Is SF₄ polar? Explain.
-: Yes. Its seesaw shape (5 domains, 1 lone pair) is asymmetric, so the S–F bond dipoles do not cancel.
+> [!example] Ranking bond polarity
+> **Given:** Pauling electronegativities H 2.20, C 2.55, N 3.04, O 3.44, F 3.98. **Asked:** rank C–O, N–H, O–H and C–F from least to most polar.
+>
+> **Method:** compute ΔEN for each bond; for single bonds, a larger ΔEN means a larger bond dipole.
+> $$ \text{N–H}: 3.04 - 2.20 = 0.84
+> $$ \text{C–O}: 3.44 - 2.55 = 0.89
+> $$ \text{O–H}: 3.44 - 2.20 = 1.24
+> $$ \text{C–F}: 3.98 - 2.55 = 1.43
+>
+> **Answer:** N–H < C–O < O–H < C–F. **Check:** fluorine is the most electronegative element and carbon is near the middle of the scale, so C–F should be the most polar bond on the list. ✓
 
-??? Which has the shortest carbon–oxygen bond: CO, CO₂, or CO₃²⁻?
-: CO, with a triple bond (bond order 3). CO₂ has bond order 2; CO₃²⁻ has resonance with bond order 4/3.
+> [!warn] Common confusions
+> - **"Ionic means ΔEN greater than 1.7."** A single cutoff is a textbook rule of thumb, not a law. HF has ΔEN = 1.78 yet is a covalent molecule; properties decide.
+> - **"Covalent compounds never conduct."** Pure molecular substances do not, but some (HCl) ionize in water, and the solution conducts.
+> - **Partial charge direction.** The δ− end is the *more* electronegative atom: in C–O, oxygen is δ−.
+
+> [!tip] Exam angle
+> When asked to "explain" a property, name the particles, the force between them and how that force accounts for the property. "NaCl conducts when molten because its ions become free to move" earns credit; "because it is ionic" usually does not.
+
+??? Why does solid NaCl not conduct electricity, while molten NaCl does?
+: In the solid, the Na⁺ and Cl⁻ ions are fixed in the lattice. Melting frees the ions to move, so they can carry charge.
+
+??? Which bond is more polar, N–O or C–O? Use EN values N 3.04, C 2.55, O 3.44.
+: C–O. Its ΔEN is 0.89, versus 0.40 for N–O.
+
+## 2.2 Intramolecular Force and Potential Energy
+
+**Why it matters.** A bond forms because two atoms have lower potential energy together than apart. A single graph of potential energy against distance shows both the bond length and the energy needed to break the bond, and it explains why breaking bonds always costs energy (a fact that returns in Unit 6).
+
+**Reading the potential energy curve.**
+- **Far apart (right side):** the atoms do not interact; potential energy is defined as zero.
+- **Moving closer:** each nucleus attracts the other atom's electrons, and potential energy falls.
+- **The minimum:** attraction and repulsion balance. The distance at the minimum is the **bond length**; the depth of the well below zero is the **bond energy**.
+- **Too close (left side):** the positively charged nuclei repel strongly and potential energy climbs steeply.
+
+!fig ap-chem/pe-h2.svg | Potential energy of two hydrogen atoms. The minimum gives the H–H bond length (74 pm) and bond energy (436 kJ/mol). || Graph of potential energy versus internuclear distance with a well whose minimum is at 74 picometers and minus 436 kilojoules per mole, and a steep rise at short distances. || 440x290 || Original diagram by PolyFive; values from OpenStax Chemistry 2e.
+
+**What sets bond length and bond energy.**
+- **Atom size:** bonds between larger atoms are longer and usually weaker, because the shared electrons are farther from the nuclei. Down group 17: H–F (92 pm) < H–Cl (127 pm) < H–Br (141 pm), and the bond energies fall in the same order.
+- **Bond order:** more shared pairs pull the atoms closer and hold them more tightly. For carbon–carbon bonds: single 154 pm and about 345 kJ/mol; double 134 pm and about 611 kJ/mol; triple 120 pm and about 837 kJ/mol (average values).
+- **Ion charge and size (ionic solids):** by Coulomb's law the attraction between ions is proportional to \(\frac{q_1 q_2}{r}\) in energy terms, where r is the distance between ion centers. Larger charges and smaller ions give stronger attraction, which shows up as a higher melting point and a larger lattice energy.
+
+!fig ap-chem/pe-bond-order.svg | Higher bond order means a shorter bond and a deeper well. A double bond is not twice as strong as a single bond, because a π bond is weaker than a σ bond. || Three potential energy curves for carbon–carbon single, double and triple bonds, each deeper and shifted to shorter distance than the last. || 440x290 || Original diagram by PolyFive; average bond lengths and energies from OpenStax Chemistry 2e.
+
+> [!example] Choosing the correct curve
+> **Given:** potential energy curves for H–Cl and H–Br on the same axes. **Asked:** which curve has the deeper minimum at the shorter distance, and why.
+>
+> **Method:** compare atom sizes, then apply Coulomb's law to the shared electrons.
+>
+> **Answer:** H–Cl. Chlorine's valence electrons are in the third shell and bromine's are in the fourth, so Cl is smaller. The bonding electrons in H–Cl are closer to the Cl nucleus, so the bond is shorter (127 pm versus 141 pm) and stronger (about 431 kJ/mol versus about 366 kJ/mol, average values). **Check:** shorter bonds between the same kinds of atoms are generally stronger, consistent with the trend. ✓
+
+> [!example] Ranking melting points of ionic compounds
+> **Given:** MgO, NaF, NaCl and KCl, with ionic radii (pm): Mg²⁺ 72, Na⁺ 102, K⁺ 138, O²⁻ 140, F⁻ 133, Cl⁻ 181. **Asked:** rank the melting points from highest to lowest.
+>
+> **Method:** compare \(\frac{|q_1 q_2|}{r_+ + r_-}\). Charge matters most, because it multiplies; size breaks ties.
+> $$ \ce{MgO}: \frac{2 \times 2}{72 + 140} = 0.0189
+> $$ \ce{NaF}: \frac{1 \times 1}{102 + 133} = 0.00426
+> $$ \ce{NaCl}: \frac{1 \times 1}{102 + 181} = 0.00353
+> $$ \ce{KCl}: \frac{1 \times 1}{138 + 181} = 0.00313
+>
+> **Answer:** MgO > NaF > NaCl > KCl. **Check:** measured melting points are about 2,800 °C, 993 °C, 801 °C and 770 °C, in the same order. The numbers here only compare; they are not energies. ✓
+
+> [!warn] Common confusions
+> - **"Breaking a bond releases energy."** Breaking a bond always requires energy (moving up out of the well). Energy is released when bonds *form*.
+> - **Bond energy is not the depth to the very bottom of the graph's axis.** It is measured from the minimum up to zero, the energy of the separated atoms.
+> - **Bond order and strength.** A double bond is stronger than a single bond but less than twice as strong (611 versus 345 kJ/mol for carbon).
+
+> [!tip] Exam angle
+> Free-response questions often show a potential energy graph and ask you to sketch a second curve. Shorter bond → minimum shifted left; stronger bond → minimum lower. Always justify with atom size, bond order or Coulomb's law.
+
+??? On a potential energy curve, what do the position and the depth of the minimum represent?
+: The position is the bond length; the depth below zero is the bond energy.
+
+??? Why does CaO have a higher melting point than KF?
+: Ca²⁺ and O²⁻ have charges twice those of K⁺ and F⁻ (and the ions are slightly smaller), so the Coulombic attraction between the ions is much stronger.
+
+## 2.3 Structure of Ionic Solids
+
+**Why it matters.** The particle arrangement in an ionic solid explains three of its signature properties: a high melting point, brittleness, and conductivity only when melted or dissolved. Free-response questions often ask you to draw or choose a particle diagram, so the model has to obey Coulomb's law.
+
+- Cations and anions form a regular, repeating three-dimensional **lattice**. Each ion is surrounded by ions of the *opposite* charge, which maximizes attractions and minimizes repulsions.
+- The ratio of ions in the lattice matches the formula: CaF₂ has two F⁻ ions for every Ca²⁺.
+- Draw ions to scale: cations of a period are smaller than the anions of the same period (Na⁺ 102 pm, Cl⁻ 181 pm).
+- **Brittleness:** a force that shifts one layer of ions by one position brings like charges side by side. The repulsions split the crystal.
+- **Conductivity:** the ions cannot move in the solid. In the liquid or in aqueous solution, they can.
+- Specific crystal structures (for example, the rock-salt structure) are not assessed on the AP Exam.
+
+!fig ap-chem/ionic-lattice.svg | Left: alternating cations and anions maximize attraction. Right: shifting a layer lines up like charges, and the repulsion splits the crystal. || Two panels of alternating small sodium ions and larger chloride ions; in the second, the lower rows have shifted so that like charges are adjacent. || 440x232 || Original diagram by PolyFive.
+
+> [!example] Judging a particle diagram
+> **Given:** a student draws solid LiF as a grid in which each Li⁺ is surrounded by four other Li⁺ ions and the Li⁺ ions are drawn larger than the F⁻ ions. **Asked:** two errors in the diagram.
+>
+> **Method:** test the drawing against Coulomb's law and ion sizes.
+>
+> **Answer:** (1) Like charges should not be nearest neighbors; each Li⁺ should be surrounded by F⁻ ions to maximize attraction. (2) Li⁺ (76 pm) is smaller than F⁻ (133 pm): Li⁺ has lost its only n = 2 electron, while F⁻ has an extra electron in the n = 2 shell. **Check:** a correct drawing alternates ions, keeps a 1 : 1 ratio, and shows the anion larger. ✓
+
+> [!example] Explaining a property from the model
+> **Asked:** explain why KBr dissolved in water conducts electricity but solid KBr does not.
+>
+> **Answer:** In the solid, K⁺ and Br⁻ ions are held in fixed lattice positions by strong Coulombic attractions, so they cannot move to carry charge. When KBr dissolves, the ions separate and are surrounded by water molecules; mobile ions carry current through the solution. **Check:** the explanation names the particles (ions), the reason they are fixed (Coulombic attraction in the lattice) and what changes (mobility). ✓
+
+> [!warn] Common confusion
+> **"NaCl molecules."** An ionic solid has no molecules. NaCl is a *formula unit*: the smallest whole-number ratio of ions in the lattice.
+
+??? Why are ionic solids brittle rather than malleable?
+: Shifting a layer by one ion position puts like charges next to each other; the repulsions split the crystal.
+
+??? In a particle diagram of solid MgCl₂, how many Cl⁻ ions should appear for every Mg²⁺, and which ion should be drawn larger?
+: Two Cl⁻ per Mg²⁺, with Cl⁻ drawn larger (181 pm versus 72 pm).
+
+## 2.4 Structure of Metals and Alloys
+
+**Why it matters.** Pure metals are often too soft for use; alloys such as steel and brass are engineered by mixing atoms of different sizes. The "sea of electrons" model explains why metals conduct, bend without breaking, and become harder when a second element is added.
+
+- **Metallic bonding:** a lattice of metal cations surrounded by delocalized valence electrons (an "electron sea"). The electrons are not bound to any single atom.
+- **Conductivity:** the delocalized electrons move freely when a voltage is applied, and they also carry thermal energy.
+- **Malleability and ductility:** layers of cations can slide past one another, and the electron sea moves with them, so no strong repulsion builds up (unlike an ionic solid).
+- **Interstitial alloy:** atoms of a much *smaller* element fill the holes between the host atoms. Steel is iron with carbon in the interstices (carbon atoms are far smaller than iron atoms). The small atoms make the layers slide less easily, so the alloy is harder, stronger and less malleable, and usually denser than the pure metal.
+- **Substitutional alloy:** atoms of a *similar* size replace host atoms in the lattice. In brass, zinc atoms take the places of some copper atoms. Properties change (brass is harder than copper), and the density changes in proportion to the atoms' masses.
+
+!fig ap-chem/metal-sea.svg | The electron-sea model: a lattice of cations in a sea of delocalized valence electrons. || A grid of copper cations, each marked with a plus sign, with small orange dots for delocalized electrons in the spaces between them. || 230x236 || Original diagram by PolyFive.
+
+!fig ap-chem/alloys.svg | A substitutional alloy (brass) replaces host atoms with atoms of similar size; an interstitial alloy (steel) fills holes with much smaller atoms. || Two grids: copper with some atoms replaced by zinc, and iron with small carbon atoms in the gaps. || 450x236 || Original diagram by PolyFive.
+
+> [!example] Classifying an alloy from atomic radii
+> **Given:** metallic radii Cu 128 pm and Ni 124 pm; iron 126 pm and carbon 77 pm (covalent radius). **Asked:** which type of alloy each pair forms.
+>
+> **Method:** compare radii. Similar radii (within about 15%) allow substitution; a much smaller atom fits in the holes.
+> $$ \frac{124}{128} = 0.97
+> $$ \frac{77}{126} = 0.61
+>
+> **Answer:** Cu–Ni forms a substitutional alloy (radii within 3%); Fe–C forms an interstitial alloy (carbon is about 40% smaller). **Check:** cupronickel, used in coins, is a substitutional alloy, and steel is the standard interstitial alloy. ✓
+
+> [!example] Explaining why steel is harder than iron
+>
+> **Answer:** In pure iron, layers of Fe atoms can slide past each other. In steel, carbon atoms sit in the spaces between iron atoms and interact with them, so the layers cannot slide as easily. The alloy is therefore harder and less malleable. **Check:** the explanation names the particle-level change (atoms in interstices) and links it to the property (resistance to sliding). ✓
+
+> [!warn] Common confusions
+> - **Interstitial versus substitutional.** The question is relative size, not which element is a metal. Carbon is a nonmetal yet forms the classic interstitial alloy.
+> - **Alloys are mixtures**, not compounds, so their composition can vary (Unit 1, topic 1.4).
+
+??? Why are metals malleable while ionic solids are brittle?
+: In a metal, cation layers can slide while the delocalized electrons keep holding them together. In an ionic solid, sliding brings like charges together and the crystal splits.
+
+??? Would an alloy of gold (144 pm) and silver (144 pm) be interstitial or substitutional?
+: Substitutional: the atoms are essentially the same size.
+
+## 2.5 Lewis Diagrams
+
+**Why it matters.** A Lewis diagram is the starting point for predicting a molecule's shape, polarity, bond lengths and reactivity. It shows which atoms are bonded, how many electron pairs they share, and where the lone pairs are. Units 3, 8 and 9 all build on it.
+
+**Building a Lewis diagram (a reliable procedure):**
+- Count the total valence electrons. Add one for each negative charge; subtract one for each positive charge.
+- Choose the skeleton. The central atom is usually the least electronegative atom (never H, which forms only one bond). Carbon is almost always central.
+- Connect each outer atom to the center with a single bond (2 electrons each).
+- Complete the octets of the outer atoms with lone pairs (H gets only 2 electrons).
+- Place any remaining electrons on the central atom.
+- If the central atom has fewer than 8 electrons, move lone pairs from outer atoms into double or triple bonds.
+- Check the count: total electrons drawn must equal the number counted in the first step. Put brackets and the charge around an ion.
+
+**Exceptions to the octet rule:**
+- **Incomplete octet:** B and Be are stable with fewer than 8 (BF₃ has 6 electrons around B).
+- **Expanded octet:** atoms in period 3 or below (P, S, Cl, Xe …) can have more than 8, as in PCl₅ or SF₆. Period 2 atoms (C, N, O, F) never exceed 8.
+- **Odd number of electrons:** molecules such as NO and NO₂ cannot give every atom an octet; this is one limit of the model.
+
+!fig ap-chem/lewis-examples.svg | Lewis diagrams for six species, including an ion in brackets, an incomplete octet (BF₃) and an expanded octet (SF₄). || Lewis diagrams of water, carbon dioxide, ammonium, hydrogen cyanide, boron trifluoride and sulfur tetrafluoride with all lone pairs shown. || 440x326 || Original diagram by PolyFive.
+
+> [!example] Lewis diagram of formaldehyde, CH₂O
+> **Given:** C has 4 valence electrons, each H has 1, O has 6. **Asked:** the Lewis diagram.
+>
+> **Method:** count, build the skeleton with C central, complete octets, and form a multiple bond if C falls short.
+> $$ \text{Valence electrons} = 4 + 2(1) + 6 = 12
+>
+> **Steps:** three single bonds (C–H, C–H, C–O) use 6 electrons. Three lone pairs on O use 6 more, so all 12 are placed, but carbon has only 6 electrons. Move one O lone pair into a C=O double bond. **Answer:** H₂C=O, with two lone pairs on O; every atom has a full shell (C and O have 8, each H has 2). **Check:** 3 bonding pairs × 2 + 1 extra pair in the double bond + 2 lone pairs × 2 = 6 + 2 + 4 = 12 electrons. ✓
+
+> [!example] Lewis diagram of the chlorate ion, ClO₃⁻
+> **Given:** Cl has 7 valence electrons, each O has 6, and the ion has a 1− charge. **Asked:** a Lewis diagram in which every atom has an octet.
+> $$ \text{Valence electrons} = 7 + 3(6) + 1 = 26
+>
+> **Steps:** Cl is central (less electronegative than O). Three Cl–O single bonds use 6 electrons; three lone pairs on each O use 18, for 24. The last 2 electrons are a lone pair on Cl. **Answer:** Cl with three single bonds to O, one lone pair on Cl, three lone pairs on each O, in brackets with a 1− charge. **Check:** 26 electrons placed; Cl has 3 bonds + 1 lone pair = 8 electrons. ✓ (Topic 2.7 shows that one lone pair and three bonds make the ion trigonal pyramidal.)
+
+> [!warn] Common confusions
+> - **Forgetting the charge.** NH₄⁺ has 8 valence electrons (5 + 4 − 1), not 9. CO₃²⁻ has 24, not 22.
+> - **Hydrogen in the middle.** H forms only one bond, so it is always terminal.
+> - **Giving period 2 atoms more than 8 electrons.** Only atoms in period 3 or below can expand their octet.
+
+??? How many valence electrons are in the Lewis diagram of the sulfite ion, SO₃²⁻?
+: 6 + 3(6) + 2 = 26.
+
+??? Why can phosphorus form PCl₅ while nitrogen cannot form NCl₅?
+: Phosphorus is in period 3 and can accommodate more than 8 electrons; nitrogen, in period 2, has no room for more than an octet.
+
+## 2.6 Resonance and Formal Charge
+
+**Why it matters.** Some molecules cannot be described by a single Lewis diagram, and some molecules can be drawn in more than one plausible way. Resonance explains measured bond lengths (all three N–O bonds in nitrate are identical), and formal charge picks the most realistic structure.
+
+**Resonance.** When two or more *equivalent* Lewis diagrams differ only in where the electrons are, the real species is a single structure that is an average of them (a resonance hybrid). The electrons in the multiple bond are delocalized.
+- Ozone, O₃: two resonance structures; both O–O bonds are identical with bond order 1.5, intermediate in length between a single and a double O–O bond.
+- Nitrate, NO₃⁻, and carbonate, CO₃²⁻: three structures each; every bond has bond order \(\frac{4}{3}\).
+- **Bond order with resonance** = total bonding pairs shared among the equivalent bonds ÷ number of those bonds. For nitrate, 4 pairs ÷ 3 bonds = \(\frac{4}{3}\).
+
+!fig ap-chem/resonance-nitrate.svg | Three equivalent resonance structures of nitrate. The double-headed arrow means the structures are averaged, not that the ion switches between them. || Three bracketed Lewis diagrams of nitrate, each with the double bond to a different oxygen, joined by double-headed arrows. || 460x214 || Original diagram by PolyFive.
+
+**Formal charge** is a bookkeeping tool for comparing *nonequivalent* structures:
+$$ \text{FC} = V - N - \tfrac{1}{2}B
+
+Here V is the number of valence electrons of the free atom, N the number of nonbonding (lone-pair) electrons on the atom in the structure, and B the number of electrons in its bonds.
+
+The best Lewis diagram usually has (1) formal charges as close to zero as possible, and (2) any negative formal charge on the most electronegative atom. Formal charges always add up to the overall charge of the species.
+
+!fig ap-chem/formal-charge-co2.svg | Formal charge picks the structure of CO₂ with two double bonds over the triple-and-single alternative. || Two Lewis diagrams of carbon dioxide with formal charges written above each atom. || 440x218 || Original diagram by PolyFive.
+
+> [!example] Choosing the best structure for the cyanate ion, OCN⁻
+> **Given:** 16 valence electrons (6 + 4 + 5 + 1), C central. Three candidate structures. **Asked:** the best structure.
+>
+> **Method:** compute formal charges for each candidate; prefer charges near zero and negative charge on the most electronegative atom (O).
+> $$ [\ce{O=C=N}]^-: & \ \text{O } 6 - 4 - 2 = 0
+> $$ & \ \text{C } 4 - 0 - 4 = 0
+> $$ & \ \text{N } 5 - 4 - 2 = -1
+> $$ [\ce{O-C#N}]^-: & \ \text{O } 6 - 6 - 1 = -1
+> $$ & \ \text{C } 0, \ \text{N } 5 - 2 - 3 = 0
+> $$ [\ce{O#C-N}]^-: & \ \text{O } 6 - 2 - 3 = +1
+> $$ & \ \text{C } 0, \ \text{N } 5 - 6 - 1 = -2
+>
+> **Answer:** [O–C≡N]⁻ is best: its only nonzero formal charge (−1) is on oxygen, the most electronegative atom. The third structure is worst (charges of +1 and −2). **Check:** each set of formal charges sums to −1, the charge on the ion. ✓
+
+> [!example] Bond order and bond length with resonance
+> **Asked:** rank the carbon–oxygen bonds in CO, CO₂ and CO₃²⁻ from shortest to longest.
+>
+> **Method:** find the bond order of each from its Lewis diagram; higher order means shorter.
+>
+> **Answer:** CO has a triple bond (order 3); CO₂ has two double bonds (order 2); CO₃²⁻ has three resonance structures with 4 bonding pairs over 3 bonds (order \(\frac{4}{3}\)). Shortest to longest: CO < CO₂ < CO₃²⁻. **Check:** bond order decreases from 3 to 2 to 1⅓, so bond length increases. ✓
+
+> [!warn] Common confusions
+> - **Resonance is not flipping.** The ion does not alternate between structures; it is always the average.
+> - **Formal charge is not the real charge.** Real partial charges follow electronegativity; formal charge is a counting tool.
+> - **Resonance structures move only electrons,** never atoms.
+
+> [!note] Limits of the model
+> Lewis diagrams cannot give every atom an octet when the total electron count is odd (NO has 11 valence electrons), and they do not show that resonance electrons are spread over several atoms. These limits are part of the course: questions may ask what a Lewis model cannot explain.
+
+??? What is the bond order of each O–O bond in ozone, O₃, and how does its length compare with O–O and O=O?
+: 1.5 (one single and one double bond averaged over two bonds), so it is shorter than an O–O single bond and longer than an O=O double bond.
+
+??? What is the formal charge on the nitrogen atom in NH₄⁺?
+: +1: 5 valence electrons − 0 nonbonding − ½(8 bonding) = +1.
+
+## 2.7 VSEPR and Hybridization
+
+**Why it matters.** A molecule's shape decides whether it is polar, which decides its intermolecular forces, boiling point and solubility (Unit 3). VSEPR (valence shell electron pair repulsion) predicts shape from a Lewis diagram using one idea: electron domains repel one another and spread as far apart as possible.
+
+**The procedure.**
+- Draw the Lewis diagram.
+- Count electron domains around the central atom: each lone pair and each bond counts as one domain, whether single, double or triple.
+- The number of domains sets the **electron geometry** (2 linear, 3 trigonal planar, 4 tetrahedral, 5 trigonal bipyramidal, 6 octahedral).
+- The **molecular geometry** names the arrangement of the *atoms* only; lone pairs are invisible in the name but still occupy space.
+- Lone pairs repel more strongly than bonding pairs, so they squeeze bond angles: CH₄ 109.5°, NH₃ about 107°, H₂O about 104.5°.
+
+| Domains | Lone pairs | Molecular geometry | Ideal angle | Hybridization | Example |
+|---|---|---|---|---|---|
+| 2 | 0 | Linear | 180° | sp | CO₂, HCN |
+| 3 | 0 | Trigonal planar | 120° | sp² | BF₃, CO₃²⁻ |
+| 3 | 1 | Bent | slightly < 120° | sp² | SO₂, O₃ |
+| 4 | 0 | Tetrahedral | 109.5° | sp³ | CH₄, NH₄⁺ |
+| 4 | 1 | Trigonal pyramidal | ≈ 107° | sp³ | NH₃, ClO₃⁻ |
+| 4 | 2 | Bent | ≈ 104.5° | sp³ | H₂O |
+| 5 | 0 | Trigonal bipyramidal | 90°, 120° | not assessed | PCl₅ |
+| 5 | 1 | Seesaw | < 90°, < 120° | not assessed | SF₄ |
+| 5 | 2 | T-shaped | ≈ 90° | not assessed | ClF₃ |
+| 5 | 3 | Linear | 180° | not assessed | XeF₂, I₃⁻ |
+| 6 | 0 | Octahedral | 90° | not assessed | SF₆ |
+| 6 | 1 | Square pyramidal | ≈ 90° | not assessed | BrF₅ |
+| 6 | 2 | Square planar | 90° | not assessed | XeF₄ |
+
+!fig ap-chem/vsepr-basic.svg | Geometries for two, three and four electron domains. Shaded lobes are lone pairs; wedges point toward you and dashed bonds point away. || Ball-and-stick drawings of linear, trigonal planar, bent, tetrahedral, trigonal pyramidal and bent molecules with lone pairs drawn as lobes. || 460x310 || Original diagram by PolyFive.
+
+!fig ap-chem/vsepr-expanded.svg | Geometries for five and six domains. In a trigonal bipyramid, lone pairs take equatorial positions; in an octahedron, two lone pairs sit opposite each other. || Ball-and-stick drawings of trigonal bipyramidal, seesaw, T-shaped, linear, octahedral, square pyramidal and square planar molecules. || 500x360 || Original diagram by PolyFive.
+
+**Hybridization** describes the electron arrangement around an atom with up to four domains: 2 domains = sp (180°), 3 = sp² (120°), 4 = sp³ (109.5°). For more than four domains you are responsible only for the shape; hybridization involving d orbitals and the derivation of hybrid orbitals are not assessed.
+
+**σ and π bonds.** Every single bond is one σ bond. A double bond is one σ and one π; a triple bond is one σ and two π. A σ bond forms by head-on overlap along the bond axis; a π bond forms by side-by-side overlap of p orbitals above and below the axis. The σ overlap is greater, so σ bonds are stronger than π bonds. A π bond prevents rotation around the bond, which is why **geometric (cis/trans) isomers** exist. Molecular orbital diagrams are not assessed.
+
+!fig ap-chem/sigma-pi.svg | In ethene, a σ bond joins the carbons along the axis and a π bond forms from side-by-side p orbitals. || Two carbon atoms with a green sigma overlap on the axis and p orbital lobes above and below, joined by dashed curves for the pi bond. || 460x262 || Original diagram by PolyFive.
+
+!fig ap-chem/cis-trans.svg | The π bond locks the arrangement, so cis- and trans-1,2-dichloroethene are different compounds. || Ball-and-stick drawings of the cis isomer with both chlorines on one side and the trans isomer with chlorines on opposite sides. || 440x216 || Original diagram by PolyFive.
+
+**Molecular polarity.** A molecule is polar when it has polar bonds *and* a shape in which the bond dipoles do not cancel. Symmetric shapes with identical outer atoms (linear AX₂, trigonal planar AX₃, tetrahedral AX₄, trigonal bipyramidal AX₅, octahedral AX₆, square planar AX₄E₂, linear AX₂E₃) are nonpolar. Bent, trigonal pyramidal, seesaw, T-shaped and square pyramidal molecules with polar bonds are polar.
+
+!fig ap-chem/polarity.svg | Bond dipoles cancel in linear CO₂ but add in bent H₂O. || Carbon dioxide with two opposite arrows that cancel, and water with two arrows that add to a net dipole toward oxygen. || 460x198 || Original diagram by PolyFive.
+
+> [!example] Shape, angle, hybridization and polarity of the sulfite ion, SO₃²⁻
+> **Given:** 26 valence electrons (from the 2.5 self-test). **Asked:** electron and molecular geometry, approximate O–S–O angle, hybridization of S, and whether the ion's bond dipoles cancel.
+>
+> **Method:** draw the Lewis diagram, count domains around S, then apply the table.
+>
+> **Steps:** three S–O single bonds and three lone pairs on each O use 24 electrons; the last pair is a lone pair on S. S has 4 domains (3 bonds + 1 lone pair). **Answer:** electron geometry tetrahedral; molecular geometry trigonal pyramidal; angle slightly less than 109.5°; S is sp³; the dipoles do not cancel. **Check:** this matches NH₃ and ClO₃⁻, the other AX₃E examples. ✓
+
+> [!example] Expanded octets: XeF₄ and ClF₃
+> **Given:** Xe has 8 valence electrons, Cl has 7, each F has 7. **Asked:** the molecular geometry and polarity of each.
+> $$ \ce{XeF4}: 8 + 4(7) = 36
+> $$ \ce{ClF3}: 7 + 3(7) = 28
+> **XeF₄:** four Xe–F bonds and three lone pairs on each F use 8 + 24 = 32 electrons; 4 remain as two lone pairs on Xe. Six domains with two lone pairs, placed opposite each other: **square planar**, nonpolar (the four Xe–F dipoles cancel). **ClF₃:** three bonds and the F lone pairs use 6 + 18 = 24; 4 remain as two lone pairs on Cl. Five domains with two equatorial lone pairs: **T-shaped**, polar. **Check:** both electron counts were fully placed (36 and 28). ✓
+
+> [!example] Counting σ and π bonds in acetonitrile, CH₃CN
+> **Given:** the Lewis diagram H₃C–C≡N with a lone pair on N. **Asked:** the number of σ and π bonds, and the hybridization of each carbon.
+>
+> **Method:** every bond contains one σ bond; each extra bond in a multiple bond is π.
+>
+> **Answer:** 3 C–H σ + 1 C–C σ + 1 C≡N σ = **5 σ**; the triple bond adds **2 π**. The CH₃ carbon has 4 domains (sp³); the C of C≡N has 2 domains (sp), so the C–C≡N unit is linear. **Check:** 7 bonds in total (3 + 1 + 3), consistent with 5 σ + 2 π. ✓
+
+> [!warn] Common confusions
+> - **Electron geometry versus molecular geometry.** NH₃ has a tetrahedral electron geometry but a trigonal pyramidal molecular shape.
+> - **"Polar bonds mean a polar molecule."** CO₂ and CCl₄ have polar bonds but are nonpolar, because their dipoles cancel.
+> - **Counting a double bond as two domains.** A multiple bond is one domain.
+> - **Lone pairs in a trigonal bipyramid** go in the equatorial positions (more room, 120° apart), which is why SF₄ is a seesaw and XeF₂ is linear.
+
+> [!tip] Exam angle
+> The exam frequently asks you to justify a bond angle or polarity claim with the Lewis diagram. A complete answer names the number of electron domains, the lone pairs and their extra repulsion, and the resulting geometry. For polarity, state whether the bond dipoles cancel and why.
+
+??? Why is the H–N–H angle in NH₃ smaller than the H–C–H angle in CH₄?
+: Both have 4 electron domains, but N has a lone pair, which repels more strongly than bonding pairs and pushes the N–H bonds closer together.
+
+??? Is BF₃ polar? Explain.
+: No. It is trigonal planar with three identical B–F bonds, so the three bond dipoles cancel.
+
+??? What is the hybridization of carbon in CO₂, and how many π bonds does CO₂ contain?
+: sp (two domains, linear); 2 π bonds, one in each C=O.
+
+## Unit 2 review
+
+**Review checklist.** Can you:
+- classify bonds as nonpolar covalent, polar covalent, ionic or metallic from EN values and from properties?
+- read bond length and bond energy from a potential energy curve, and sketch how the curve changes with atom size or bond order?
+- rank lattice strength or melting points of ionic compounds with Coulomb's law?
+- draw and critique particle diagrams of ionic solids, metals and both kinds of alloy?
+- draw Lewis diagrams for molecules and ions, including octet exceptions?
+- use resonance to find bond order and formal charge to choose the best structure?
+- predict geometry, bond angles, hybridization (up to sp³), σ and π counts and polarity?
+
+**Last-minute review.**
+- ΔEN: about 0 nonpolar, larger polar, metal + nonmetal ionic. δ− is on the more electronegative atom.
+- PE curve: minimum position = bond length; depth = bond energy. Higher bond order: shorter and stronger.
+- Coulomb: higher ion charges and smaller ions → stronger attraction → higher melting point. Charge dominates.
+- Interstitial = small atoms in holes (steel); substitutional = similar size (brass).
+- Formal charge = V − N − ½B; best structure: charges near zero, negative on the more electronegative atom.
+- Domains → shape. Lone pairs shrink angles. sp 180°, sp² 120°, sp³ 109.5°. Double bond = σ + π; triple = σ + 2π.
+
+**Connections.** Bond polarity and shape determine intermolecular forces, boiling points and solubility in Unit 3. Bond energies return in Unit 6 (ΔH from bonds broken minus bonds formed). Molecular structure explains acid strength in Unit 8 (topic 8.6).
+
+**Practice.** Use *Practice → AP Chemistry → Unit 2* for the unit quiz, or the flashcards for this unit.
+
+**Sources.** College Board, *AP Chemistry Course and Exam Description* (Fall 2024), Unit 2 (topic list, learning objectives and exclusions; paraphrased). OpenStax, *Chemistry 2e*, chapters 7 and 8 (CC BY 4.0): average bond lengths and bond energies, electronegativity values (Pauling scale). Ionic radii: R. D. Shannon, *Acta Crystallographica* A32 (1976), six-coordinate values. Melting points are rounded reference values.
 
 # Unit 3 — Properties of Substances and Mixtures
 

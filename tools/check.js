@@ -7,6 +7,7 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const js = [];
 (function walk(d) { for (const f of fs.readdirSync(path.join(root, d))) { const p = path.join(d, f); fs.statSync(path.join(root, p)).isDirectory() ? walk(p) : f.endsWith('.js') && js.push(p); } })('js');
 for (const f of js) { try { execFileSync(process.execPath, ['--check', path.join(root, f)], { stdio: 'pipe' }); } catch (e) { bad(`syntax: ${f}: ${e.stderr}`); } }
+try { execFileSync('node', [path.join(__dirname, 'chem-verify.js')], { encoding: 'utf8' }); } catch (e) { bad('chem-verify failures:\n' + (e.stdout || '')); }
 try { execFileSync('node', [path.join(__dirname, 'guide-lint.js'), 'all', '--brief'], { encoding: 'utf8' }); } catch (e) { bad('guide-lint errors (run node tools/guide-lint.js all):\n' + (e.stdout || '').split('\n').filter(l => /ERR/.test(l)).slice(0, 20).join('\n')); }
 if (errs.length) { console.error(errs.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 ok(`syntax checked ${js.length} files`);

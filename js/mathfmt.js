@@ -4,7 +4,7 @@
 (function () {
   const SYM = { Delta: 'Δ', delta: 'δ', alpha: 'α', beta: 'β', gamma: 'γ', lambda: 'λ', nu: 'ν', mu: 'μ', pi: 'π', sigma: 'σ', Sigma: 'Σ', epsilon: 'ε', varepsilon: 'ε', theta: 'θ', chi: 'χ', omega: 'ω', Omega: 'Ω',
     times: '×', cdot: '·', approx: '≈', pm: '±', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', to: '→', rightarrow: '→', leftarrow: '←', rightleftharpoons: '⇌', eqm: '⇌', circ: '°', degree: '°',
-    infty: '∞', propto: '∝', sum: '∑', ll: '≪', gg: '≫', minus: '−', ln: 'ln', log: 'log', ',': ' ', ';': ' ', quad: ' ', ' ': ' ', '%': '%', '{': '{', '}': '}', '#': '#', approxeq: '≅', Rightarrow: '⇒', uparrow: '↑', downarrow: '↓', dots: '…', ldots: '…' };
+    infty: '∞', propto: '∝', sum: '∑', ll: '≪', gg: '≫', minus: '−', ln: 'ln', log: 'log', ',': ' ', ';': ' ', quad: ' ', qquad: '  ', ' ': ' ', '%': '%', '{': '{', '}': '}', '#': '#', approxeq: '≅', Rightarrow: '⇒', uparrow: '↑', downarrow: '↓', dots: '…', ldots: '…' };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const SUBD = '₀₁₂₃₄₅₆₇₈₉', SUPD = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻', '−': '⁻' };
   // Chemistry: digits after an element, ) or ] are subscripts; ^2- or ^{2-} is a charge; <=> -> <- are arrows; leading and spaced digits are coefficients.
@@ -20,6 +20,8 @@
       if ((m = r.match(/^\^\{([^}]*)\}/)) || (m = r.match(/^\^(\d*[+\-−])/))) { out += sup(m[1]); i += m[0].length; continue; }
       if ((m = r.match(/^\d+/)) && i && /[A-Za-z)\]]/.test(s[i - 1])) { out += sub(m[0]); i += m[0].length; continue; }
       if ((m = r.match(/^[+\-](?=$|[\s(\]),])/)) && i && /[A-Za-z0-9)\]]/.test(s[i - 1])) { out += sup(m[0]); i += 1; continue; }
+      if (r[0] === '#') { out += '≡'; i++; continue; } // bonds: A-B single, A=B double, A#B triple
+      if (r[0] === '-' && /^-[A-Z(\[]/.test(r)) { out += '–'; i++; continue; }
       if ((m = r.match(/^\s+/))) { out += ' '; i += m[0].length; continue; }
       out += plain ? s[i] : esc(s[i]); i++;
     }

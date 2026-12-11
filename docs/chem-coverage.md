@@ -2,12 +2,12 @@
 
 Covered = at least 2 practice MCQs, at least 250 words of guide text, and a worked example or figure. Draft content: not yet reviewed by a subject expert.
 
-Totals: 8/91 topics covered; 59 practice MCQs, 8 practice FRQs, 0 exam-only items; 17 worked examples in topic sections; 14 diagrams in img/ap-chem; 33 deck cards plus 17 topic self-tests.
+Totals: 15/91 topics covered; 119 practice MCQs, 16 practice FRQs, 0 exam-only items; 32 worked examples in topic sections; 28 diagrams in img/ap-chem; 67 deck cards plus 32 topic self-tests.
 
 | Unit | MCQs | FRQs | Deck cards | Self-tests |
 |---|---|---|---|---|
 | 1 | 59 | 8 | 33 | 17 |
-| 2 | 0 | 0 | 0 | 0 |
+| 2 | 60 | 8 | 34 | 15 |
 | 3 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 |
 | 5 | 0 | 0 | 0 | 0 |
@@ -18,21 +18,21 @@ Totals: 8/91 topics covered; 59 practice MCQs, 8 practice FRQs, 0 exam-only item
 
 | Topic | MCQs | FRQs | Examples | Figures | Self-tests | Words | Covered |
 |---|---|---|---|---|---|---|---|
-| 1.1 Moles and Molar Mass | 8 | 0 | 2 | 1 | 2 | 678 | yes |
-| 1.2 Mass Spectra of Elements | 7 | 1 | 2 | 2 | 2 | 578 | yes |
-| 1.3 Elemental Composition of Pure Substances | 7 | 1 | 3 | 0 | 2 | 592 | yes |
-| 1.4 Composition of Mixtures | 6 | 1 | 2 | 1 | 2 | 494 | yes |
-| 1.5 Atomic Structure and Electron Configuration | 9 | 1 | 2 | 2 | 2 | 679 | yes |
-| 1.6 Photoelectron Spectroscopy | 7 | 1 | 2 | 3 | 2 | 695 | yes |
-| 1.7 Periodic Trends | 9 | 2 | 2 | 4 | 3 | 1063 | yes |
-| 1.8 Valence Electrons and Ionic Compounds | 6 | 1 | 2 | 1 | 2 | 475 | yes |
-| 2.1 Types of Chemical Bonds | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 2.2 Intramolecular Force and Potential Energy | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 2.3 Structure of Ionic Solids | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 2.4 Structure of Metals and Alloys | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 2.5 Lewis Diagrams | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 2.6 Resonance and Formal Charge | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 2.7 VSEPR and Hybridization | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| 1.1 Moles and Molar Mass | 8 | 0 | 2 | 1 | 2 | 682 | yes |
+| 1.2 Mass Spectra of Elements | 7 | 1 | 2 | 2 | 2 | 582 | yes |
+| 1.3 Elemental Composition of Pure Substances | 7 | 1 | 3 | 0 | 2 | 597 | yes |
+| 1.4 Composition of Mixtures | 6 | 1 | 2 | 1 | 2 | 497 | yes |
+| 1.5 Atomic Structure and Electron Configuration | 9 | 1 | 2 | 2 | 2 | 681 | yes |
+| 1.6 Photoelectron Spectroscopy | 7 | 1 | 2 | 3 | 2 | 698 | yes |
+| 1.7 Periodic Trends | 9 | 2 | 2 | 4 | 3 | 1066 | yes |
+| 1.8 Valence Electrons and Ionic Compounds | 6 | 1 | 2 | 1 | 2 | 478 | yes |
+| 2.1 Types of Chemical Bonds | 9 | 1 | 2 | 1 | 2 | 943 | yes |
+| 2.2 Intramolecular Force and Potential Energy | 8 | 2 | 2 | 2 | 2 | 873 | yes |
+| 2.3 Structure of Ionic Solids | 6 | 0 | 2 | 1 | 2 | 550 | yes |
+| 2.4 Structure of Metals and Alloys | 6 | 1 | 2 | 2 | 2 | 611 | yes |
+| 2.5 Lewis Diagrams | 8 | 0 | 2 | 1 | 2 | 733 | yes |
+| 2.6 Resonance and Formal Charge | 8 | 2 | 2 | 2 | 2 | 818 | yes |
+| 2.7 VSEPR and Hybridization | 15 | 2 | 3 | 5 | 3 | 1413 | yes |
 | 3.1 Intermolecular and Interparticle Forces | 0 | 0 | 0 | 0 | 0 | 0 | no |
 | 3.2 Properties of Solids | 0 | 0 | 0 | 0 | 0 | 0 | no |
 | 3.3 Solids, Liquids, and Gases | 0 | 0 | 0 | 0 | 0 | 0 | no |
