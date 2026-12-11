@@ -65,24 +65,26 @@ A.frqKind = (c, k) => go(c, { n: 1, time: { saq: 14, dbq: 60, leq: 40, aaq: 25, 
 A.frqSet = c => go(c, { n: 2, time: 25, type: 'frq' }, `${courseById(c).name}: free response`);
 // Official section structure of each exam (College Board course pages and CEDs; see docs/exam-specs.md).
 const EXAM_SPEC = {
-  'ap-bio': [['Section I: Multiple choice', '60 questions', 90, '50%'], ['Section II: Free response', '6 questions (2 long, 4 short)', 90, '50%']],
-  apush: [['Section I, Part A: Multiple choice', '55 questions', 55, '40%'], ['Section I, Part B: Short answer', '3 questions', 40, '20%'], ['Section II: Document-based question', '1 question (includes 15-minute reading period)', 60, '25%'], ['Section II: Long essay', '1 question', 40, '15%']],
-  'ap-macro': [['Section I: Multiple choice', '60 questions', 70, '66%'], ['Section II: Free response', '3 questions (1 long, 2 short; includes 10-minute reading period)', 60, '33%']],
-  'ap-psych': [['Section I: Multiple choice', '75 questions', 90, '66.7%'], ['Section II: Free response', 'Article analysis and evidence-based question', 70, '33.3%']],
-  'ap-stats': [['Section I: Multiple choice', '42 questions', 90, '50%'], ['Section II: Free response', '4 questions', 90, '50%']]
+  'ap-bio': [['Section I: Multiple choice', '60 questions', 90, '50%', 60], ['Section II: Free response', '6 questions (2 long, 4 short)', 90, '50%', 6]],
+  apush: [['Section I, Part A: Multiple choice', '55 questions', 55, '40%', 55], ['Section I, Part B: Short answer', '3 questions', 40, '20%', 3], ['Section II: Document-based question', '1 question (includes 15-minute reading period)', 60, '25%', 1], ['Section II: Long essay', '1 question', 40, '15%', 1]],
+  'ap-macro': [['Section I: Multiple choice', '60 questions', 70, '66%', 60], ['Section II: Free response', '3 questions (1 long, 2 short; includes 10-minute reading period)', 60, '33%', 3]],
+  'ap-psych': [['Section I: Multiple choice', '75 questions', 90, '66.7%', 75], ['Section II: Free response', 'Article analysis and evidence-based question', 70, '33.3%', 2]],
+  'ap-stats': [['Section I: Multiple choice', '42 questions', 90, '50%', 42], ['Section II: Free response', '4 questions', 90, '50%', 4]]
 };
+// Timed exams run each section on its own clock, as the real exam does; null if the spec does not match this exam's size.
+const examSecs = (x, qids) => { const sp = EXAM_SPEC[x.course]; return sp && sp.reduce((n, s) => n + s[4], 0) === qids.length ? sp.map(s => ({ name: s[0], n: s[4], min: s[2] })) : null; };
 const hm = m => `${Math.floor(m / 60) ? Math.floor(m / 60) + ' hr' : ''}${m % 60 ? ' ' + (m % 60) + ' min' : ''}`.trim();
 window.briefing = (T, head) => {
   const sp = EXAM_SPEC[T.cfg.course] || [], x = EXAMS.find(e => e.id === T.exam) || { mcq: [], frq: [] }, nm = x.mcq.length, nf = x.frq.length;
   app.innerHTML = head + `<section class="card" aria-labelledby="bT"><h2 id="bT">Before you start</h2>
   ${sp.length ? `<div class="tw"><table class="t"><caption class="small" style="text-align:left">Structure of the real exam</caption><tr><th scope="col">Section</th><th scope="col">Questions</th><th scope="col" class="r">Time</th><th scope="col" class="r">Weight</th></tr>${sp.map(s => `<tr><td>${s[0]}</td><td>${s[1]}</td><td class="r num">${hm(s[2])}</td><td class="r num">${s[3]}</td></tr>`).join('')}</table></div>` : ''}
-  <ul><li>This practice exam: ${nm} multiple-choice and ${nf} free-response questions, ${T.untimed ? 'untimed' : `one timer for the total of ${hm(T.cfg.time)}`}. The real exam times each section separately; budget your time by the table above.</li>
+  <ul><li>This practice exam: ${nm} multiple-choice and ${nf} free-response questions, ${T.untimed ? 'untimed. The real exam times each section separately; budget your time by the table above.' : T.secs ? `${T.secs.length} timed sections, ${hm(T.cfg.time)} in all, each with its own clock as in the table above. When a section ends (you submit it or its time runs out) you move to the next and cannot return. Reading periods are included in section time, not separate. There are no breaks.` : `one timer for the total of ${hm(T.cfg.time)}.`}</li>
   <li>Scoring: multiple choice is graded automatically. After you submit, you score each free response yourself against its rubric; nothing is pre-checked. Unanswered questions score zero.</li>
   <li>Navigation: use the question navigator to jump between questions and flag any to revisit. Before submitting you will see which are unanswered or flagged.</li>
   <li>Saving: ${APX.consent === 'save' ? 'answers are saved in this browser as you go. If you reload or leave, you can resume from the banner at the top of any page; the timer keeps running while you are away.' : 'storage is off, so answers are kept only while this tab stays open; reloading loses this attempt.'}</li></ul>
   <button class="btn pri" ${on('click','begin')}>Start exam</button></section>`;
 };
-A.exam = (id, untimed) => { const x = EXAMS.find(e => e.id === id), qids = [...x.mcq, ...x.frq]; A.test = { cfg: { course: x.course, n: qids.length, time: x.time, type: 'mix' }, qids, ans: {}, phase: 'brief', exam: id, untimed: !!untimed, end: null, title: x.title + (untimed ? ' (untimed)' : ''), back: '#/course/' + x.course }; location.hash = '#/test'; };
+A.exam = (id, untimed) => { const x = EXAMS.find(e => e.id === id), qids = [...x.mcq, ...x.frq]; A.test = { cfg: { course: x.course, n: qids.length, time: x.time, type: 'mix' }, qids, ans: {}, phase: 'brief', exam: id, untimed: !!untimed, secs: untimed ? null : examSecs(x, qids), end: null, title: x.title + (untimed ? ' (untimed)' : ''), back: '#/course/' + x.course }; location.hash = '#/test'; };
 window.examList = c => EXAMS.filter(x => !c || x.course === c).map(x => `<li><button class="link-btn" ${on('click','exam',x.id)}>${esc(x.title)}</button> <button class="btn sm" ${on('click','exam',x.id,true)}>Untimed</button><span class="muted small" style="display:block">${x.mcq.length} multiple choice, ${x.frq.length} free response, ${hm(x.time)}${x.note ? ' · ' + esc(x.note) : ''}</span></li>`).join('');
 
 // ---------- legal pages ----------

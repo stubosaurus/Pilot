@@ -259,14 +259,14 @@ R.test = () => {
   if (T.phase === 'done') { ls.del(TKEY); return reviewTest(T, head); }
   A.pending = null; saveTest();
   if (T.phase === 'brief') return briefing(T, head);
-  const done = qs.filter(q => !isBlank(T.ans[q.id])).length;
-  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>Submit</button></div>
-    <details class="qnav" ${T.navOpen ? 'open' : ''}><summary ${on('click','navT')}>Question navigator <span class="muted small">(${qs.length - done} unanswered${Object.values(T.flag || {}).filter(Boolean).length ? `, ${Object.values(T.flag).filter(Boolean).length} flagged` : ''})</span></summary><ol class="plain">${qs.map((q, i) => { const a = !isBlank(T.ans[q.id]), f = T.flag?.[q.id]; return `<li><button class="qn-b ${a ? 'ans' : ''} ${f ? 'flg' : ''}" aria-label="Question ${i + 1}, ${a ? 'answered' : 'unanswered'}${f ? ', flagged' : ''}" ${on('click','goQ',i)}>${i + 1}${f ? '<span aria-hidden="true">⚑</span>' : ''}${a ? '' : '<span aria-hidden="true" class="un">○</span>'}</button></li>`; }).join('')}</ol><p class="small muted">○ unanswered · ⚑ flagged</p></details>` : '';
-  app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish. Keyword hints are tentative.' : `${qs.length} questions · answer, then submit.`}</p>` +
-    qs.map((q, i) => qCard(q, i, T)).join('') +
-    `<button class="btn pri" style="width:100%" ${on('click',T.phase === 'grade' ? 'finish' : 'submit')}>${T.phase === 'grade' ? 'Finish grading' : 'Submit test'}</button>`;
+  const [lo, hi] = secRange(T), vis = qs.slice(lo, hi), done = vis.filter(q => !isBlank(T.ans[q.id])).length, sec = T.secs && T.phase === 'answer' ? T.secs[T.sec] : null;
+  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${vis.length} answered${sec ? ' in this section' : ''}</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, vis.length)}"><i style="width:${pct(done, vis.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>${sec && !lastSec(T) ? 'End section' : 'Submit'}</button></div>
+    <details class="qnav" ${T.navOpen ? 'open' : ''}><summary ${on('click','navT')}>Question navigator <span class="muted small">(${vis.length - done} unanswered${Object.values(T.flag || {}).filter(Boolean).length ? `, ${Object.values(T.flag).filter(Boolean).length} flagged` : ''})</span></summary><ol class="plain">${vis.map((q, j) => { const i = lo + j, a = !isBlank(T.ans[q.id]), f = T.flag?.[q.id]; return `<li><button class="qn-b ${a ? 'ans' : ''} ${f ? 'flg' : ''}" aria-label="Question ${i + 1}, ${a ? 'answered' : 'unanswered'}${f ? ', flagged' : ''}" ${on('click','goQ',i)}>${i + 1}${f ? '<span aria-hidden="true">⚑</span>' : ''}${a ? '' : '<span aria-hidden="true" class="un">○</span>'}</button></li>`; }).join('')}</ol><p class="small muted">○ unanswered · ⚑ flagged</p></details>` : '';
+  app.innerHTML = head + bar + (sec ? `<h2 class="sech" tabindex="-1">${esc(sec.name)} <span class="muted small">(section ${T.sec + 1} of ${T.secs.length}, ${sec.min} min)</span></h2>` : '') + `<p class="muted">${T.phase === 'grade' ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish. Keyword hints are tentative.' : `${vis.length} questions · answer, then ${sec && !lastSec(T) ? 'end the section' : 'submit'}.`}</p>` +
+    vis.map((q, j) => qCard(q, lo + j, T)).join('') +
+    `<button class="btn pri" style="width:100%" ${on('click',T.phase === 'grade' ? 'finish' : 'submit')}>${T.phase === 'grade' ? 'Finish grading' : sec && !lastSec(T) ? 'End section and continue' : 'Submit test'}</button>`;
   if (T.phase === 'answer' && T.end) {
-    const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("Time is up. Your test was submitted."); A.submit(true); } };
+    const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast(lastSec(T) ? "Time is up. Your test was submitted." : `Time is up for ${T.secs[T.sec].name}. The next section has started.`); A.submit(true); } };
     tick(); timer = setInterval(tick, 1000);
   }
 };
@@ -323,14 +323,23 @@ A.choose = (id, k) => { A.test.ans[id] = k; render(); };
 A.navT = () => { A.test.navOpen = !A.test.navOpen; };
 A.flagQ = id => { const T = A.test; (T.flag ||= {})[id] = !T.flag[id]; render(); };
 A.goQ = i => { const el = document.getElementById('q' + i); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
-A.begin = () => { const T = A.test; T.phase = 'answer'; T.end = T.untimed ? null : Date.now() + T.cfg.time * 60000; render(); scrollTo(0, 0); };
+A.begin = () => { const T = A.test; T.phase = 'answer'; T.sec = 0; T.end = T.untimed ? null : Date.now() + (T.secs ? T.secs[0].min : T.cfg.time) * 60000; render(); scrollTo(0, 0); };
+// Sectioned exams: the visible range is the current section; earlier sections are closed.
+const secRange = T => { if (!T.secs || T.phase !== 'answer') return [0, T.qids.length]; const lo = T.secs.slice(0, T.sec).reduce((n, s) => n + s.n, 0); return [lo, lo + T.secs[T.sec].n]; };
+const lastSec = T => !T.secs || T.sec >= T.secs.length - 1;
+A.nextSec = () => { const T = A.test; clearInterval(timer); T.sec++; T.end = Date.now() + T.secs[T.sec].min * 60000; T.navOpen = false; render(); scrollTo(0, 0); $('h2.sech')?.focus(); const L = document.getElementById('live'); if (L) L.textContent = T.secs[T.sec].name + ' started.'; };
 A.rub = (id, k, v) => { A.test.rub[id][k] = v; saveTest(); };
 const isBlank = v => v == null || String(v).trim() === '';
 A.submit = force => {
   const T = A.test;
+  if (T.phase === 'answer' && !lastSec(T)) {
+    if (force === true) return A.nextSec();
+    const [lo, hi] = secRange(T), un = T.qids.slice(lo, hi).map((id, j) => isBlank(T.ans[id]) ? lo + j + 1 : 0).filter(Boolean);
+    return dialog({ title: 'End this section?', body: `${un.length ? `${un.length} unanswered in this section (question${un.length === 1 ? '' : 's'} ${un.slice(0, 12).join(', ')}${un.length > 12 ? ', …' : ''}). ` : ''}You cannot return to ${T.secs[T.sec].name} after you move on.`, ok: 'Start next section', cancel: 'Stay in this section' }, A.nextSec, () => un.length && A.goQ(un[0] - 1));
+  }
   if (force !== true && T.phase === 'answer') {
     const qs = T.qids.map(qById), un = qs.map((q, i) => isBlank(T.ans[q.id]) ? i + 1 : 0).filter(Boolean), fl = qs.map((q, i) => T.flag?.[q.id] ? i + 1 : 0).filter(Boolean);
-    if (un.length || fl.length) return dialog({ title: 'Review before submitting?', body: [un.length ? `${un.length} unanswered (question${un.length === 1 ? '' : 's'} ${un.slice(0, 12).join(', ')}${un.length > 12 ? ', …' : ''}). Unanswered questions score zero and are not counted as attempts.` : '', fl.length ? `${fl.length} flagged for review (${fl.slice(0, 12).join(', ')}${fl.length > 12 ? ', …' : ''}).` : ''].filter(Boolean).join(' '), ok: 'Submit now', cancel: 'Go back and review' }, () => A.submit(true), () => A.goQ((un[0] || fl[0]) - 1));
+    if (un.length || fl.length) return dialog({ title: 'Review before submitting?', body: [un.length ? `${un.length} unanswered (question${un.length === 1 ? '' : 's'} ${un.slice(0, 12).join(', ')}${un.length > 12 ? ', …' : ''}). Unanswered questions score zero and are not counted as attempts.` : '', fl.length ? `${fl.length} flagged for review (${fl.slice(0, 12).join(', ')}${fl.length > 12 ? ', …' : ''}).` : ''].filter(Boolean).join(' '), ok: 'Submit now', cancel: 'Go back and review' }, () => A.submit(true), () => { const lo = secRange(T)[0], g = [...un, ...fl].find(n => n > lo); g && A.goQ(g - 1); });
   }
   clearInterval(timer);
   const frqs = T.qids.map(qById).filter(q => q.type === 'frq');

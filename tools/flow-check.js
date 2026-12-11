@@ -74,13 +74,20 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
     const brief = await p.locator('main').innerText();
     ok(/Before you start/.test(brief) && /42 questions/.test(brief) && /3 hr/.test(brief) && /Saving/.test(brief), 'exam briefing shows sections, timing and save behavior');
     await p.getByRole('button', { name: 'Start exam' }).click(); await p.waitForTimeout(300);
-    ok(/^179:5\d|^180:00/.test(await p.locator('#clock').innerText()), 'timer starts at 3 hours');
-    await p.locator('.qnav summary').click(); ok(await p.locator('.qnav ol button').count() === 46, 'navigator lists all 46 questions');
+    ok(/^89:5\d|^90:00/.test(await p.locator('#clock').innerText()), 'Section I timer starts at 90 minutes');
+    await p.locator('.qnav summary').click(); ok(await p.locator('.qnav ol button').count() === 42, 'navigator lists the 42 Section I questions');
+    ok(await p.locator('textarea').count() === 0, 'free-response questions are hidden during Section I');
     await p.locator('#q4').getByRole('button', { name: 'Flag for review' }).click();
     ok(/flagged/.test(await p.locator('.qnav ol button').nth(4).getAttribute('aria-label')), 'flag shows in navigator label');
     await p.locator('.qnav ol button').nth(10).click(); ok(await p.evaluate(() => document.activeElement.id) === 'q10', 'navigator moves focus to the question');
+    await p.getByRole('button', { name: 'End section and continue' }).click(); await p.waitForTimeout(200);
+    ok(/42 unanswered/.test(await p.locator('dialog p').innerText()) && /cannot return/.test(await p.locator('dialog p').innerText()), 'ending a section warns about unanswered questions and no return');
+    await p.getByRole('button', { name: 'Stay in this section' }).click(); ok(await p.evaluate(() => A.test.sec) === 0, 'staying keeps Section I open');
+    await p.evaluate(() => { A.test.end = Date.now(); }); await p.waitForTimeout(1500);
+    ok(await p.evaluate(() => A.test.sec) === 1 && /^89:5\d|^90:00/.test(await p.locator('#clock').innerText()), 'Section I time running out starts Section II with its own 90-minute clock');
+    ok(await p.locator('.q').count() === 4 && await p.locator('textarea').count() === 4, 'Section II shows only the 4 free-response questions');
     await p.getByRole('button', { name: 'Submit test' }).click(); await p.waitForTimeout(200);
-    ok(/46 unanswered/.test(await p.locator('dialog p').innerText()) && /1 flagged/.test(await p.locator('dialog p').innerText()), 'review dialog lists unanswered and flagged');
+    ok(/46 unanswered/.test(await p.locator('dialog p').innerText()) && /1 flagged/.test(await p.locator('dialog p').innerText()), 'final review lists unanswered and flagged across sections');
     await p.getByRole('button', { name: 'Go back and review' }).click(); ok(await p.evaluate(() => A.test.phase) === 'answer', 'review keeps the exam open');
     await p.close(); }
 
