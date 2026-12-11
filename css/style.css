@@ -269,6 +269,15 @@ kbd{border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4p
 .it{display:flex;flex-direction:column;gap:8px}
 .ach{display:flex;gap:14px;align-items:center}.ach .ic{font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);background:var(--surface-2)}.ach.locked .ic{opacity:.55}
 
+/* ===== Test navigation, rubric hints, topic menu ===== */
+.qnav{margin:-8px 0 16px}.qnav summary{cursor:pointer;font-weight:600;padding:6px 0}.qnav ol{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.qn-b{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font:inherit;font-variant-numeric:tabular-nums;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.qn-b.ans{background:var(--acc-soft);border-color:var(--acc)}.qn-b.flg{outline:2px dashed var(--acc);outline-offset:1px}.qn-b .un{font-size:.75em;opacity:.7}
+.q[tabindex]:focus{outline:2px solid var(--acc);outline-offset:4px}.btn.on{background:var(--acc-soft);border-color:var(--acc)}
+.rubric .hint{margin-top:4px;padding:4px 8px;border-left:3px solid var(--acc);background:var(--surface-2)}.rubric q{font-style:italic}
+.otp{border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;margin:0 0 14px}.otp summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:6px}.otp ol{margin:8px 0 0;max-height:60vh;overflow:auto}.otp li a{display:block;padding:8px 4px}
+.revf{margin:16px 0}
+
 /* ===== Responsive ===== */
 @media(max-width:1060px){.utiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.pgrid .list{max-height:296px}

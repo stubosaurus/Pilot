@@ -63,8 +63,27 @@ A.quiz = (c, u) => go(c, { units: [u], n: 10, time: 15 }, `${courseById(c).name}
 A.fullTest = c => go(c, { n: 20, time: 30, type: 'mix' }, `${courseById(c).name}: mixed practice`);
 A.frqKind = (c, k) => go(c, { n: 1, time: { saq: 14, dbq: 60, leq: 40, aaq: 25, ebq: 45, fq1: 22, fq2: 22, fq3: 25, fq4: 22 }[k], type: 'frq', kind: k }, `${courseById(c).name}: ${{ saq: 'short-answer question', dbq: 'document-based question', leq: 'long essay question', aaq: 'article analysis question', ebq: 'evidence-based question', fq1: 'free-response question 1', fq2: 'free-response question 2', fq3: 'inference free-response question', fq4: 'free-response question 4' }[k]}`);
 A.frqSet = c => go(c, { n: 2, time: 25, type: 'frq' }, `${courseById(c).name}: free response`);
-A.exam = (id, untimed) => { const x = EXAMS.find(e => e.id === id), qids = [...x.mcq, ...x.frq]; A.test = { cfg: { course: x.course, n: qids.length, time: x.time, type: 'mix' }, qids, ans: {}, phase: 'answer', end: untimed ? null : Date.now() + x.time * 60000, title: x.title + (untimed ? ' (untimed)' : ''), back: '#/course/' + x.course }; location.hash = '#/test'; };
-window.examList = c => EXAMS.filter(x => !c || x.course === c).map(x => `<li><button class="link-btn" ${on('click','exam',x.id)}>${esc(x.title)}</button> <button class="btn sm" ${on('click','exam',x.id,true)}>Untimed</button><span class="muted small" style="display:block">${x.mcq.length} multiple choice, ${x.frq.length} free response, ${Math.round(x.time / 6) / 10} hours${x.note ? ' · ' + esc(x.note) : ''}</span></li>`).join('');
+// Official section structure of each exam (College Board course pages and CEDs; see docs/exam-specs.md).
+const EXAM_SPEC = {
+  'ap-bio': [['Section I: Multiple choice', '60 questions', 90, '50%'], ['Section II: Free response', '6 questions (2 long, 4 short)', 90, '50%']],
+  apush: [['Section I, Part A: Multiple choice', '55 questions', 55, '40%'], ['Section I, Part B: Short answer', '3 questions', 40, '20%'], ['Section II: Document-based question', '1 question (includes 15-minute reading period)', 60, '25%'], ['Section II: Long essay', '1 question', 40, '15%']],
+  'ap-macro': [['Section I: Multiple choice', '60 questions', 70, '66%'], ['Section II: Free response', '3 questions (1 long, 2 short; includes 10-minute reading period)', 60, '33%']],
+  'ap-psych': [['Section I: Multiple choice', '75 questions', 90, '66.7%'], ['Section II: Free response', 'Article analysis and evidence-based question', 70, '33.3%']],
+  'ap-stats': [['Section I: Multiple choice', '42 questions', 90, '50%'], ['Section II: Free response', '4 questions', 90, '50%']]
+};
+const hm = m => `${Math.floor(m / 60) ? Math.floor(m / 60) + ' hr' : ''}${m % 60 ? ' ' + (m % 60) + ' min' : ''}`.trim();
+window.briefing = (T, head) => {
+  const sp = EXAM_SPEC[T.cfg.course] || [], x = EXAMS.find(e => e.id === T.exam) || { mcq: [], frq: [] }, nm = x.mcq.length, nf = x.frq.length;
+  app.innerHTML = head + `<section class="card" aria-labelledby="bT"><h2 id="bT">Before you start</h2>
+  ${sp.length ? `<div class="tw"><table class="t"><caption class="small" style="text-align:left">Structure of the real exam</caption><tr><th scope="col">Section</th><th scope="col">Questions</th><th scope="col" class="r">Time</th><th scope="col" class="r">Weight</th></tr>${sp.map(s => `<tr><td>${s[0]}</td><td>${s[1]}</td><td class="r num">${hm(s[2])}</td><td class="r num">${s[3]}</td></tr>`).join('')}</table></div>` : ''}
+  <ul><li>This practice exam: ${nm} multiple-choice and ${nf} free-response questions, ${T.untimed ? 'untimed' : `one timer for the total of ${hm(T.cfg.time)}`}. The real exam times each section separately; budget your time by the table above.</li>
+  <li>Scoring: multiple choice is graded automatically. After you submit, you score each free response yourself against its rubric; nothing is pre-checked. Unanswered questions score zero.</li>
+  <li>Navigation: use the question navigator to jump between questions and flag any to revisit. Before submitting you will see which are unanswered or flagged.</li>
+  <li>Saving: answers are kept only while this tab stays open. Reloading or leaving the page loses this attempt. The finished result is saved ${APX.consent === 'save' ? 'in this browser' : 'only for this session (storage is off)'}.</li></ul>
+  <button class="btn pri" ${on('click','begin')}>Start exam</button></section>`;
+};
+A.exam = (id, untimed) => { const x = EXAMS.find(e => e.id === id), qids = [...x.mcq, ...x.frq]; A.test = { cfg: { course: x.course, n: qids.length, time: x.time, type: 'mix' }, qids, ans: {}, phase: 'brief', exam: id, untimed: !!untimed, end: null, title: x.title + (untimed ? ' (untimed)' : ''), back: '#/course/' + x.course }; location.hash = '#/test'; };
+window.examList = c => EXAMS.filter(x => !c || x.course === c).map(x => `<li><button class="link-btn" ${on('click','exam',x.id)}>${esc(x.title)}</button> <button class="btn sm" ${on('click','exam',x.id,true)}>Untimed</button><span class="muted small" style="display:block">${x.mcq.length} multiple choice, ${x.frq.length} free response, ${hm(x.time)}${x.note ? ' · ' + esc(x.note) : ''}</span></li>`).join('');
 
 // ---------- legal pages ----------
 R.legal = (args, id) => {

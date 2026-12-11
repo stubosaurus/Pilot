@@ -87,9 +87,12 @@ function record(q, frac) {
 }
 
 // ================= grading =================
-function autoRubric(q, text) {
-  const t = (text || '').toLowerCase().replace(/\s+/g, ' ');
-  return q.rubric.map(r => r[2].some(k => t.includes(k.toLowerCase())));
+// Self-scoring starts with every rubric item unchecked; no points are awarded without the student's confirmation.
+const autoRubric = q => q.rubric.map(() => false);
+// Tentative keyword hints: the matched keyword and the exact sentence of the response that contains it.
+function rubricHints(q, text) {
+  const raw = String(text || ''), sents = raw.split(/(?<=[.!?])\s+|\n+/).filter(s => s.trim());
+  return q.rubric.map(r => { if (!Array.isArray(r[2])) return null; const k = r[2].find(k => raw.toLowerCase().includes(k.toLowerCase())); return k ? { k, s: sents.find(s => s.toLowerCase().includes(k.toLowerCase())) || '' } : null; });
 }
 const numOk = (q, v) => { if (v == null || v === '') return false; let x = String(v).trim(); if (x.includes('/')) { const [a, b] = x.split('/'); x = a / b; } return Math.abs(+x - q.ans) <= Math.max(1e-6, Math.abs(q.ans) * 5e-4); };
 const maxPts = q => q.type === 'frq' ? q.rubric.reduce((s, r) => s + r[0], 0) : 1;
@@ -248,13 +251,15 @@ R.test = () => {
   const qs = T.qids.map(qById);
   const head = `<div class="pagehead" style="margin-bottom:16px"><a class="link small" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'Back to practice'}</a><h1 style="margin-top:6px">${esc(T.title)}</h1></div>`;
   if (T.phase === 'done') return reviewTest(T, head);
-  const done = qs.filter(q => T.ans[q.id] != null && T.ans[q.id] !== '').length;
-  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>Submit</button></div>` : '';
-  app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? (qs.some(q => q.kind) ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish.' : 'Self-grade your free responses. Rubric points we detected are pre-checked; adjust them honestly, then finish.') : `${qs.length} questions · answer, then submit.`}</p>` +
+  if (T.phase === 'brief') return briefing(T, head);
+  const done = qs.filter(q => !isBlank(T.ans[q.id])).length;
+  const bar = T.phase === 'answer' ? `<div class="tbar"><span class="small num"><b>${done}</b> of ${qs.length} answered</span><div class="meter" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(done, qs.length)}"><i style="width:${pct(done, qs.length)}%"></i></div>${T.end ? `<span class="clock" aria-label="Time remaining">${ic('clock')}<span id="clock"></span></span>` : '<span class="muted small">Untimed</span>'}<button class="btn sm pri" ${on('click','submit')}>Submit</button></div>
+    <details class="qnav"><summary>Question navigator <span class="muted small">(${qs.length - done} unanswered${Object.values(T.flag || {}).filter(Boolean).length ? `, ${Object.values(T.flag).filter(Boolean).length} flagged` : ''})</span></summary><ol class="plain">${qs.map((q, i) => { const a = !isBlank(T.ans[q.id]), f = T.flag?.[q.id]; return `<li><button class="qn-b ${a ? 'ans' : ''} ${f ? 'flg' : ''}" aria-label="Question ${i + 1}, ${a ? 'answered' : 'unanswered'}${f ? ', flagged' : ''}" ${on('click','goQ',i)}>${i + 1}${f ? '<span aria-hidden="true">⚑</span>' : ''}${a ? '' : '<span aria-hidden="true" class="un">○</span>'}</button></li>`; }).join('')}</ol><p class="small muted">○ unanswered · ⚑ flagged</p></details>` : '';
+  app.innerHTML = head + bar + `<p class="muted">${T.phase === 'grade' ? 'Score each response against its rubric. Nothing is pre-checked: read the guidance and the model response, check only the points your answer clearly earns, then finish. Keyword hints are tentative.' : `${qs.length} questions · answer, then submit.`}</p>` +
     qs.map((q, i) => qCard(q, i, T)).join('') +
     `<button class="btn pri" style="width:100%" ${on('click',T.phase === 'grade' ? 'finish' : 'submit')}>${T.phase === 'grade' ? 'Finish grading' : 'Submit test'}</button>`;
   if (T.phase === 'answer' && T.end) {
-    const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("Time is up. Your test was submitted."); A.submit(); } };
+    const tick = () => { const s = Math.max(0, Math.round((T.end - Date.now()) / 1000)); const el = $('#clock'); if (!el) return clearInterval(timer); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) { clearInterval(timer); toast("Time is up. Your test was submitted."); A.submit(true); } };
     tick(); timer = setInterval(tick, 1000);
   }
 };
@@ -266,9 +271,10 @@ function qCard(q, i, T) {
   else if (q.type === 'num') body = `<input aria-label="Your answer to question ${i + 1}" inputmode="decimal" placeholder="Enter a number or fraction" value="${esc(a ?? '')}" ${T.phase !== 'answer' ? 'disabled' : ''} ${on('input','ans',q.id,'$v')}>`;
   else {
     body = `<textarea aria-label="Your response to question ${i + 1}" placeholder="Write your response…" ${T.phase !== 'answer' ? 'disabled' : ''} ${on('input','ans',q.id,'$v')}>${esc(a ?? '')}</textarea>`;
-    if (T.phase === 'grade') body += rubricBox(q, T.rub[q.id], ['rub', q.id]);
+    if (T.phase === 'grade') body += rubricBox(q, T.rub[q.id], ['rub', q.id], T.ans[q.id]);
   }
-  return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <span class="muted small">${esc(c.units[q.u])}${q.type === 'frq' ? ' · Free response, ' + maxPts(q) + ' points' : q.type === 'num' ? ' · Grid-in' : ''}</span></div>${qTools(q)}</div>${qText(q)}${body}</div>`;
+  const fl = T.flag?.[q.id], flag = T.phase === 'answer' ? `<button class="btn sm ${fl ? 'on' : ''}" aria-pressed="${!!fl}" ${on('click','flagQ',q.id)}>${fl ? '⚑ Flagged' : 'Flag for review'}</button>` : '';
+  return `<div class="q" id="q${i}" tabindex="-1"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <span class="muted small">${esc(c.units[q.u])}${q.type === 'frq' ? ' · Free response, ' + maxPts(q) + ' points' : q.type === 'num' ? ' · Grid-in' : ''}</span></div><span class="row">${flag}${qTools(q)}</span></div>${qText(q)}${body}</div>`;
 }
 // Stimulus (passage, image, table) and DBQ documents for history items; plain prompt otherwise.
 const paras = t => String(t || '').split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
@@ -290,32 +296,42 @@ function stimHTML(s, n) {
 }
 const qText = q => { const H = window.HIST?.stims || {}; return stimHTML(H[q.s]) + (q.docs || []).map((d, k) => stimHTML(H[d], k + 1)).join('') + (q.kind ? paras(q.q) : `<p>${esc(q.q)}</p>`); };
 const sampleHTML = q => q.kind ? `<details class="model"><summary>Model response and scoring notes</summary>${paras(q.sample)}${q.sg && window.HIST?.stims[q.sg] ? `<b>Model graph</b>${stimHTML(window.HIST.stims[q.sg])}` : ''}${q.notes ? `<b>Scoring notes</b>${paras(q.notes)}` : ''}</details>` : `<div class="muted small" style="margin-top:6px"><b>Sample response:</b> ${esc(q.sample)}</div>`;
-function rubricBox(q, checks, cb) {
-  return `<div class="exp"><b>Rubric</b>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}${r[3] ? `<span class="muted small" style="display:block">${esc(r[3])}</span>` : ''}</span></label>`).join('')}${sampleHTML(q)}</div>`;
+function rubricBox(q, checks, cb, text) {
+  const hints = rubricHints(q, text);
+  return `<div class="exp rubric"><b>Score your response</b><p class="small muted">Every item starts unchecked. Check an item only if your response clearly earns it.</p>${q.rubric.map((r, k) => `<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" style="width:auto" ${checks[k] ? 'checked' : ''} ${on('change',...cb,k,'$c')}> <span><b>${r[0]} pt</b> · ${esc(r[1])}${typeof r[2] === 'string' ? `<span class="muted small" style="display:block">${esc(r[2])}</span>` : ''}${r[3] ? `<span class="muted small" style="display:block">${esc(r[3])}</span>` : ''}${hints[k] ? `<span class="hint small" style="display:block">Tentative: your response mentions "${esc(hints[k].k)}" in: <q>${esc(hints[k].s)}</q> A keyword match is not proof; confirm only if this text meets the criterion.</span>` : ''}</span></label>`).join('')}${sampleHTML(q)}</div>`;
 }
 A.choose = (id, k) => { A.test.ans[id] = k; render(); };
+A.flagQ = id => { const T = A.test; (T.flag ||= {})[id] = !T.flag[id]; render(); };
+A.goQ = i => { const el = document.getElementById('q' + i); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
+A.begin = () => { const T = A.test; T.phase = 'answer'; T.end = T.untimed ? null : Date.now() + T.cfg.time * 60000; render(); scrollTo(0, 0); };
 A.rub = (id, k, v) => { A.test.rub[id][k] = v; };
-A.submit = () => {
-  const T = A.test; clearInterval(timer);
+const isBlank = v => v == null || String(v).trim() === '';
+A.submit = force => {
+  const T = A.test;
+  if (force !== true && T.phase === 'answer') {
+    const qs = T.qids.map(qById), un = qs.map((q, i) => isBlank(T.ans[q.id]) ? i + 1 : 0).filter(Boolean), fl = qs.map((q, i) => T.flag?.[q.id] ? i + 1 : 0).filter(Boolean);
+    if (un.length || fl.length) return dialog({ title: 'Review before submitting?', body: [un.length ? `${un.length} unanswered (question${un.length === 1 ? '' : 's'} ${un.slice(0, 12).join(', ')}${un.length > 12 ? ', …' : ''}). Unanswered questions score zero and are not counted as attempts.` : '', fl.length ? `${fl.length} flagged for review (${fl.slice(0, 12).join(', ')}${fl.length > 12 ? ', …' : ''}).` : ''].filter(Boolean).join(' '), ok: 'Submit now', cancel: 'Go back and review' }, () => A.submit(true), () => A.goQ((un[0] || fl[0]) - 1));
+  }
+  clearInterval(timer);
   const frqs = T.qids.map(qById).filter(q => q.type === 'frq');
   if (frqs.length) { T.rub = {}; frqs.forEach(q => T.rub[q.id] = autoRubric(q, T.ans[q.id])); T.phase = 'grade'; render(); scrollTo(0, 0); }
   else A.finish();
 };
 A.finish = () => {
-  const T = A.test; let score = 0, max = 0, got = 0; T.res = {};
+  const T = A.test; let score = 0, max = 0, got = 0; T.res = {}; T.blank = [];
   for (const id of T.qids) {
     const q = qById(id), m = maxPts(q); let p;
     if (q.type === 'mcq') p = T.ans[id] === q.a ? 1 : 0;
     else if (q.type === 'num') p = numOk(q, T.ans[id]) ? 1 : 0;
     else p = q.rubric.reduce((s, r, k) => s + (T.rub[id][k] ? r[0] : 0), 0);
     T.res[id] = p; score += p; max += m;
-    const had = S.miss.includes(id); got += record(q, p / m);
-    if (T.ans[id] == null && !had && q.type !== 'frq') S.miss.splice(S.miss.indexOf(id), 1);
+    // Unanswered items score zero but are not attempts: no progress record, no mistake-queue change.
+    if (isBlank(T.ans[id])) { T.blank.push(id); S.run = 0; } else got += record(q, p / m);
   }
   if (T.challenge && S.challenge !== day()) { S.challenge = day(); got += earn(100); }
   if (score === max && T.qids.length >= 5) S.perfect++;
   Object.assign(T, { score, max, got, phase: 'done', date: new Date().toISOString(), id: Date.now() });
-  S.tests.unshift({ id: T.id, date: T.date, title: T.title, cfg: T.cfg, qids: T.qids, ans: T.ans, rub: T.rub, res: T.res, score, max, got });
+  S.tests.unshift({ id: T.id, date: T.date, title: T.title, cfg: T.cfg, qids: T.qids, ans: T.ans, rub: T.rub, res: T.res, blank: T.blank, score, max, got });
   S.tests = S.tests.slice(0, 100);
   commit(); render(); scrollTo(0, 0);
 };
@@ -330,21 +346,27 @@ function breakdown(T, qs) {
   return `<section class="card" aria-labelledby="bdh"><h2 id="bdh">Performance breakdown</h2><div class="cgrid2">
   ${table('By unit', units, u => `Unit ${+u + 1}: ${c.units[u]}`)}${table('By section', grp(q => q.kind ? q.kind.toUpperCase() : q.type === 'frq' ? 'Free response' : 'Multiple choice'), k => k)}${table('By skill', grp(q => q.sk), k => H?.SKILLS[k] || k)}</div>
   ${rec ? `<h3 style="margin-top:16px">Review next</h3><ul>${rec}</ul>` : '<p class="small">No unit fell below 70%. Keep mixing timed practice with mistake review.</p>'}
-  <p class="muted small">This is a raw practice score with self-assessed free responses. It is not a predicted AP score: the College Board sets the conversion to the 1–5 scale for each exam and does not publish it in advance.</p></section>`;
+  <p class="muted small">This is a raw practice score${qs.some(q => q.type === 'frq') ? ' with self-assessed free responses' : ''}. It is not a predicted AP score: the College Board sets the conversion to the 1–5 scale for each exam and does not publish it in advance.</p></section>`;
 }
 function reviewTest(T, head) {
   const qs = T.qids.map(qById);
-  const right = qs.filter(q => T.res[q.id] === maxPts(q)).length;
-  app.innerHTML = head + `<div class="card score"><div class="ring" style="--p:${pct(T.score, T.max)}"><b>${pct(T.score, T.max)}%</b></div><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${right} of ${qs.length} fully correct · ${S.game ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
+  const blank = new Set(T.blank || qs.filter(q => isBlank(T.ans[q.id])).map(q => q.id)), st = q => blank.has(q.id) ? 'unanswered' : T.res[q.id] === maxPts(q) ? 'correct' : T.res[q.id] ? 'partial' : 'incorrect';
+  const n = k => qs.filter(q => st(q) === k).length, F = T.filter || 'all';
+  const show = qs.map((q, i) => [q, i]).filter(([q]) => F === 'all' || (F === 'incorrect' ? ['incorrect', 'partial'].includes(st(q)) : F === 'unanswered' ? st(q) === 'unanswered' : S.bookmarks.includes(q.id)));
+  const fb = (k, l) => `<button class="btn sm ${F === k ? 'on' : ''}" aria-pressed="${F === k}" ${on('click','revFilter',k)}>${l}</button>`;
+  app.innerHTML = head + `<div class="card score"><div class="ring" style="--p:${pct(T.score, T.max)}"><b>${pct(T.score, T.max)}%</b></div><div><div class="stat">${T.score} / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${qs.length - blank.size} attempted · ${n('correct')} correct${n('partial') ? ` · ${n('partial')} partly correct` : ''} · ${n('incorrect')} incorrect · ${blank.size} unanswered${blank.size ? ' (scored as zero)' : ''}</div><div class="muted small">${S.game && T.got ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
   <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` + breakdown(T, qs) +
-    qs.map((q, i) => {
+    `<div class="row wrap revf" role="group" aria-label="Show questions">${fb('all', `All (${qs.length})`)}${fb('incorrect', `Incorrect (${n('incorrect') + n('partial')})`)}${fb('unanswered', `Unanswered (${blank.size})`)}${fb('bookmarked', `Bookmarked (${qs.filter(q => S.bookmarks.includes(q.id)).length})`)}</div>` +
+    (show.length ? '' : '<p class="muted">No questions match this filter.</p>') +
+    show.map(([q, i]) => {
       const a = T.ans[q.id], c = courseById(q.c); let body = '';
       if (q.type === 'mcq') body = q.ch.map((ch, k) => `<div class="choice ${k === q.a ? 'right' : a === k ? 'wrong' : ''}"><span class="dot">${'ABCDEF'[k]}</span><span>${esc(ch)}${k === q.a ? ' <b class="ctag">Correct answer</b>' : ''}${a === k ? ' <b class="ctag">Your answer</b>' : ''}</span></div>`).join('');
       else if (q.type === 'num') body = `<div class="choice ${numOk(q, a) ? 'right' : 'wrong'}">Your answer: ${esc(a || '—')} · Correct: ${q.ans}</div>`;
       else body = `<div class="choice" style="white-space:pre-wrap">${esc(a || '(blank)')}</div>` + `<div class="exp"><b>${T.res[q.id]}/${maxPts(q)} pts</b>${q.rubric.map((r, k) => `<div>${T.rub?.[q.id]?.[k] ? 'Earned' : 'Missed'}: ${esc(r[1])}</div>`).join('')}${sampleHTML(q)}</div>`;
-      return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <b class="${T.res[q.id] === maxPts(q) ? 'good' : 'bad'}">${T.res[q.id] === maxPts(q) ? 'Correct' : T.res[q.id] ? 'Partly correct' : 'Incorrect'}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div>${qText(q)}${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${guideLink(q)}</div>`;
+      return `<div class="q"><div class="row between"><div><b class="qn" aria-hidden="true">${i + 1}</b><b class="sr-only">Question ${i + 1}</b> <b class="${st(q) === 'correct' ? 'good' : st(q) === 'unanswered' ? 'muted' : 'bad'}">${{ correct: '✓ Correct', partial: '◐ Partly correct', incorrect: '✗ Incorrect', unanswered: '○ Unanswered' }[st(q)]}</b> <span class="muted small">${esc(c.units[q.u])}</span></div>${qTools(q)}</div>${qText(q)}${body}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}${guideLink(q)}</div>`;
     }).join('');
 }
+A.revFilter = k => { A.test.filter = k; render(); };
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
 
 // ---------- unlimited ----------
@@ -363,7 +385,7 @@ R.unlimited = () => {
   else if (q.type === 'num') body = `<input id="uin" aria-label="Your answer" inputmode="decimal" placeholder="Enter a number" value="${esc(U.text)}" ${U.done ? 'disabled' : ''} ${on('input','utext','$v')}><button class="btn pri" style="margin-top:10px" ${U.done ? 'disabled' : ''} data-click="uNum">Check</button>`;
   else {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
-    body += U.rub ? rubricBox(q, U.rub, ['uRub']) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
+    body += U.rub ? rubricBox(q, U.rub, ['uRub'], U.text) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
   }
   const res = U.done ? `<div class="exp" role="status"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `+${U.got} Sparks` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
@@ -412,7 +434,7 @@ A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, tim
 
 
 // ---------- Review in guide ----------
-function guideLink(q) { return `<div class="row wrap" style="margin-top:10px"><a class="link small" href="#/guides/${q.c}?u=${q.u}">Review this unit in the guide</a></div>`; }
+function guideLink(q) { const T = q.t && window.HIST?.TOPICS?.[q.t]; return `<div class="row wrap" style="margin-top:10px">${q.t ? `<a class="link small" href="#/guides/${q.c}?u=${q.u}&s=t${String(q.t).replace('.', '-')}">Review topic ${esc(q.t)}${T ? ' ' + esc(T) : ''} in the guide</a>` : `<a class="link small" href="#/guides/${q.c}?u=${q.u}">Review this unit in the guide</a>`}</div>`; }
 
 // ---------- profile ----------
 R.profile = () => {

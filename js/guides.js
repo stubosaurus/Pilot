@@ -108,7 +108,9 @@ R.guides = (args, id) => {
     if (!st().guides[id]) st().guides[id] = day();
     const rd = st().gread[id] ||= []; if (!rd.includes(k)) { rd.push(k); commit(); }
     const href = i => gHref(id, P, i), lab = i => esc(gLabel(c, P, i));
-    const sub = cur.toc.filter(([, , lv]) => lv <= (k ? 2 : 1)).map(([i, t]) => `<li><a href="#${i}" ${on('click','goto',String(i))} data-prevent>${esc(t)}</a></li>`).join('');
+    const tl = cur.toc.filter(([, , lv]) => lv <= (k ? 2 : 1)), tHref = i => `${href(k)}${href(k).includes('?') ? '&' : '?'}s=${i}`;
+    const sub = tl.map(([i, t]) => `<li><a href="${tHref(i)}" ${on('click','goto',String(i))} data-prevent>${esc(t)}</a></li>`).join('');
+    const otp = k && tl.length > 1 ? `<details class="otp mobile-only"><summary>On this page <span class="muted small">(${tl.length} sections)</span></summary><ol class="plain">${sub}</ol></details>` : '';
     const nav = P.map((_, i) => `<li${i === k ? ' class="cur"' : ''}><a href="${href(i)}"${i === k ? ' aria-current="page"' : ''}>${lab(i)}${rd.includes(i) && i !== k ? ' <span class="sr-only">(visited)</span><span class="seen">' + ic('check') + '</span>' : ''}</a>${i === k && sub ? `<ul>${sub}</ul>` : ''}</li>`).join('');
     const units = c.units.map((u, i) => `<li><a class="card" href="${href(i + 1)}"><span class="mk${rd.includes(i + 1) ? ' done' : ''}" aria-hidden="true">${i + 1}</span><span><b>Unit ${i + 1}: ${esc(u)}</b><span class="small">${c.weights ? c.weights[i] + ' of exam · ' : ''}${P[i + 1] ? P[i + 1].min + ' min read' : 'Not written yet'}${rd.includes(i + 1) ? ' · visited' : ''}</span></span></a></li>`).join('');
     const nRead = c.units.filter((_, i) => rd.includes(i + 1)).length;
@@ -119,12 +121,11 @@ R.guides = (args, id) => {
       <p class="muted small">${k ? `${c.weights?.[k - 1] ? c.weights[k - 1] + ' of the exam · ' : ''}About ${cur.min} minutes to read` : `${c.units.length} units · About ${P.reduce((a, p) => a + p.min, 0)} minutes in total`}${c.reviewed ? ` · Last reviewed against the CED ${esc(c.reviewed)}` : ''}</p>
       <div class="row wrap gtools"><label class="sr-only" for="gq">Search the ${esc(c.name)} guide</label><input id="gq" type="search" placeholder="Search the whole guide" autocomplete="off" ${on('input','gsearch',id,'$v')}>
       <label class="sr-only" for="gu">Go to unit</label><select id="gu" class="mobile-only" ${on('change','hash','$v')}>${P.map((_, i) => `<option value="${href(i)}" ${i === k ? 'selected' : ''}>${lab(i)}</option>`).join('')}</select></div>
-      <div id="gres" class="gres" hidden></div>
+      ${otp}<div id="gres" class="gres" hidden></div>
       ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button>${cur.cards.length || histCards(id, k - 1).length ? `<a class="btn" href="#/cards/${id}?u=${k - 1}">${ic('layers')} Flashcards (${cur.cards.length + histCards(id, k - 1).length})</a>` : ''}${(window.HIST?.evidence || []).some(e => e.c === id && e.u === k - 1) ? `<a class="btn" href="#/timeline/${id}?u=${k - 1}">${ic('clock')} Timeline</a><a class="btn" href="#/evidence/${id}?u=${k - 1}">${ic('book')} Evidence bank</a>` : ''}</div>` : ''}</header>
     ${k ? '' : `<section aria-labelledby="ul"><h2 id="ul">Units</h2><ol class="plain gcards">${units}${P.length > P.nU + 1 ? `<li><a class="card" href="${href(P.nU + 1)}"><span class="mk" aria-hidden="true">${ic('file')}</span><span><b>Exam review and sources</b><span class="small">FRQ strategy, worked FRQs, lab skills, mixed review</span></span></a></li>` : ''}</ol></section>`}
     ${cur.html}${pager}</article></div>`;
-    if (args.s) document.getElementById(args.s)?.scrollIntoView();
-    if (args.s) setTimeout(() => { const el = document.getElementById(args.s); if (el) { el.scrollIntoView(); el.classList.add('hit'); } }, 30);
+    anchorGuide(args.s);
     return;
   }
   const ap = COURSES.filter(c => c.exam === 'AP' && c.status !== 'ready'), sat = COURSES.filter(c => c.exam === 'SAT'), bio = courseById('ap-bio');
@@ -132,7 +133,20 @@ R.guides = (args, id) => {
   <section class="feature"><div class="shead"><h2><a class="link" href="#/guides/ap-bio">AP Biology</a></h2><a class="link small" href="#/course/ap-bio">Course overview</a></div><p class="muted">${esc(bio.blurb)}</p><ol class="plain gcards">${bio.units.map((u, i) => { const v = st().gread['ap-bio']?.includes(i + 1); return `<li><a class="card" href="#/guides/ap-bio?u=${i}"><span class="mk${v ? ' done' : ''}" aria-hidden="true">${i + 1}</span><span><b>${esc(u)}</b><span class="small">${bio.weights[i]} of exam${v ? ' · visited' : ''}</span></span></a></li>`; }).join('')}</ol></section>
   <section style="margin-top:56px"><h2>In development</h2><p class="muted small">Early drafts that have not been reviewed yet. Check facts against official College Board materials.</p><ul class="plain cgrid2">${[...ap, ...sat].map(c => `<li><a class="card ccard" href="#/guides/${c.id}"><b>${esc(c.name)}</b><span class="small muted">Early draft</span></a></li>`).join('')}</ul></section>`;
 };
-A.goto = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+// Topic links: jump without re-rendering, record the topic in the URL (direct links), close the mobile menu.
+A.goto = id => { const el = document.getElementById(id); if (!el) return; el.scrollIntoView(); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
+  history.replaceState(null, '', location.hash.replace(/[?&]s=[^&]*/, '') + (location.hash.includes('?') ? '&' : '?') + 's=' + id); const d = document.querySelector('details.otp'); if (d) d.open = false; };
+// Reading position per guide page (memory only, this tab) and anchor re-check after images above the target load.
+const readPos = {}, pageKey = () => location.hash.replace(/[?&]s=[^&]*/, '');
+addEventListener('scroll', () => { if (location.hash.startsWith('#/guides/')) readPos[pageKey()] = scrollY; }, { passive: true });
+function anchorGuide(s) {
+  if (!s) { const y = readPos[pageKey()]; if (y) requestAnimationFrame(() => scrollTo(0, y)); return; }
+  const go = () => document.getElementById(s)?.scrollIntoView(); go(); requestAnimationFrame(go);
+  let moved = false; const mark = () => { moved = true; }; ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(e => addEventListener(e, mark, { once: true, passive: true }));
+  const el = document.getElementById(s); if (!el) return; el.classList.add('hit');
+  const imgs = [...app.querySelectorAll('article img')].filter(i => !i.complete && (i.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
+  Promise.all(imgs.map(i => new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))).then(() => { if (!moved && document.getElementById(s) === el) go(); });
+}
 
 // ---------- flashcards from the guide's self-check questions, plus history evidence entries and extra cards ----------
 const histCards = (id, u) => { const H = window.HIST; if (!H) return [];
