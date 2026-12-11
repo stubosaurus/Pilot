@@ -109,7 +109,7 @@ ok(`guides: ${COURSES.length} checked`);
   const kind = k => us.filter(q => q.kind === k).length;
   ok(`apush: ${n} MCQ, ${kind('saq')} SAQ, ${kind('dbq')} DBQ, ${kind('leq')} LEQ, ${H.evidence.length} evidence, ${H.cards.filter(x => x.c === "apush").length} extra cards, ${Object.keys(H.stims).filter(k => !/^(mac|psy)-/.test(k)).length} stimuli`); }
 // AP Macroeconomics, AP Psychology and AP Statistics: schema, duplicates, answer-length balance (docs/macro-plan.md, docs/psych-plan.md, docs/stats-plan.md)
-for (const C of [{ c: 'ap-macro', p: 'mac', n: 6, pts: { long: 10, short: 5 }, label: 'Macro' }, { c: 'ap-psych', p: 'psy', n: 5, pts: { aaq: 7, ebq: 7 }, label: 'Psych' }, { c: 'ap-stats', p: 'sta', n: 5, pts: { fq1: 10, fq2: 10, fq3: 10, fq4: 10 }, label: 'Stats' }]) {
+for (const C of [{ c: 'ap-macro', p: 'mac', n: 6, pts: { long: 10, short: 5 }, label: 'Macro' }, { c: 'ap-psych', p: 'psy', n: 5, pts: { aaq: 7, ebq: 7 }, label: 'Psych' }, { c: 'ap-stats', p: 'sta', n: 5, pts: { fq1: 10, fq2: 10, fq3: 10, fq4: 10 }, label: 'Stats' }, { c: 'ap-chem', p: 'chm', n: 9, pts: { long: 10, short: 4 }, label: 'Chem' }]) {
   const ms = QUESTIONS.filter(q => q.c === C.c && !q.retired), norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), seen = new Map(), ids = new Set();
   if (!ms.some(q => q.id.startsWith(C.p))) continue; // course not rebuilt yet (only legacy items loaded)
   for (const q of ms) { const tag = q.id;

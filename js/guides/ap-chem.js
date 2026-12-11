@@ -1,16 +1,19 @@
 GUIDES['ap-chem'] = String.raw`
-AP Chemistry rewards **particle-level explanation**. Almost every free-response point asks you to connect something you can measure (a boiling point, a rate, a pH, a voltage) to what atoms and molecules are doing (Coulombic attraction, collisions, proton transfer, electron transfer). This guide follows the nine units of the Course and Exam Description (CED). Each unit has the facts and equations you need, worked examples, common traps, and self-test questions.
+AP Chemistry rewards **particle-level explanation**. Almost every free-response point asks you to connect something you can measure (a boiling point, a rate, a pH, a voltage) to what atoms and molecules are doing (Coulombic attraction, collisions, proton transfer, electron transfer). This guide follows the nine units and 91 topics of the current Course and Exam Description (CED, effective fall 2024), in CED order and with CED topic numbers. Each unit has an overview, learning objectives, particle-level explanations, worked calculations, diagrams, common confusions, exam angles, self-tests and a review section. Reference material (equation sheet versus memorize, method selection, lab skills, misconceptions and cumulative review) is at the end.
+
+> [!note] Draft course
+> This course was written by PolyFive and checked against the CED, the 2025 equation sheet and OpenStax *Chemistry 2e*, with every calculation recomputed by script. It has **not yet been reviewed by a chemistry teacher or subject expert**. Report anything that looks wrong.
 
 # How the exam works
 
 | Section | Questions | Time | Share of score |
 |---|---|---|---|
-| I: Multiple choice | 60 | 90 min | 50% |
-| II: Free response | 7: 3 long (10 pts each) + 4 short (4 pts each) | 105 min | 50% |
+| I: Multiple choice | 60 (4 choices each) | 90 min | 50% |
+| II: Free response | 7: 3 long (10 points each) + 4 short (4 points each) | 105 min | 50% |
 
-You get a calculator (scientific or graphing) on **both** sections, a periodic table, and an equations-and-constants sheet. Know what is on the sheet so you don't waste memory on it. Know what is *not* on it so you memorize those: solubility rules for common ions, strong acids and bases, and VSEPR shapes.
+Total time is 3 hours 15 minutes. You may use a calculator (scientific or graphing) on **both** sections, and you get a periodic table and an equations-and-constants sheet. Know what is on the sheet so you don't spend memory on it, and memorize what is *not* on it (see **Equation sheet versus memorize** at the end of this guide).
 
-| Unit | Exam weight |
+| Unit | Multiple-choice weight |
 |---|---|
 | 1 Atomic Structure and Properties | 7–9% |
 | 2 Compound Structure and Properties | 7–9% |
@@ -22,87 +25,384 @@ You get a calculator (scientific or graphing) on **both** sections, a periodic t
 | 8 Acids and Bases | 11–15% |
 | 9 Thermodynamics and Electrochemistry | 7–9% |
 
+**Science practices.** The exam scores six practices. The biggest by far is **mathematical routines** (Practice 5: 35–42% of multiple choice, 43–53% of free response), followed by **model analysis** (Practice 4) and **argumentation** (Practice 6, 15–24% of free response). The others are models and representations, question and method (experimental design), and representing data and phenomena (drawing graphs and particle diagrams, free response only).
+
 > [!tip] The phrase that earns explanation points
 > When you explain a trend, name the **interaction** and the **variable that changes**. For example: "Cl has more protons than Na in the same shell, so its valence electrons feel a greater effective nuclear charge and a stronger **Coulombic attraction**, so its ionization energy is higher." Do not write "Cl wants to gain electrons." Graders do not accept atoms "wanting" things.
 
+> [!key] How calculations are shown in this guide
+> Every worked example lists what is **given**, what is **asked**, which **method** applies and why, the equation with **units on every number**, the answer with appropriate **significant figures**, and a quick **reasonableness check**. Copy that habit: on free response, a correct number with no setup can lose the point.
+
 # Unit 1 — Atomic Structure and Properties
 
-## Moles and molar mass
-- 1 mol = **6.022 × 10²³** particles (Avogadro's number, Nₐ).
-- Molar mass (g/mol) is the average atomic mass from the periodic table.
-- n = m / M; particles = n × Nₐ.
+> [!key] Unit at a glance
+> **Exam weight:** 7–9% of the multiple-choice section (College Board CED, Fall 2024). **Reading time:** about 35 minutes. **Prerequisites:** scientific notation, unit conversion, ratios, and the parts of the periodic table.
+> **The big idea:** everything in this unit comes from two facts: matter is counted in moles, and electrons are held by Coulombic attraction to the nucleus. Periodic trends, photoelectron spectra and ion charges are all consequences of how far an electron is from the nucleus and how much positive charge it feels.
 
-> [!example] Counting atoms in a sample
-> How many oxygen atoms are in 11.0 g of CO₂ (M = 44.0 g/mol)?
->
-> 11.0/44.0 = 0.250 mol CO₂ → 0.500 mol O → 0.500 × 6.022 × 10²³ = **3.01 × 10²³ O atoms**.
+**Learning objectives (paraphrased from the CED):**
+- 1.1.A Convert between mass, moles and number of particles using dimensional analysis.
+- 1.2.A Connect a mass spectrum to the masses and abundances of an element's isotopes and its average atomic mass.
+- 1.3.A Connect percent composition by mass to the empirical formula of a pure substance.
+- 1.4.A Use elemental composition to describe the makeup and purity of a mixture.
+- 1.5.A Write ground-state electron configurations of atoms and ions and relate them to Coulomb's law.
+- 1.6.A Explain a photoelectron spectrum in terms of electron configuration and electron–nucleus attraction.
+- 1.7.A Explain periodic trends in ionization energy, radius, electron affinity and electronegativity.
+- 1.8.A Predict reactivity and typical ion charges from position on the periodic table.
 
-## Mass spectrometry and isotopes
-A mass spectrum plots relative abundance against mass/charge. Each peak is an **isotope** (same number of protons, different number of neutrons).
+| Term | Meaning |
+|---|---|
+| Mole (mol) | The amount of substance containing 6.022 × 10²³ particles (Avogadro's number, N_A) |
+| Molar mass (M) | Mass of one mole, in g/mol; numerically equal to the average mass of one particle in amu |
+| Isotopes | Atoms of one element (same number of protons) with different numbers of neutrons |
+| Empirical formula | Lowest whole-number ratio of atoms in a compound |
+| Core and valence electrons | Inner-shell electrons versus outermost-shell electrons that take part in bonding |
+| Effective nuclear charge (Z_eff) | The net positive charge a valence electron feels after shielding by core electrons |
+| Binding energy | Energy needed to remove an electron from a particular subshell (measured by PES) |
+| Ionization energy | Energy needed to remove the most loosely held electron from a gaseous atom or ion |
+| Electronegativity | The ability of an atom in a bond to attract shared electrons |
 
-Average atomic mass = Σ(isotope mass × fractional abundance).
+## 1.1 Moles and Molar Mass
 
-> [!example] Average atomic mass of chlorine
-> Chlorine is 75.8% ³⁵Cl and 24.2% ³⁷Cl.
->
-> Average mass = 0.758(35) + 0.242(37) = **35.5 amu**.
+**Why it matters.** Chemists cannot count atoms one by one, but reactions happen atom by atom. The mole connects the two scales: a mass you can weigh on a balance becomes a number of particles you can reason about. Every calculation in AP Chemistry, from stoichiometry to equilibrium, passes through moles.
 
-## Elemental composition
-- **Empirical formula**: the simplest whole-number ratio. Convert mass percent → grams (assume a 100 g sample) → moles → divide by the smallest number of moles.
-- **Molecular formula**: (molar mass ÷ empirical formula mass) × empirical formula.
-- **Pure substances** have a fixed composition (the law of definite proportions). **Mixtures** vary in composition.
+- One mole contains **6.022 × 10²³** particles (atoms, molecules, ions or formula units). This is Avogadro's number, N_A.
+- The **molar mass** of a substance in g/mol equals the average mass of one of its particles in atomic mass units (amu). One carbon-12 atom has a mass of exactly 12 amu, and one mole of carbon-12 has a mass of exactly 12 g. That is why the periodic table's atomic masses serve both purposes.
+- The key relationships are \(n = \frac{m}{M}\) (on the equation sheet) and number of particles = n × N_A.
 
-> [!example] Empirical and molecular formula
-> A compound is 40.0% C, 6.7% H, and 53.3% O, and its molar mass is 180 g/mol.
->
-> 1. Moles in 100 g: C 3.33, H 6.7, O 3.33.
-> 2. Divide by 3.33: ratio 1 : 2 : 1, so the empirical formula is CH₂O (30 g/mol).
-> 3. 180 ÷ 30 = 6, so the molecular formula is **C₆H₁₂O₆**.
+!fig ap-chem/mole-map.svg | The mole road map. Every conversion passes through moles, and only the balanced equation can change one substance's moles into another's. || Flowchart with "Moles" in the center connected to mass by molar mass, to number of particles by Avogadro's number, to gas volume by the ideal gas law and to solution volume by molarity. || 440x305 || Original diagram by PolyFive.
 
-## Electron configuration
-- **Aufbau order**: 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p …
-- **Hund's rule**: orbitals of equal energy fill singly before any pairs up. **Pauli exclusion**: at most two electrons per orbital, with opposite spins.
-- **Cations of transition metals lose their 4s electrons first**. Fe is [Ar]4s²3d⁶; Fe³⁺ is [Ar]3d⁵.
-- **Core electrons shield** valence electrons from the nucleus. Electrons in the same shell shield each other poorly.
+> [!example] Atoms in a sample of carbon dioxide
+> **Given:** 11.0 g of CO₂. Molar mass of CO₂ = 12.01 + 2(16.00) = 44.01 g/mol. **Asked:** the number of oxygen atoms.
+> **Method:** mass → moles (divide by molar mass), moles of CO₂ → moles of O (2 O per molecule), moles → atoms (multiply by N_A). The formula, not a reaction, supplies the 2 : 1 ratio.
+> $$ n_{\ce{CO2}} & = \frac{11.0\ \text{g}}{44.01\ \text{g/mol}} = 0.2499\ \text{mol}
+> $$ n_{\ce{O}} & = 0.2499\ \text{mol }\ce{CO2} \times \frac{2\ \text{mol O}}{1\ \text{mol }\ce{CO2}} = 0.4999\ \text{mol O}
+> $$ \text{O atoms} & = 0.4999\ \text{mol} \times 6.022 \times 10^{23}\ \text{mol}^{-1} = 3.01 \times 10^{23}
+> **Answer:** 3.01 × 10²³ oxygen atoms (three significant figures, set by 11.0 g). **Check:** 11 g is a quarter of a mole of CO₂, and a quarter of N_A is 1.5 × 10²³ molecules, each with two O atoms: about 3 × 10²³. ✓
 
-## Photoelectron spectroscopy (PES)
-- Each peak is one **subshell**. The x-axis is **binding energy**; the peak *closest to the nucleus*, 1s, has the **highest** binding energy. The **height** of a peak is proportional to the **number of electrons** in that subshell.
-- Comparing two elements: the one with more protons has every peak shifted to **higher binding energy**, because of greater nuclear charge.
+> [!example] Mass of a counted number of molecules
+> **Given:** 2.50 × 10²² molecules of water; M(H₂O) = 18.02 g/mol. **Asked:** the mass in grams.
+> **Method:** particles → moles (divide by N_A), then moles → grams (multiply by molar mass).
+> $$ m & = \frac{2.50 \times 10^{22}}{6.022 \times 10^{23}\ \text{mol}^{-1}} \times 18.02\ \frac{\text{g}}{\text{mol}}
+> $$ & = 0.04151\ \text{mol} \times 18.02\ \text{g/mol} = 0.748\ \text{g}
+> **Answer:** 0.748 g. **Check:** 2.5 × 10²² is about 1/24 of a mole; 18 g ÷ 24 ≈ 0.75 g. ✓
 
-> [!example] Identifying an element from PES
-> A spectrum has peaks with relative heights 2 : 2 : 6 : 1, from highest to lowest binding energy.
->
-> That is 1s² 2s² 2p⁶ 3s¹: **sodium**. The 3s peak is small and has a very low binding energy, which explains Na's low first ionization energy.
+> [!warn] Common confusions
+> - **Molecules versus atoms.** One mole of O₂ contains 6.022 × 10²³ *molecules* but 1.204 × 10²⁴ *atoms*. Read what the question counts.
+> - **Formula units.** Ionic compounds such as NaCl have no molecules; "one mole of NaCl" means 6.022 × 10²³ formula units, which contain 2 moles of ions.
+> - **Multiplying instead of dividing.** If your unit labels do not cancel, the setup is wrong. Write units on every number.
 
-## Periodic trends and why they happen
-**Coulomb's law**: F ∝ q₁q₂ / r². Attraction grows with charge and falls with distance.
+> [!tip] Exam angle
+> Multiple-choice items often give "easy" numbers (for example 0.50 mol) and test the setup, not the arithmetic. On free response, show the conversion with units; a correct answer with no supporting work can lose the point.
 
-| Trend | Across a period (→) | Down a group (↓) | Reason |
+??? How many moles of ions are in 0.20 mol of CaCl₂?
+: 0.60 mol. Each formula unit releases one Ca²⁺ and two Cl⁻ ions, so there are 3 mol of ions per mole of CaCl₂.
+
+??? Why is the molar mass of an element in g/mol numerically equal to the average atomic mass in amu?
+: Both scales are defined from carbon-12: one atom is 12 amu and one mole of atoms is 12 g. Multiplying an amu mass by N_A converts it to grams per mole without changing the number.
+
+## 1.2 Mass Spectra of Elements
+
+**Why it matters.** The atomic mass on the periodic table (35.45 for chlorine) is not the mass of any single atom. It is a weighted average over the element's isotopes, and the mass spectrometer is the instrument that measures those isotopes and their abundances.
+
+- A mass spectrometer ionizes atoms, separates the ions by **mass-to-charge ratio (m/z)** and counts them. For singly charged ions, m/z equals the isotope's mass in amu.
+- Each peak is one **isotope**; the peak's height is its **relative abundance**.
+- **Average atomic mass** = Σ (isotope mass × fractional abundance). The average lies closer to the more abundant isotope.
+- The AP exam uses only spectra of a single element with singly charged monatomic ions (the CED excludes other cases).
+
+!fig ap-chem/ms-chlorine.svg | Mass spectrum of chlorine. Two isotopes, ³⁵Cl and ³⁷Cl, in about a 3 : 1 ratio give an average atomic mass of 35.45, much closer to 35 than to 37. || Bar graph with relative abundance on the vertical axis and mass-to-charge ratio from 33 to 39 on the horizontal axis; a tall bar at 35 labeled 75.8 percent and a shorter bar at 37 labeled 24.2 percent. || 440x290 || Original diagram by PolyFive. Abundances: IUPAC representative isotopic composition.
+
+> [!example] Average atomic mass from a mass spectrum
+> **Given:** the magnesium spectrum: ²⁴Mg (23.985 amu, 78.99%), ²⁵Mg (24.986 amu, 10.00%), ²⁶Mg (25.983 amu, 11.01%). **Asked:** the average atomic mass.
+> **Method:** weighted average; convert each percentage to a fraction first.
+> $$ \bar{m} & = 0.7899(23.985) + 0.1000(24.986) + 0.1101(25.983)
+> $$ & = 18.946 + 2.499 + 2.861 = 24.31\ \text{amu}
+> **Answer:** 24.31 amu, which matches the periodic table. **Check:** most atoms are ²⁴Mg, so the average should be a little above 24. ✓
+
+!fig ap-chem/ms-magnesium.svg | Mass spectrum of magnesium: three isotopes, dominated by magnesium-24. || Bar graph with bars at m/z 24 (79.0 percent), 25 (10.0 percent) and 26 (11.0 percent). || 440x290 || Original diagram by PolyFive. Abundances: IUPAC representative isotopic composition.
+
+> [!example] Working backward to an abundance
+> **Given:** gallium has two isotopes, ⁶⁹Ga (68.926 amu) and ⁷¹Ga (70.925 amu); its average atomic mass is 69.723. **Asked:** the percent abundance of ⁶⁹Ga.
+> **Method:** let x be the fraction of ⁶⁹Ga; the other fraction is 1 − x, because the fractions must sum to 1.
+> $$ 69.723 & = 68.926x + 70.925(1 - x)
+> $$ x & = \frac{70.925 - 69.723}{70.925 - 68.926} = \frac{1.202}{1.999} = 0.6013
+> **Answer:** about 60.1% ⁶⁹Ga and 39.9% ⁷¹Ga. **Check:** 69.723 is closer to 68.926 than to 70.925, so ⁶⁹Ga must be the majority. ✓
+
+> [!warn] Common confusions
+> - The **mass number** (protons + neutrons, a whole number such as 35) is not the **isotopic mass** (35.0 amu, measured) and neither is the **average atomic mass** (35.45, an average).
+> - A peak at m/z 37 for chlorine is not "chlorine with an extra proton": isotopes differ only in neutrons, so they have the same chemistry.
+
+??? A spectrum of element X shows two peaks of equal height at m/z 79 and 81. Estimate the average atomic mass and identify X.
+: About 80 (the midpoint, since abundances are equal), which matches bromine (79.90).
+
+??? Why is no single atom of chlorine 35.45 amu?
+: 35.45 is a weighted average over the isotopes; each individual atom is either about 35 amu or about 37 amu.
+
+## 1.3 Elemental Composition of Pure Substances
+
+**Why it matters.** A pure compound always has the same composition by mass (the **law of definite proportions**): every sample of water is 11.19% hydrogen by mass. That fixed composition lets an analysis of a few grams reveal the formula of an unknown compound.
+
+- **Percent by mass** of an element = (mass of the element in one mole of compound ÷ molar mass) × 100%.
+- The **empirical formula** is the lowest whole-number ratio of atoms. To find it: mass of each element (assume a 100 g sample when given percentages) → moles → divide every value by the smallest → convert to whole numbers.
+- The **molecular formula** is a whole-number multiple of the empirical formula: multiple = molar mass ÷ empirical formula mass.
+- Ionic compounds are described only by formula units, which are always empirical formulas (NaCl, never Na₂Cl₂).
+
+> [!example] Empirical and molecular formula from percent composition
+> **Given:** 40.0% C, 6.71% H and 53.3% O by mass; molar mass 180.2 g/mol. **Asked:** the empirical and molecular formulas.
+> **Method:** assume 100 g so each percent becomes grams, convert to moles, then divide by the smallest number of moles.
+> $$ n_{\ce{C}} & = \frac{40.0\ \text{g}}{12.01\ \text{g/mol}} = 3.33\ \text{mol}
+> $$ n_{\ce{H}} & = \frac{6.71\ \text{g}}{1.008\ \text{g/mol}} = 6.66\ \text{mol}
+> $$ n_{\ce{O}} & = \frac{53.3\ \text{g}}{16.00\ \text{g/mol}} = 3.33\ \text{mol}
+> $$ \text{ratio} & = 3.33 : 6.66 : 3.33 = 1 : 2.00 : 1 \Rightarrow \ce{CH2O}\ (30.03\ \text{g/mol})
+> $$ \text{multiple} & = \frac{180.2}{30.03} = 6.00 \Rightarrow \ce{C6H12O6}
+> **Answer:** empirical CH₂O, molecular C₆H₁₂O₆ (glucose). **Check:** 6 × 30.03 = 180.2. ✓
+
+> [!example] Percent composition of a fertilizer
+> **Given:** ammonium sulfate, (NH₄)₂SO₄. **Asked:** the mass percent of nitrogen.
+> $$ M & = 2(14.01) + 8(1.008) + 32.07 + 4(16.00) = 132.15\ \text{g/mol}
+> $$ \%\ce{N} & = \frac{2(14.01)}{132.15} \times 100\% = 21.20\%
+> **Answer:** 21.20% N. **Check:** nitrogen (28 g) is about a fifth of 132 g. ✓
+
+> [!example] Formula of a hydrate
+> **Given:** heating 2.50 g of blue copper(II) sulfate hydrate, CuSO₄·xH₂O, to constant mass leaves 1.60 g of white anhydrous CuSO₄ (159.61 g/mol). **Asked:** x.
+> **Method:** the mass lost is water; compare moles of water to moles of CuSO₄.
+> $$ n_{\ce{H2O}} & = \frac{2.50 - 1.60\ \text{g}}{18.02\ \text{g/mol}} = 0.0499\ \text{mol}
+> $$ n_{\ce{CuSO4}} & = \frac{1.60\ \text{g}}{159.61\ \text{g/mol}} = 0.01002\ \text{mol}
+> $$ x & = \frac{0.0499}{0.01002} = 4.98 \approx 5
+> **Answer:** CuSO₄·5H₂O. **Check:** heating "to constant mass" means all water was driven off; if some water remained, the mass lost would be too small and x would come out low.
+
+> [!warn] Common confusions
+> - **Rounding too early.** A ratio of 1 : 1.33 means multiply by 3 (giving 3 : 4), not round to 1 : 1. Ratios near x.5, x.33 and x.25 call for multiplying by 2, 3 and 4.
+> - **Dividing by the smallest mass instead of the smallest number of moles.** Ratios of atoms are ratios of moles.
+
+??? A compound's empirical formula is NO₂ and its molar mass is 92.0 g/mol. What is its molecular formula?
+: N₂O₄. NO₂ has a formula mass of 46.0 g/mol, and 92.0 ÷ 46.0 = 2.
+
+??? What does the law of definite proportions predict about two pure samples of CO₂, one from a car and one from a candle?
+: Both are 27.29% carbon and 72.71% oxygen by mass, because a pure compound has a fixed composition whatever its source.
+
+## 1.4 Composition of Mixtures
+
+**Why it matters.** Real samples are rarely pure. A mixture's composition can vary, so elemental analysis of a mixture tells you how much of each substance is present, which is how chemists measure purity.
+
+- A **pure substance** contains one kind of particle (atoms of one element, or molecules or formula units of one compound) and has a fixed composition.
+- A **mixture** contains two or more kinds of particles whose proportions can vary. Its percent composition depends on how much of each component is present.
+- **Purity from elemental analysis:** if only one component of a mixture contains a given element, the mass of that element fixes the mass of that component.
+
+!fig ap-chem/particle-pure-mixture.svg | Particle views of pure substances and a mixture. Each box shows what you would see if you could zoom in to the particle level. || Four boxes: single argon atoms; paired red oxygen atoms forming O2 molecules; water molecules each made of one red O and two white H atoms; and a box containing O2, argon and water particles together. || 440x270 || Original diagram by PolyFive.
+
+> [!example] Purity of a salt sample
+> **Given:** a 2.00 g sample contains NaCl and sand (which contains no chlorine). Analysis finds 0.500 g of Cl. **Asked:** the mass percent of NaCl in the sample.
+> **Method:** all of the chlorine is in NaCl, so convert mass of Cl to mass of NaCl with the mass ratio from the formula.
+> $$ m_{\ce{NaCl}} & = 0.500\ \text{g Cl} \times \frac{58.44\ \text{g NaCl}}{35.45\ \text{g Cl}} = 0.824\ \text{g}
+> $$ \%\ce{NaCl} & = \frac{0.824\ \text{g}}{2.00\ \text{g}} \times 100\% = 41.2\%
+> **Answer:** 41.2% NaCl. **Check:** pure NaCl is 60.66% Cl and this sample is 25.0% Cl, so the NaCl fraction should be 25.0 ÷ 60.66 = 0.412. ✓
+
+> [!example] Telling two salts apart by composition
+> **Given:** a white solid is pure NaCl or pure KCl. A 1.000 g sample contains 0.476 g of Cl. **Asked:** which salt?
+> $$ \%\ce{Cl}\ \text{in NaCl} & = \frac{35.45}{58.44} \times 100\% = 60.66\%
+> $$ \%\ce{Cl}\ \text{in KCl} & = \frac{35.45}{74.55} \times 100\% = 47.55\%
+> **Answer:** 47.6% Cl matches KCl. A mixture of the two would give a value between 47.55% and 60.66%.
+
+> [!warn] Common confusion
+> A mixture of NaCl and KCl can have any chlorine percentage between the two pure values; a pure compound has exactly one. Use that idea to argue whether a sample is pure.
+
+??? A sample labeled "pure NaCl" is found to be 58.0% Cl by mass. What can you conclude?
+: It is not pure NaCl (which is 60.66% Cl). It must contain an impurity with a lower chlorine percentage (or none at all).
+
+??? Is air a pure substance or a mixture? Give particle-level evidence.
+: A mixture: it contains N₂, O₂, Ar and other particles in proportions that vary (for example, water vapor content changes with humidity).
+
+## 1.5 Atomic Structure and Electron Configuration
+
+**Why it matters.** Chemistry is the behavior of electrons. Where electrons are (which shell and subshell) determines how strongly the nucleus holds them, which determines ionization energy, size, bonding and reactivity. Coulomb's law is the single tool that explains it all.
+
+**Coulomb's law** (on the equation sheet as a proportionality): \(F \propto \frac{q_1 q_2}{r^2}\). The attraction between the nucleus and an electron is stronger when the nuclear charge is larger and when the electron is closer.
+
+- The atom has a small, dense, positive **nucleus** (protons and neutrons) surrounded by electrons in **shells** (n = 1, 2, 3, …) divided into **subshells** (s, p, d, f).
+- Subshell capacities: s holds 2, p holds 6, d holds 10 and f holds 14 electrons.
+- **Aufbau principle:** electrons fill the lowest-energy subshells first: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p.
+- **Pauli exclusion principle:** an orbital holds at most two electrons, with opposite spins. **Hund's rule:** within a subshell, electrons occupy separate orbitals singly before pairing.
+- **Core electrons** fill the inner shells; **valence electrons** occupy the outermost shell. Noble-gas shorthand puts the core in brackets: S is [Ne] 3s² 3p⁴.
+- **Ions:** anions add electrons to the next available subshell. Cations lose electrons from the **highest n** first; for transition metals that means **4s electrons leave before 3d electrons**. Fe is [Ar] 4s² 3d⁶, so Fe²⁺ is [Ar] 3d⁶ and Fe³⁺ is [Ar] 3d⁵.
+
+!fig ap-chem/aufbau.svg | The diagonal rule for the Aufbau filling order. 4s fills before 3d because, in a neutral atom, 4s is lower in energy. || Grid of subshell boxes in rows by shell from 1s to 7p, crossed by diagonal arrows; reading the arrows in order gives 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p. || 440x270 || Original diagram by PolyFive.
+
+!fig ap-chem/orbital-boxes.svg | Orbital box diagrams. Hund's rule leaves oxygen with two unpaired 2p electrons; iron(III) has lost both 4s electrons and one 3d electron. || Rows of boxes with arrows: oxygen with paired 1s and 2s and a 2p subshell holding one pair and two single electrons; iron with paired 4s and six 3d electrons; iron(III) with an empty 4s box and five single 3d electrons. || 440x265 || Original diagram by PolyFive.
+
+> [!example] Writing configurations for an atom and its ions
+> **Asked:** configurations for S, S²⁻, Fe and Fe²⁺.
+> - S (16 electrons): 1s² 2s² 2p⁶ 3s² 3p⁴ = [Ne] 3s² 3p⁴.
+> - S²⁻ (18 electrons): [Ne] 3s² 3p⁶, the same as argon (isoelectronic with Ar).
+> - Fe (26 electrons): [Ar] 4s² 3d⁶.
+> - Fe²⁺ (24 electrons): [Ar] 3d⁶, **not** [Ar] 4s² 3d⁴, because the 4s electrons are removed first.
+> **Check:** count electrons: for Fe²⁺, 18 (argon core) + 6 = 24 = 26 − 2. ✓
+
+> [!example] Comparing attractions with Coulomb's law
+> **Asked:** how does the attraction between Mg²⁺ and O²⁻ compare with that between Na⁺ and F⁻ if the ion separations were equal?
+> $$ \frac{F_{\ce{Mg^{2+}}, \ce{O^{2-}}}}{F_{\ce{Na^+}, \ce{F^-}}} & = \frac{(2)(2)/r^2}{(1)(1)/r^2} = 4
+> **Answer:** about four times stronger. In reality the Mg²⁺–O²⁻ distance is also slightly smaller, which makes the difference larger still. This is why MgO melts near 2800 °C while NaF melts near 990 °C.
+
+> [!warn] Common confusions
+> - **Removing 3d before 4s.** In ions of transition metals, 4s electrons leave first even though 4s filled first.
+> - **Quantum numbers** (n, l, mₗ, mₛ) are not assessed on the AP exam (CED exclusion); configurations and orbital diagrams are.
+> - **Exceptions** such as Cr and Cu exist, but writing configurations of exceptions is not assessed (CED exclusion in 1.7).
+
+??? Write the configuration of Zn²⁺.
+: [Ar] 3d¹⁰. Zinc is [Ar] 4s² 3d¹⁰ and loses its two 4s electrons.
+
+??? How many unpaired electrons does a ground-state nitrogen atom have, and why?
+: Three. The 2p³ electrons occupy the three 2p orbitals singly (Hund's rule), because spreading out minimizes electron–electron repulsion.
+
+## 1.6 Photoelectron Spectroscopy
+
+**Why it matters.** Photoelectron spectroscopy (PES) is the experimental evidence for the shell and subshell model. It measures how much energy it takes to remove electrons from each subshell, so it lets you "see" an electron configuration.
+
+- High-energy photons eject electrons; the instrument measures each electron's **binding energy** (the energy needed to remove it).
+- Each **peak** corresponds to one **subshell**. The **position** of a peak shows the binding energy; the **height** is proportional to the **number of electrons** in that subshell.
+- Peaks farther left (higher binding energy, by the usual convention) are electrons **closer to the nucleus**. The 1s peak always has the highest binding energy.
+- Comparing two elements: the element with **more protons** has **every** peak shifted to higher binding energy, because each electron is attracted by a larger nuclear charge.
+- Within one atom, a 2s and a 2p peak differ in energy (2s electrons penetrate closer to the nucleus), which is evidence that shells are divided into subshells.
+
+!fig ap-chem/pes-sodium.svg | Photoelectron spectrum of sodium, 1s² 2s² 2p⁶ 3s¹. The single 3s electron is held very weakly (about 0.50 MJ/mol), which is why sodium forms Na⁺ so easily. || Spectrum with binding energy on a log scale decreasing from left to right; peaks for 1s (height 2) near 104 megajoules per mole, 2s (height 2) near 6.84, 2p (height 6) near 3.67 and 3s (height 1) near 0.50. || 440x276 || Original diagram by PolyFive. Binding energies: approximate published PES values.
+
+!fig ap-chem/pes-na-mg.svg | Sodium and magnesium compared. Magnesium's 12 protons pull every subshell more tightly, so every peak moves to the left, and its 3s peak is twice as tall (two electrons). || Two stacked spectra on the same log axis: sodium peaks 1s, 2s, 2p, 3s; magnesium peaks at higher binding energies with a 3s peak twice the height of sodium's. || 440x308 || Original diagram by PolyFive. Binding energies: approximate published PES values.
+
+> [!example] Identifying an element from a spectrum
+> **Given:** a spectrum with five peaks of relative heights 2 : 2 : 6 : 2 : 3, from highest to lowest binding energy. **Asked:** the element.
+> **Method:** match each peak to a subshell in filling order and add the electrons.
+> $$ 1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^3 \Rightarrow 2 + 2 + 6 + 2 + 3 = 15\ \text{electrons}
+> **Answer:** phosphorus (Z = 15). **Check:** the last peak (3p) has the smallest binding energy and holds the valence electrons. ✓
+
+> [!example] Reading a transition-metal spectrum
+> **Given:** the scandium spectrum below has seven peaks; the two lowest-energy peaks have heights 1 and 2. **Asked:** which subshells they are and which electrons scandium loses first when it ionizes.
+> **Answer:** the smallest peak (height 1) is 3d¹ and the lowest-energy peak (height 2) is 4s². The 4s peak has the *lowest* binding energy, which is the experimental reason that transition metals lose 4s electrons first.
+
+!fig ap-chem/pes-scandium.svg | Photoelectron spectrum of scandium, [Ar] 4s² 3d¹. The 4s electrons have a lower binding energy than the 3d electron. || Spectrum with seven peaks: 1s, 2s, 2p, 3s, 3p with heights 2, 2, 6, 2, 6; then a small 3d peak of height 1 and a 4s peak of height 2 at the lowest binding energy. || 480x276 || Original diagram by PolyFive. Binding energies: approximate published PES values.
+
+> [!warn] Common confusions
+> - **Peak height is the number of electrons, not the energy.** The tallest peak is the most populated subshell (often a p subshell).
+> - **Axis direction.** By convention, binding energy usually *decreases* to the right. Always read the axis labels before deciding which peak is 1s.
+
+??? Two spectra show a 1s peak at 52.6 MJ/mol for one element and 39.6 MJ/mol for the other. Which has more protons?
+: The 52.6 MJ/mol element (oxygen, versus nitrogen). Greater nuclear charge holds the 1s electrons more tightly.
+
+??? Why does neon's spectrum have a 2p peak three times as tall as its 2s peak?
+: Neon is 1s² 2s² 2p⁶: six electrons in 2p versus two in 2s, a 3 : 1 ratio.
+
+## 1.7 Periodic Trends
+
+**Why it matters.** The periodic table is a map of electron configurations. Once you can explain trends with Coulomb's law, you can predict properties of elements you have never studied, and the exam asks you to *explain* trends, not just state them.
+
+**The two causes behind every trend:**
+1. **Distance (number of shells).** Going down a group adds a shell, so valence electrons are farther from the nucleus and better shielded: weaker attraction.
+2. **Effective nuclear charge.** Going across a period adds protons, but the added electrons go into the same shell and shield each other poorly. The core charge felt by valence electrons rises (for example, about +1 for Na and +7 for Cl), so attraction grows and the atom shrinks.
+
+!fig ap-chem/shell-na-cl.svg | Sodium and chlorine both have valence electrons in the third shell, but chlorine's valence electrons feel a core charge of about +7 versus +1 for sodium. That difference explains chlorine's smaller radius and higher ionization energy. || Two shell diagrams side by side: sodium with a +11 nucleus, shells of 2, 8 and 1 electrons; chlorine with a +17 nucleus and shells of 2, 8 and 7 electrons; each labeled with its core charge. || 440x285 || Original diagram by PolyFive. Shell model, not to scale.
+
+| Property | Across a period (left → right) | Down a group | Coulombic reason |
 |---|---|---|---|
-| Atomic radius | Decreases | Increases | Across: more protons in the same shell give greater effective nuclear charge. Down: more shells mean greater distance and more shielding |
-| Ionization energy | Increases | Decreases | Stronger attraction for valence electrons |
-| Electronegativity | Increases (F is the highest) | Decreases | Same as above |
-| Electron affinity | Generally more exothermic | Less exothermic | Same as above |
+| Atomic radius | Decreases | Increases | Across: more protons, same shell, greater Z_eff. Down: more shells |
+| First ionization energy | Increases (with small exceptions) | Decreases | Valence electrons held more tightly across; farther away down |
+| Electronegativity | Increases (F is highest) | Decreases | Stronger attraction for bonding electrons |
+| Electron affinity | Generally more energy released | Generally less released | Added electron is attracted more strongly across a period |
 
-- **Ionic radius**: cations are *smaller* than their atoms (they lose a shell or electron repulsion). Anions are *larger* (extra electron–electron repulsion).
-- **Isoelectronic species** have the same number of electrons, so the one with more protons is smaller: O²⁻ > F⁻ > Na⁺ > Mg²⁺.
-- **Successive ionization energies** jump hugely when an electron is removed from a **core** shell. Mg: IE₁ 738, IE₂ 1451, IE₃ 7733 kJ/mol. The jump after the second electron shows Mg has 2 valence electrons.
-- **Exceptions**: IE(O) < IE(N), because oxygen's paired 2p electron feels extra repulsion. IE(B) < IE(Be), because the 2p electron is higher in energy and shielded by the 2s.
+!fig ap-chem/ie-trend.svg | First ionization energies of hydrogen through calcium. The pattern repeats each period: a low value at each alkali metal and a high value at each noble gas. || Line graph of first ionization energy in kilojoules per mole against atomic number 1 to 20: peaks at helium 2372, neon 2081 and argon 1521; minima at lithium 520, sodium 496 and potassium 419; small dips at boron, oxygen, aluminum and sulfur. || 440x290 || Original diagram by PolyFive. Data: NIST atomic spectra database values, rounded.
 
-> [!warn] Pitfall: name the cause
-> "Shielding increases across a period" is **wrong**. Across a period, the electrons are added to the same shell, so shielding is roughly constant. Effective nuclear charge rises because the *number of protons* rises.
+**The two small exceptions in ionization energy (and why):**
+- **B < Be and Al < Mg:** the electron removed from B comes from a 2p subshell, which is higher in energy and slightly shielded by the 2s electrons.
+- **O < N and S < P:** oxygen's fourth 2p electron must pair in an occupied orbital; electron–electron repulsion makes it easier to remove.
 
-## Valence electrons and ions
-Main-group elements form ions to reach a noble-gas configuration: group 1 → +1, group 2 → +2, group 16 → −2, group 17 → −1. Valence electrons determine reactivity and bonding.
+**Successive ionization energies** rise steadily as electrons are removed (the remaining electrons feel more net positive charge) and **jump** when the next electron comes from a core shell.
 
-??? Why is the second ionization energy of Na much greater than its first?
-: The second electron must come from the 2p subshell, a core shell much closer to the nucleus and far less shielded. It feels a much stronger Coulombic attraction.
+!fig ap-chem/mg-successive-ie.svg | Successive ionization energies of magnesium. The jump between the second and third ionization energies shows that magnesium has two valence electrons. || Bar graph on a log scale: IE1 738, IE2 1,451, IE3 7,733, IE4 10,543 and IE5 13,630 kilojoules per mole; the first two bars are blue (valence) and the last three orange (core). || 440x290 || Original diagram by PolyFive. Data: NIST, rounded.
 
-??? Order by radius: S²⁻, Cl⁻, K⁺, Ca²⁺.
-: S²⁻ > Cl⁻ > K⁺ > Ca²⁺. All four have 18 electrons; more protons pull the same electron cloud in tighter.
+**Ionic radius:** cations are smaller than their parent atoms (they lose their outer shell, or the remaining electrons repel each other less); anions are larger (added electron–electron repulsion with the same nuclear charge). In an **isoelectronic series**, the species with more protons is smaller.
 
-??? A PES peak for 1s appears at a higher binding energy for element X than for element Y. Which has more protons?
-: X. A larger nuclear charge holds the 1s electrons more tightly.
+!fig ap-chem/isoelectronic.svg | Five ions with 10 electrons each, drawn to scale. Radius falls steadily as nuclear charge rises from 8 to 13. || Five circles shrinking from left to right: O2− 140 picometers, F− 133, Na+ 102, Mg2+ 72 and Al3+ 53.5, with proton counts 8 to 13. || 440x270 || Original diagram by PolyFive. Radii: Shannon (1976) ionic radii, coordination number 6.
+
+> [!example] Explaining a trend the way the exam expects
+> **Asked:** explain why the first ionization energy of chlorine (1251 kJ/mol) is greater than that of sulfur (1000 kJ/mol).
+> **Answer:** Chlorine has 17 protons and sulfur 16. Their valence electrons are in the same shell (n = 3), at a similar distance from the nucleus and shielded by the same 10 core electrons. Chlorine's valence electrons therefore feel a greater effective nuclear charge, so by Coulomb's law they are attracted more strongly and more energy is needed to remove one.
+> **Why this earns the point:** it names the particle-level cause (more protons, same shell, same shielding) and links it to Coulombic attraction. "Chlorine is farther right" only restates the trend.
+
+> [!example] Using successive ionization energies
+> **Given:** an element's first four ionization energies are 578, 1817, 2745 and 11,577 kJ/mol. **Asked:** its group.
+> **Method:** look for the largest jump: IE₄ ÷ IE₃ = 11,577 ÷ 2745 ≈ 4.2, much larger than any other ratio (IE₂/IE₁ ≈ 3.1, IE₃/IE₂ ≈ 1.5).
+> **Answer:** three valence electrons, so group 13 (this is aluminum).
+
+> [!warn] Common confusions
+> - "Shielding increases across a period" is **wrong**; electrons are added to the same shell, so core shielding stays about the same while the proton count rises.
+> - "Atoms want a full octet" is not an explanation. Explain with charge and distance.
+> - Larger atoms have **lower** ionization energy and **lower** electronegativity.
+
+> [!tip] Exam angle
+> Trend questions on free response usually require **both** factors: compare the number of protons (or core charge) *and* the distance or shell, then connect them to Coulombic attraction. Answers that mention only one factor typically earn partial credit at best.
+
+??? Which is larger, K or K⁺? Explain.
+: K. Removing the 4s electron empties the fourth shell, so K⁺ has its outermost electrons in the third shell, closer to the nucleus.
+
+??? Rank by radius: Ca²⁺, Cl⁻, K⁺, S²⁻.
+: S²⁻ > Cl⁻ > K⁺ > Ca²⁺. All have 18 electrons; more protons (16, 17, 19, 20) pull the same electron cloud in more tightly.
+
+??? Why is the second ionization energy of sodium about nine times its first?
+: The second electron comes from the 2p subshell, a core shell much closer to the nucleus that feels a far larger effective nuclear charge.
+
+## 1.8 Valence Electrons and Ionic Compounds
+
+**Why it matters.** Elements in a column have the same valence electron configuration, so they react in the same ways and form analogous compounds. That pattern, first used by Mendeleev to predict undiscovered elements, lets you predict formulas you have never seen.
+
+- **Main-group ion charges** follow the number of valence electrons: group 1 forms +1 ions, group 2 forms +2, aluminum +3; group 15 nonmetals −3, group 16 −2, group 17 −1. Noble gases rarely form compounds.
+- Metals (low ionization energy) lose electrons; nonmetals (high electron affinity and electronegativity) gain them. Ionic bonds form between elements that differ greatly in electronegativity.
+- **Analogous compounds:** because Na and K are in the same group, if sodium forms Na₂O, potassium forms K₂O; if CaCl₂ exists, SrBr₂ is predicted.
+- **Reactivity trends:** alkali metals become more reactive down the group (valence electron easier to remove); halogens become less reactive down the group (weaker attraction for an added electron).
+- Transition metals often form several ions (Fe²⁺ and Fe³⁺), so their charges come from the compound's formula or name, not from the table alone.
+
+!fig ap-chem/ptable-blocks.svg | Typical charges of main-group ions follow the column. The s, p and d blocks show which subshell is being filled. || Periodic table outline for periods 1 to 4 colored by block, with typical ion charges +1, +2, +3, −3, −2, −1 and 0 written above groups 1, 2, 13, 15, 16, 17 and 18. || 440x250 || Original diagram by PolyFive.
+
+> [!example] Predicting a formula from ion charges
+> **Asked:** the formula of the compound of aluminum and oxygen.
+> **Method:** Al forms Al³⁺ (three valence electrons) and O forms O²⁻. The total charge must be zero; the lowest common multiple of 3 and 2 is 6.
+> $$ 2(+3) + 3(-2) & = 0 \Rightarrow \ce{Al2O3}
+> **Answer:** Al₂O₃. **Check:** 2 × (+3) = +6 and 3 × (−2) = −6. ✓
+
+> [!example] Predicting by analogy
+> **Given:** magnesium nitride is Mg₃N₂. **Asked:** the formula of calcium phosphide.
+> **Answer:** Ca₃P₂. Ca is in the same group as Mg (+2) and P is in the same group as N (−3), so the same 3 : 2 ratio balances the charges.
+
+> [!warn] Common confusion
+> Ion charges come from *electron* counts, but the formula unit must be neutral overall. Writing AlO (charges +3 and −2) leaves a net charge of +1.
+
+??? Predict the formula of the ionic compound formed by strontium and fluorine.
+: SrF₂. Strontium (group 2) forms Sr²⁺ and fluorine forms F⁻; two F⁻ balance one Sr²⁺.
+
+??? Why does potassium react with water more vigorously than sodium?
+: Potassium's valence electron is in the fourth shell, farther from the nucleus and better shielded, so it has a lower ionization energy and is lost more easily.
+
+## Unit 1 review
+
+**Review checklist.** Can you:
+- convert among mass, moles and particles with units on every number?
+- calculate an average atomic mass from a mass spectrum, and an abundance from an average?
+- find an empirical formula, a molecular formula and a hydrate formula?
+- use elemental analysis to find the purity of a mixture?
+- write configurations for atoms and ions, including transition-metal cations?
+- identify an element and compare elements from PES spectra?
+- explain each periodic trend with protons, shells, shielding and Coulomb's law?
+- predict ion charges and formulas of ionic compounds, including by analogy?
+
+**Last-minute review.**
+- n = m/M; particles = n × N_A; N_A = 6.022 × 10²³ mol⁻¹.
+- Average atomic mass = Σ(mass × fraction). Empirical formula: grams → moles → divide by smallest.
+- PES: one peak per subshell; height = number of electrons; farther left (higher binding energy) = closer to the nucleus.
+- Transition metals lose 4s before 3d.
+- Across a period: more protons, same shell → smaller, higher IE and EN. Down a group: more shells → larger, lower IE and EN.
+- Successive IE jump = start of the core; the number of electrons before the jump = number of valence electrons.
+
+**Connections.** Coulomb's law returns in Unit 2 (bond strength and lattice energy), Unit 3 (intermolecular forces) and Unit 8 (acid strength). Moles are the language of every later calculation. Photon energies (E = hν) for PES connect to spectroscopy in Unit 3.
+
+**Practice.** Use *Practice → AP Chemistry → Unit 1* for the unit quiz, or the flashcards for this unit.
+
+**Sources.** College Board, *AP Chemistry Course and Exam Description* (Fall 2024), Unit 1 (topic list, learning objectives and exclusions; paraphrased). OpenStax, *Chemistry 2e*, chapters 2, 3 and 6 (CC BY 4.0). Ionization energies: NIST Atomic Spectra Database. Isotopic abundances: IUPAC Commission on Isotopic Abundances and Atomic Weights. Ionic radii: R. D. Shannon, *Acta Crystallographica* A32 (1976). PES binding energies are approximate values from published photoelectron data, used for illustration.
 
 # Unit 2 — Compound Structure and Properties
 

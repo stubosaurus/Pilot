@@ -39,7 +39,7 @@
     while (i < src.length) {
       const c = src[i];
       if (c === '\\') {
-        const m = src.slice(i).match(/^\\([A-Za-z]+|.)/); i += m[0].length; const n = m[1];
+        const m = src.slice(i).match(/^\\([A-Za-z]+|.)/); if (!m) { i++; continue; } i += m[0].length; const n = m[1];
         if (/^[A-Za-z]+$/.test(n) && src[i] === ' ' && n in SYM) i++; // like TeX, a space after a symbol command is not printed
         if (n === 'frac' || n === 'dfrac' || n === 'tfrac') { const a = P(group()), b = P(group()); out += plain ? `(${a})/(${b})` : `<span class="mfrac"><span class="mn">${a}</span><span class="sr-only"> divided by </span><span class="md">${b}</span></span>`; }
         else if (n === 'sqrt') { const a = P(group()); out += plain ? `√(${a})` : `<span class="msqrt"><span aria-hidden="true">√</span><span class="sr-only">square root of </span><span class="mrad">${a}</span></span>`; }
