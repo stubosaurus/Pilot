@@ -7,7 +7,7 @@ const Q = QUESTIONS.filter(q => q.c === 'ap-stats' && !q.retired && q.type === '
 const counts = [11, 6, 9, 7, 3]; // + 3 + 3 set items = 42, close to the CED unit weights
 const spread = (xs, n, k) => Array.from({ length: n }, (_, i) => xs[(Math.floor(i * xs.length / n) + k) % xs.length]);
 const sets = [[['sta2-m021', 'sta2-m022', 'sta2-m023'], ['sta5-m023', 'sta5-m024', 'sta5-m025']], [['sta2-m001', 'sta2-m002', 'sta2-m003'], ['sta5-m042', 'sta5-m043', 'sta5-m044']]];
-const frqs = [['sta1-f01', 'sta5-f01', 'sta3-f01', 'sta2-f01'], ['sta1-f02', 'sta1-f03', 'sta4-f01', 'sta3-f02']];
+const frqs = [['sta1-f01', 'sta5-f01', 'sta3-f01', 'sta2-f01'], ['sta1-f02', 'sta1-f03', 'sta4-f01', 'sta3-f02']]; // sta1-f04, sta2-f02, sta4-f02, sta4-f03: practice only
 const out = [0, 1].map(k => ({ id: 'ap-stats-' + (k + 1), course: 'ap-stats', title: 'AP Statistics: full-length practice exam ' + (k + 1), time: 180,
   mcq: counts.flatMap((n, u) => [...spread(Q.filter(q => q.u === u).map(q => q.id), n, k), ...(u === 1 ? sets[k][0] : u === 4 ? sets[k][1] : [])]), frq: frqs[k],
   note: '42 multiple choice (90 min), 4 free-response questions (90 min): Practices 1-2, Practices 3-4, inference, Practices 2-4' }));

@@ -74,7 +74,7 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 |---|---|---|
 | Intro and Units 1–5 | reviewed line by line (2026-12-11, AI-assisted) | Every worked number recomputed by script (descriptive statistics, binomial, normal, Bayes, one- and two-proportion z, chi-square, one-sample, paired and two-sample t with Welch df, regression fit, r, residuals); all correct. Exam format matches docs/stats-plan.md (read from the Fall 2026 CED). Fixed: two-sample shape and sample-data conditions now stated per sample, as in the CED (4.6, 4.7) |
 | All 221 MCQ/numeric keys | verified (2026-12-11) | Every stem checked against its key and stimulus; no wrong keys |
-| All 8 FRQs | verified (2026-12-11) | Rubric numbers match stimuli (z −1.84, p 0.033; t 2.06, df 46.9, p 0.023; z 2.43, p 0.0075; binomial 0.358, 0.264; residual 2.3; fences 67 and 5.5/41.5) |
+| All 12 FRQs | verified (2026-12-11; 4 added that day, numbers computed by script) | Rubric numbers match stimuli (z −1.84, p 0.033; t 2.06, df 46.9, p 0.023; z 2.43, p 0.0075; binomial 0.358, 0.264; residual 2.3; fences 67 and 5.5/41.5) |
 | Near-duplicate pairs (3 at >= 0.5) | reviewed | Different questions; kept |
 
 ## Unresolved

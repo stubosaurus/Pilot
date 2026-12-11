@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-11 Stats: 4 FRQs added, one per type (observational study versus experiment; two-way table and independence; paired t-interval; normal and sampling distribution of x-bar), now 3 per type (12). Every number computed with scipy (paired interval (0.023, 0.105); 0.202, 0.048, 0.0098). Practice only; exams unchanged. Verified: check.js, stats-status.
 - 2026-12-11 Home: APUSH, Psych, Macro and Stats listed first as "Full draft" instead of "Early draft"; draft note says "not reviewed by a subject expert". Deep Playwright smoke run (all 12 courses: every quiz answered and submitted, every exam, FRQ sets, card decks, 25 unlimited questions, archive reviews): 0 errors. Verified: check.js, browser-check.
 - 2026-12-11 Bug: APUSH quizzes and exams crashed (stimHTML TypeError) whenever one of 6 table stimuli stored as a markdown table in `text` was drawn; renderer now parses pipe tables, and check.js fails on a table stimulus with no rows. Found by a new cross-course Playwright smoke run (Stats, Psych, Macro, APUSH: course, every guide unit and card deck, quiz, FRQ, exam 1; 0 errors after fix).
 - 2026-12-11 Stats AI-assisted review: intro and Units 1–5 read line by line, every worked number recomputed by script; all 221 MCQ keys and 8 FRQs verified; two-sample conditions stated per sample (4.6, 4.7). Verified: check.js, guide-lint ap-stats 0 errors, stats-status 0 short, near-dupes 3 pairs reviewed.
