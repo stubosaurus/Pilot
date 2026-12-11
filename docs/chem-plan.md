@@ -58,6 +58,7 @@ College Board AP Chemistry CED (Fall 2024), equation sheet (2025), CED clarifica
 - Review resources in outro.md: equation reference (sheet versus memorize), method selection, lab review, misconceptions, math skills, cumulative review, review tables.
 - User-controlled interactive visuals; blurb with real counts; browser-check, flow-check, independent QA pass, screenshots, final report.
 - 2026-12-11: Unit 6 guide rewritten (9 topics, 14 worked examples, method table, review) with 8 diagrams; lint 0 errors (Unit 6 warnings are intentional parallel lines); 390 px overflow 0.
-- 2026-12-11: Unit 7 guide rewritten (14 topics, 18 worked examples, review) with 8 diagrams; lint 0 errors; 390 px overflow 0.
+- 2026-12-11: Unit 7 guide rewritten (12 topics; 7.13–7.14 later moved to 8.11 and 9.6, 18 worked examples, review) with 8 diagrams; lint 0 errors; 390 px overflow 0.
 - 2026-12-11: Unit 8 guide rewritten (10 topics, 20 worked examples, method table, review) with 8 diagrams (titration curves computed from the charge balance); lint 0 errors; 390 px overflow 0.
 - 2026-12-11: Unit 9 guide rewritten (9.1–9.11, 13 worked examples, 9 diagrams in tools/chem-dia/u9.js); 7.13/7.14 renumbered to 8.11 and 9.6 per CED. All 9 unit guides drafted (~59.9k words). Lint 0 errors; check.js passed; no raw TeX or overflow at 1280/390 on Units 6–9.
+- 2026-12-11: outro.md course review written (equation reference provided vs derived, cross-course method table, math skills, lab review with error analysis, misconceptions, reference tables, 10 mixed self-tests). Guide ~62.4k words; lint 0 errors; check.js passed. Remaining review-resource gap: a longer cumulative review set (planned with the question banks).
