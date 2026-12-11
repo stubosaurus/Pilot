@@ -93,11 +93,12 @@ Psychologists no longer ask whether a trait is caused by **nature** (genes) **or
 | **Twins reared apart** | Identical twins separated early share genes but not homes | Similarities that appear despite different homes suggest genetic influence |
 | **Family studies** | Compare risk among relatives of different closeness | Higher risk in closer relatives fits, but does not prove, genetic influence (families share environments too) |
 
-**Heritability** is the proportion of *variation among individuals in a group* that can be attributed to genetic differences. Three cautions are tested often:
+**Heritability** is the proportion of *variation among individuals in a group* that can be attributed to genetic differences. Four cautions are tested often:
 
 - Heritability describes **groups, not individuals**. A heritability of 0.5 for height does not mean half of your height comes from your genes.
 - Heritability **depends on the environment**. If everyone grows up in very similar conditions, environmental differences shrink, so the share of variation linked to genes rises.
 - High heritability does **not** mean a trait cannot change. Height is highly heritable, yet average height rose across the twentieth century as nutrition improved.
+- Heritability **within** groups says nothing about differences **between** groups. Plant seeds from one genetically mixed bag in two pots, one with rich soil and one with poor soil. Within each pot, height differences reflect the seeds' genes; the difference between the two pots' averages is caused entirely by the soil.
 
 **Misusing heredity research.** In the early twentieth century, the **eugenics** movement claimed that traits such as intelligence and "moral character" were fixed by heredity and used that claim to justify immigration restrictions and the forced sterilization of tens of thousands of Americans. The movement misread both genetics and the evidence, ignoring environmental causes, and it is a standing warning against treating a heritability estimate as a verdict on a person or a group.
 
@@ -192,7 +193,7 @@ The **neuron** is the basic cell of the nervous system. **Glial cells** support 
 
 **Drugs and the synapse.** An **agonist** mimics or increases a neurotransmitter's effect. An **antagonist** blocks it. A **reuptake inhibitor** keeps neurotransmitter in the synapse longer (SSRIs do this for serotonin). Psychoactive drug categories:
 
-- **Depressants** slow neural activity: **alcohol**, barbiturates and **opioids** (which mimic endorphins).
+- **Depressants** slow neural activity: **alcohol**, barbiturates and benzodiazepines (which enhance GABA). **Opioids** (heroin, morphine, fentanyl) also depress neural activity and are often listed as their own category; they mimic endorphins, relieve pain and suppress breathing, which is why overdoses can be fatal.
 - **Stimulants** speed it up: **caffeine**, **nicotine**, **cocaine**, **amphetamines**.
 - **Hallucinogens** distort perception: **LSD**, **marijuana** (THC; its effects are mixed).
 - Repeated use can cause **tolerance** (more drug needed for the same effect), **dependence** and **withdrawal** (uncomfortable symptoms when use stops). **Addiction** (substance use disorder) is compulsive use that continues despite harm.
@@ -282,7 +283,7 @@ The **neuron** is the basic cell of the nervous system. **Glial cells** support 
 
 **Sleep hygiene** refers to habits that improve sleep: a regular schedule, avoiding caffeine late in the day, limiting bright screens before bed and keeping the bedroom dark and cool. Because light suppresses melatonin, bright evening light can delay sleep onset.
 
-**Dream theories**: Freud's **wish fulfillment** (manifest vs. latent content); **information processing** (dreams help sort memories); **activation-synthesis** (the brain makes sense of random neural activity).
+**Dream theories**: Freud's **wish fulfillment** (the remembered **manifest content** disguises hidden **latent content**) has little scientific support because its interpretations cannot be tested. The **information-processing** (memory consolidation) view is supported by studies in which sleep, especially after learning, improves later recall. **Activation-synthesis** holds that the brain builds a story from random brainstem activity during REM, which fits the bizarre, emotional quality of dreams but not their links to a person's concerns.
 
 ??? A person is very hard to wake and is confused when finally awakened. Which stage were they most likely in?
 : N3 (deep, slow-wave sleep).
@@ -384,6 +385,7 @@ Unit 2 follows information from the moment it reaches the senses to the moment i
 
 - **Representativeness heuristic**: judging likelihood by how well something matches a prototype, while ignoring base rates. Assuming a quiet, tidy person is a librarian rather than a salesperson, even though salespeople are far more numerous.
 - **Availability heuristic**: judging likelihood by how easily examples come to mind. After news coverage of a plane crash, people overestimate the risk of flying.
+- **Anchoring**: relying too heavily on the first number or piece of information offered. Shoppers who see a high "original price" judge a sale price as a bargain.
 - **Overconfidence**: being more confident than accurate.
 - **Belief perseverance**: clinging to beliefs after the evidence for them has been discredited.
 - **Framing**: the way an issue is posed changes decisions. A surgery with a "90 percent survival rate" is chosen more often than one with a "10 percent death rate."
@@ -745,12 +747,12 @@ Mary Ainsworth's **Strange Situation** observes how infants react when a caregiv
 
 | Attachment style | Infant's behavior | Typical caregiving pattern |
 |---|---|---|
-| **Secure** | Explores with caregiver present, is distressed when she leaves, seeks and is comforted by her return | Sensitive and responsive |
+| **Secure** | Explores with the caregiver present, is distressed when the caregiver leaves, seeks and is comforted by the caregiver's return | Sensitive and responsive |
 | **Insecure-avoidant** | Shows little distress on separation and ignores the caregiver's return | Often unresponsive or rejecting |
 | **Insecure-anxious (ambivalent)** | Very distressed on separation; clingy yet angry or hard to soothe on return | Inconsistent |
 | **Disorganized** | Confused or contradictory behavior, such as freezing | Often associated with frightening or abusive care |
 
-Secure attachment is associated with better social relationships later in life, though later experiences also matter. **Temperament**, a person's characteristic emotional reactivity and intensity, is visible from infancy. Thomas and Chess described **easy**, **difficult** and **slow-to-warm-up** infants. Temperament is partly heritable and shapes how caregivers respond.
+Securely attached infants also use the caregiver as a guide: in **social referencing**, an infant facing something uncertain, such as a stranger or a visual cliff, looks at the caregiver's face and approaches or avoids depending on whether the caregiver looks calm or afraid. Secure attachment is associated with better social relationships later in life, though later experiences also matter. **Temperament**, a person's characteristic emotional reactivity and intensity, is visible from infancy. Thomas and Chess described **easy**, **difficult** and **slow-to-warm-up** infants. Temperament is partly heritable and shapes how caregivers respond.
 
 **Parenting styles** (Diana Baumrind) differ in demands and responsiveness:
 
@@ -873,7 +875,7 @@ Bandura identified the steps needed for observational learning: **attention** to
 - **Latent learning**: Edward Tolman found that rats allowed to explore a maze without reward later ran it as well as rats rewarded all along once a reward was introduced. They had formed a **cognitive map**, a mental representation of the layout, that showed up only when there was a reason to use it.
 - **Insight learning**: Wolfgang Köhler observed chimpanzees suddenly solving problems, such as stacking boxes to reach bananas, without trial and error.
 - **Expectations**: in classical conditioning, a CS that reliably predicts the UCS produces stronger conditioning than one that only sometimes does, which suggests the animal learns how likely the UCS is.
-- **Intrinsic vs. extrinsic motivation**: rewards for an already-enjoyable activity can sometimes reduce intrinsic interest, especially when the rewards feel controlling (related to motivation in Unit 4).
+- **Intrinsic vs. extrinsic motivation**: promised rewards for an already-enjoyable activity can reduce intrinsic interest, especially when the rewards feel controlling. This **overjustification effect** was shown when preschoolers who expected a reward for drawing later chose to draw less during free play than children who expected none (related to motivation in Unit 4).
 
 **Neurological factors**: learning depends on changes in synapses, including long-term potentiation (Unit 2). The brain's dopamine-based reward pathways respond to reinforcers and to signals that predict them, which helps explain why cues associated with rewards (such as notification sounds) become so powerful.
 
@@ -957,6 +959,8 @@ Compliance strategies use our tendency to stay consistent:
 ## 4.3 Psychology of Social Situations
 
 **Conformity** is adjusting behavior or thinking to match a group standard. In Solomon Asch's studies, participants judged which of three lines matched a standard line after hearing several confederates give the same obviously wrong answer. Participants conformed on about a third of these critical trials, and most conformed at least once. Conformity increases when the group is unanimous, when people feel insecure or must respond publicly, and in cultures that emphasize group harmony; one dissenter sharply reduces it.
+
+**Social norms** are a group's understood rules for expected behavior, and a **social role** is the set of norms attached to a position, such as teacher, nurse or team captain. Taking on a role tends to shape behavior and, over time, attitudes; the Stanford Prison Experiment is often cited for this but is now criticized for coaching guards, so treat it as a cautionary example.
 
 Two reasons for conformity: **normative social influence** (going along to gain approval or avoid rejection) and **informational social influence** (accepting others' opinions as evidence about reality, especially in unclear situations).
 
@@ -1222,7 +1226,7 @@ The course focuses on several major DSM categories. Learn each by its defining s
 
 **Depressive disorders**: **Major depressive disorder** involves at least two weeks of depressed mood or loss of interest or pleasure, along with symptoms such as changes in sleep and appetite, fatigue, feelings of worthlessness and difficulty concentrating. **Persistent depressive disorder** is a milder but chronic depressed mood lasting at least two years.
 
-**Bipolar disorders** involve alternating episodes of depression and **mania**, a state of elevated or irritable mood, high energy, reduced need for sleep, rapid speech and risky behavior. Bipolar I involves full manic episodes; bipolar II involves hypomanic (milder) episodes and major depressive episodes.
+**Bipolar disorders** involve episodes of **mania**, a state of elevated or irritable mood, high energy, reduced need for sleep, rapid speech and risky behavior, usually alternating with episodes of depression. Bipolar I requires at least one full manic episode (depressive episodes are common but not required for the diagnosis); bipolar II requires at least one hypomanic (milder) episode and at least one major depressive episode.
 
 **Anxiety disorders** involve excessive fear and anxiety:
 
@@ -1314,7 +1318,6 @@ Combining medication with psychotherapy is often more effective than either alon
 | Piaget | Cognitive development stages |
 | Vygotsky | Zone of proximal development; scaffolding |
 | Erikson | Psychosocial stages |
-| Kohlberg | Moral development |
 | Harlow | Contact comfort in monkeys |
 | Ainsworth | Strange Situation; attachment styles |
 | Baumrind | Parenting styles |

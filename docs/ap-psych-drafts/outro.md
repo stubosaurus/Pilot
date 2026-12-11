@@ -19,7 +19,6 @@
 | Piaget | Cognitive development stages |
 | Vygotsky | Zone of proximal development; scaffolding |
 | Erikson | Psychosocial stages |
-| Kohlberg | Moral development |
 | Harlow | Contact comfort in monkeys |
 | Ainsworth | Strange Situation; attachment styles |
 | Baumrind | Parenting styles |

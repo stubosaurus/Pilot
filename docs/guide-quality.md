@@ -64,9 +64,12 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | Research methods: Ethics | expanded | APA code, IRB risk-benefit review, each principle defined, deception conditions, animal-care committees, historical cases, exam tip |
 | 14 randomly sampled MCQs (all units) | verified | Keys and distractors correct |
 | Social psychology (Asch, Milgram, bystander) | reviewed | Figures correct (about a third; 65 percent) |
-| Remaining topics | lint only | Full line-by-line read pending |
+| All 5 units, intro, outro | reviewed line by line (2026-12-11, AI-assisted) | Fixes: bipolar I/II criteria (depression not required for bipolar I); dangling "seeds example" cross-reference (example added to 1.1); orphan Kohlberg row removed from outro (not in 2024 CED or guide); opioids noted as often a separate category; dream theories now carry their evidence; 1 gendered caregiver pronoun; psy3-m076 "US" changed to "UCS" for consistency |
+| All 349 MCQ keys | verified (2026-12-11) | Every stem checked against its key; no wrong keys |
+| All 20 FRQs | verified (2026-12-11) | Every rubric figure matches its stimulus; 4 rubric concepts not taught in the guide (overjustification, anchoring, social referencing, social roles) added to the guide; "self-perception" dropped from psy4-f01 |
 
 ## Unresolved
 - APUSH: AI-assisted line-by-line review complete for all nine units (Units 4–6 by 2026-12-10, 1–3 and 7–9 on 2026-12-11). Three quotations (Garrison 1831, Carnegie 1889, Anti-Imperialist platform 1899) remain flagged for human checking (docs/apush-unverified-quotes.md). Remaining: human subject-expert review. - Macro: AI-assisted review complete (all units, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
-- Psych and Bio line-by-line reads in progress.
+- Psych: AI-assisted review complete (all units, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
+- Bio line-by-line read in progress.
 - No human subject expert has reviewed any guide; courses stay `draft` (Bio is `ready` by earlier owner decision).
