@@ -7,13 +7,13 @@ const qCount = id => QUESTIONS.filter(q => q.c === id && !q.retired).length;
 // ---------- reusable components ----------
 const meter = (p, label) => `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="${esc(label)}"><i style="width:${p}%"></i></div>`;
 const mastery = s => !s || s.a < 5 ? ['Not enough answers yet', 'muted'] : pct(s.c, s.a) >= 85 ? ['Strong', 'good'] : pct(s.c, s.a) >= 60 ? ['Developing', 'warnc'] : ['Needs review', 'bad'];
-const draftNote = '<p class="note-draft">Early draft. This course has not been reviewed yet, so check facts against official College Board materials.</p>';
+const draftNote = '<p class="note-draft">Draft. This course has not been reviewed by a subject expert yet, so check facts against official College Board materials.</p>';
 
 // ---------- home ----------
 const kpis = rows => `<dl class="kpis">${rows.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const exams = c => (window.EXAMS || []).filter(x => x.course === c);
 R.home = () => {
-  const bio = courseById('ap-bio'), us = S().units['ap-bio'] || {}, others = COURSES.filter(c => c.status !== 'ready'), started = !!S().courses['ap-bio'];
+  const bio = courseById('ap-bio'), us = S().units['ap-bio'] || {}, others = COURSES.filter(c => c.status !== 'ready').sort((x, y) => !!y.files - !!x.files), started = !!S().courses['ap-bio'];
   app.innerHTML = `<section class="hero" aria-labelledby="ht">
     <div><h1 id="ht">AP study guides that explain, and practice that <em>sticks</em></h1>
     <p class="lead">Guides organized by the official course framework, exam-style questions with full explanations, and unit-by-unit tracking. Free, with no account.</p>
@@ -27,8 +27,8 @@ R.home = () => {
     <div>${ic('book')}<h3>Read a unit</h3><p>Each AP Biology unit page covers every topic in the framework with labeled diagrams, worked examples, common mistakes, and self-check questions.</p></div>
     <div>${ic('target')}<h3>Practice</h3><p>Take a unit quiz, a full-length timed exam, or answer one question at a time. Every answer has an explanation, and free-response questions come with rubrics.</p></div>
     <div>${ic('chart')}<h3>Track progress</h3><p>See accuracy for each unit so you know what to review next. Your progress stays in your browser.</p></div></div></section>
-  <section aria-labelledby="dv"><div class="shead"><h2 id="dv">More courses in development</h2><span class="small muted">Early drafts, finished one course at a time</span></div>
-    <ul class="plain cgrid2">${others.map(c => `<li><a class="card ccard" href="#/course/${c.id}"><b>${esc(c.name)}</b><span class="small muted">Early draft</span></a></li>`).join('')}</ul></section>
+  <section aria-labelledby="dv"><div class="shead"><h2 id="dv">More courses in development</h2><span class="small muted">Not yet reviewed by a subject expert</span></div>
+    <ul class="plain cgrid2">${others.map(c => `<li><a class="card ccard" href="#/course/${c.id}"><b>${esc(c.name)}</b><span class="small muted">${c.files ? 'Full draft, awaiting expert review' : 'Early draft'}</span></a></li>`).join('')}</ul></section>
   <section class="privacy" aria-labelledby="pv">${ic('shield')}<div><h2 id="pv">Private by design</h2><p>No sign-up, ads, analytics, or cookies, and ${esc(BRAND.name)} never asks for a school login. <a class="link" href="#/legal/privacy">Read the privacy policy</a>.</p>
   <p class="small muted" style="margin:0">Practice scores are for studying only and do not predict your AP score.</p></div></section>`;
 };

@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-11 Home: APUSH, Psych, Macro and Stats listed first as "Full draft, awaiting expert review" instead of "Early draft"; draft note says "not reviewed by a subject expert". Deep Playwright smoke run (all 12 courses: every quiz answered and submitted, every exam, FRQ sets, card decks, 25 unlimited questions, archive reviews): 0 errors. Verified: check.js, browser-check.
 - 2026-12-11 Bug: APUSH quizzes and exams crashed (stimHTML TypeError) whenever one of 6 table stimuli stored as a markdown table in `text` was drawn; renderer now parses pipe tables, and check.js fails on a table stimulus with no rows. Found by a new cross-course Playwright smoke run (Stats, Psych, Macro, APUSH: course, every guide unit and card deck, quiz, FRQ, exam 1; 0 errors after fix).
 - 2026-12-11 Stats AI-assisted review: intro and Units 1–5 read line by line, every worked number recomputed by script; all 221 MCQ keys and 8 FRQs verified; two-sample conditions stated per sample (4.6, 4.7). Verified: check.js, guide-lint ap-stats 0 errors, stats-status 0 short, near-dupes 3 pairs reviewed.
 - 2026-12-11 Bio AI-assisted review complete: whole guide read line by line with every worked number recomputed; all 186 MCQs and 14 numeric items verified; 4 fixes (oligomycin wording, Ras frequency range, Yellowstone cascade labeled as debated, lab-manual count). Verified: check.js, guide-lint (0 errors, 10 warnings unchanged).
