@@ -150,6 +150,27 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
     await go(p, '#/timeline/apush'); ok(await p.evaluate(() => { document.querySelectorAll('main details').forEach(d => d.open = true); return !/undefined|NaN|\[object/.test(document.querySelector('main').innerText); }), 'timeline renders without undefined or NaN');
     await p.close(); }
 
+  // 12. Student journey: continue studying, leaving a test in-app, unlimited reload, bookmarks, Bio section links.
+  { const p = await fresh();
+    await go(p, '#/'); ok(/How to start/.test(await p.locator('main').innerText()), 'new visitor home explains how to start');
+    ok(await p.locator('.gclist .gcourse').count() === 5 && await p.locator('.gunits a[href="#/guides/ap-bio?u=2"]').count() === 1, 'home lists 5 study guides with direct unit links');
+    await go(p, '#/guides/ap-bio?u=2'); await p.waitForTimeout(400); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(1200);
+    await go(p, '#/'); const href = await p.getByRole('link', { name: /Continue studying/ }).getAttribute('href');
+    ok(/^#\/guides\/ap-bio\?u=2&s=/.test(href), 'Continue studying opens the guide section last in view: ' + href);
+    await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).nth(1).click(); await p.waitForTimeout(300);
+    await p.locator('.q:has(.choice)').first().locator('.choice').nth(1).click(); await go(p, '#/dashboard');
+    ok(await p.locator('.resume').count() === 1, 'leaving a test inside the site shows the resume banner');
+    await p.locator('.resume').getByRole('button', { name: 'Resume' }).click(); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => Object.keys(A.test.ans).length) === 1, 'resume returns to the same test with the answer');
+    const [qid, a] = await p.evaluate(() => { const id = A.test.qids.find(i => QTOPIC[i] && QUESTIONS.find(q => q.id === i).type === 'mcq'); return [id, id && QUESTIONS.find(q => q.id === id).a]; });
+    await p.getByRole('button', { name: 'Submit test' }).click(); await p.getByRole('button', { name: 'Submit now' }).click(); await p.waitForTimeout(300);
+    if (qid) ok(await p.locator(`a[href*="&h="]`).count() > 0, 'Bio results link to a specific guide section');
+    await p.locator('.q').first().getByRole('button', { name: 'Bookmark this question' }).click(); await go(p, '#/bookmarks');
+    ok(await p.locator('.q').count() === 1 && /Show answer and explanation/.test(await p.locator('main').innerText()), 'bookmarks page lists the saved question with its answer');
+    await go(p, '#/practice'); await p.getByRole('button', { name: 'One at a time' }).click(); await p.waitForTimeout(300); await p.reload(); await p.waitForTimeout(700);
+    ok(/^#\/unlimited/.test(await p.evaluate(() => location.hash)) && await p.locator('.q').count() === 1, 'one-at-a-time practice survives a reload');
+    await p.close(); }
+
   // 10. An unfinished test survives a reload and can be resumed or discarded.
   { const p = await fresh();
     await go(p, '#/course/ap-bio'); await p.getByRole('button', { name: /^Quiz/ }).nth(1).click(); await p.waitForTimeout(300);

@@ -335,8 +335,8 @@ main>section+section{margin-top:56px}
 main{min-height:calc(100vh - 260px)}
 .supl{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.8125rem;font-weight:500;color:var(--muted)}
 .fig-full{display:inline-block;margin-left:8px;font-size:.8125rem;color:var(--acc)}
-@media(max-width:640px){.evf select,.evf input{min-width:0;flex:1 1 9.5rem}.evf input[type=search]{flex-basis:100%}}
+@media(max-width:640px){.evf .row{gap:8px}.evf .row>select,.evf .row>input{min-width:0;width:auto;flex:1 1 8rem}.evf .row>input[type=search]{flex-basis:100%}}
 .argq{margin:0;padding-left:1.25rem}.argq li{margin:0 0 4px}
 .evd a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
 main [id]{scroll-margin-top:calc(var(--hdr) + 16px)}main .q[id]{scroll-margin-top:calc(var(--hdr) + 88px)}
-.fig-full{padding:4px 0}.evcolnew>summary{min-height:32px;display:flex;align-items:center}.link-btn{min-height:24px}.cgrid .row a.link{display:inline-block;padding:2px 0}
+.fig-full{padding:4px 0}.evcolnew>summary{min-height:32px;padding:6px 0}.link-btn{min-height:24px}.cgrid .row a.link{display:inline-block;padding:2px 0}
