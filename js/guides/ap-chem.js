@@ -1482,84 +1482,462 @@ where A is absorbance (unitless), ε the molar absorptivity (a constant for the 
 
 # Unit 4 — Chemical Reactions
 
-## Physical versus chemical changes
-- **Physical changes** alter IMFs only: phase changes, dissolving.
-- **Chemical changes** break and form chemical bonds.
-- Dissolving an ionic salt is a gray area: ionic bonds break, but no new substance forms. The CED treats it as having both physical and chemical aspects.
+> [!key] Unit at a glance
+> **Exam weight:** 7–9% of the multiple-choice section (College Board CED, Fall 2024). Its skills (balanced equations, net ionic equations, stoichiometry and titration) appear in free-response questions from every later unit. **Reading time:** about 50 minutes. **Prerequisites:** Unit 1 (moles and molar mass), Unit 2 (ionic and covalent bonding), Unit 3 (molarity, gas laws, intermolecular forces).
+> **The big idea:** a chemical reaction rearranges atoms into new substances. Atoms are conserved, so a balanced equation is a counting rule: its coefficients give the mole ratios that connect any reactant to any product. Most AP reactions belong to three families: proton transfer (acid–base), electron transfer (redox) and ions combining into a solid (precipitation).
 
-## Net ionic equations
-1. Write the balanced molecular equation.
-2. Split **strong electrolytes** (soluble salts, strong acids, strong bases) into ions.
-3. Cancel the **spectator ions**.
+**Learning objectives (paraphrased from the CED):**
+- 4.1.A Identify evidence of physical and chemical changes.
+- 4.2.A Represent a change with a balanced molecular, complete ionic or net ionic equation.
+- 4.3.A Represent a reaction or physical process with a particle model consistent with the equation.
+- 4.4.A Explain how the macroscopic features of physical and chemical processes relate to the interactions that change.
+- 4.5.A Explain and calculate how amounts of reactants and products are related by a balanced equation, including gases and solutions.
+- 4.6.A Identify the equivalence point of a titration from the amounts of titrant and analyte.
+- 4.7.A Identify a reaction as acid–base, redox or precipitation.
+- 4.8.A Identify Brønsted–Lowry acids, bases and conjugate pairs from proton transfer.
+- 4.9.A Represent a redox reaction with balanced half-reactions.
 
-Must-know solubility rules:
-- **All Na⁺, K⁺, NH₄⁺, and NO₃⁻ salts are soluble.** That is all the AP exam requires; other solubility information will be given to you.
-- Strong acids: **HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄**.
-- Strong bases: **group 1 hydroxides**, plus Ca(OH)₂, Sr(OH)₂, and Ba(OH)₂.
+| Term | Meaning |
+|---|---|
+| Physical change | A change in form or state with no change in the identity (composition) of the substances |
+| Chemical change | A change that produces new substances by breaking and forming chemical bonds |
+| Spectator ion | An ion present in solution that is unchanged by the reaction and cancels from the net ionic equation |
+| Strong electrolyte | A substance that exists entirely as ions in water: soluble ionic compounds, strong acids, strong bases |
+| Limiting reactant | The reactant used up first; it sets the maximum amount of product |
+| Theoretical yield | The amount of product predicted from the limiting reactant |
+| Titrant / analyte | The solution of known concentration added from a buret / the substance whose amount is being found |
+| Equivalence point | The point at which the titrant added has exactly reacted with all of the analyte, by the mole ratio |
+| Endpoint | The observable change (usually an indicator's color) that signals the equivalence point |
+| Brønsted–Lowry acid / base | A proton (H⁺) donor / a proton acceptor |
+| Conjugate acid–base pair | Two species that differ by exactly one H⁺ |
+| Oxidation / reduction | Loss of electrons (oxidation number increases) / gain of electrons (oxidation number decreases) |
+| Half-reaction | The oxidation or the reduction part of a redox reaction written separately, with electrons shown |
 
-> [!example] Net ionic equation for a precipitation
-> AgNO₃(aq) is mixed with NaCl(aq).
+## 4.1 Introduction for Reactions
+
+**Why it matters.** Before a reaction can be written or calculated, it has to be recognized. The exam asks you to decide from observations whether a new substance formed, and to recognize that the usual clues are evidence, not proof.
+
+**Physical versus chemical change.** A *physical change* alters properties without changing composition: melting, boiling, dissolving, and mixing or separating substances. The particles before and after are the same particles. A *chemical change* turns substances into new substances with different compositions: the atoms end up in different combinations.
+
+**Evidence of a chemical change.** The CED lists the common signs:
+- heat or light is released (or heat is absorbed) beyond what mixing alone would explain;
+- a gas forms (bubbles when no liquid is boiling);
+- a precipitate forms (a solid appears when two solutions are mixed);
+- the color changes.
+
+**Each sign has a physical look-alike.** Boiling water bubbles; dissolving ammonium nitrate in a cold pack absorbs heat; dissolving blue copper(II) sulfate colors water; cooling a saturated solution can make crystals appear. The only conclusive test is whether a substance with a different composition is present, for example a gas with properties different from the reactants or a solid whose formula differs from both dissolved salts. On the exam, describe the observation *and* name the new substance it points to.
+
+!fig ap-chem/phys-chem-change.svg | In a physical change the same molecules rearrange; in a chemical change the atoms regroup into different molecules. || Left: water molecules crowded together as a liquid, then spread far apart as a gas, unchanged. Right: two H₂ molecules and one O₂ molecule become two H₂O molecules. || 480x222 || Original diagram by PolyFive.
+
+> [!warn] Common confusions
+> - **"Bubbles mean a reaction."** Not if the liquid is boiling or a dissolved gas is escaping (opening a soda).
+> - **"A temperature change means a reaction."** Dissolving many salts changes the temperature, and dissolving is usually classified as physical (topic 4.4).
+> - **"A phase change makes a new substance."** Ice, liquid water and steam are all H₂O.
+
+> [!tip] Exam angle
+> A typical prompt describes a lab observation and asks for a claim with evidence. Full credit pairs the observation (a white solid formed when the clear solutions were mixed) with its particle-level meaning (Ag⁺ and Cl⁻ ions combined to form AgCl, a new substance).
+
+??? Zinc metal is placed in hydrochloric acid, the zinc shrinks, and bubbles form. Is this physical or chemical? Give evidence.
+: Chemical. A gas (H₂) forms from a liquid that is not boiling, and the zinc is converted into dissolved Zn²⁺ ions: new substances with new compositions are produced.
+
+??? Sugar is stirred into tea and disappears. Is a new substance formed?
+: No. The sucrose molecules are dispersed among water molecules, but they are unchanged; evaporating the water recovers the sugar. This is a physical change (forming a mixture).
+
+## 4.2 Net Ionic Equations
+
+**Why it matters.** Reactions in water happen between ions and molecules, not between the formulas on a bottle label. A net ionic equation shows only the particles that actually change, so it reveals what a reaction really is: AgNO₃ + NaCl, AgClO₄ + KCl and many other pairs all have the same net ionic equation, because in each the same thing happens.
+
+**Balanced equations conserve atoms and charge.** A chemical equation describes a rearrangement of atoms, so every element must appear in equal numbers on both sides. For an equation with ions, the total charge must also be the same on both sides. Coefficients (not subscripts) are adjusted to balance; changing a subscript would change the substance.
+
+> [!example] Balancing a combustion reaction
+> **Given:** ethane, C₂H₆, burns completely in oxygen. **Asked:** the balanced equation.
 >
-> Net ionic equation: **Ag⁺(aq) + Cl⁻(aq) → AgCl(s)**. Na⁺ and NO₃⁻ are spectators.
+> **Method:** balance C, then H, then O last (O appears in two products). Clear fractions at the end. Step 1 balances C and H, leaving 7 O atoms on the right; step 2 balances O with a fraction; step 3 multiplies by 2.
+> $$ \ce{C2H6 + O2 -> 2CO2 + 3H2O}
+> $$ \ce{C2H6 + 7/2 O2 -> 2CO2 + 3H2O}
+> $$ \ce{2C2H6(g) + 7O2(g) -> 4CO2(g) + 6H2O(l)}
+>
+> **Answer:** 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O. **Check:** C 4 = 4; H 12 = 12; O 14 = 8 + 6. ✓
+
+**Three ways to write a reaction in solution.** For lead(II) nitrate mixed with potassium iodide:
+$$ \text{Molecular:} & \quad \ce{Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s) + 2KNO3(aq)}
+$$ \text{Complete ionic:} & \quad \ce{Pb^2+(aq) + 2NO3^-(aq) + 2K^+(aq) + 2I^-(aq) -> PbI2(s) + 2K^+(aq) + 2NO3^-(aq)}
+$$ \text{Net ionic:} & \quad \ce{Pb^2+(aq) + 2I^-(aq) -> PbI2(s)}
+
+**Which species are written as ions?** Only strong electrolytes that are dissolved.
+
+| Write as separate ions | Keep together (as written) |
+|---|---|
+| Soluble ionic compounds (aq): all Na⁺, K⁺, NH₄⁺ and NO₃⁻ salts, and any other salt stated to be soluble | Solids (s), including precipitates |
+| Strong acids: HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄ (first proton) | Weak acids such as HF, CH₃COOH, HNO₂, H₂CO₃ |
+| Strong bases: group 1 hydroxides; Ca(OH)₂, Sr(OH)₂, Ba(OH)₂ | Weak bases such as NH₃; water; gases; molecular compounds |
+
+The particle-level reason: a weak acid ionizes only slightly, so almost all of it is present as intact molecules (Unit 8). Writing HF as H⁺ + F⁻ would misrepresent what is in the beaker.
+
+**Sulfuric acid.** Its first ionization is complete and its second is not, so H₂SO₄(aq) is best represented as H⁺ + HSO₄⁻. Many questions treat it more simply; follow the data the question gives.
+
+> [!example] Net ionic equation with a gas
+> **Given:** solid sodium hydrogen carbonate (baking soda) is added to excess hydrochloric acid, and bubbles form. **Asked:** the net ionic equation.
+>
+> **Method:** HCl is a strong acid (write as H⁺ and Cl⁻). The product H₂CO₃ decomposes to CO₂ and H₂O. The solid is kept together; Na⁺ and Cl⁻ end up as spectators.
+> $$ \ce{NaHCO3(s) + H^+(aq) -> Na^+(aq) + H2O(l) + CO2(g)}
+>
+> **Answer:** as above. If the sodium hydrogen carbonate were already dissolved, Na⁺ would cancel and the net ionic equation would be HCO₃⁻(aq) + H⁺(aq) → H₂O(l) + CO₂(g). **Check:** atoms Na 1, H 2, C 1, O 3 on each side; charge +1 = +1. ✓
 
 > [!example] Net ionic equation with a weak acid
-> Acetic acid reacts with NaOH. Acetic acid is weak, so it stays **molecular**:
+> **Given:** acetic acid solution is neutralized by sodium hydroxide solution. **Asked:** the net ionic equation.
+> $$ \ce{CH3COOH(aq) + OH^-(aq) -> CH3COO^-(aq) + H2O(l)}
 >
-> **CH₃COOH(aq) + OH⁻(aq) → CH₃COO⁻(aq) + H₂O(l)**
+> **Answer:** as above; Na⁺ is the only spectator. **Check:** acetic acid stays molecular because it is weak. Writing H⁺ + OH⁻ → H₂O would be correct only for a strong acid. ✓
 
-## Stoichiometry
-Every stoichiometry problem follows the same path:
-1. Convert grams to moles.
-2. Use the mole ratio from the balanced equation.
-3. Convert to the units asked for.
+**Physical changes have equations too.** Phase changes and dissolving are written symbolically: H₂O(l) → H₂O(g), and NaCl(s) → Na⁺(aq) + Cl⁻(aq).
 
-- **Limiting reactant**: compute how much product each reactant could make; the smaller amount wins.
-- **Percent yield** = actual / theoretical × 100.
+> [!warn] Common confusions
+> - **Splitting a solid.** AgCl(s), CaCO₃(s) and PbI₂(s) are never written as ions.
+> - **Splitting a weak acid.** HF(aq) stays HF.
+> - **Splitting polyatomic ions.** NO₃⁻ stays NO₃⁻; it does not become N and O.
+> - **Forgetting charge balance.** An equation with equal atoms but unequal total charge is not balanced.
 
-> [!example] Limiting reactant
-> 4.0 g of H₂ reacts with 16.0 g of O₂ (2H₂ + O₂ → 2H₂O).
+> [!tip] Exam angle
+> Free-response questions usually ask for a balanced net ionic equation. Include state symbols when asked; leave out spectator ions; reduce coefficients to the lowest whole numbers. A molecular equation earns no credit when a net ionic equation is requested.
+
+??? Write the net ionic equation for mixing solutions of barium chloride and sodium sulfate (barium sulfate is insoluble).
+: Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s). Na⁺ and Cl⁻ are spectators.
+
+??? Why is ammonia written as NH₃ rather than as ions in a net ionic equation?
+: NH₃ is a weak base: in water only a small fraction reacts to form NH₄⁺ and OH⁻, so nearly all of it is present as NH₃ molecules.
+
+## 4.3 Representations of Reactions
+
+**Why it matters.** The exam often shows a reaction as a particle diagram instead of symbols, or asks you to draw one. A correct particle picture checks your equation: it must have the same atoms before and after, in the ratio the coefficients say.
+
+**Rules for a consistent particle diagram.**
+- **Conserve atoms.** Count each kind of atom before and after; the totals match even if the molecules change.
+- **Show the right ratio.** For 2H₂ + O₂ → 2H₂O, every O₂ consumed needs two H₂ and makes two H₂O.
+- **Show leftovers.** If one reactant is in excess, unreacted particles of it appear in the "after" box (topic 4.5).
+- **Show the right form.** Soluble ionic compounds appear as separated, hydrated ions; weak acids as mostly intact molecules; precipitates as clustered lattices; gases spread out.
+- **Leave spectators unchanged.** They are drawn in both boxes, in the same numbers.
+
+!fig ap-chem/precip-particles.svg | Particle view of a precipitation reaction: only Ag⁺ and Cl⁻ change, so only they appear in the net ionic equation. || Before mixing, one beaker holds Ag⁺ and NO₃⁻ ions and the other Na⁺ and Cl⁻ ions. After mixing, Ag⁺ and Cl⁻ form a solid lattice at the bottom and Na⁺ and NO₃⁻ stay dissolved. || 480x232 || Original diagram by PolyFive.
+
+> [!example] Reading a particle diagram
+> **Given:** a "before" box holds 6 molecules of N₂ and 6 molecules of H₂; the reaction is N₂ + 3H₂ → 2NH₃. **Asked:** what the "after" box should contain.
 >
-> 1. H₂: 2.0 mol → could make 2.0 mol H₂O.
-> 2. O₂: 0.50 mol → could make 1.0 mol H₂O.
-> 3. **O₂ is limiting**, giving 1.0 mol H₂O = **18.0 g**.
+> **Method:** find which reactant runs out using the 1 : 3 ratio. Six H₂ react with only 2 N₂.
+> $$ 6\ \ce{H2} \times \frac{2\ \ce{NH3}}{3\ \ce{H2}} = 4\ \ce{NH3}
+> $$ 6\ \ce{N2} - 2\ \ce{N2} = 4\ \ce{N2}\ \text{left}
+>
+> **Answer:** 4 NH₃ molecules and 4 unreacted N₂ molecules; no H₂. **Check:** N atoms: 12 before, 4 + 8 = 12 after. H atoms: 12 before, 12 after. ✓
 
-## Titration
-At the **equivalence point**, the moles of titrant equal the stoichiometric moles of analyte. For a 1:1 acid–base reaction, M_aV_a = M_bV_b. An indicator signals the **endpoint**, which should be close to the equivalence point.
+??? A diagram shows HF(aq) as separated H⁺ and F⁻ ions with no HF molecules. What is wrong?
+: HF is a weak acid, so most of it should be drawn as intact HF molecules, with only a few H₃O⁺ and F⁻ ions.
 
-## Types of reactions
-- **Acid–base (Brønsted–Lowry)**: proton (H⁺) transfer. The **conjugate acid–base pair** differs by one H⁺.
-- **Redox**: electron transfer. Assign **oxidation numbers**:
-  - Elements are 0; O is usually −2; H is +1 with nonmetals; F is always −1.
-  - The sum equals the overall charge.
-  - **Oxidation is loss of electrons** (the oxidation number goes up). **Reduction is gain** (it goes down). Remember **OIL RIG**.
-  - The **oxidizing agent** is itself reduced.
-- **Precipitation**: two soluble salts combine to form an insoluble product.
-- **Combustion**: a hydrocarbon + O₂ → CO₂ + H₂O.
+## 4.4 Physical and Chemical Changes
 
-### Balancing redox reactions in acid
-1. Split the reaction into half-reactions.
+**Why it matters.** The difference between physical and chemical change is really a difference in which interactions change: intermolecular forces or chemical bonds. That distinction explains why some changes need far more energy than others and why the classification is sometimes debatable.
+
+**The particle-level criterion.** Processes that break or form chemical bonds (covalent, ionic or metallic) are classified as chemical. Processes that change only intermolecular interactions, such as phase changes, are physical.
+
+**Energy scale.** Chemical bonds are usually much stronger than intermolecular forces. Boiling water at 100 °C takes about 40.7 kJ per mole of H₂O, because it overcomes hydrogen bonds between molecules. Pulling a water molecule apart into atoms would require breaking two O–H bonds of about 460 kJ/mol each (average bond energy), more than twenty times as much. So a gentle flame boils water but does not decompose it.
+
+**A gray area: dissolving a salt.** When NaCl dissolves, ionic attractions in the lattice are broken and ion–dipole attractions to water form. One argument calls this chemical, because ionic bonds break. Another calls it physical, because no new substance forms: evaporating the water gives back NaCl. The CED accepts either claim when it is supported by a sound particle-level argument. What matters is the justification.
+
+> [!example] Building an argument
+> **Given:** solid iodine sublimes when warmed; solid ammonium chloride "sublimes" when heated, because it decomposes into NH₃(g) and HCl(g), which recombine on a cool surface. **Asked:** classify each process.
+>
+> **Answer:** iodine subliming is physical: I₂ molecules stay intact and only the London dispersion forces between them are overcome. Heating NH₄Cl is chemical: N–H and ionic interactions are broken and new molecules (NH₃ and HCl) are formed, even though recombination later regenerates the solid. **Check:** the test is whether the particles before and after are the same species, not whether the process looks similar.
+
+> [!warn] Common confusions
+> - **"Breaking any attraction is chemical."** Breaking hydrogen bonds or dispersion forces is physical; they are intermolecular, not bonds within a substance.
+> - **"Dissolving is always physical."** For ionic solids the classification depends on the argument made; for an acid such as HCl, dissolving ionizes the molecules (H–Cl bonds break), which is chemical.
+
+??? Which requires more energy per mole: melting ice or decomposing water into H₂ and O₂? Explain.
+: Decomposing water. It breaks covalent O–H bonds, which are much stronger than the hydrogen bonds overcome in melting.
+
+## 4.5 Stoichiometry
+
+**Why it matters.** Stoichiometry answers "how much?": how much product a reaction can make, how much reactant it needs, and how much is left over. It is the arithmetic of every lab, from synthesis yields to titrations, and it reappears inside thermochemistry, equilibrium and electrochemistry calculations.
+
+**The central idea.** A balanced equation's coefficients are mole ratios. In 2H₂ + O₂ → 2H₂O, the coefficients mean 2 mol H₂ react with 1 mol O₂ to give 2 mol H₂O. They do not describe mass ratios, because different substances have different molar masses. Every stoichiometry path therefore runs through moles.
+
+!fig ap-chem/stoich-roadmap.svg | Every stoichiometry problem converts to moles, crosses between substances with the coefficient ratio, then converts to the unit asked for. || Flow chart: mass of A divided by molar mass gives moles of A, times the mole ratio gives moles of B, times molar mass gives mass of B. Gas volumes use n = PV/RT and solution volumes use n = MV. || 480x220 || Original diagram by PolyFive.
+
+> [!example] Mass of product
+> **Given:** 10.0 g of propane burns completely: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. **Asked:** the mass of CO₂ formed.
+>
+> **Method:** grams of C₃H₈ → moles → mole ratio 3 CO₂ : 1 C₃H₈ → grams of CO₂. M(C₃H₈) = 44.09 g/mol; M(CO₂) = 44.01 g/mol.
+> $$ m_{\ce{CO2}} = 10.0\ \text{g} \times \frac{1\ \text{mol}}{44.09\ \text{g}} \times \frac{3\ \text{mol}\ \ce{CO2}}{1\ \text{mol}\ \ce{C3H8}} \times \frac{44.01\ \text{g}}{1\ \text{mol}} = 29.9\ \text{g}
+>
+> **Answer:** 29.9 g CO₂ (three significant figures, from 10.0 g). **Check:** the two molar masses are nearly equal, so the mass of CO₂ should be about 3 × 10.0 g. ✓
+
+**Limiting reactant.** When amounts of two reactants are given, the one that would make *less* product is limiting. Compare by product, or divide each reactant's moles by its coefficient: the smallest quotient is the limiting reactant. Never compare grams directly.
+
+!fig ap-chem/limiting-reactant.svg | A particle view of a limiting reactant: hydrogen runs out first, so one O₂ molecule is left over. || Before: four H₂ and three O₂. After: four H₂O and one O₂. || 480x240 || Original diagram by PolyFive.
+
+> [!example] Limiting reactant, theoretical yield and percent yield
+> **Given:** 5.00 g Al reacts with 15.0 g Cl₂: 2Al(s) + 3Cl₂(g) → 2AlCl₃(s). The student recovers 16.2 g of AlCl₃. **Asked:** the limiting reactant, the theoretical yield, the mass of excess reactant left and the percent yield.
+>
+> **Method:** convert both reactants to moles and find how much AlCl₃ each could form. M(Al) = 26.98, M(Cl₂) = 70.90, M(AlCl₃) = 133.33 g/mol.
+> $$ n_{\ce{Al}} & = \frac{5.00\ \text{g}}{26.98\ \text{g/mol}} = 0.1853\ \text{mol} \;\rightarrow\; 0.1853\ \text{mol}\ \ce{AlCl3}
+> $$ n_{\ce{Cl2}} & = \frac{15.0\ \text{g}}{70.90\ \text{g/mol}} = 0.2116\ \text{mol} \;\rightarrow\; 0.2116 \times \tfrac{2}{3} = 0.1410\ \text{mol}\ \ce{AlCl3}
+> $$ m_{\ce{AlCl3}} & = 0.1410\ \text{mol} \times 133.33\ \text{g/mol} = 18.8\ \text{g}
+> $$ \text{Al used} & = 0.1410\ \text{mol} \times 26.98\ \text{g/mol} = 3.81\ \text{g}
+> $$ \text{Al left} & = 5.00 - 3.81 = 1.19\ \text{g}
+> $$ \text{percent yield} & = \frac{16.2\ \text{g}}{18.8\ \text{g}} \times 100\% = 86.1\%
+>
+> **Answer:** Cl₂ is limiting; theoretical yield 18.8 g AlCl₃; 1.19 g Al remains; 86.1% yield. **Check:** mass is conserved: 18.8 g product + 1.19 g leftover Al = 20.0 g = 5.00 g + 15.0 g of reactants. ✓ (Cl₂ was limiting even though more grams of it were present.)
+
+> [!example] Gas stoichiometry
+> **Given:** an air bag inflates by 2NaN₃(s) → 2Na(s) + 3N₂(g). **Asked:** the volume of N₂ at 25 °C and 1.00 atm from 65.0 g NaN₃ (65.02 g/mol).
+> $$ n_{\ce{N2}} & = \frac{65.0\ \text{g}}{65.02\ \text{g/mol}} \times \frac{3}{2} = 1.500\ \text{mol}
+> $$ V & = \frac{nRT}{P} = \frac{(1.500\ \text{mol})(0.08206\ \text{L·atm/(mol·K)})(298.15\ \text{K})}{1.00\ \text{atm}} = 36.7\ \text{L}
+>
+> **Answer:** 36.7 L of N₂. **Check:** about 1.5 mol × 24.5 L/mol (molar volume near room temperature) ≈ 37 L. ✓
+
+> [!example] Solution stoichiometry and concentrations after mixing
+> **Given:** 50.0 mL of 0.100 M Pb(NO₃)₂ is mixed with 50.0 mL of 0.150 M KI. PbI₂ (461.0 g/mol) precipitates. **Asked:** the mass of PbI₂ and the concentration of each ion left in the 100.0 mL of solution.
+>
+> **Method:** n = MV for each ion; the net ionic equation Pb²⁺ + 2I⁻ → PbI₂ sets the ratio. Pb²⁺ needs 2 × 5.00 × 10⁻³ = 1.00 × 10⁻² mol I⁻, but only 7.50 × 10⁻³ mol is present, so I⁻ is limiting.
+> $$ n_{\ce{Pb^2+}} & = (0.100\ \text{M})(0.0500\ \text{L}) = 5.00 \times 10^{-3}\ \text{mol}
+> $$ n_{\ce{I^-}} & = (0.150\ \text{M})(0.0500\ \text{L}) = 7.50 \times 10^{-3}\ \text{mol}
+> $$ n_{\ce{PbI2}} & = \frac{7.50 \times 10^{-3}\ \text{mol}}{2} = 3.75 \times 10^{-3}\ \text{mol}
+> $$ m_{\ce{PbI2}} & = 3.75 \times 10^{-3}\ \text{mol} \times 461.0\ \text{g/mol} = 1.73\ \text{g}
+> $$ [\ce{Pb^2+}] & = \frac{5.00 \times 10^{-3} - 3.75 \times 10^{-3}\ \text{mol}}{0.1000\ \text{L}} = 0.0125\ \text{M}
+> $$ [\ce{K^+}] & = \frac{7.50 \times 10^{-3}\ \text{mol}}{0.1000\ \text{L}} = 0.0750\ \text{M}
+> $$ [\ce{NO3^-}] & = \frac{1.00 \times 10^{-2}\ \text{mol}}{0.1000\ \text{L}} = 0.100\ \text{M}
+>
+> **Answer:** 1.73 g PbI₂; [Pb²⁺] = 0.0125 M, [I⁻] ≈ 0, [K⁺] = 0.0750 M, [NO₃⁻] = 0.100 M. **Check:** the solution stays neutral: positive charge 2(0.0125) + 0.0750 = 0.100 M equals negative charge 0.100 M. Spectator ions are diluted by mixing but not consumed. ✓
+
+> [!warn] Common confusions
+> - **Using mass ratios as mole ratios.** Coefficients relate moles (or particles), never grams.
+> - **Picking the limiting reactant by smaller mass or smaller moles alone.** Divide by the coefficient first.
+> - **Forgetting the total volume after mixing.** Concentrations after mixing use the combined volume.
+> - **Percent yield over 100%.** Usually a wet or impure product, not extra product.
+
+> [!tip] Exam angle
+> Show the setup with units at each step, keep extra digits until the end, and report the answer with the right number of significant figures. FRQs often follow a calculation with "if the product were not completely dried, would the percent yield be too high, too low or unaffected?" Answer from the equation: extra water adds measured mass, so the calculated yield is too high.
+
+??? 4.0 g of H₂ reacts with 16.0 g of O₂ (2H₂ + O₂ → 2H₂O). Which is limiting, and what mass of water forms?
+: H₂: 1.98 mol ÷ 2 = 0.99; O₂: 0.500 mol ÷ 1 = 0.500, so O₂ is limiting. Water = 2 × 0.500 = 1.00 mol = 18.0 g.
+
+??? How many milliliters of 0.150 M AgNO₃ are needed to precipitate all the chloride in 25.0 mL of 0.200 M CaCl₂?
+: n(Cl⁻) = 2 × 0.200 × 0.0250 = 0.0100 mol = n(Ag⁺). V = 0.0100 mol ÷ 0.150 M = 0.0667 L = 66.7 mL.
+
+## 4.6 Introduction to Titration
+
+**Why it matters.** A titration measures an unknown amount by reacting it completely with a measured amount of a known solution. It is one of the most precise tools in the lab and one of the most common FRQ settings: acid content of vinegar or juice, the concentration of a household bleach or hydrogen peroxide, and (in Unit 8) the shape of pH curves.
+
+**Vocabulary.** The *titrant* (in the buret) has a known concentration and reacts specifically and completely with the *analyte* (in the flask). At the *equivalence point*, the moles of titrant added equal the moles that react with all the analyte, according to the balanced equation. An *indicator* or other property change marks the *endpoint*, the observable signal; a well-chosen indicator makes the endpoint very close to the equivalence point.
+
+!fig ap-chem/titration-setup.svg | A titration: the buret delivers titrant to the analyte until the indicator changes color. || A 50 mL buret above an Erlenmeyer flask. Labels: read the bottom of the meniscus at eye level; volume delivered equals final minus initial reading; stopcock; flask holds analyte and indicator. || 470x330 || Original diagram by PolyFive.
+
+**The calculation.** Moles of titrant = M × V. Use the mole ratio to get moles of analyte, then divide by the analyte volume for its concentration (or multiply by molar mass for its mass). The shortcut M₁V₁ = M₂V₂ works only for a 1 : 1 ratio.
+
+> [!example] Acid with two protons
+> **Given:** 25.00 mL of H₂SO₄ is titrated with 0.1000 M NaOH; 32.40 mL is needed to reach equivalence. **Asked:** [H₂SO₄].
+>
+> **Method:** H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O, so moles of acid = ½ moles of base.
+> $$ n_{\ce{OH^-}} & = (0.1000\ \text{M})(0.03240\ \text{L}) = 3.240 \times 10^{-3}\ \text{mol}
+> $$ [\ce{H2SO4}] & = \frac{\tfrac{1}{2} \times 3.240 \times 10^{-3}\ \text{mol}}{0.02500\ \text{L}} = 0.06480\ \text{M}
+>
+> **Answer:** 0.06480 M (four significant figures, from the buret and pipet readings). **Check:** M₁V₁ = M₂V₂ would give 0.1296 M, twice too large; it ignores the 1 : 2 ratio. ✓
+
+> [!example] Acid content of vinegar
+> **Given:** 5.00 mL of vinegar needs 8.45 mL of 0.500 M NaOH. **Asked:** the molarity of acetic acid (60.05 g/mol) and its mass per 5.00 mL.
+> $$ n & = (0.500\ \text{M})(0.00845\ \text{L}) = 4.225 \times 10^{-3}\ \text{mol}\ \ce{CH3COOH}
+> $$ M & = \frac{4.225 \times 10^{-3}\ \text{mol}}{0.00500\ \text{L}} = 0.845\ \text{M}
+> $$ m & = 4.225 \times 10^{-3}\ \text{mol} \times 60.05\ \text{g/mol} = 0.254\ \text{g}
+>
+> **Answer:** 0.845 M; 0.254 g of acetic acid in 5.00 mL. **Check:** about 0.254 g per 5 g of solution is about 5% by mass, typical of household vinegar. ✓
+
+> [!example] A redox titration (lab: hydrogen peroxide)
+> **Given:** 10.00 mL of drugstore H₂O₂ is diluted to 250.0 mL. A 25.00 mL portion, acidified, needs 17.50 mL of 0.0200 M KMnO₄. Permanganate is its own indicator: the first lasting pale purple marks the endpoint. The balanced equation is
+> $$ \ce{2MnO4^-(aq) + 5H2O2(aq) + 6H^+(aq) -> 2Mn^2+(aq) + 5O2(g) + 8H2O(l)}
+> **Asked:** the molarity of the original H₂O₂.
+>
+> **Method:** moles MnO₄⁻ → × 5/2 → moles H₂O₂ in the portion. The 25.00 mL portion contains 1/10 of the diluted solution, which came from 10.00 mL, so it contains the H₂O₂ from 1.000 mL of the original.
+> $$ n_{\ce{H2O2}} & = (0.0200\ \text{M})(0.01750\ \text{L}) \times \frac{5}{2} = 8.75 \times 10^{-4}\ \text{mol}
+> $$ [\ce{H2O2}]_{\text{original}} & = \frac{8.75 \times 10^{-4}\ \text{mol}}{0.001000\ \text{L}} = 0.875\ \text{M}
+>
+> **Answer:** 0.875 M. **Check:** 0.875 mol/L × 34.02 g/mol ≈ 29.8 g/L, about 3% by mass, the labeled strength of drugstore hydrogen peroxide. ✓
+
+**Errors and their direction.** Ask how the error changes the measured titrant volume, then follow it through the calculation.
+
+| Error | Effect on titrant volume | Calculated analyte amount |
+|---|---|---|
+| Buret rinsed with water, not titrant (titrant diluted) | More volume needed | Too high |
+| Endpoint overshot (too much titrant added) | Volume too large | Too high |
+| Air bubble in buret tip that leaves during titration | Reading larger than volume delivered | Too high |
+| Flask contains extra distilled water before titrating | No change (moles of analyte unchanged) | Unaffected |
+| Some analyte spilled before titrating | Less volume needed | Too low |
+
+> [!warn] Common confusions
+> - **Equivalence point versus endpoint.** The equivalence point is set by stoichiometry; the endpoint is what you see. They should nearly coincide but are not defined the same way.
+> - **"Equivalence means equal volumes" or "equal concentrations."** It means stoichiometrically equal moles.
+> - **Water in the flask.** Adding water to the analyte does not change the moles to be titrated.
+
+??? 20.00 mL of Fe²⁺ solution requires 15.20 mL of 0.0200 M KMnO₄ (MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O). Find [Fe²⁺].
+: n(MnO₄⁻) = 3.040 × 10⁻⁴ mol; n(Fe²⁺) = 5 × that = 1.520 × 10⁻³ mol; [Fe²⁺] = 1.520 × 10⁻³ ÷ 0.02000 L = 0.07600 M.
+
+??? A student does not dry the flask before adding the analyte from a pipet. Is the result affected?
+: No. The pipet delivers the same moles of analyte; extra water changes the concentration in the flask but not the moles that must be titrated.
+
+## 4.7 Types of Chemical Reactions
+
+**Why it matters.** Classifying a reaction tells you what to look for: which particle moves (a proton or electrons) or which ions combine. It also predicts products. The CED groups reactions into three classes.
+
+| Type | What is transferred or formed | How to recognize it | Example |
+|---|---|---|---|
+| Acid–base | One or more protons (H⁺) | An acid and a base; products include a conjugate acid and conjugate base (often water) | HCl + NH₃ → NH₄⁺ + Cl⁻ |
+| Oxidation–reduction (redox) | One or more electrons | Oxidation numbers change; often an element appears as a reactant or product | Zn + Cu²⁺ → Zn²⁺ + Cu |
+| Precipitation | Ions combine into an insoluble solid | Two solutions mixed; a solid appears | Ag⁺ + Cl⁻ → AgCl(s) |
+
+**Combustion is a kind of redox.** A substance reacts with O₂; complete combustion of a hydrocarbon gives CO₂ and H₂O. Carbon is oxidized and oxygen is reduced (from 0 to −2).
+
+**Oxidation numbers** are bookkeeping charges that track electrons. Rules, in priority order:
+
+| Rule | Example |
+|---|---|
+| An atom in an element has oxidation number 0 | Fe, O₂, S₈: 0 |
+| A monatomic ion has its charge | Na⁺ +1, Cl⁻ −1 |
+| Fluorine is −1 in compounds | HF, OF₂ |
+| Oxygen is usually −2 (−1 in peroxides such as H₂O₂) | H₂O, CO₂ |
+| Hydrogen is +1 with nonmetals, −1 with metals | HCl (+1); NaH (−1) |
+| The sum equals the charge of the formula | SO₄²⁻: S + 4(−2) = −2, so S = +6 |
+
+> [!example] Assigning oxidation numbers
+> **Given:** Cr₂O₇²⁻, NH₄⁺ and MnO₄⁻. **Asked:** the oxidation number of Cr, N and Mn.
+> $$ \ce{Cr2O7^2-}: & \quad 2x + 7(-2) = -2 \;\Rightarrow\; x = +6
+> $$ \ce{NH4^+}: & \quad x + 4(+1) = +1 \;\Rightarrow\; x = -3
+> $$ \ce{MnO4^-}: & \quad x + 4(-2) = -1 \;\Rightarrow\; x = +7
+>
+> **Answer:** Cr +6, N −3, Mn +7. **Check:** each sum equals the ion's charge. ✓
+
+**Electrons flow from the species oxidized to the species reduced.** In Zn + 2H⁺ → Zn²⁺ + H₂, zinc goes from 0 to +2 (oxidized, loses 2e⁻) and hydrogen from +1 to 0 (reduced, gains electrons). The terms "oxidizing agent" and "reducing agent" will not be assessed on the AP exam, but you must identify what is oxidized and what is reduced.
+
+**Solubility for precipitation.** The only solubility rule the exam expects you to know is that **all sodium, potassium, ammonium and nitrate salts are soluble in water**. Any other solubility information is given in the question. Predict a precipitate by swapping partners and checking whether a product is insoluble.
+
+> [!warn] Common confusions
+> - **"Oxidation means gaining oxygen."** On the AP exam it means losing electrons (oxidation number rises); many redox reactions involve no oxygen.
+> - **Double displacement is always precipitation.** HCl + NaOH also swaps partners but is acid–base: a proton is transferred.
+> - **The oxidation number of an ion's atom equals the ion's charge.** Only for monatomic ions; S in SO₄²⁻ is +6, not −2.
+
+??? Classify: (a) H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O; (b) 2Mg + O₂ → 2MgO; (c) Pb²⁺ + 2Cl⁻ → PbCl₂(s).
+: (a) Acid–base (H⁺ transferred to OH⁻). (b) Redox (Mg 0 → +2, O 0 → −2); also a combustion. (c) Precipitation.
+
+??? Will mixing KNO₃(aq) and NaCl(aq) produce a precipitate?
+: No. The possible products, KCl and NaNO₃, are potassium, sodium and nitrate salts, which are all soluble, so all ions remain in solution.
+
+## 4.8 Introduction to Acid-Base Reactions
+
+**Why it matters.** Acid–base chemistry is the subject of Unit 8, the most heavily weighted unit after Unit 3. Unit 4 lays the foundation: an acid–base reaction is a proton transfer, and every acid has a conjugate base.
+
+**Brønsted–Lowry definitions.** An acid is a proton (H⁺) donor; a base is a proton acceptor. When an acid gives up H⁺, what remains is its *conjugate base*; when a base accepts H⁺, it becomes its *conjugate acid*. A conjugate pair always differs by exactly one H⁺.
+
+!fig ap-chem/conjugate-pairs.svg | In NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, water donates a proton (acid) and ammonia accepts it (base). || The equation with labels: NH₃ base, H₂O acid, NH₄⁺ conjugate acid, OH⁻ conjugate base. An arrow shows H⁺ moving from H₂O to NH₃; dashed curves link the two conjugate pairs. || 480x214 || Original diagram by PolyFive.
+
+**Water's double role.** Water can accept a proton (forming H₃O⁺, the hydronium ion) and can donate one (forming OH⁻). Species that can do both are *amphiprotic*: H₂O, HCO₃⁻, HSO₄⁻ and H₂PO₄⁻ are examples. In water, an acid such as HCl transfers its proton to H₂O:
+$$ \ce{HCl(aq) + H2O(l) -> H3O^+(aq) + Cl^-(aq)}
+H⁺(aq) and H₃O⁺(aq) are two ways of writing the same hydrated proton.
+
+> [!example] Identifying pairs
+> **Given:** HCO₃⁻(aq) + OH⁻(aq) → CO₃²⁻(aq) + H₂O(l). **Asked:** the acid, the base and the conjugate pairs.
+>
+> **Method:** find which species loses an H⁺ (acid) and which gains one (base).
+>
+> **Answer:** HCO₃⁻ donates H⁺ (acid) and becomes CO₃²⁻ (its conjugate base). OH⁻ accepts H⁺ (base) and becomes H₂O (its conjugate acid). Pairs: HCO₃⁻/CO₃²⁻ and H₂O/OH⁻. **Check:** in each pair, the formulas differ by exactly one H and one unit of charge. ✓ (HCO₃⁻ can also act as a base, with H₃O⁺ for example, so it is amphiprotic.)
+
+**Scope.** Lewis acid–base ideas are not assessed; the course emphasizes reactions in aqueous solution.
+
+> [!warn] Common confusions
+> - **Conjugate pairs differ by one H⁺, not by OH⁻.** The conjugate base of H₂O is OH⁻; its conjugate acid is H₃O⁺.
+> - **"Bases contain OH."** NH₃ and CO₃²⁻ are bases because they accept protons.
+
+??? What is the conjugate base of H₂PO₄⁻, and what is its conjugate acid?
+: Conjugate base: HPO₄²⁻ (remove one H⁺). Conjugate acid: H₃PO₄ (add one H⁺).
+
+## 4.9 Oxidation-Reduction (Redox) Reactions
+
+**Why it matters.** Redox reactions power batteries, corrosion, combustion and respiration, and Unit 9's electrochemistry builds directly on them. Splitting a redox reaction into half-reactions makes the electron bookkeeping visible and lets you balance reactions that are hard to balance by inspection.
+
+!fig ap-chem/zn-cu-redox.svg | Zinc in a copper(II) solution: zinc atoms lose electrons, copper(II) ions gain them, and the two half-reactions add to the overall reaction. || A zinc strip in a beaker of Cu²⁺ and SO₄²⁻ ions. Zinc atoms leave as Zn²⁺; Cu²⁺ ions take two electrons and deposit as copper on the strip. Half-reactions are written beside the beaker. || 480x226 || Original diagram by PolyFive.
+
+**Half-reactions.** Each shows one species and the electrons it loses or gains. Electrons lost must equal electrons gained, so the half-reactions are multiplied until the electrons cancel, then added.
+
+**Balancing in acidic solution.**
+1. Write the two half-reactions.
 2. Balance atoms other than O and H.
-3. Balance O with H₂O.
-4. Balance H with H⁺.
-5. Balance charge with electrons.
-6. Multiply the half-reactions so the electrons cancel, then add them.
-(In base, finish by adding OH⁻ to both sides to neutralize the H⁺.)
+3. Balance O by adding H₂O.
+4. Balance H by adding H⁺.
+5. Balance charge by adding electrons (e⁻) to the more positive side.
+6. Multiply so the electrons are equal, add, and cancel anything on both sides.
 
-> [!example] Balancing a redox titration
-> MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ (acidic solution).
+> [!example] A simple metal displacement
+> **Given:** copper wire in silver nitrate solution. **Asked:** the balanced net ionic equation.
+> $$ \text{Oxidation:} & \quad \ce{Cu(s) -> Cu^2+(aq) + 2e^-}
+> $$ \text{Reduction:} & \quad \ce{Ag^+(aq) + e^- -> Ag(s)} \qquad (\times 2)
+> $$ \text{Overall:} & \quad \ce{Cu(s) + 2Ag^+(aq) -> Cu^2+(aq) + 2Ag(s)}
 >
-> 1. Reduction: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O.
-> 2. Oxidation: Fe²⁺ → Fe³⁺ + e⁻ (×5).
-> 3. Overall: **MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O**.
+> **Answer:** as above. **Check:** charge +2 = +2; Cu 1 = 1; Ag 2 = 2. Writing Cu + Ag⁺ → Cu²⁺ + Ag balances atoms but not charge. ✓
 
-??? In 2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu, identify the oxidizing agent.
-: Cu²⁺. It gains electrons (it is reduced), so it oxidizes Al.
+> [!example] Permanganate and iron(II) in acid
+> **Given:** MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ in acidic solution. **Asked:** the balanced equation.
+> $$ \text{Reduction:} & \quad \ce{MnO4^- + 8H^+ + 5e^- -> Mn^2+ + 4H2O}
+> $$ \text{Oxidation:} & \quad \ce{Fe^2+ -> Fe^3+ + e^-} \qquad (\times 5)
+> $$ \text{Overall:} & \quad \ce{MnO4^- + 8H^+ + 5Fe^2+ -> Mn^2+ + 5Fe^3+ + 4H2O}
+>
+> **Answer:** as above. **Check:** Mn goes from +7 to +2 (gains 5e⁻); five Fe each lose 1e⁻. Charge: (−1 + 8 + 10) = +17 on the left; (+2 + 15) = +17 on the right. ✓
 
-??? Why is HF written as a molecule in a net ionic equation?
-: HF is a weak acid that ionizes only slightly, so most of it exists as intact HF molecules in solution.
+> [!example] Dichromate and iodide in acid
+> **Given:** Cr₂O₇²⁻ + I⁻ → Cr³⁺ + I₂ in acidic solution. **Asked:** the balanced equation.
+> $$ \text{Reduction:} & \quad \ce{Cr2O7^2- + 14H^+ + 6e^- -> 2Cr^3+ + 7H2O}
+> $$ \text{Oxidation:} & \quad \ce{2I^- -> I2 + 2e^-} \qquad (\times 3)
+> $$ \text{Overall:} & \quad \ce{Cr2O7^2- + 14H^+ + 6I^- -> 2Cr^3+ + 3I2 + 7H2O}
+>
+> **Answer:** as above. **Check:** each Cr goes from +6 to +3 (2 Cr gain 6e⁻); 6 I⁻ lose 6e⁻. Charge: −2 + 14 − 6 = +6 on the left; 2(+3) = +6 on the right. O: 7 = 7; H: 14 = 14. ✓
 
-??? 25.0 mL of HCl is titrated to equivalence with 20.0 mL of 0.100 M NaOH. Find [HCl].
-: Moles of OH⁻ = 0.00200 mol = moles of HCl. [HCl] = 0.00200/0.0250 L = **0.0800 M**.
+**Basic solution (beyond the usual scope).** Balance as in acid, then add as many OH⁻ to both sides as there are H⁺; combine H⁺ + OH⁻ into H₂O and cancel water. Questions in basic solution are uncommon; if one appears, the half-reactions are often supplied.
+
+> [!warn] Common confusions
+> - **Electrons on the wrong side.** In an oxidation half-reaction, electrons are products; in a reduction, reactants.
+> - **Balancing atoms but not charge.** Always check total charge last.
+> - **Unequal electrons.** The overall equation must have no electrons left; multiply before adding.
+
+> [!tip] Exam angle
+> FRQs ask you to write the balanced equation from given half-reactions, to identify the species oxidized from a change in oxidation number, or to use the electron ratio in a titration or electrolysis calculation (Unit 9). Show the oxidation numbers that justify your claim.
+
+??? Balance in acid: Fe²⁺ + H₂O₂ → Fe³⁺ + H₂O.
+: Reduction: H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O. Oxidation: Fe²⁺ → Fe³⁺ + e⁻ (×2). Overall: 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O.
+
+??? In Zn + 2H⁺ → Zn²⁺ + H₂, how many electrons are transferred per Zn atom, and in which direction?
+: Two electrons, from zinc (oxidized, 0 → +2) to two H⁺ ions (reduced, +1 → 0).
+
+## Unit 4 review
+
+**Review checklist.** Can you:
+- tell physical from chemical changes using evidence and particle-level reasoning, including the dissolving-salt case?
+- balance equations by inspection and write complete ionic and net ionic equations, deciding which species to split?
+- draw and read particle diagrams that conserve atoms and show leftovers and spectators?
+- convert among grams, moles, gas volumes and solution volumes with mole ratios; find the limiting reactant, theoretical yield, excess and percent yield?
+- calculate an analyte's concentration or mass from titration data with any mole ratio, and predict the direction of titration errors?
+- classify reactions as acid–base, redox or precipitation, and assign oxidation numbers?
+- identify Brønsted–Lowry acids, bases and conjugate pairs?
+- balance a redox reaction from half-reactions in acidic solution?
+
+**Last-minute review.**
+- Chemical change = new substance (bonds break and form); physical change = IMFs only. Evidence (gas, precipitate, color, heat) is suggestive, not proof.
+- Net ionic: split only dissolved strong electrolytes (soluble salts, strong acids, strong bases). Keep solids, liquids, gases, weak acids and bases together.
+- Soluble always: Na⁺, K⁺, NH₄⁺, NO₃⁻ salts. Strong acids: HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄.
+- Coefficients are mole ratios. Path: g → mol → ratio → mol → unit asked. Limiting reactant: smallest moles ÷ coefficient.
+- Titration: equivalence = stoichiometric moles; M₁V₁ = M₂V₂ only for 1 : 1. Extra titrant volume → analyte too high.
+- Redox: oxidation = loss of e⁻ (oxidation number up); balance O with H₂O, H with H⁺, charge with e⁻; electrons cancel.
+- Conjugate pairs differ by one H⁺; water is amphiprotic.
+
+**Connections.** Mole ratios and limiting reactants return in Unit 6 (enthalpy per mole of reaction), Unit 7 (ICE tables) and Unit 9 (moles of electrons in electrolysis). Net ionic equations and conjugate pairs are the language of Unit 8; titrations become pH titration curves there. Half-reactions become galvanic and electrolytic cells in Unit 9, where cell potentials decide which redox reactions are favorable.
+
+**Practice.** Use *Practice → AP Chemistry → Unit 4* for the unit quiz, or the flashcards for this unit.
+
+**Sources.** College Board, *AP Chemistry Course and Exam Description* (Fall 2024), Unit 4 (topic list, learning objectives, solubility expectation and exclusions; paraphrased). OpenStax, *Chemistry 2e*, chapters 4 (stoichiometry, reaction classification, titration), 7 (average bond energies) and 14 (Brønsted–Lowry acids and bases), CC BY 4.0. Enthalpy of vaporization of water (40.7 kJ/mol at 100 °C): OpenStax *Chemistry 2e*, chapter 10. Molar masses from IUPAC standard atomic weights, rounded. Titration and yield data in this unit are hypothetical and labeled as such by context.
 
 # Unit 5 — Kinetics
 

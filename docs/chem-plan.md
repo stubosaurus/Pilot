@@ -49,3 +49,11 @@ College Board AP Chemistry CED (Fall 2024), equation sheet (2025), CED clarifica
 
 ## Progress log
 - 2026-12-11: framework verified; typesetter js/mathfmt.js built (no dependency; KaTeX not added because the project forbids runtime dependencies and the CSP allows only same-origin scripts).
+- Units 1–3 complete (guide, diagrams, MCQs, FRQs, cards, verify checks): commits 8a3fef9, 9f4a843, 7b0fd6f. Math rows wrap on phones (css/style.css), `\ ` is a non-breaking space (js/mathfmt.js).
+- Owner, 2026-12-11: write the Unit 4–9 guides first (explanations, coverage, worked examples, essential diagrams and tables, misconceptions, unit review). Questions for Units 4–9 follow the guides.
+
+## Deferred (still required; do after the Unit 4–9 guides)
+- Units 4–9 question banks: about 55–65 MCQs per unit (Unit 8 more), 7–10 FRQs, cards, chem-verify checks; add js/data/chem/uN.js to COURSE_META before cards.js.
+- 3–5 full exams from exam-only (`xo`) items, excluded from practice pools; tools/build-chem-exams.js wired into check.js.
+- Review resources in outro.md: equation reference (sheet versus memorize), method selection, lab review, misconceptions, math skills, cumulative review, review tables.
+- User-controlled interactive visuals; blurb with real counts; browser-check, flow-check, independent QA pass, screenshots, final report.

@@ -2,14 +2,14 @@
 
 Covered = at least 2 practice MCQs, at least 250 words of guide text, and a worked example or figure. Draft content: not yet reviewed by a subject expert.
 
-Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only items; 61 worked examples in topic sections; 46 diagrams in img/ap-chem; 118 deck cards plus 58 topic self-tests.
+Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only items; 78 worked examples in topic sections; 53 diagrams in img/ap-chem; 118 deck cards plus 73 topic self-tests.
 
 | Unit | MCQs | FRQs | Deck cards | Self-tests |
 |---|---|---|---|---|
 | 1 | 59 | 8 | 33 | 17 |
 | 2 | 60 | 8 | 34 | 15 |
 | 3 | 90 | 10 | 51 | 26 |
-| 4 | 0 | 0 | 0 | 0 |
+| 4 | 0 | 0 | 0 | 15 |
 | 5 | 0 | 0 | 0 | 0 |
 | 6 | 0 | 0 | 0 | 0 |
 | 7 | 0 | 0 | 0 | 0 |
@@ -46,15 +46,15 @@ Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only i
 | 3.11 Spectroscopy and the Electromagnetic Spectrum | 5 | 0 | 1 | 2 | 2 | 480 | yes |
 | 3.12 Properties of Photons | 6 | 1 | 2 | 0 | 2 | 634 | yes |
 | 3.13 Beer-Lambert Law | 6 | 1 | 2 | 2 | 2 | 718 | yes |
-| 4.1 Introduction for Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.2 Net Ionic Equations | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.3 Representations of Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.4 Physical and Chemical Changes | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.5 Stoichiometry | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.6 Introduction to Titration | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.7 Types of Chemical Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.8 Introduction to Acid-Base Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 4.9 Oxidation-Reduction (Redox) Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| 4.1 Introduction for Reactions | 0 | 0 | 0 | 1 | 2 | 487 | no |
+| 4.2 Net Ionic Equations | 0 | 0 | 3 | 0 | 2 | 839 | no |
+| 4.3 Representations of Reactions | 0 | 0 | 1 | 1 | 1 | 373 | no |
+| 4.4 Physical and Chemical Changes | 0 | 0 | 1 | 0 | 1 | 408 | no |
+| 4.5 Stoichiometry | 0 | 0 | 4 | 2 | 2 | 1140 | no |
+| 4.6 Introduction to Titration | 0 | 0 | 3 | 1 | 2 | 901 | no |
+| 4.7 Types of Chemical Reactions | 0 | 0 | 1 | 0 | 2 | 619 | no |
+| 4.8 Introduction to Acid-Base Reactions | 0 | 0 | 1 | 1 | 1 | 392 | no |
+| 4.9 Oxidation-Reduction (Redox) Reactions | 0 | 0 | 3 | 1 | 2 | 721 | no |
 | 5.1 Reaction Rates | 0 | 0 | 0 | 0 | 0 | 0 | no |
 | 5.2 Introduction to Rate Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
 | 5.3 Concentration Changes Over Time | 0 | 0 | 0 | 0 | 0 | 0 | no |
