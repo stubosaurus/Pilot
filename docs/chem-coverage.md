@@ -2,13 +2,13 @@
 
 Covered = at least 2 practice MCQs, at least 250 words of guide text, and a worked example or figure. Draft content: not yet reviewed by a subject expert.
 
-Totals: 15/91 topics covered; 119 practice MCQs, 16 practice FRQs, 0 exam-only items; 32 worked examples in topic sections; 28 diagrams in img/ap-chem; 67 deck cards plus 32 topic self-tests.
+Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only items; 61 worked examples in topic sections; 46 diagrams in img/ap-chem; 118 deck cards plus 58 topic self-tests.
 
 | Unit | MCQs | FRQs | Deck cards | Self-tests |
 |---|---|---|---|---|
 | 1 | 59 | 8 | 33 | 17 |
 | 2 | 60 | 8 | 34 | 15 |
-| 3 | 0 | 0 | 0 | 0 |
+| 3 | 90 | 10 | 51 | 26 |
 | 4 | 0 | 0 | 0 | 0 |
 | 5 | 0 | 0 | 0 | 0 |
 | 6 | 0 | 0 | 0 | 0 |
@@ -33,19 +33,19 @@ Totals: 15/91 topics covered; 119 practice MCQs, 16 practice FRQs, 0 exam-only i
 | 2.5 Lewis Diagrams | 8 | 0 | 2 | 1 | 2 | 733 | yes |
 | 2.6 Resonance and Formal Charge | 8 | 2 | 2 | 2 | 2 | 818 | yes |
 | 2.7 VSEPR and Hybridization | 15 | 2 | 3 | 5 | 3 | 1413 | yes |
-| 3.1 Intermolecular and Interparticle Forces | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.2 Properties of Solids | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.3 Solids, Liquids, and Gases | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.4 Ideal Gas Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.5 Kinetic Molecular Theory | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.6 Deviation from Ideal Gas Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.7 Solutions and Mixtures | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.8 Representations of Solutions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.9 Separation of Solutions and Mixtures | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.10 Solubility | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.11 Spectroscopy and the Electromagnetic Spectrum | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.12 Properties of Photons | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 3.13 Beer-Lambert Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| 3.1 Intermolecular and Interparticle Forces | 12 | 1 | 3 | 4 | 2 | 1545 | yes |
+| 3.2 Properties of Solids | 7 | 1 | 2 | 1 | 2 | 906 | yes |
+| 3.3 Solids, Liquids, and Gases | 5 | 1 | 1 | 1 | 2 | 627 | yes |
+| 3.4 Ideal Gas Law | 12 | 1 | 5 | 2 | 2 | 1356 | yes |
+| 3.5 Kinetic Molecular Theory | 7 | 1 | 2 | 2 | 2 | 812 | yes |
+| 3.6 Deviation from Ideal Gas Law | 5 | 1 | 2 | 1 | 2 | 618 | yes |
+| 3.7 Solutions and Mixtures | 8 | 0 | 3 | 0 | 2 | 559 | yes |
+| 3.8 Representations of Solutions | 5 | 1 | 2 | 1 | 2 | 460 | yes |
+| 3.9 Separation of Solutions and Mixtures | 6 | 1 | 2 | 2 | 2 | 711 | yes |
+| 3.10 Solubility | 6 | 0 | 2 | 0 | 2 | 581 | yes |
+| 3.11 Spectroscopy and the Electromagnetic Spectrum | 5 | 0 | 1 | 2 | 2 | 480 | yes |
+| 3.12 Properties of Photons | 6 | 1 | 2 | 0 | 2 | 634 | yes |
+| 3.13 Beer-Lambert Law | 6 | 1 | 2 | 2 | 2 | 718 | yes |
 | 4.1 Introduction for Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
 | 4.2 Net Ionic Equations | 0 | 0 | 0 | 0 | 0 | 0 | no |
 | 4.3 Representations of Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
