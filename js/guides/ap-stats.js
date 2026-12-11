@@ -1026,7 +1026,7 @@ For independent random samples (or two randomly assigned treatment groups), the 
 
 mean mu1 − mu2, standard deviation sqrt( sigma1^2/n1 + sigma2^2/n2 )
 
-As with proportions, the **variances add**. **Conditions:** two independent random samples or random assignment; the 10% condition for each sample (not needed for an experiment). **Shape:** normal if both populations are normal; approximately normal if both n1 ≥ 30 and n2 ≥ 30.
+As with proportions, the **variances add**. **Conditions:** two independent random samples or random assignment; the 10% condition for each sample (not needed for an experiment). **Shape:** approximately normal when each sample mean is: that is, for each group, its population is normal or its sample size is at least 30.
 
 ??? Why must the two samples be independent for this formula?
 : The formula adds the two variances, which is valid only when the sample means vary independently. Paired (dependent) data need the matched pairs approach instead.
@@ -1039,7 +1039,7 @@ As with proportions, the **variances add**. **Conditions:** two independent rand
 
 The degrees of freedom come from technology; the value falls between the smaller of n1 − 1 and n2 − 1 and n1 + n2 − 2. Using the smaller of n1 − 1 and n2 − 1 by hand is conservative (a slightly wider interval).
 
-**Conditions:** two independent random samples or a randomized experiment; 10% condition for each sample (not for an experiment); both n1 and n2 at least 30, or both populations approximately normal, or, if either sample is smaller than 30, both samples' data free from strong skewness and outliers.
+**Conditions:** two independent random samples or a randomized experiment; 10% condition for each sample (not for an experiment); for **each** sample, the population is approximately normal, or n is at least 30, or (if n is smaller than 30) a graph of that sample's data shows no strong skewness or outliers.
 
 **Worked example.** Independent random samples of students from two large schools take the same reading test. School 1: n1 = 40, x-bar1 = 78.2, s1 = 9.5. School 2: n2 = 35, x-bar2 = 73.6, s2 = 11.0. Both samples have at least 30 students. SE = sqrt(9.5^2/40 + 11.0^2/35), about 2.39. Technology gives df about 67.7 and t* about 1.996, so the 95% interval is 4.6 ± 4.77, or (−0.17, 9.37) points.
 

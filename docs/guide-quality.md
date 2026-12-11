@@ -69,8 +69,17 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | All 349 MCQ keys | verified (2026-12-11) | Every stem checked against its key; no wrong keys |
 | All 20 FRQs | verified (2026-12-11) | Every rubric figure matches its stimulus; 4 rubric concepts not taught in the guide (overjustification, anchoring, social referencing, social roles) added to the guide; "self-perception" dropped from psy4-f01 |
 
+### AP Statistics (2026-12-11)
+| Item | Status | Notes |
+|---|---|---|
+| Intro and Units 1–5 | reviewed line by line (2026-12-11, AI-assisted) | Every worked number recomputed by script (descriptive statistics, binomial, normal, Bayes, one- and two-proportion z, chi-square, one-sample, paired and two-sample t with Welch df, regression fit, r, residuals); all correct. Exam format matches docs/stats-plan.md (read from the Fall 2026 CED). Fixed: two-sample shape and sample-data conditions now stated per sample, as in the CED (4.6, 4.7) |
+| All 221 MCQ/numeric keys | verified (2026-12-11) | Every stem checked against its key and stimulus; no wrong keys |
+| All 8 FRQs | verified (2026-12-11) | Rubric numbers match stimuli (z −1.84, p 0.033; t 2.06, df 46.9, p 0.023; z 2.43, p 0.0075; binomial 0.358, 0.264; residual 2.3; fences 67 and 5.5/41.5) |
+| Near-duplicate pairs (3 at >= 0.5) | reviewed | Different questions; kept |
+
 ## Unresolved
 - APUSH: AI-assisted line-by-line review complete for all nine units (Units 4–6 by 2026-12-10, 1–3 and 7–9 on 2026-12-11). Three quotations (Garrison 1831, Carnegie 1889, Anti-Imperialist platform 1899) remain flagged for human checking (docs/apush-unverified-quotes.md). Remaining: human subject-expert review. - Macro: AI-assisted review complete (all units, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
 - Psych: AI-assisted review complete (all units, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
+- Stats: AI-assisted review complete (guide, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
 - Bio: AI-assisted review complete (guide, all MCQ keys and numeric items, 2026-12-11). Remaining: human subject-expert review.
 - No human subject expert has reviewed any guide; courses stay `draft` (Bio is `ready` by earlier owner decision).

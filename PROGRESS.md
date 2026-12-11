@@ -3,6 +3,7 @@
 Completed work, current tasks, known issues and decisions. The backlog lives in ROADMAP.md.
 
 ## Completed (newest first)
+- 2026-12-11 Stats AI-assisted review: intro and Units 1–5 read line by line, every worked number recomputed by script; all 221 MCQ keys and 8 FRQs verified; two-sample conditions stated per sample (4.6, 4.7). Verified: check.js, guide-lint ap-stats 0 errors, stats-status 0 short, near-dupes 3 pairs reviewed.
 - 2026-12-11 Bio AI-assisted review complete: whole guide read line by line with every worked number recomputed; all 186 MCQs and 14 numeric items verified; 4 fixes (oligomycin wording, Ras frequency range, Yellowstone cascade labeled as debated, lab-manual count). Verified: check.js, guide-lint (0 errors, 10 warnings unchanged).
 - 2026-12-11 Psych AI-assisted review complete: all 5 units, intro and outro read line by line; all 349 MCQ keys and 20 FRQs checked against stimuli; 7 fixes (bipolar I criteria, dangling cross-reference, orphan Kohlberg row, opioid category, dream-theory evidence, pronoun, UCS label); overjustification, anchoring, social referencing and social roles added because FRQ rubrics used them. Verified: check.js, guide-lint (0 errors, 8 warnings unchanged), near-dupes.
 - 2026-12-11 Macro AI-assisted review complete: Units 1, 2, 5, 6, intro and outro read line by line (3 and 4 earlier); all 339 multiple-choice keys and 22 FRQs checked; no factual errors; 3 generic pronouns made neutral. Verified: check.js, guide-lint (0 errors, 31 reviewed warnings), macro-status, near-dupes.
