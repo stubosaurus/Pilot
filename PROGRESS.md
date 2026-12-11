@@ -78,6 +78,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - See ROADMAP.md "Recommended next steps".
 
 ## Known issues
+- Astra audit limitations (2026-12-11): practice exams use one total timer, not per-section timers (the briefing says so); an in-progress test is lost on reload; keyword hints can still match irrelevant text (they are only tentative and never award points); no real screen-reader testing (NVDA, VoiceOver, TalkBack) yet; theme contrast is checked on 4 routes per palette, new controls are axe-checked in the default and toggled themes only; zoom tested via the largest text setting, not browser zoom.
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Tooling notes (moved from HANDOFF.md, 2026-12-09)
