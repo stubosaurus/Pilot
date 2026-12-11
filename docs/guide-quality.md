@@ -50,7 +50,10 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | FRQs mac4-f01, f02 | verified | Rubric math and directions correct |
 | mac2-m052, mac2-m053 | fixed | Near-identical to mac2-m034 and mac2-m007; rewritten to test nominal GDP from the deflator and solving for investment |
 | Root cause | fixed | tools/near-dupes.js ignored numeric items; now included |
-| Units 1, 6 | lint only | Sampled; full read pending |
+| Units 1, 2, 5, 6, intro, outro | reviewed line by line (2026-12-11, AI-assisted) | Every worked number recomputed; no factual errors; 3 gendered generic pronouns made neutral (outro, mac2-m056, mac6-m006) |
+| All 339 multiple-choice keys (Units 1–6; numeric items verified 2026-12-10) | verified (2026-12-11) | Every stem checked against its key and explanation; no wrong keys |
+| All 22 FRQs | verified (2026-12-11) | Rubric math, graph directions and sample answers correct |
+| Near-duplicate pairs (17 at >= 0.5) | reviewed | Graph-set siblings sharing a stimulus but testing different effects; kept |
 
 ### AP Psychology (2026-12-10)
 | Item | Status | Notes |
@@ -64,5 +67,6 @@ Status: **rewritten** = merged, fact-checked and expanded; **edited** = targeted
 | Remaining topics | lint only | Full line-by-line read pending |
 
 ## Unresolved
-- APUSH: AI-assisted line-by-line review complete for all nine units (Units 4–6 by 2026-12-10, 1–3 and 7–9 on 2026-12-11). Three quotations (Garrison 1831, Carnegie 1889, Anti-Imperialist platform 1899) remain flagged for human checking (docs/apush-unverified-quotes.md). Remaining: human subject-expert review. Macro, Psych and Bio line-by-line reads in progress.
+- APUSH: AI-assisted line-by-line review complete for all nine units (Units 4–6 by 2026-12-10, 1–3 and 7–9 on 2026-12-11). Three quotations (Garrison 1831, Carnegie 1889, Anti-Imperialist platform 1899) remain flagged for human checking (docs/apush-unverified-quotes.md). Remaining: human subject-expert review. - Macro: AI-assisted review complete (all units, all MCQ keys, all FRQs, 2026-12-11). Remaining: human subject-expert review.
+- Psych and Bio line-by-line reads in progress.
 - No human subject expert has reviewed any guide; courses stay `draft` (Bio is `ready` by earlier owner decision).

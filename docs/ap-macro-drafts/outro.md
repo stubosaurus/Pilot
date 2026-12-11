@@ -83,7 +83,7 @@ Assume a required reserve ratio of 10 percent. (This is hypothetical: the Federa
 
 **Answer.** The money multiplier is 1 ÷ 0.10 = 10, so the maximum change is $15,000 × 10 = **$150,000**.
 
-(d) A customer deposits $5,000 of cash from under her mattress into First City Bank. What is the immediate effect on the money supply (M1)? Explain.
+(d) A customer deposits $5,000 of cash kept at home into First City Bank. What is the immediate effect on the money supply (M1)? Explain.
 
 **Answer.** **No change.** Currency held by the public and demand deposits are both part of M1, so the deposit only changes the form of money: currency falls by $5,000 and deposits rise by $5,000.
 
