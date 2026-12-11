@@ -28,7 +28,7 @@ R.home = () => {
     <div>${ic('target')}<h3>Practice</h3><p>Take a unit quiz, a full-length timed exam, or answer one question at a time. Every answer has an explanation, and free-response questions come with rubrics.</p></div>
     <div>${ic('chart')}<h3>Track progress</h3><p>See accuracy for each unit so you know what to review next. Your progress stays in your browser.</p></div></div></section>
   <section aria-labelledby="dv"><div class="shead"><h2 id="dv">More courses in development</h2><span class="small muted">Not yet reviewed by a subject expert</span></div>
-    <ul class="plain cgrid2">${others.map(c => `<li><a class="card ccard" href="#/course/${c.id}"><b>${esc(c.name)}</b><span class="small muted">${c.files ? 'Full draft, awaiting expert review' : 'Early draft'}</span></a></li>`).join('')}</ul></section>
+    <ul class="plain cgrid2">${others.map(c => `<li><a class="card ccard" href="#/course/${c.id}"><b>${esc(c.name)}</b><span class="small muted">${c.files ? 'Full draft' : 'Early draft'}</span></a></li>`).join('')}</ul></section>
   <section class="privacy" aria-labelledby="pv">${ic('shield')}<div><h2 id="pv">Private by design</h2><p>No sign-up, ads, analytics, or cookies, and ${esc(BRAND.name)} never asks for a school login. <a class="link" href="#/legal/privacy">Read the privacy policy</a>.</p>
   <p class="small muted" style="margin:0">Practice scores are for studying only and do not predict your AP score.</p></div></section>`;
 };
