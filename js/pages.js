@@ -17,7 +17,7 @@ R.home = () => {
   app.innerHTML = `<section class="hero" aria-labelledby="ht">
     <div><h1 id="ht">AP study guides that explain, and practice that <em>sticks</em></h1>
     <p class="lead">Guides organized by the official course framework, exam-style questions with full explanations, and unit-by-unit tracking. Free, with no account.</p>
-    <div class="row wrap"><a class="btn pri lg" href="#/course/ap-bio">${started ? 'Continue' : 'Start'} AP Biology ${ic('arrow')}</a><a class="btn lg" href="#/practice">Practice questions</a></div>
+    <div class="row wrap">${S().last.h ? `<a class="btn pri lg" href="${esc(S().last.h)}">Continue studying ${ic('arrow')}</a>` : `<a class="btn pri lg" href="#/course/ap-bio">${started ? 'Continue' : 'Start'} AP Biology ${ic('arrow')}</a>`}<a class="btn lg" href="#/practice">Practice questions</a></div>${S().last.h ? `<p class="small muted cont">Last opened: ${esc(S().last.l)}</p>` : ''}
     ${kpis([[bio.units.length, 'Units'], [qCount('ap-bio'), 'Practice questions'], [bio.figures, 'Diagrams and photos'], [exams('ap-bio').length, 'Full-length exams']])}</div>
     <figure class="hero-fig"><img src="img/ap-bio/cell-compare.svg" alt="Labeled diagram comparing a prokaryotic cell with a eukaryotic animal cell" width="720" height="440"><figcaption class="small muted">From Unit 2 of the AP Biology guide.</figcaption></figure>
   </section>

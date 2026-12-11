@@ -1,6 +1,6 @@
 // Study guides: markdown renderer, guide pages, search. Uses the shared API from app.js.
 (() => {
-const { R, A, on, ic, esc, pct, commit, day, int } = window.APX;
+const { R, A, on, ic, esc, pct, commit, save, day, int } = window.APX;
 const st = () => window.APX.S, $ = s => document.querySelector(s), app = $('#app');
 // ---------- guides ----------
 window.GUIDES = window.GUIDES || {};
@@ -131,7 +131,8 @@ R.guides = (args, id) => {
       ${k && k <= P.nU ? `<div class="row wrap"><button class="btn pri" ${QUESTIONS.some(q => q.c === id && q.u === k - 1 && q.type === 'mcq') ? '' : 'disabled'} ${on('click','quiz',id,k - 1)}>Quiz yourself on this unit</button>${cur.cards.length || histCards(id, k - 1).length ? `<a class="btn" href="#/cards/${id}?u=${k - 1}">${ic('layers')} Flashcards (${cur.cards.length + histCards(id, k - 1).length})</a>` : ''}${(window.HIST?.evidence || []).some(e => e.c === id && e.u === k - 1) ? `<a class="btn" href="#/timeline/${id}?u=${k - 1}">${ic('clock')} Timeline</a><a class="btn" href="#/evidence/${id}?u=${k - 1}">${ic('book')} Evidence bank</a>` : ''}</div>` : ''}</header>
     ${k ? '' : `<section aria-labelledby="ul"><h2 id="ul">Units</h2><ol class="plain gcards">${units}${P.length > P.nU + 1 ? `<li><a class="card" href="${href(P.nU + 1)}"><span class="mk" aria-hidden="true">${ic('file')}</span><span><b>Exam review and sources</b><span class="small">FRQ strategy, worked FRQs, lab skills, mixed review</span></span></a></li>` : ''}</ol></section>`}
     ${cur.html}${pager}</article></div>`;
-    anchorGuide(args.s);
+    if (k) { lastBase = `${c.name} · ${gLabel(c, P, k)}`; st().last = { h: pageKey(), l: lastBase }; save(); }
+    anchorGuide(args.s || (args.h && [...app.querySelectorAll('article h2[id]')].find(x => x.id.replace(/-\d+$/, '') === args.h)?.id));
     return;
   }
   const ap = COURSES.filter(c => c.exam === 'AP' && c.status !== 'ready'), sat = COURSES.filter(c => c.exam === 'SAT'), bio = courseById('ap-bio');
@@ -144,7 +145,12 @@ A.goto = id => { const el = document.getElementById(id); if (!el) return; el.scr
   history.replaceState(null, '', location.hash.replace(/[?&]s=[^&]*/, '') + (location.hash.includes('?') ? '&' : '?') + 's=' + id); const d = document.querySelector('details.otp'); if (d) d.open = false; };
 // Reading position per guide page (memory only, this tab) and anchor re-check after images above the target load.
 const readPos = {}, pageKey = () => location.hash.replace(/[?&]s=[^&]*/, '');
-addEventListener('scroll', () => { if (location.hash.startsWith('#/guides/')) readPos[pageKey()] = scrollY; }, { passive: true });
+// "Continue studying" remembers the guide section in view (saved with progress when storage is allowed).
+let lastBase = '', lastT;
+const trackSection = () => { const L = st().last; if (!lastBase || !L.h || L.h.split('&s=')[0] !== pageKey()) return;
+  const h = [...app.querySelectorAll('article h2[id]')].filter(x => x.getBoundingClientRect().top < 160).pop();
+  const nh = h ? pageKey() + '&s=' + h.id : pageKey(); if (nh !== L.h) { st().last = { h: nh, l: h ? `${lastBase} · ${h.textContent.trim()}` : lastBase }; save(); } };
+addEventListener('scroll', () => { if (location.hash.startsWith('#/guides/')) { readPos[pageKey()] = scrollY; clearTimeout(lastT); lastT = setTimeout(trackSection, 700); } }, { passive: true });
 function anchorGuide(s) {
   if (!s) { const y = readPos[pageKey()]; if (y) requestAnimationFrame(() => scrollTo(0, y)); return; }
   const go = () => document.getElementById(s)?.scrollIntoView(); go(); requestAnimationFrame(go);

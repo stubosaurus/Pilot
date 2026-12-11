@@ -1,7 +1,7 @@
 (() => {
 // ================= state =================
 const KEY = 'apexly-state-v1';
-const DEF = { name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
+const DEF = { last: {}, name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
   favs: [], bookmarks: [], miss: [], evs: [], evcol: {}, reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '',
   inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, text: 'md', motion: 'auto', game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
@@ -32,6 +32,7 @@ function shape(o, d = DEF) {
   r.tests = r.tests.filter(t => isObj(t) && Number.isFinite(t.id) && Array.isArray(t.qids) && t.qids.every(known) && isObj(t.cfg) && (t.cfg.course === 'mixed' || validCfg(t.cfg)))
     .map(t => Object.assign({ title: 'Practice test', date: '', ans: {}, rub: {}, res: {}, score: 0, max: 0, got: 0 }, t)).slice(0, 100);
   r.owned = r.owned.filter(x => typeof x === 'string'); if (r.equipped.title === 'Grinder') r.equipped.title = 'Steady Learner'; r.reports = Object.fromEntries(Object.entries(r.reports).filter(([, v]) => typeof v === 'string'));
+  if (!(typeof r.last.h === 'string' && /^#\/(guides|cards|evidence|timeline)\/[\w?=&.-]{1,120}$/.test(r.last.h) && typeof r.last.l === 'string')) r.last = {};
   r.gread = Object.fromEntries(Object.entries(r.gread).filter(([, v]) => Array.isArray(v)).map(([c, v]) => [c, v.filter(Number.isInteger)]));
   for (const k of ['sparks', 'earned', 'doubleLeft', 'run', 'bestRun']) r[k] = Math.max(0, r[k]);
   return r;
@@ -177,8 +178,8 @@ const A = window.A = {};
 const TKEY = 'apexly-test';
 const saveTest = () => { if (consent !== 'save') return; const T = A.test; if (T && T.phase !== 'done') ls.set(TKEY, JSON.stringify(T)); else ls.del(TKEY); };
 A.pending = (() => { try { const t = JSON.parse(ls.get(TKEY)); return t && Array.isArray(t.qids) && t.qids.length && ['brief', 'answer', 'grade'].includes(t.phase) && t.ans && typeof t.ans === 'object' ? t : null; } catch { return null; } })();
-A.resume = () => { A.test = A.pending; A.pending = null; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
-A.discardTest = () => { A.pending = null; ls.del(TKEY); render(); };
+A.resume = () => { if (A.pending) A.test = A.pending; A.pending = null; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
+A.discardTest = () => { A.pending = null; if (A.test?.phase !== 'done') A.test = null; clearInterval(timer); ls.del(TKEY); render(); };
 A.look = () => { const d = document.createElement('dialog'); d.className = 'dlg look'; d.id = 'look'; d.setAttribute('aria-labelledby', 'lookT'); d.innerHTML = lookHTML(); const back = document.activeElement; document.body.append(d); d.showModal(); d.addEventListener('close', () => { d.remove(); back?.focus?.(); }); };
 const relook = sel => { const d = $('#look'); if (!d) return; d.innerHTML = lookHTML(); d.querySelector(sel)?.focus(); };
 A.palette = id => { S.palette = id; save(); relook(`[data-args='["${id}"]']`); };
@@ -399,13 +400,15 @@ A.revFilter = k => { A.test.filter = k; render(); };
 A.retake = id => { const t = S.tests.find(x => x.id === id); A.test = { cfg: t.cfg, qids: shuffle(t.qids), ans: {}, phase: 'answer', end: Date.now() + (t.cfg.time || 15) * 60000, title: t.title }; location.hash === '#/test' ? render() : (location.hash = '#/test'); };
 
 // ---------- unlimited ----------
-A.unlimited = () => { A.U = { cfg: structuredClone(A.cfg), q: null, done: false, used: [], hidden: [] }; location.hash = '#/unlimited'; };
+A.unlimited = () => { A.U = { cfg: structuredClone(A.cfg), q: null, done: false, used: [], hidden: [] }; location.hash = '#/unlimited?c=' + btoa(JSON.stringify(A.cfg)); };
 function nextQ() {
   const U = A.U, p = pool(U.cfg); let c = p.filter(q => !U.used.includes(q.id));
   if (!c.length) { U.used = []; c = p; }
   U.q = c[Math.floor(Math.random() * c.length)]; U.used.push(U.q.id); Object.assign(U, { done: false, sel: null, text: '', hidden: [], rub: null, got: 0 });
 }
-R.unlimited = () => {
+R.unlimited = args => {
+  // After a reload the session restarts from the settings in the link (questions already seen are not kept).
+  if (!A.U && args.c) { try { const cfg = validCfg(JSON.parse(atob(args.c))); if (cfg) A.U = { cfg, q: null, done: false, used: [], hidden: [] }; } catch { } }
   const U = A.U; if (!U) return (location.hash = '#/practice');
   if (!U.q) nextQ();
   const q = U.q, c = courseById(q.c);
@@ -454,16 +457,23 @@ function dialog({ title, body = '', input = false, ok = 'OK', cancel = 'Cancel',
 }
 A.report = id => dialog({ title: 'Report a problem with this question', body: 'Your report is saved only in this browser (nothing is sent anywhere). You can copy your reports later from Privacy & your data.', input: true, ok: 'Save report' }, r => { S.reports[id] = r.slice(0, 1000); save(); toast('Thanks, report saved in this browser.'); });
 R.bookmarks = () => {
-  const qs = S.bookmarks.map(qById).filter(Boolean);
-  app.innerHTML = `<div class="row between"><h1>Bookmarks</h1>${qs.length ? '<button class="btn pri" data-click="bmTest">Practice bookmarks as a test</button>' : ''}</div>` +
-    (qs.length ? qs.map(q => `<div class="q"><div class="row between"><b>${courseById(q.c).name}</b>${qTools(q)}</div>${qText(q)}${q.exp ? `<div class="exp"><b>Explanation</b><p>${esc(q.exp)}</p></div>` : ''}</div>`).join('') : '<p class="muted">Bookmark questions with the star button during practice.</p>');
+  const qs = S.bookmarks.map(qById).filter(Boolean), by = {};
+  for (const q of qs) (by[q.c] ||= []).push(q);
+  const item = q => { const c = courseById(q.c); return `<li class="q"><div class="row between"><span class="muted small">${esc(c.name)} · Unit ${q.u + 1}: ${esc(c.units[q.u])}</span>${qTools(q)}</div>${qText(q)}
+    <details class="model"><summary>Show answer and explanation</summary>${q.type === 'mcq' ? `<p><b>Correct answer:</b> ${'ABCDEF'[q.a]}. ${esc(q.ch[q.a])}</p>` : q.type === 'num' ? `<p><b>Answer:</b> ${esc(q.ans)}</p>` : ''}${q.exp ? `<p>${esc(q.exp)}</p>` : ''}${q.type === 'frq' && q.sample ? `<p><b>Sample response</b> (not the scoring guide)</p><p>${esc(q.sample)}</p>` : ''}${guideLink(q)}</details></li>`; };
+  app.innerHTML = `<div class="pagehead"><h1>Bookmarks</h1><p class="muted">${qs.length ? `${qs.length} saved question${qs.length === 1 ? '' : 's'}, grouped by course. Saved in this browser${consent === 'save' ? '' : ' for this tab only (storage is off)'}.` : 'No bookmarks yet.'}</p></div>` +
+    (qs.length ? `<div class="row wrap"><button class="btn pri" data-click="bmTest">Practice all ${qs.length} as a test</button></div>` + Object.entries(by).map(([c, l]) => `<section aria-labelledby="bm-${c}"><h2 id="bm-${c}">${esc(courseById(c).name)} <span class="muted small">(${l.length})</span></h2><ol class="plain">${l.map(item).join('')}</ol></section>`).join('')
+      : `<p>Select the star on any question during practice or in your results to save it here. Use bookmarks for questions you want to see again before an exam.</p><div class="row wrap"><a class="btn pri" href="#/practice">Go to practice</a><a class="btn" href="#/archive">Open test history</a></div>`);
 };
 A.missTest = () => { const ids = shuffle(S.miss.slice(-20)); A.test = { cfg: { course: 'mixed', n: ids.length, time: ids.length * 2, type: 'mix' }, qids: ids, ans: {}, phase: 'answer', end: Date.now() + ids.length * 120000, title: 'Missed questions' }; location.hash = '#/test'; };
 A.bmTest = () => { A.test = { cfg: { course: 'mixed', n: S.bookmarks.length, time: S.bookmarks.length * 2, type: 'mix' }, qids: shuffle(S.bookmarks), ans: {}, phase: 'answer', end: Date.now() + S.bookmarks.length * 120000, title: 'Bookmarked questions' }; location.hash = '#/test'; };
 
 
 // ---------- Review in guide ----------
-function guideLink(q) { const T = q.t && window.HIST?.TOPICS?.[q.t]; return `<div class="row wrap" style="margin-top:10px">${q.t ? `<a class="link small" href="#/guides/${q.c}?u=${q.u}&s=t${String(q.t).replace('.', '-')}">Review topic ${esc(q.t)}${T ? ' ' + esc(T) : ''} in the guide</a>` : `<a class="link small" href="#/guides/${q.c}?u=${q.u}">Review this unit in the guide</a>`}</div>`; }
+// Topic-numbered courses link to the topic; AP Biology uses the generated section map (tools/bio-topics.js); otherwise the unit.
+const hslug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+function guideLink(q) { const T = q.t && window.HIST?.TOPICS?.[q.t], H = window.QTOPIC?.[q.id], u = `#/guides/${q.c}?u=${q.u}`;
+  return `<div class="row wrap" style="margin-top:10px">${q.t ? `<a class="link small" href="${u}&s=t${String(q.t).replace('.', '-')}">Review topic ${esc(q.t)}${T ? ' ' + esc(T) : ''} in the guide</a>` : H ? `<a class="link small" href="${u}&h=${hslug(H)}">Review the guide section: ${esc(H)}</a>` : `<a class="link small" href="${u}">Review Unit ${q.u + 1} in the guide</a>`}</div>`; }
 
 // ---------- profile ----------
 R.profile = () => {
@@ -479,7 +489,7 @@ R.profile = () => {
   <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, missed questions, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" data-click="exportData">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" ${on('change','importData','$f')}></label><button class="btn danger" data-click="reset">Delete all my data</button></div>
   <p class="small muted">See the <a class="link" href="#/legal/privacy">privacy policy</a> and <a class="link" href="#/legal/cookies">storage policy</a>.</p></section>
   <section class="card" aria-labelledby="rp"><h2 id="rp">Your question reports</h2>${Object.keys(S.reports).length ? `<p class="small muted">Saved only in this browser. Copy them to send through the contact details on the <a class="link" href="#/legal/about">About</a> page.</p><ul class="plain replist">${Object.entries(S.reports).map(([id, r]) => `<li><b class="small">${esc(id)}</b> <span class="small muted">${esc((qById(id)?.q || '').slice(0, 80))}</span><p>${esc(r)}</p></li>`).join('')}</ul><div class="row wrap"><button class="btn" data-click="copyReports">Copy reports</button><button class="btn danger" data-click="clearReports">Delete reports</button></div>` : '<p class="small muted">None yet. Use "Report a problem" on any question to flag a mistake.</p>'}</section></div>
-  <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${pct(t.c, t.a)}%</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;
+  <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${t.a ? pct(t.c, t.a) + '%' : '–'}</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;
 };
 A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
 A.copyReports = () => { const t = Object.entries(S.reports).map(([id, r]) => id + ': ' + r).join('\n\n'); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast('Reports copied.'), () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = 'polyfive-reports.txt'; a.click(); }); };
@@ -501,7 +511,9 @@ function render() {
   const args = Object.fromEntries(new URLSearchParams(qs || ''));
   if (!lazyDone && path && r !== 'home') { app.innerHTML = '<p class="muted">Loading…</p>'; lazyAll().then(render, () => (app.innerHTML = '<p class="bad">Could not load course data. Check your connection and reload.</p>')); return; }
   (R[r] || R.home || R.dashboard)(args, id);
-  if (A.pending && r !== 'test') app.insertAdjacentHTML('afterbegin', `<div class="note-draft resume" role="region" aria-label="Unfinished test"><b>Unfinished test:</b> ${esc(A.pending.title || 'Practice test')}${A.pending.end ? ' (the timer kept running)' : ''}. <button class="btn sm pri" data-click="resume">Resume</button> <button class="btn sm" data-click="discardTest">Discard</button></div>`);
+  if (['cards', 'evidence', 'timeline'].includes(r) && courseById(id)) { S.last = { h: location.hash.replace(/[?&]e=[^&]*/, ''), l: `${courseById(id).name} · ${app.querySelector('h1')?.textContent.trim() || r}` }; persist(); }
+  const open = A.pending || (A.test && A.test.phase !== 'done' ? A.test : null);
+  if (open && r !== 'test') app.insertAdjacentHTML('afterbegin', `<div class="note-draft resume" role="region" aria-label="Unfinished test"><b>Unfinished test:</b> ${esc(open.title || 'Practice test')}${open.end ? ' (the timer keeps running)' : ''}. <button class="btn sm pri" data-click="resume">Resume</button> <button class="btn sm" data-click="discardTest">Discard</button></div>`);
   chrome(); window.APX.afterRender?.();
   if (inApp) { const el = (fid && document.getElementById(fid)) || (fact && [...app.querySelectorAll(`[data-click="${CSS.escape(fact)}"]`)].find(x => x.dataset.args === fargs)); (el && !el.disabled ? el : app).focus({ preventScroll: true }); }
 }

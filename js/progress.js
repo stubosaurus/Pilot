@@ -22,7 +22,7 @@ R.dashboard = () => {
     return u < 0 ? [`You have visited every ${esc(c.name)} unit. Try a full-length practice exam.`, `<a class="btn pri" href="#/course/${c.id}">Open ${esc(c.name)}</a>`] : [`Start ${esc(c.name)} Unit ${u + 1}: ${esc(c.units[u])}.`, `<a class="btn pri" href="#/guides/${c.id}?u=${u}">Read the unit</a>`];
   })();
   app.innerHTML = `<h1>Your progress</h1><p class="muted">Everything here is stored only in this browser.</p>
-  <section class="nextstep" aria-labelledby="ns"><h2 id="ns">Next step</h2><p>${next[0]}</p><div class="row wrap">${next[1]}</div></section>
+  <section class="nextstep" aria-labelledby="ns"><h2 id="ns">Next step</h2><p>${next[0]}</p><div class="row wrap">${next[1]}</div>${st().last.h ? `<p class="small cont">Or continue where you left off: <a class="link" href="${esc(st().last.h)}">${esc(st().last.l)}</a></p>` : ''}</section>
   <p class="metaline"><span>Attempted today: <b>${t.a}</b></span><span>Accuracy today: <b>${t.a ? pct(t.c, t.a) + '%' : '–'}</b></span><span>Study streak: <b>${st().streak.days} day${st().streak.days === 1 ? '' : 's'}</b></span><span>All time: <b>${tot.a}</b>${tot.a ? ` (${pct(tot.c, tot.a)}% correct)` : ''}</span></p>
   <div class="grid cgrid">
     <section class="card" aria-labelledby="cm"><h2 id="cm">Courses</h2>${mastery ? `<ul class="plain mastery">${mastery}</ul><p class="small muted">Open a course to see accuracy by unit.</p>` : `<p class="muted">Nothing to track yet. A good first session:</p><ol class="startlist"><li><a class="link" href="#/guides/ap-bio">Read Unit 1 of the AP Biology guide</a></li><li><a class="link" href="#/course/ap-bio">Take a unit quiz</a> to see where you stand</li><li>Review the explanations for anything you missed</li></ol>`}</section>
