@@ -42,10 +42,15 @@ const fails = [], log = m => console.log(m);
   }
   { const errs = [], p = await page(1280, errs), bad = []; await p.goto(base + '#/'); await settle(p); await p.addScriptTag({ content: axeSrc });
     const pals = ['teal', 'blue', 'indigo', 'violet', 'plum', 'rose', 'coral', 'amber', 'olive', 'green', 'slate', 'graphite'];
-    for (const mode of [true, false]) for (const pal of pals) { await p.evaluate(([pl, m]) => { A.palette(pl); A.mode(m); }, [pal, mode]);
-      for (const r of ['#/', '#/course/ap-bio', '#/guides/ap-bio?u=2', '#/dashboard']) { await p.evaluate(h => { location.hash = h; }, r); await p.waitForTimeout(250);
-        const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['color-contrast'] })).violations.map(v => v.nodes.length)); if (v.length) bad.push(`${pal} ${mode ? 'light' : 'dark'} ${r}: ${v} nodes`); } }
-    if (bad.length || errs.length) fails.push(`palette contrast: ${bad.concat(errs).join(' | ')}`); log(`ok   contrast: ${pals.length} palettes x 2 modes x 4 routes`); }
+    const cc = async tag => { const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['color-contrast'] })).violations.map(v => v.nodes.length)); if (v.length) bad.push(`${tag}: ${v} nodes`); };
+    // Test states: exam with a flagged question and open navigator, rubric grading, result review; the resume banner shows on the routes.
+    const testSteps = [['exam answering', () => { A.exam('ap-bio-2'); }, () => { A.begin(); const T = A.test; T.ans[T.qids[0]] = 0; T.flag = { [T.qids[1]]: true }; T.navOpen = true; render(); }],
+      ['exam grading', () => { const T = A.test; T.sec = T.secs.length - 1; A.submit(true); }], ['exam review', () => A.finish()]];
+    for (const mode of [true, false]) for (const pal of pals) { const tag = `${pal} ${mode ? 'light' : 'dark'}`; await p.evaluate(([pl, m]) => { A.palette(pl); A.mode(m); A.pending = { title: 'Contrast check', qids: ['x'], ans: {}, phase: 'answer' }; }, [pal, mode]);
+      for (const r of ['#/', '#/course/ap-bio', '#/guides/ap-bio?u=2', '#/dashboard']) { await p.evaluate(h => { location.hash = h; }, r); await p.waitForTimeout(250); await cc(`${tag} ${r}`); }
+      await p.evaluate(() => { A.pending = null; });
+      for (const [name, ...fs] of testSteps) { for (const f of fs) { await p.evaluate(f); await p.waitForTimeout(250); } await cc(`${tag} ${name}`); } }
+    if (bad.length || errs.length) fails.push(`palette contrast: ${bad.concat(errs).join(' | ')}`); log(`ok   contrast: ${pals.length} palettes x 2 modes x 4 routes (with resume banner) and 3 test states`); }
   { const errs = [], p = await page(390, errs);
     for (const r of routes) { await p.goto(base + r); await settle(p); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`overflow at 390: ${r}`); }
     if (errs.length) fails.push(`page errors (390): ${errs.join(' | ')}`); log(`ok   overflow 390: ${routes.length} routes`); }

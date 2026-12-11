@@ -80,7 +80,7 @@ Completed work, current tasks, known issues and decisions. The backlog lives in 
 - See ROADMAP.md "Recommended next steps".
 
 ## Known issues
-- Astra audit limitations (2026-12-11): an in-progress test is resumable after reload only when storage is allowed (with storage off it is still lost); keyword hints can still match irrelevant text (they are only tentative and never award points); no real screen-reader testing (NVDA, VoiceOver, TalkBack) yet; theme contrast is checked on 4 routes per palette, new controls are axe-checked in the default and toggled themes only; zoom tested via the largest text setting, not browser zoom.
+- Astra audit limitations (2026-12-11): an in-progress test is resumable after reload only when storage is allowed (with storage off it is still lost); keyword hints can still match irrelevant text (they are only tentative and never award points); no real screen-reader testing (NVDA, VoiceOver, TalkBack) yet; theme contrast is checked per palette on 4 routes (with the resume banner) and 3 test states (exam with navigator and flag, rubric grading, result review); other states are axe-checked in the default and toggled themes only; zoom tested via the largest text setting, not browser zoom.
 - Launch blockers in docs/LAUNCH_CHECKLIST.md (operator details, legal review, hosting) need the owner.
 
 ## Tooling notes (moved from HANDOFF.md, 2026-12-09)
