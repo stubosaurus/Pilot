@@ -2,7 +2,7 @@
 
 Covered = at least 2 practice MCQs, at least 250 words of guide text, and a worked example or figure. Draft content: not yet reviewed by a subject expert.
 
-Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only items; 78 worked examples in topic sections; 53 diagrams in img/ap-chem; 118 deck cards plus 73 topic self-tests.
+Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only items; 156 worked examples in topic sections; 95 diagrams in img/ap-chem; 118 deck cards plus 126 topic self-tests.
 
 | Unit | MCQs | FRQs | Deck cards | Self-tests |
 |---|---|---|---|---|
@@ -10,11 +10,11 @@ Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only i
 | 2 | 60 | 8 | 34 | 15 |
 | 3 | 90 | 10 | 51 | 26 |
 | 4 | 0 | 0 | 0 | 15 |
-| 5 | 0 | 0 | 0 | 0 |
-| 6 | 0 | 0 | 0 | 0 |
-| 7 | 0 | 0 | 0 | 0 |
-| 8 | 0 | 0 | 0 | 0 |
-| 9 | 0 | 0 | 0 | 0 |
+| 5 | 0 | 0 | 0 | 12 |
+| 6 | 0 | 0 | 0 | 13 |
+| 7 | 0 | 0 | 0 | 9 |
+| 8 | 0 | 0 | 0 | 10 |
+| 9 | 0 | 0 | 0 | 9 |
 
 | Topic | MCQs | FRQs | Examples | Figures | Self-tests | Words | Covered |
 |---|---|---|---|---|---|---|---|
@@ -55,57 +55,57 @@ Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only i
 | 4.7 Types of Chemical Reactions | 0 | 0 | 1 | 0 | 2 | 619 | no |
 | 4.8 Introduction to Acid-Base Reactions | 0 | 0 | 1 | 1 | 1 | 392 | no |
 | 4.9 Oxidation-Reduction (Redox) Reactions | 0 | 0 | 3 | 1 | 2 | 721 | no |
-| 5.1 Reaction Rates | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.2 Introduction to Rate Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.3 Concentration Changes Over Time | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.4 Elementary Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.5 Collision Model | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.6 Reaction Energy Profile | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.7 Introduction to Reaction Mechanisms | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.8 Reaction Mechanism and Rate Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.9 Pre-Equilibrium Approximation | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.10 Multistep Reaction Energy Profile | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 5.11 Catalysis | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.1 Endothermic and Exothermic Processes | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.2 Energy Diagrams | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.3 Heat Transfer and Thermal Equilibrium | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.4 Heat Capacity and Calorimetry | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.5 Energy of Phase Changes | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.6 Introduction to Enthalpy of Reaction | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.7 Bond Enthalpies | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.8 Enthalpy of Formation | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 6.9 Hess's Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.1 Introduction to Equilibrium | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.2 Direction of Reversible Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.3 Reaction Quotient and Equilibrium Constant | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.4 Calculating the Equilibrium Constant | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.5 Magnitude of the Equilibrium Constant | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.6 Properties of the Equilibrium Constant | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.7 Calculating Equilibrium Concentrations | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.8 Representations of Equilibrium | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.9 Introduction to Le Châtelier's Principle | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.10 Reaction Quotient and Le Châtelier's Principle | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.11 Introduction to Solubility Equilibria | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 7.12 Common-Ion Effect | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.1 Introduction to Acids and Bases | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.2 pH and pOH of Strong Acids and Bases | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.3 Weak Acid and Base Equilibria | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.4 Acid-Base Reactions and Buffers | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.5 Acid-Base Titrations | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.6 Molecular Structure of Acids and Bases | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.7 pH and pKa | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.8 Properties of Buffers | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.9 Henderson-Hasselbalch Equation | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.10 Buffer Capacity | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 8.11 pH and Solubility | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.1 Introduction to Entropy | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.2 Absolute Entropy and Entropy Change | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.3 Gibbs Free Energy and Thermodynamic Favorability | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.4 Thermodynamic and Kinetic Control | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.5 Free Energy and Equilibrium | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.6 Free Energy of Dissolution | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.7 Coupled Reactions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.8 Galvanic (Voltaic) and Electrolytic Cells | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.9 Cell Potential and Free Energy | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.10 Cell Potential Under Nonstandard Conditions | 0 | 0 | 0 | 0 | 0 | 0 | no |
-| 9.11 Electrolysis and Faraday's Law | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| 5.1 Reaction Rates | 0 | 0 | 2 | 1 | 1 | 596 | no |
+| 5.2 Introduction to Rate Law | 0 | 0 | 1 | 1 | 1 | 699 | no |
+| 5.3 Concentration Changes Over Time | 0 | 0 | 4 | 2 | 2 | 989 | no |
+| 5.4 Elementary Reactions | 0 | 0 | 0 | 0 | 1 | 225 | no |
+| 5.5 Collision Model | 0 | 0 | 0 | 2 | 1 | 403 | no |
+| 5.6 Reaction Energy Profile | 0 | 0 | 0 | 1 | 1 | 338 | no |
+| 5.7 Introduction to Reaction Mechanisms | 0 | 0 | 1 | 0 | 1 | 333 | no |
+| 5.8 Reaction Mechanism and Rate Law | 0 | 0 | 2 | 0 | 1 | 365 | no |
+| 5.9 Pre-Equilibrium Approximation | 0 | 0 | 1 | 0 | 1 | 280 | no |
+| 5.10 Multistep Reaction Energy Profile | 0 | 0 | 1 | 1 | 1 | 288 | no |
+| 5.11 Catalysis | 0 | 0 | 1 | 1 | 1 | 522 | no |
+| 6.1 Endothermic and Exothermic Processes | 0 | 0 | 1 | 0 | 2 | 480 | no |
+| 6.2 Energy Diagrams | 0 | 0 | 0 | 1 | 1 | 373 | no |
+| 6.3 Heat Transfer and Thermal Equilibrium | 0 | 0 | 1 | 1 | 1 | 519 | no |
+| 6.4 Heat Capacity and Calorimetry | 0 | 0 | 4 | 1 | 2 | 1038 | no |
+| 6.5 Energy of Phase Changes | 0 | 0 | 2 | 1 | 2 | 585 | no |
+| 6.6 Introduction to Enthalpy of Reaction | 0 | 0 | 2 | 0 | 1 | 409 | no |
+| 6.7 Bond Enthalpies | 0 | 0 | 2 | 2 | 1 | 668 | no |
+| 6.8 Enthalpy of Formation | 0 | 0 | 3 | 1 | 1 | 572 | no |
+| 6.9 Hess's Law | 0 | 0 | 2 | 1 | 2 | 705 | no |
+| 7.1 Introduction to Equilibrium | 0 | 0 | 0 | 2 | 1 | 398 | no |
+| 7.2 Direction of Reversible Reactions | 0 | 0 | 1 | 0 | 1 | 323 | no |
+| 7.3 Reaction Quotient and Equilibrium Constant | 0 | 0 | 2 | 1 | 1 | 417 | no |
+| 7.4 Calculating the Equilibrium Constant | 0 | 0 | 3 | 0 | 1 | 315 | no |
+| 7.5 Magnitude of the Equilibrium Constant | 0 | 0 | 0 | 0 | 1 | 167 | no |
+| 7.6 Properties of the Equilibrium Constant | 0 | 0 | 2 | 0 | 0 | 242 | no |
+| 7.7 Calculating Equilibrium Concentrations | 0 | 0 | 2 | 0 | 1 | 396 | no |
+| 7.8 Representations of Equilibrium | 0 | 0 | 0 | 1 | 1 | 213 | no |
+| 7.9 Introduction to Le Châtelier's Principle | 0 | 0 | 1 | 1 | 0 | 531 | no |
+| 7.10 Reaction Quotient and Le Châtelier's Principle | 0 | 0 | 1 | 0 | 1 | 256 | no |
+| 7.11 Introduction to Solubility Equilibria | 0 | 0 | 4 | 1 | 0 | 534 | no |
+| 7.12 Common-Ion Effect | 0 | 0 | 1 | 1 | 1 | 247 | no |
+| 8.1 Introduction to Acids and Bases | 0 | 0 | 1 | 1 | 2 | 512 | no |
+| 8.2 pH and pOH of Strong Acids and Bases | 0 | 0 | 2 | 0 | 1 | 255 | no |
+| 8.3 Weak Acid and Base Equilibria | 0 | 0 | 4 | 1 | 1 | 692 | no |
+| 8.4 Acid-Base Reactions and Buffers | 0 | 0 | 2 | 0 | 1 | 342 | no |
+| 8.5 Acid-Base Titrations | 0 | 0 | 2 | 4 | 1 | 907 | no |
+| 8.6 Molecular Structure of Acids and Bases | 0 | 0 | 0 | 0 | 1 | 384 | no |
+| 8.7 pH and pKa | 0 | 0 | 1 | 1 | 1 | 229 | no |
+| 8.8 Properties of Buffers | 0 | 0 | 0 | 1 | 1 | 308 | no |
+| 8.9 Henderson-Hasselbalch Equation | 0 | 0 | 3 | 0 | 1 | 302 | no |
+| 8.10 Buffer Capacity | 0 | 0 | 1 | 0 | 0 | 274 | no |
+| 8.11 pH and Solubility | 0 | 0 | 1 | 1 | 0 | 206 | no |
+| 9.1 Introduction to Entropy | 0 | 0 | 1 | 1 | 1 | 424 | no |
+| 9.2 Absolute Entropy and Entropy Change | 0 | 0 | 1 | 0 | 0 | 221 | no |
+| 9.3 Gibbs Free Energy and Thermodynamic Favorability | 0 | 0 | 2 | 1 | 1 | 647 | no |
+| 9.4 Thermodynamic and Kinetic Control | 0 | 0 | 0 | 1 | 1 | 290 | no |
+| 9.5 Free Energy and Equilibrium | 0 | 0 | 2 | 1 | 1 | 418 | no |
+| 9.6 Free Energy of Dissolution | 0 | 0 | 1 | 0 | 1 | 279 | no |
+| 9.7 Coupled Reactions | 0 | 0 | 1 | 1 | 1 | 361 | no |
+| 9.8 Galvanic (Voltaic) and Electrolytic Cells | 0 | 0 | 1 | 2 | 1 | 589 | no |
+| 9.9 Cell Potential and Free Energy | 0 | 0 | 2 | 0 | 1 | 328 | no |
+| 9.10 Cell Potential Under Nonstandard Conditions | 0 | 0 | 1 | 1 | 1 | 354 | no |
+| 9.11 Electrolysis and Faraday's Law | 0 | 0 | 2 | 1 | 0 | 454 | no |

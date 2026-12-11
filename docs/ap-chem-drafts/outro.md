@@ -21,6 +21,8 @@ The exam supplies a periodic table and an equations-and-constants sheet; data su
 | pH = pKa + log([A⁻]/[HA]) | 8 | Yes | Henderson–Hasselbalch |
 | ΔG° = ΔH° − TΔS°; ΔG° = −RT ln K; ΔG° = −nFE° | 9 | Yes | Watch J versus kJ |
 | I = q/t | 9 | Yes | F = 96,485 C/mol e⁻ |
+| Nernst equation | 9 | Yes | Exam questions stress the qualitative trend with Q |
+| D = m/V; Coulomb's law proportionality | 1, 2 | Yes | Coulombic force ∝ q₁q₂/r² |
 | M₁V₁ = M₂V₂ (dilution) | 3, 4 | Derive it | Moles of solute are unchanged on dilution |
 | Percent yield; percent error; percent composition | 1, 4 | Derive them | (actual ÷ theoretical) × 100 |
 | E°cell = E°cathode − E°anode | 9 | Derive it | Table gives reduction potentials only |
