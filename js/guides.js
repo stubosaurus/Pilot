@@ -18,6 +18,7 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 // Markdown subset: # unit/section (TOC), ## subsection (TOC), ### heading, - / 1. lists (2-space nesting),
 // | tables |, > [!key|example|warn|tip] Title callouts, ??? question + ": answer" lines, **bold**, *italic*, `code`.
 function md(src, toc = [], depth = 0) {
+  if (!depth) md.tables = 0;
   const lines = src.replace(/\r/g, '').split('\n'); let html = '', i = 0;
   const CALL = { key: ['Key facts'], example: ['Worked example'], warn: ['Common pitfall'], tip: ['Exam tip'], note: ['Note'] };
   while (i < lines.length) {
@@ -56,7 +57,9 @@ function md(src, toc = [], depth = 0) {
     if (l.startsWith('|')) {
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) { const r = lines[i].trim(); if (!/^\|[\s:|-]+\|$/.test(r)) rows.push(r.slice(1, -1).split('|').map(s => s.trim())); i++; }
-      html += '<div class="tw" tabindex="0" role="region" aria-label="Table"><table>' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('') + '</tr>').join('') + '</table></div>'; continue;
+      // Each scrollable table region gets its own name (its column headings), so landmarks stay unique on long pages.
+      const tn = ++md.tables, tl = (rows[0] || []).filter(Boolean).join(', ').replace(/[*_\[\]"<>]/g, '').slice(0, 80);
+      html += `<div class="tw" tabindex="0" role="region" aria-label="Table ${tn}${tl ? ': ' + tl : ''}"><table>` + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${inl(c)}</td>` : c ? `<th scope="col">${inl(c)}</th>` : '<td></td>').join('') + '</tr>').join('') + '</table></div>'; continue;
     }
     if (/^(\s*)([-*]|\d+\.) /.test(raw)) {
       const items = [];

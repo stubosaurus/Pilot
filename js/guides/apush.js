@@ -434,16 +434,16 @@ During the SAQs:
 
 Period 1 starts the course one year before Columbus landed, and that choice is deliberate. The College Board wants students to begin with the Americas as they were: a hemisphere of millions of people living in very different societies shaped by their environments. The unit then follows the arrival of Europeans, the conquest and colonization led by Spain, the transfer of plants, animals, people and diseases called the Columbian Exchange, and the new labor systems and cultural mixtures that came out of contact. It ends in 1607, the year the English founded Jamestown, which opens Period 2.
 
-### Key concepts (CED)
+**Key concepts (CED):**
 - **KC 1.1:** As native populations migrated and settled across the vast expanse of North America, they developed distinct and increasingly complex societies by adapting to and transforming their diverse environments.
 - **KC 1.2:** Contact among Europeans, Native Americans and Africans resulted in the Columbian Exchange and significant social, cultural and political changes on both sides of the Atlantic Ocean.
 
 These are summaries of the CED framework in plain words; the exact wording is in the Course and Exam Description.
 
-### Exam weight and skills
+**Exam weight and skills:**
 Unit 1 is worth about 4–6% of the multiple-choice section. That is small, but the period feeds the long essay: the required LEQ from May 2027 spans about half the course, and a prompt that begins in 1491 or 1607 can reward a student who knows how Native societies, Spanish colonization and the Columbian Exchange set patterns that later periods continue. The reasoning process highlighted for this unit is **causation** (topic 1.7). Themes that matter most: Geography and the environment (GEO), Work, exchange, and technology (WXT), Social structures (SOC), America in the world (WOR) and Migration and settlement (MIG).
 
-### Big picture chronology
+**Big picture chronology:**
 | Year | Development |
 |---|---|
 | c. 1050–1200 | Cahokia at its height in the Mississippi Valley |
@@ -935,14 +935,14 @@ Historians disagree about the relative importance of causes. For the Spanish con
 
 Period 2 runs from the founding of Jamestown to the outbreak of the Seven Years' War. In under 150 years, scattered and fragile outposts became thirteen populous, prosperous, and increasingly self-governing British colonies, while Spain, France, and the Netherlands built very different empires beside them. The College Board weights this unit at **6–8%** of the multiple-choice section, but it supplies the background for almost every later essay on slavery, self-government, religion, regional difference, and American Indian relations.
 
-### Key concepts (CED framework, in brief)
+**Key concepts (CED framework, in brief):**
 - European nations pursued different colonization goals and strategies, and their colonies developed different relationships with American Indians and different labor systems.
 - The British colonies developed distinct regional economies and societies shaped by environment, the goals of their founders, and the people who settled them.
 - Colonies were tied to Britain and to each other by an Atlantic economy, by British political and cultural institutions, and by shared Protestant and Enlightenment ideas, yet they also developed habits of self-rule and resistance.
 - Contact with Europeans reshaped American Indian societies through trade, disease, warfare, and diplomacy, and American Indians shaped colonial development in turn.
 - Slavery in the British colonies grew into a race-based, hereditary system, especially in the Chesapeake, the Lowcountry, and the West Indies, and enslaved Africans resisted it in many ways.
 
-### Big picture: four empires compared
+**Big picture: four empires compared:**
 | | Spain | France | Netherlands | Britain |
 |---|---|---|---|---|
 | Main goals | Wealth, conversion, imperial control | Fur trade, conversion | Trade and profit | Land, staple crops, religious refuge, trade |
@@ -951,7 +951,7 @@ Period 2 runs from the founding of Jamestown to the outbreak of the Seven Years'
 | Labor | Encomienda and repartimiento, enslaved Africans | Indian trading partners | Company employees, some slavery | Indentured servants, then enslaved Africans; family farms |
 | Government | Centralized royal control | Centralized royal control | Company rule | Charters, elected assemblies, much local control |
 
-### Chronology at a glance
+**Chronology at a glance:**
 | Year | Development |
 |---|---|
 | 1607 | Jamestown founded by the Virginia Company |
@@ -3154,12 +3154,12 @@ Practice prompt: Evaluate the extent to which nationalism shaped American politi
 
 Period 5 runs from the annexation debate over Texas to the end of Reconstruction. In 33 years the United States grew to the Pacific, fought a war of conquest against Mexico, argued itself into a civil war over whether slavery could expand into that new land, destroyed slavery, and then tried and largely failed to make freedom and equal citizenship real for four million freedpeople. Unit 5 carries **10–17% of the exam**, and the Civil War era is a favorite DBQ window because it sits inside the 1754–1980 range.
 
-### Key concepts (CED framework, in brief)
+**Key concepts (CED framework, in brief):**
 - **5.1 Expansion and its consequences.** Manifest Destiny, economic opportunity and the search for land drove expansion to the Pacific, while European and Asian immigration reshaped the population and provoked nativist reactions. Expansion forced the question of slavery in the West back onto the national agenda.
 - **5.2 Sectional conflict.** Differences over slavery, the economy and the meaning of the Constitution sharpened into irreconcilable positions. Repeated compromises failed; the party system broke apart; Lincoln's election triggered secession.
 - **5.3 War and Reconstruction.** The Union's victory ended slavery and settled the question of secession. Reconstruction amendments changed the Constitution, but the effort to guarantee Black civil and political rights collapsed by 1877, leaving important legal foundations that later movements would use.
 
-### Big picture: one line of causation
+**Big picture: one line of causation:**
 | Step | Development | Why it matters |
 |---|---|---|
 | 1 | Expansion (Texas 1845, Oregon 1846, Mexican Cession 1848) | Adds huge territory whose status (slave or free) is undecided |
@@ -4651,7 +4651,7 @@ Name the period's dates, state both change and continuity in the thesis, give tw
 
 Period 7 follows the United States from the end of the Gilded Age to the end of World War II. In 55 years the nation became an overseas empire, tried to fix the problems of industrial capitalism through Progressive reform, fought two world wars, lived through a decade of cultural conflict, and answered the worst economic collapse in its history by building a federal safety net. By 1945 the federal government was far larger, the economy was organized around big business, big labor and big government, and the United States had become the leading power in the world.
 
-### Key concepts (CED)
+**Key concepts (CED):**
 | Key concept | In short |
 |---|---|
 | 7.1 Growth and reform | Industrial capitalism grew; Progressives and then New Dealers used government to regulate the economy, reform politics and protect citizens, creating a limited welfare state. |
@@ -4660,7 +4660,7 @@ Period 7 follows the United States from the end of the Gilded Age to the end of 
 
 **Exam weight:** 10–17% of the multiple-choice section. Period 7 also falls inside the DBQ range (1754–1980) and is a common source for SAQs and the long essay.
 
-### Big picture
+**Big picture:**
 | Theme | 1890s–1910s | 1920s | 1930s | 1940–1945 |
 |---|---|---|---|---|
 | Role of government | Progressive regulation, constitutional amendments | Pro-business "return to normalcy" | New Deal: relief, recovery, reform | Wartime planning and controls |
@@ -4668,7 +4668,7 @@ Period 7 follows the United States from the end of the Gilded Age to the end of 
 | Foreign policy | Empire in the Caribbean and Pacific; World War I | Independent internationalism: disarmament, loans | Neutrality, then aid to the Allies | Global war, then the United Nations |
 | Society and culture | Women's suffrage, Great Migration begins | Mass culture versus traditionalism; immigration quotas | Dust Bowl migration, labor's rise | Mobilization of women and minorities; Japanese American incarceration |
 
-### Chronology at a glance
+**Chronology at a glance:**
 | Year | Event |
 |---|---|
 | 1890 | Mahan's The Influence of Sea Power upon History |
@@ -5618,15 +5618,15 @@ The debate between imperialists and anti-imperialists in 1898, between Wilson an
 
 Period 8 runs from the end of World War II to the election of Ronald Reagan. The United States came out of the war as the richest and most powerful nation on earth, and two forces shaped almost everything that followed: a long Cold War with the Soviet Union, and an economic boom that built a large, suburban middle class. Both forces raised hard questions. Could the nation fight communism abroad without sacrificing liberty at home? If prosperity was real, why were African Americans, women, Latinos, American Indians, gay Americans and the poor still shut out of it? By the 1970s, war in Vietnam, urban unrest, Watergate and an economic slowdown had shaken the confident liberal consensus of the 1950s and opened the way for a resurgent conservatism.
 
-### Key concepts (CED)
+**Key concepts (CED):**
 - **8.1** After World War II the United States took on global leadership and fought the Cold War through containment, alliances, foreign aid and military action, while Americans debated the policy's methods and costs at home.
 - **8.2** Liberalism, built on the New Deal and stretched by the civil rights movement, reached a high point in the mid-1960s and then faced challenges from the left (New Left, counterculture, Black Power) and the right (a new conservatism).
 - **8.3** Postwar economic, demographic and technological change, including suburbanization, the Sun Belt, mass culture and later stagflation, transformed American society and values.
 
-### Exam weight
+**Exam weight:**
 Unit 8 is 10–17% of the multiple-choice section, one of the heaviest units on the exam. The DBQ is drawn from 1754–1980, so Period 8 is a likely DBQ period, and its themes (civil rights, Cold War foreign policy, the role of government) appear constantly in LEQ and SAQ prompts.
 
-### Big picture
+**Big picture:**
 | Phase | Years | Foreign policy | Domestic politics | Society and economy |
 |---|---|---|---|---|
 | Postwar settlement | 1945–1952 | Containment, Truman Doctrine, Marshall Plan, NATO, Korea | Truman's Fair Deal; Taft-Hartley; second Red Scare | Demobilization, GI Bill, baby boom, suburbs begin |
@@ -6402,7 +6402,7 @@ Period 9 runs from the election of Ronald Reagan to the present. It is the short
 - **Technological, economic and demographic change**: the digital revolution, globalization and the shift to a service economy, new waves of immigration from Latin America and Asia, and population growth in the South and West.
 - **A redefined world role**: the end of the Cold War, then new challenges such as regional conflicts, terrorism after September 11, 2001, and debates over the use of American power abroad.
 
-### Big picture: how Period 9 differs from Period 8
+**Big picture: how Period 9 differs from Period 8:**
 
 | Question | Period 8 (1945–1980) | Period 9 (1980–present) |
 |---|---|---|
@@ -6412,7 +6412,7 @@ Period 9 runs from the election of Ronald Reagan to the present. It is the short
 | Immigration | Mostly European until the 1965 act took effect | Mostly Latin American and Asian; intense debate over unauthorized immigration |
 | Key region of growth | Suburbs; early Sun Belt growth | Sun Belt dominance in population and political power |
 
-### Chronology at a glance
+**Chronology at a glance:**
 
 | Year | Development |
 |---|---|
