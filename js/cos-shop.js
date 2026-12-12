@@ -63,7 +63,7 @@ function mount(el, opts) {
   function tile(it) {
     const s = st(it.id), fav = E.doc.favs.includes(it.id);
     const label = `${it.name}, ${TYPE_LABEL[it.type]}, ${it.rarity}, ${s === 'locked' ? (it.ach ? 'earned by achievement' : fmt(it.price) + ' Guppies') : s}`;
-    return `<div class="pfs-tile pfs-t-${it.type}${ui.sel === it.id ? ' is-sel' : ''}" data-id="${it.id}">
+    return `<div role="listitem" class="pfs-tile pfs-t-${it.type}${ui.sel === it.id ? ' is-sel' : ''}" data-id="${it.id}">
       <button class="pfs-hit" data-pfs="sel" data-id="${it.id}" aria-label="${esc(label)}" aria-pressed="${ui.sel === it.id}">
         <span class="pfs-art">${R().preview(it, { user, eq: E.doc.eq, size: 56 })}</span>
         <span class="pfs-meta"><span class="pfs-nm">${esc(it.name)}</span><span class="pfs-sub">${rarity(it.rarity)}${priceTag(it)}</span></span>
@@ -73,7 +73,7 @@ function mount(el, opts) {
   }
   function grid() {
     const L = list();
-    if (!L.length) return `<div class="pfs-empty">${ui.tab === 'inventory' ? (ui.inv === 'equipped' ? 'Nothing equipped here yet.' : 'Nothing here yet. Items you buy or earn show up in your inventory.') : ui.chip === 'favs' ? 'Tap the star on any item to keep it here.' : 'No items match. Try another search or filter.'}</div>`;
+    if (!L.length) return `<div role="listitem" class="pfs-empty">${ui.tab === 'inventory' ? (ui.inv === 'equipped' ? 'Nothing equipped here yet.' : 'Nothing here yet. Items you buy or earn show up in your inventory.') : ui.chip === 'favs' ? 'Tap the star on any item to keep it here.' : 'No items match. Try another search or filter.'}</div>`;
     return L.map(tile).join('');
   }
   function themeMock(it) {

@@ -16,8 +16,18 @@ function hexToOklch(hex) {
 
 // ---------- token application ----------
 const TOKEN_KEYS = ['--bg', '--surface', '--text', '--muted', '--acc', '--on-acc', '--h', '--c'];
+// WCAG contrast helpers: nudge a colour toward the text colour until it meets the ratio on the background.
+const rgbOf = h => (h.length === 4 ? '#' + [...h.slice(1)].map(c => c + c).join('') : h).slice(1).match(/../g).map(x => parseInt(x, 16));
+const lum = h => { const [r, g, b] = rgbOf(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (x, y) => { const [a, b] = [lum(x), lum(y)].sort((p, q) => q - p); return (a + .05) / (b + .05); };
+const mixHex = (x, y, t) => { const a = rgbOf(x), b = rgbOf(y); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+function ensure(fg, bg, toward, min) { let c = fg; for (let t = .06; ratio(c, bg) < min && t <= 1; t += .06) c = mixHex(fg, toward, t); return c; }
 function tokens(tk) {
-  const [mode, bg, surface, text, muted, acc, onAcc] = tk, a = hexToOklch(acc);
+  let [mode, bg, surface, text, muted, acc, onAcc] = tk;
+  // Muted text sits on tinted pills and accent links on the page background: keep both clear of 4.5:1 with margin.
+  muted = ensure(muted, mixHex(bg, acc, .22), text, 4.6); acc = ensure(acc, bg, text, 4.7);
+  if (ratio(onAcc, acc) < 4.5) onAcc = ratio('#ffffff', acc) >= ratio('#111111', acc) ? '#ffffff' : '#111111';
+  const a = hexToOklch(acc);
   return { mode, vars: { '--bg': bg, '--surface': surface, '--text': text, '--muted': muted, '--acc': acc, '--on-acc': onAcc, '--h': a.H.toFixed(0), '--c': Math.min(.14, a.C).toFixed(3) } };
 }
 let prevMode = null;

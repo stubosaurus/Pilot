@@ -1,5 +1,5 @@
 // Regression checks for scoring, omissions, progress aggregation, rubric self-scoring, exam flow,
-// guide anchors, search snippets, flashcards, evidence filters, theme persistence, storage consent and resuming an unfinished test.
+// guide anchors, search snippets, flashcards, evidence filters, theme persistence, storage consent, resuming an unfinished test and Guppies.
 // Dev-only (needs Playwright): node tools/flow-check.js
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -241,6 +241,27 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
     await p.waitForTimeout(2000); ok(await p.locator('main [data-loading]').count() === 0 && /Statistics/.test(await p.locator('main h1').innerText()), 'course page renders after the slow load');
     await ctx.close(); }
 
+  // 15. Guppies: one-time Sparks migration, earning rules, purchase persistence, game features off.
+  { const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+    await p.goto(base + '#/'); await p.evaluate(() => { localStorage.setItem('apexly-consent', 'save'); localStorage.setItem('apexly-state-v1', JSON.stringify({ sparks: 5000, earned: 6000, owned: ['ti-scholar'], equipped: { theme: '', title: 'Scholar' }, inv: { freeze: 0, double: 1, hint: 0 }, doubleLeft: 0 })); });
+    await p.reload(); await p.waitForTimeout(600);
+    let s = await S(p); ok(s.cos.wallet.bal === 5400 && s.sparks === 5400 && s.equipped.title === 'Scholar', 'Sparks move to Guppies 1:1 with 400 back per unused Double Sparks; owned title kept');
+    await p.reload(); await p.waitForTimeout(500); s = await S(p); ok(s.cos.wallet.bal === 5400, 'migration runs only once');
+    const pays = await p.evaluate(() => { const m = QUESTIONS.filter(q => q.type === 'mcq'), a = m.find(q => q.d !== 3), w = m[40]; return [APX.pay(a, 1), APX.pay(w, 0), APX.pay(a, 1)]; });
+    ok(pays.join() === '10,1,0', 'correct pays 10, wrong pays 1, a repeat pays nothing: ' + pays);
+    await go(p, '#/shop'); ok(await p.locator('.pfs-tile').count() > 0, 'shop mounts on #/shop');
+    await p.evaluate(() => { document.querySelector('[data-pfs=chip][data-k=anim]').click(); }); await p.waitForTimeout(200);
+    await p.evaluate(() => { document.querySelector('.pfs-tile[data-id="an-ocean"] .pfs-hit').click(); }); await p.waitForTimeout(200);
+    await p.evaluate(() => { document.querySelector('[data-pfs=buy][data-id="an-ocean"]').click(); }); await p.waitForTimeout(200);
+    await p.evaluate(() => { document.querySelector('[data-pfs=confirm]').click(); }); await p.waitForTimeout(200);
+    await p.evaluate(() => { document.querySelector('[data-pfs=equip][data-id="an-ocean"]').click(); }); await p.waitForTimeout(400);
+    s = await S(p); ok(s.cos.wallet.bal === 5411 - 2200 && s.cos.eq.theme === 'an-ocean', 'buying a theme deducts its price and equips it');
+    await p.reload(); await p.waitForTimeout(600);
+    ok(await p.evaluate(() => document.documentElement.dataset.cosTheme) === 'an-ocean', 'equipped theme survives a reload');
+    await p.waitForTimeout(800); const nb = await p.locator('#navBal [data-bal]').innerText(); ok(nb.replace(/\D/g, '') === '3211', 'nav balance shows Guppies: ' + nb);
+    await go(p, '#/profile'); await p.evaluate(() => { document.querySelector('[data-click=game]').click(); }); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => document.getElementById('navBal').hidden && !document.documentElement.dataset.cosTheme && !document.querySelector('canvas.pf-fx')), 'game features off hide the balance and the theme');
+  }
   ok(!errs.length, 'no page errors' + (errs.length ? ': ' + [...new Set(errs)].join('; ') : ''));
   await b.close(); server.close(); console.log(fails ? `${fails} check(s) failed` : 'All flow checks passed'); process.exit(fails ? 1 : 0);
 })();
