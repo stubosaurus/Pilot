@@ -825,6 +825,16 @@ mean p1 − p2, standard deviation sqrt( p1(1 − p1)/n1 + p2(1 − p2)/n2 )
 
 **Variances add, even for a difference**, because both statistics vary independently. Conditions: two independent random samples (or random assignment in an experiment); the 10% condition for each sample when sampling without replacement (unnecessary for an experiment); and the shape is approximately normal when n1p1, n1(1 − p1), n2p2 and n2(1 − p2) are all at least 10.
 
+**Worked example.** Suppose 40% of a large school's seniors and 30% of its juniors have a part-time job. Take independent random samples of 200 seniors and 150 juniors. The sampling distribution of p-hat1 − p-hat2 (seniors minus juniors) has mean 0.40 − 0.30 = 0.10 and standard deviation sqrt(0.40 × 0.60/200 + 0.30 × 0.70/150) = sqrt(0.0012 + 0.0014), about 0.051. The counts 80, 120, 45 and 105 are all at least 10, so the shape is approximately normal. The probability that the junior sample has the **higher** proportion is P(p-hat1 − p-hat2 < 0) = P(Z < (0 − 0.10)/0.051), about P(Z < −1.96), or 0.025. Even with a real 10-point gap, about 1 pair of samples in 40 would reverse it.
+
+> [!warn] Common confusions
+> - Standard deviations do not add; **variances** do. Adding 0.035 and 0.037 (the two separate standard deviations) gives 0.072, which overstates the spread; the correct value is about 0.051.
+> - The variance of a difference is the **sum** of the variances, not their difference: subtracting the statistics does not cancel their variability.
+> - These conditions use the **parameters** p1 and p2 because they describe a sampling distribution. Inference (3.10 and 3.12) uses sample proportions instead, because the parameters are unknown.
+
+> [!tip] Exam angle
+> Probability questions about a difference in sample proportions follow one routine: state the mean and standard deviation of p-hat1 − p-hat2, justify normality with the four counts, then compute a z-score and a normal probability. Show the formula with the numbers substituted.
+
 ??? Why is the standard deviation of p-hat1 − p-hat2 larger than either sample proportion's standard deviation alone?
 : Each sample proportion varies independently, and their variances add, so the difference has more variability than either one.
 
@@ -837,6 +847,14 @@ The **two-sample z-interval for p1 − p2**:
 **Conditions:** two independent random samples or a randomized experiment; 10% condition for each sample (not needed for an experiment); observed successes and failures in **both** groups at least 10.
 
 **Worked example.** Independent random samples: 232 of 400 urban adults (p-hat1 = 0.58) and 150 of 300 rural adults (p-hat2 = 0.50) support a broadband tax. SE = sqrt(0.58 × 0.42/400 + 0.50 × 0.50/300), about 0.0380. 95% interval: 0.08 ± 1.96(0.0380) = 0.08 ± 0.074, or (0.006, 0.154).
+
+> [!warn] Common confusions
+> - The interval uses each group's own sample proportion in the standard error. Pooling is only for the test (3.13), where H0 assumes the proportions are equal.
+> - The margin of error depends on both sample sizes: quadrupling only one group's size does not halve the margin of error, because the other group's variance term is unchanged.
+> - Check large counts with the observed successes and failures in each group, not with n·p-hat for the combined sample.
+
+> [!tip] Exam angle
+> A full-credit interval answer has four parts: name the procedure (two-sample z-interval for p1 − p2), check the conditions for both groups, show the calculation, and interpret the interval in context with the order of subtraction stated (see 3.11).
 
 ??? Which counts must be at least 10 for the urban/rural interval?
 : 232 and 168 (urban successes and failures) and 150 and 150 (rural successes and failures).
@@ -863,6 +881,15 @@ H0: p1 = p2 (that is, p1 − p2 = 0), versus Ha: p1 > p2, p1 < p2 or p1 ≠ p2
 Define both parameters in context, including which population is 1 and which is 2.
 
 **Conditions:** independent random samples or a randomized experiment; 10% condition (samples only); and, because H0 says the proportions are equal, the large counts check uses the **combined (pooled) proportion** p-hat_c = (x1 + x2)/(n1 + n2): n1·p-hat_c, n1(1 − p-hat_c), n2·p-hat_c and n2(1 − p-hat_c) all at least 10.
+
+**Worked example (setup).** A school randomly assigns 240 students who missed a deadline to two groups of 120: one receives text reminders and one does not. Afterward, 54 of the text group (0.45) and 39 of the no-text group (0.325) submit the next assignment on time. Let p_T be the true proportion of on-time submissions for students like these who receive texts and p_N for those who do not. H0: p_T − p_N = 0; Ha: p_T − p_N > 0, chosen **before** looking at the data because the school's question is whether texts help. Conditions: random assignment (no 10% condition); combined proportion p-hat_c = 93/240, about 0.3875, so the pooled expected counts 120(0.3875) = 46.5 and 120(0.6125) = 73.5 in each group are at least 10.
+
+> [!warn] Common confusions
+> - Hypotheses are about parameters (p_T, p_N), never about sample proportions: "H0: p-hat_T = p-hat_N" earns no credit.
+> - Choose a one-sided alternative only when the research question names a direction before the data are seen; switching after seeing the data inflates the Type I error probability.
+
+> [!tip] Exam angle
+> Define the parameters with the population or treatment and the success, for example "the true proportion of students like these who submit on time after receiving texts." A bare "p1 = text group" loses the context point.
 
 ??? In an experiment comparing two flu vaccines, why is the 10% condition not needed?
 : The 10% condition is for sampling without replacement from a population. In an experiment, the inference rests on random assignment instead.
@@ -1034,6 +1061,13 @@ mean mu1 − mu2, standard deviation sqrt( sigma1^2/n1 + sigma2^2/n2 )
 
 As with proportions, the **variances add**. **Conditions:** two independent random samples or random assignment; the 10% condition for each sample (not needed for an experiment). **Shape:** approximately normal when each sample mean is: that is, for each group, its population is normal or its sample size is at least 30.
 
+**Worked example.** Brand A batteries last a mean of 40 hours with standard deviation 4 hours; brand B batteries last a mean of 38 hours with standard deviation 6 hours. Test independent random samples of 36 of each. The sampling distribution of x-bar_A − x-bar_B has mean 40 − 38 = 2 hours and standard deviation sqrt(4^2/36 + 6^2/36) = sqrt(0.444 + 1), about 1.20 hours. Both samples have size 36 (at least 30), so the shape is approximately normal. The probability that the brand B sample has the **larger** mean is P(x-bar_A − x-bar_B < 0) = P(Z < −2/1.20), about P(Z < −1.66), or 0.048.
+
+> [!warn] Common confusions
+> - Add variances, not standard deviations: 4/6 + 6/6, about 1.67 hours, overstates the spread; the correct value is about 1.20 hours.
+> - With sigma known, as here, this is a normal (z) calculation; the t-distribution enters only when s replaces sigma in inference (4.7).
+> - The normality check is for each group separately; a large total sample does not fix a small, skewed group.
+
 ??? Why must the two samples be independent for this formula?
 : The formula adds the two variances, which is valid only when the sample means vary independently. Paired (dependent) data need the matched pairs approach instead.
 
@@ -1068,6 +1102,14 @@ The degrees of freedom come from technology; the value falls between the smaller
 ## 4.9 Setting Up a Test for the Difference Between Two Population Means
 
 **Two-sample t-test:** H0: mu1 = mu2 (mu1 − mu2 = 0); Ha: mu1 > mu2, mu1 < mu2 or mu1 ≠ mu2. Define each parameter (population and variable) and the order of subtraction. Conditions are the same as for the two-sample interval.
+
+**Worked example (setup).** Do students at a school who sleep at least 8 hours have higher mean GPAs than those who sleep less? From independent random samples of each group: let mu_8 be the true mean GPA of all students at the school who sleep at least 8 hours and mu_L that of all who sleep less. H0: mu_8 − mu_L = 0; Ha: mu_8 − mu_L > 0. This is an observational study, so a rejection would show an association between sleep and GPA in the population, not that more sleep causes higher GPAs.
+
+**Degrees of freedom.** The two-sample t procedure does not pool the standard deviations. Technology gives df from a formula (often not a whole number); by hand, a conservative choice is the smaller of n1 − 1 and n2 − 1, which gives a slightly larger p-value or a slightly wider interval.
+
+> [!warn] Common confusions
+> - Two measurements on the same people (before and after) are paired data, not two samples. Ask whether each value in one group belongs with one value in the other.
+> - Do not pool standard deviations unless a problem says the population standard deviations are equal; the AP exam expects the unpooled procedure.
 
 **Choosing the procedure.**
 
@@ -1154,6 +1196,17 @@ y-hat = a + bx
 where y-hat is the **predicted** response, a is the y-intercept and b is the slope. For the running example (see 5.5), y-hat = 53.79 + 3.881x. A student who practices 5 hours has predicted score 53.79 + 3.881(5), about 73.2.
 
 **Interpolation** predicts within the range of x-values used to build the line (here 1 to 8 hours) and is reasonably reliable if the model fits. **Extrapolation** predicts outside that range and grows less reliable the farther it goes: the model predicts 53.79 + 3.881(20), about 131.4 points, for 20 hours of practice, which is impossible on a 100-point test. The linear trend need not continue beyond the data.
+
+**Interpreting the slope:** "For each additional hour of practice, the **predicted** test score increases by about 3.88 points." The words "predicted" (or "on average") matter: actual scores do not rise by exactly 3.88 points per hour.
+
+**Interpreting the intercept:** "A student who practices 0 hours has a predicted score of about 53.8 points." Here x = 0 is outside the data (1 to 8 hours), so this is an extrapolation and may not be meaningful. When x = 0 is impossible or far from the data, say so instead of interpreting the intercept.
+
+> [!warn] Common confusions
+> - y is an observed value and y-hat a prediction; writing y = a + bx (with no hat) states a model the data do not exactly follow.
+> - A slope describes association, not causation: in an observational study it does not show that one more hour of practice causes a 3.88-point gain.
+
+> [!tip] Exam angle
+> A slope interpretation needs the context, the size and direction of the change, the word "predicted" or "on average," and a one-unit change in x. Missing any one usually loses the point.
 
 ??? Using y-hat = 53.79 + 3.881x, predict the score for 6.5 hours. Is this interpolation or extrapolation?
 : 53.79 + 3.881(6.5), about 79.0 points; interpolation, because 6.5 is within 1 to 8 hours.
