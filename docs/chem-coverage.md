@@ -2,19 +2,19 @@
 
 Covered = at least 2 practice MCQs, at least 250 words of guide text, and a worked example or figure. Draft content: not yet reviewed by a subject expert.
 
-Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only items; 156 worked examples in topic sections; 95 diagrams in img/ap-chem; 118 deck cards plus 126 topic self-tests.
+Totals: 91/91 topics covered; 519 practice MCQs, 69 practice FRQs, 0 exam-only items; 161 worked examples in topic sections; 95 diagrams in img/ap-chem; 118 deck cards plus 128 topic self-tests.
 
 | Unit | MCQs | FRQs | Deck cards | Self-tests |
 |---|---|---|---|---|
 | 1 | 59 | 8 | 33 | 17 |
 | 2 | 60 | 8 | 34 | 15 |
 | 3 | 90 | 10 | 51 | 26 |
-| 4 | 0 | 0 | 0 | 15 |
-| 5 | 0 | 0 | 0 | 12 |
-| 6 | 0 | 0 | 0 | 13 |
-| 7 | 0 | 0 | 0 | 9 |
-| 8 | 0 | 0 | 0 | 10 |
-| 9 | 0 | 0 | 0 | 9 |
+| 4 | 52 | 7 | 0 | 15 |
+| 5 | 53 | 7 | 0 | 12 |
+| 6 | 44 | 7 | 0 | 13 |
+| 7 | 54 | 7 | 0 | 9 |
+| 8 | 56 | 8 | 0 | 11 |
+| 9 | 51 | 7 | 0 | 10 |
 
 | Topic | MCQs | FRQs | Examples | Figures | Self-tests | Words | Covered |
 |---|---|---|---|---|---|---|---|
@@ -46,66 +46,66 @@ Totals: 28/91 topics covered; 209 practice MCQs, 26 practice FRQs, 0 exam-only i
 | 3.11 Spectroscopy and the Electromagnetic Spectrum | 5 | 0 | 1 | 2 | 2 | 480 | yes |
 | 3.12 Properties of Photons | 6 | 1 | 2 | 0 | 2 | 634 | yes |
 | 3.13 Beer-Lambert Law | 6 | 1 | 2 | 2 | 2 | 718 | yes |
-| 4.1 Introduction for Reactions | 0 | 0 | 0 | 1 | 2 | 487 | no |
-| 4.2 Net Ionic Equations | 0 | 0 | 3 | 0 | 2 | 839 | no |
-| 4.3 Representations of Reactions | 0 | 0 | 1 | 1 | 1 | 373 | no |
-| 4.4 Physical and Chemical Changes | 0 | 0 | 1 | 0 | 1 | 408 | no |
-| 4.5 Stoichiometry | 0 | 0 | 4 | 2 | 2 | 1140 | no |
-| 4.6 Introduction to Titration | 0 | 0 | 3 | 1 | 2 | 901 | no |
-| 4.7 Types of Chemical Reactions | 0 | 0 | 1 | 0 | 2 | 619 | no |
-| 4.8 Introduction to Acid-Base Reactions | 0 | 0 | 1 | 1 | 1 | 392 | no |
-| 4.9 Oxidation-Reduction (Redox) Reactions | 0 | 0 | 3 | 1 | 2 | 721 | no |
-| 5.1 Reaction Rates | 0 | 0 | 2 | 1 | 1 | 596 | no |
-| 5.2 Introduction to Rate Law | 0 | 0 | 1 | 1 | 1 | 699 | no |
-| 5.3 Concentration Changes Over Time | 0 | 0 | 4 | 2 | 2 | 989 | no |
-| 5.4 Elementary Reactions | 0 | 0 | 0 | 0 | 1 | 225 | no |
-| 5.5 Collision Model | 0 | 0 | 0 | 2 | 1 | 403 | no |
-| 5.6 Reaction Energy Profile | 0 | 0 | 0 | 1 | 1 | 338 | no |
-| 5.7 Introduction to Reaction Mechanisms | 0 | 0 | 1 | 0 | 1 | 333 | no |
-| 5.8 Reaction Mechanism and Rate Law | 0 | 0 | 2 | 0 | 1 | 365 | no |
-| 5.9 Pre-Equilibrium Approximation | 0 | 0 | 1 | 0 | 1 | 280 | no |
-| 5.10 Multistep Reaction Energy Profile | 0 | 0 | 1 | 1 | 1 | 288 | no |
-| 5.11 Catalysis | 0 | 0 | 1 | 1 | 1 | 522 | no |
-| 6.1 Endothermic and Exothermic Processes | 0 | 0 | 1 | 0 | 2 | 480 | no |
-| 6.2 Energy Diagrams | 0 | 0 | 0 | 1 | 1 | 373 | no |
-| 6.3 Heat Transfer and Thermal Equilibrium | 0 | 0 | 1 | 1 | 1 | 519 | no |
-| 6.4 Heat Capacity and Calorimetry | 0 | 0 | 4 | 1 | 2 | 1038 | no |
-| 6.5 Energy of Phase Changes | 0 | 0 | 2 | 1 | 2 | 585 | no |
-| 6.6 Introduction to Enthalpy of Reaction | 0 | 0 | 2 | 0 | 1 | 409 | no |
-| 6.7 Bond Enthalpies | 0 | 0 | 2 | 2 | 1 | 668 | no |
-| 6.8 Enthalpy of Formation | 0 | 0 | 3 | 1 | 1 | 572 | no |
-| 6.9 Hess's Law | 0 | 0 | 2 | 1 | 2 | 705 | no |
-| 7.1 Introduction to Equilibrium | 0 | 0 | 0 | 2 | 1 | 398 | no |
-| 7.2 Direction of Reversible Reactions | 0 | 0 | 1 | 0 | 1 | 323 | no |
-| 7.3 Reaction Quotient and Equilibrium Constant | 0 | 0 | 2 | 1 | 1 | 417 | no |
-| 7.4 Calculating the Equilibrium Constant | 0 | 0 | 3 | 0 | 1 | 315 | no |
-| 7.5 Magnitude of the Equilibrium Constant | 0 | 0 | 0 | 0 | 1 | 167 | no |
-| 7.6 Properties of the Equilibrium Constant | 0 | 0 | 2 | 0 | 0 | 242 | no |
-| 7.7 Calculating Equilibrium Concentrations | 0 | 0 | 2 | 0 | 1 | 396 | no |
-| 7.8 Representations of Equilibrium | 0 | 0 | 0 | 1 | 1 | 213 | no |
-| 7.9 Introduction to Le Châtelier's Principle | 0 | 0 | 1 | 1 | 0 | 531 | no |
-| 7.10 Reaction Quotient and Le Châtelier's Principle | 0 | 0 | 1 | 0 | 1 | 256 | no |
-| 7.11 Introduction to Solubility Equilibria | 0 | 0 | 4 | 1 | 0 | 534 | no |
-| 7.12 Common-Ion Effect | 0 | 0 | 1 | 1 | 1 | 247 | no |
-| 8.1 Introduction to Acids and Bases | 0 | 0 | 1 | 1 | 2 | 512 | no |
-| 8.2 pH and pOH of Strong Acids and Bases | 0 | 0 | 2 | 0 | 1 | 255 | no |
-| 8.3 Weak Acid and Base Equilibria | 0 | 0 | 4 | 1 | 1 | 692 | no |
-| 8.4 Acid-Base Reactions and Buffers | 0 | 0 | 2 | 0 | 1 | 342 | no |
-| 8.5 Acid-Base Titrations | 0 | 0 | 2 | 4 | 1 | 907 | no |
-| 8.6 Molecular Structure of Acids and Bases | 0 | 0 | 0 | 0 | 1 | 384 | no |
-| 8.7 pH and pKa | 0 | 0 | 1 | 1 | 1 | 229 | no |
-| 8.8 Properties of Buffers | 0 | 0 | 0 | 1 | 1 | 308 | no |
-| 8.9 Henderson-Hasselbalch Equation | 0 | 0 | 3 | 0 | 1 | 302 | no |
-| 8.10 Buffer Capacity | 0 | 0 | 1 | 0 | 0 | 274 | no |
-| 8.11 pH and Solubility | 0 | 0 | 1 | 1 | 0 | 206 | no |
-| 9.1 Introduction to Entropy | 0 | 0 | 1 | 1 | 1 | 424 | no |
-| 9.2 Absolute Entropy and Entropy Change | 0 | 0 | 1 | 0 | 0 | 221 | no |
-| 9.3 Gibbs Free Energy and Thermodynamic Favorability | 0 | 0 | 2 | 1 | 1 | 647 | no |
-| 9.4 Thermodynamic and Kinetic Control | 0 | 0 | 0 | 1 | 1 | 290 | no |
-| 9.5 Free Energy and Equilibrium | 0 | 0 | 2 | 1 | 1 | 418 | no |
-| 9.6 Free Energy of Dissolution | 0 | 0 | 1 | 0 | 1 | 279 | no |
-| 9.7 Coupled Reactions | 0 | 0 | 1 | 1 | 1 | 361 | no |
-| 9.8 Galvanic (Voltaic) and Electrolytic Cells | 0 | 0 | 1 | 2 | 1 | 589 | no |
-| 9.9 Cell Potential and Free Energy | 0 | 0 | 2 | 0 | 1 | 328 | no |
-| 9.10 Cell Potential Under Nonstandard Conditions | 0 | 0 | 1 | 1 | 1 | 354 | no |
-| 9.11 Electrolysis and Faraday's Law | 0 | 0 | 2 | 1 | 0 | 454 | no |
+| 4.1 Introduction for Reactions | 6 | 0 | 0 | 1 | 2 | 487 | yes |
+| 4.2 Net Ionic Equations | 7 | 0 | 3 | 0 | 2 | 839 | yes |
+| 4.3 Representations of Reactions | 3 | 1 | 1 | 1 | 1 | 373 | yes |
+| 4.4 Physical and Chemical Changes | 4 | 1 | 1 | 0 | 1 | 408 | yes |
+| 4.5 Stoichiometry | 11 | 2 | 4 | 2 | 2 | 1140 | yes |
+| 4.6 Introduction to Titration | 6 | 1 | 3 | 1 | 2 | 901 | yes |
+| 4.7 Types of Chemical Reactions | 4 | 0 | 1 | 0 | 2 | 619 | yes |
+| 4.8 Introduction to Acid-Base Reactions | 4 | 1 | 1 | 1 | 1 | 392 | yes |
+| 4.9 Oxidation-Reduction (Redox) Reactions | 7 | 1 | 3 | 1 | 2 | 721 | yes |
+| 5.1 Reaction Rates | 6 | 1 | 2 | 1 | 1 | 596 | yes |
+| 5.2 Introduction to Rate Law | 8 | 1 | 1 | 1 | 1 | 699 | yes |
+| 5.3 Concentration Changes Over Time | 8 | 2 | 4 | 2 | 2 | 989 | yes |
+| 5.4 Elementary Reactions | 4 | 0 | 1 | 0 | 1 | 370 | yes |
+| 5.5 Collision Model | 4 | 1 | 0 | 2 | 1 | 403 | yes |
+| 5.6 Reaction Energy Profile | 5 | 0 | 0 | 1 | 1 | 338 | yes |
+| 5.7 Introduction to Reaction Mechanisms | 5 | 0 | 1 | 0 | 1 | 333 | yes |
+| 5.8 Reaction Mechanism and Rate Law | 3 | 1 | 2 | 0 | 1 | 365 | yes |
+| 5.9 Pre-Equilibrium Approximation | 3 | 0 | 1 | 0 | 1 | 280 | yes |
+| 5.10 Multistep Reaction Energy Profile | 3 | 0 | 1 | 1 | 1 | 288 | yes |
+| 5.11 Catalysis | 4 | 1 | 1 | 1 | 1 | 522 | yes |
+| 6.1 Endothermic and Exothermic Processes | 5 | 1 | 1 | 0 | 2 | 480 | yes |
+| 6.2 Energy Diagrams | 4 | 0 | 0 | 1 | 1 | 373 | yes |
+| 6.3 Heat Transfer and Thermal Equilibrium | 4 | 1 | 1 | 1 | 1 | 519 | yes |
+| 6.4 Heat Capacity and Calorimetry | 7 | 1 | 4 | 1 | 2 | 1038 | yes |
+| 6.5 Energy of Phase Changes | 5 | 1 | 2 | 1 | 2 | 585 | yes |
+| 6.6 Introduction to Enthalpy of Reaction | 4 | 0 | 2 | 0 | 1 | 409 | yes |
+| 6.7 Bond Enthalpies | 5 | 1 | 2 | 2 | 1 | 668 | yes |
+| 6.8 Enthalpy of Formation | 5 | 1 | 3 | 1 | 1 | 572 | yes |
+| 6.9 Hess's Law | 5 | 1 | 2 | 1 | 2 | 705 | yes |
+| 7.1 Introduction to Equilibrium | 3 | 0 | 0 | 2 | 1 | 398 | yes |
+| 7.2 Direction of Reversible Reactions | 3 | 0 | 1 | 0 | 1 | 323 | yes |
+| 7.3 Reaction Quotient and Equilibrium Constant | 6 | 0 | 2 | 1 | 1 | 417 | yes |
+| 7.4 Calculating the Equilibrium Constant | 5 | 0 | 3 | 0 | 1 | 315 | yes |
+| 7.5 Magnitude of the Equilibrium Constant | 4 | 0 | 1 | 0 | 1 | 330 | yes |
+| 7.6 Properties of the Equilibrium Constant | 5 | 1 | 2 | 0 | 0 | 287 | yes |
+| 7.7 Calculating Equilibrium Concentrations | 5 | 2 | 2 | 0 | 1 | 396 | yes |
+| 7.8 Representations of Equilibrium | 3 | 1 | 1 | 1 | 1 | 305 | yes |
+| 7.9 Introduction to Le Châtelier's Principle | 7 | 1 | 1 | 1 | 0 | 531 | yes |
+| 7.10 Reaction Quotient and Le Châtelier's Principle | 3 | 1 | 1 | 0 | 1 | 256 | yes |
+| 7.11 Introduction to Solubility Equilibria | 6 | 0 | 4 | 1 | 0 | 534 | yes |
+| 7.12 Common-Ion Effect | 4 | 1 | 1 | 1 | 1 | 307 | yes |
+| 8.1 Introduction to Acids and Bases | 6 | 1 | 1 | 1 | 2 | 512 | yes |
+| 8.2 pH and pOH of Strong Acids and Bases | 6 | 1 | 2 | 0 | 1 | 255 | yes |
+| 8.3 Weak Acid and Base Equilibria | 8 | 1 | 4 | 1 | 1 | 692 | yes |
+| 8.4 Acid-Base Reactions and Buffers | 6 | 0 | 2 | 0 | 1 | 342 | yes |
+| 8.5 Acid-Base Titrations | 7 | 2 | 2 | 4 | 1 | 907 | yes |
+| 8.6 Molecular Structure of Acids and Bases | 5 | 1 | 1 | 0 | 1 | 485 | yes |
+| 8.7 pH and pKa | 4 | 0 | 2 | 1 | 1 | 356 | yes |
+| 8.8 Properties of Buffers | 4 | 0 | 0 | 1 | 1 | 308 | yes |
+| 8.9 Henderson-Hasselbalch Equation | 4 | 1 | 3 | 0 | 1 | 302 | yes |
+| 8.10 Buffer Capacity | 3 | 0 | 1 | 0 | 0 | 274 | yes |
+| 8.11 pH and Solubility | 3 | 1 | 1 | 1 | 1 | 282 | yes |
+| 9.1 Introduction to Entropy | 5 | 0 | 1 | 1 | 1 | 424 | yes |
+| 9.2 Absolute Entropy and Entropy Change | 5 | 0 | 1 | 0 | 1 | 327 | yes |
+| 9.3 Gibbs Free Energy and Thermodynamic Favorability | 7 | 1 | 2 | 1 | 1 | 647 | yes |
+| 9.4 Thermodynamic and Kinetic Control | 3 | 0 | 0 | 1 | 1 | 290 | yes |
+| 9.5 Free Energy and Equilibrium | 5 | 1 | 2 | 1 | 1 | 418 | yes |
+| 9.6 Free Energy of Dissolution | 3 | 1 | 1 | 0 | 1 | 279 | yes |
+| 9.7 Coupled Reactions | 3 | 1 | 1 | 1 | 1 | 361 | yes |
+| 9.8 Galvanic (Voltaic) and Electrolytic Cells | 6 | 0 | 1 | 2 | 1 | 589 | yes |
+| 9.9 Cell Potential and Free Energy | 5 | 1 | 2 | 0 | 1 | 328 | yes |
+| 9.10 Cell Potential Under Nonstandard Conditions | 4 | 1 | 1 | 1 | 1 | 354 | yes |
+| 9.11 Electrolysis and Faraday's Law | 5 | 1 | 2 | 1 | 0 | 454 | yes |

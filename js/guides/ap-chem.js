@@ -2152,6 +2152,15 @@ After n half-lives, the fraction remaining is (½)ⁿ. Radioactive decay is a fi
 
 **Termolecular steps are rare** because three particles must arrive at the same place at the same instant with the right energy and orientation. Steps with four or more particles are not considered.
 
+> [!example] Rate law of an elementary step
+> **Given:** the elementary step 2NO₂(g) → NO₃(g) + NO(g). **Asked:** the rate law, and the effect of tripling [NO₂].
+> - Two NO₂ molecules collide, so the step is bimolecular and second order in NO₂: rate = k[NO₂]².
+> - Tripling [NO₂] multiplies the rate by 3² = 9.
+>
+> **Answer:** rate = k[NO₂]²; the rate increases ninefold. **Check:** the exponent equals the number of NO₂ particles in the collision. ✓
+
+**Exam angle.** Free-response questions often state that a step is elementary and then ask for its rate law; write it from the coefficients and say why ("the step is elementary, so the exponents equal the coefficients"). The reverse inference does not work: a measured rate law that happens to match the overall coefficients is consistent with a one-step mechanism but does not prove one.
+
 > [!warn] Common confusions
 > - **Writing a rate law from an overall equation.** Only allowed if the reaction is stated to be elementary.
 > - **Molecularity versus order.** Molecularity describes a single step and is always a whole number; order is measured for the overall reaction.
@@ -2997,6 +3006,18 @@ $$ K_c = \frac{[\text{C}]^c[\text{D}]^d}{[\text{A}]^a[\text{B}]^b} \qquad K_p = 
 
 **K depends on temperature only.** Changing concentrations, pressures or adding a catalyst does not change K. Changing temperature does (topic 7.9).
 
+> [!example] What a large or small K means in numbers
+> **Given:** A(aq) ⇌ B(aq), started with 1.0 M A (hypothetical values). **Asked:** the fraction converted to B if K = 1.0 × 10⁻⁴, and if K = 1.0 × 10⁴.
+> - At equilibrium [B]/[A] = K, and [A] + [B] = 1.0 M.
+> - K = 1.0 × 10⁻⁴: [B] = 1.0 × 10⁻⁴ M, so about 0.01% of A has reacted.
+> - K = 1.0 × 10⁴: [A] = 1.0 × 10⁻⁴ M, so about 99.99% of A has reacted.
+>
+> **Answer:** 0.01% and 99.99%. **Check:** the two K values are reciprocals, so the two mixtures are mirror images. ✓
+
+> [!warn] Common confusions
+> - **"A large K means a fast reaction."** K is about the final composition; the rate depends on the activation energy.
+> - **"K < 1 means no reaction."** Some product always forms; a small K means little product, not none.
+
 ??? For Ag⁺(aq) + 2NH₃(aq) ⇌ Ag(NH₃)₂⁺(aq), K is about 10⁷. Describe the equilibrium mixture.
 : Almost all of the silver is present as Ag(NH₃)₂⁺; very little free Ag⁺ remains, because K is very large.
 
@@ -3009,6 +3030,8 @@ $$ K_c = \frac{[\text{C}]^c[\text{D}]^d}{[\text{A}]^a[\text{B}]^b} \qquad K_p = 
 | Reverse it | K_new = 1/K |
 | Multiply coefficients by n | K_new = K^n |
 | Add two reactions | K_new = K₁ × K₂ |
+
+**Why the rules work.** Reversing an equation swaps the numerator and denominator of the expression, so K becomes 1/K. Doubling every coefficient doubles every exponent, which squares the whole expression. Adding two equations multiplies their expressions, and any intermediate that appears on both sides cancels.
 
 > [!example] Manipulating K
 > **Given:** N₂(g) + 3H₂(g) ⇌ 2NH₃(g), K = 6.0 × 10⁻² at a certain temperature (hypothetical value). **Asked:** K for (a) 2NH₃ ⇌ N₂ + 3H₂ and (b) ½N₂ + ³⁄₂H₂ ⇌ NH₃.
@@ -3075,6 +3098,13 @@ AP problems are designed so that the quadratic formula is not needed: either the
 !fig ap-chem/eq-particles.svg | With 2 gas molecules on each side of A₂ + B₂ ⇌ 2AB, K can be calculated directly from particle counts. || A box with 4 A₂, 2 B₂ and 8 AB molecules; K = 8² ÷ (4 × 2) = 8. || 440x252 || Original diagram by PolyFive.
 
 **Other representations.** A concentration–time graph that has leveled off; a bar chart of equilibrium amounts; a table of measurements over time. In each case, equilibrium is shown by quantities that have stopped changing, not by equal amounts.
+
+> [!example] When the volume does not cancel
+> **Given:** for A(g) ⇌ 2B(g) in a 1.0 L box at equilibrium, each particle represents 0.10 mol; the box shows 3 A and 6 B. **Asked:** Kc.
+> - [A] = 0.30 M and [B] = 0.60 M.
+> $$ K_c = \frac{(0.60)^2}{0.30} = 1.2
+>
+> **Answer:** 1.2. **Check:** using raw counts (6² ÷ 3 = 12) would be wrong by a factor of 10, because the two sides have different numbers of gas particles, so the scale does not cancel. ✓
 
 ??? A second box for the same reaction contains 3 A₂, 3 B₂ and 6 AB. Is it at equilibrium (K = 8)? If not, which way will it shift?
 : Q = 6² ÷ (3 × 3) = 4, which is less than 8, so it is not at equilibrium; it shifts forward, forming more AB.
@@ -3195,6 +3225,11 @@ $$ \ce{AgCl(s) <=> Ag+(aq) + Cl^-(aq)} \qquad K_{sp} = [\ce{Ag+}][\ce{Cl^-}]
 > $$ s(0.10) = 1.8 \times 10^{-10} \qquad s = 1.8 \times 10^{-9}\ \text{M}
 >
 > **Answer:** 1.8 × 10⁻⁹ M, about 7000 times less than in pure water. **Check:** s ≪ 0.10, so the approximation holds. ✓
+
+> [!warn] Common confusions
+> - **Forgetting the exponent on the common ion.** For CaF₂ in 0.010 M NaF, Ksp = s(0.010)², not s(0.010).
+> - **"The common ion changes Ksp."** Ksp is fixed at a given temperature; the solubility changes because Q changes.
+> - **Using the common-ion concentration before mixing.** If solutions are mixed, use the diluted concentration.
 
 ??? Will Mg(OH)₂ be more or less soluble in a solution of MgCl₂ than in pure water? Why?
 : Less soluble. The Mg²⁺ already present raises Q, so the equilibrium Mg(OH)₂(s) ⇌ Mg²⁺ + 2OH⁻ shifts left.
@@ -3501,6 +3536,13 @@ $$ x \approx \sqrt{K_a C_0}
 > - **"More electronegative X always means a stronger binary acid."** Across a period that trend holds (CH₄ < NH₃ < H₂O < HF), but down a group bond strength dominates.
 > - **"More H atoms means a stronger acid."** Strength depends on how easily a given H⁺ is released, not how many H atoms there are.
 
+> [!example] Ranking acids by structure
+> **Asked:** rank CH₃COOH, ClCH₂COOH and Cl₂CHCOOH from weakest to strongest acid, and justify the ranking.
+> - All three lose the H⁺ from the same –COOH group, so the difference must come from the rest of the molecule.
+> - Each Cl atom is electronegative and pulls electron density toward itself through the bonds, which spreads out the negative charge of the carboxylate ion and stabilizes it.
+>
+> **Answer:** CH₃COOH < ClCH₂COOH < Cl₂CHCOOH. **Check:** more electron-withdrawing atoms near the acidic group means a more stable conjugate base and a stronger acid. ✓
+
 ??? Explain why HClO₄ is a stronger acid than HClO.
 : In ClO₄⁻ the negative charge is delocalized over four O atoms by resonance, making it a very stable (weak) base; the extra O atoms also pull electron density from the O–H bond, so it ionizes completely.
 
@@ -3521,6 +3563,17 @@ Each pH unit away from pKa changes the ratio [A⁻]/[HA] by a factor of 10.
 > $$ \log\frac{[\ce{A^-}]}{[\ce{HA}]} = 6.74 - 4.74 = 2.00 \qquad \frac{[\ce{A^-}]}{[\ce{HA}]} = 100
 >
 > **Answer:** acetate outnumbers acetic acid 100 to 1. **Check:** pH > pKa, so the base form dominates. ✓
+
+> [!example] Fraction in each form
+> **Given:** a weak acid with pKa 5.00 in a solution at pH 6.00. **Asked:** the percentage present as A⁻.
+> - [A⁻]/[HA] = 10^(6.00 − 5.00) = 10, so for every 1 HA there are 10 A⁻.
+> - Fraction as A⁻ = 10 ÷ (10 + 1) = 0.91.
+>
+> **Answer:** about 91% A⁻. **Check:** one pH unit above pKa, the base form should be the large majority. ✓
+
+> [!warn] Common confusions
+> - **Mixing up pH and pKa.** pKa is a fixed property of the acid; pH is a property of the solution it is in.
+> - **"pH = pKa means the solution is neutral."** It means [HA] = [A⁻], at whatever pH that is.
 
 ??? An indicator HIn has pKa 9.0; HIn is colorless and In⁻ is pink. What color is it at pH 7 and at pH 11?
 : Colorless at pH 7 (HIn dominates, pH < pKa); pink at pH 11 (In⁻ dominates).
@@ -3614,6 +3667,13 @@ Because both species are in the same volume, mole ratios can replace concentrati
 > **Asked:** which of CaCO₃, AgBr and CaF₂ become more soluble as pH decreases?
 >
 > **Answer:** CaCO₃ and CaF₂. Carbonate and fluoride are bases that react with H⁺ (forming HCO₃⁻/H₂CO₃ and HF), so their concentrations fall and more solid dissolves. Br⁻ is the conjugate base of a strong acid and does not react with H⁺, so AgBr's solubility is unchanged. ✓
+
+> [!warn] Common confusions
+> - **"Acid dissolves every salt."** Only salts whose anions are bases respond to acid.
+> - **"Acid changes Ksp."** Ksp is unchanged; acid lowers the anion concentration, so Q falls below Ksp.
+
+??? Why does adding NaOH lower the solubility of Mg(OH)₂, while adding HCl raises it?
+: NaOH adds OH⁻, a common ion, raising Q above Ksp; HCl removes OH⁻ as water, lowering Q below Ksp, so more solid dissolves.
 
 ## Choosing a method
 
@@ -3745,10 +3805,15 @@ $$ \Delta S^\circ_{\text{rxn}} = \sum n\,S^\circ(\text{products}) - \sum n\,S^\c
 >
 > **Answer:** −198.1 J/K. **Check:** 4 mol of gas become 2 mol, so ΔS° should be negative. ✓
 
+**Predicting before calculating.** The sign of ΔS° is usually set by the change in moles of gas, because gases have far higher entropies than solids or liquids. If the moles of gas do not change, look at phases (dissolving a solid usually raises entropy) and at the number and complexity of the particles. A quick prediction is the best check on a calculated sign.
+
 > [!warn] Common confusions
 > - **Setting S° of elements to zero.** That rule applies to ΔH°f and ΔG°f, not to S°.
 > - **Forgetting to multiply by coefficients.**
 > - **Mixing J and kJ** when ΔS° is used later with ΔH°.
+
+??? S° values (J/(mol·K)): CaCO₃(s) 92.9, CaO(s) 39.8, CO₂(g) 213.8. Calculate ΔS° for CaCO₃(s) → CaO(s) + CO₂(g), and explain its sign.
+: ΔS° = 39.8 + 213.8 − 92.9 = +160.7 J/K; positive because a gas is produced from a solid.
 
 ## 9.3 Gibbs Free Energy and Thermodynamic Favorability
 
@@ -4099,6 +4164,8 @@ The exam supplies a periodic table and an equations-and-constants sheet; data su
 | pH = pKa + log([A⁻]/[HA]) | 8 | Yes | Henderson–Hasselbalch |
 | ΔG° = ΔH° − TΔS°; ΔG° = −RT ln K; ΔG° = −nFE° | 9 | Yes | Watch J versus kJ |
 | I = q/t | 9 | Yes | F = 96,485 C/mol e⁻ |
+| Nernst equation | 9 | Yes | Exam questions stress the qualitative trend with Q |
+| D = m/V; Coulomb's law proportionality | 1, 2 | Yes | Coulombic force ∝ q₁q₂/r² |
 | M₁V₁ = M₂V₂ (dilution) | 3, 4 | Derive it | Moles of solute are unchanged on dilution |
 | Percent yield; percent error; percent composition | 1, 4 | Derive them | (actual ÷ theoretical) × 100 |
 | E°cell = E°cathode − E°anode | 9 | Derive it | Table gives reduction potentials only |
