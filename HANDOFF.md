@@ -6,7 +6,8 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
-- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1797035260-bd83, AP Chemistry draft (updated by Claude only).
+- Preview (link-shared artifact set by the owner; not a deployment): claude.ai artifact "PolyFive preview", version 1797035260-bd83, AP Chemistry draft (updated by Claude only). Version 1797062118-0ef8 adds the Guppies shop.
+- Guppies shop (2026-12-12): Sparks replaced by the Guppies engine (js/cos-core.js, catalog, themes, render, shop; glue js/cos-polyfive.js; css/cos.css). Engine doc in `S.cos`; Sparks migrate 1:1 once, unused Double Sparks refunded at 400. Shop at #/shop, balance pill in the nav, 8 animated site themes. Accounts: merging `S.cos` across devices still needs `PFCore.reconcile` server-side.
 
 ## 2. Courses and counts
 | Course | Status | Content | Verification |

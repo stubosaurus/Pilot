@@ -2,7 +2,7 @@
 // ================= state =================
 const KEY = 'apexly-state-v1';
 const DEF = { last: {}, name: 'Student', sparks: 0, earned: 0, daily: {}, courses: {}, streak: { days: 0, last: null }, run: 0, bestRun: 0,
-  favs: [], bookmarks: [], miss: [], evs: [], evcol: {}, reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '',
+  favs: [], bookmarks: [], miss: [], evs: [], evcol: {}, reports: {}, tests: [], owned: [], equipped: { theme: '', title: '' }, palette: '', cos: {},
   inv: { freeze: 0, double: 0, hint: 0 }, doubleLeft: 0, ach: {}, guides: {}, frq: 0, perfect: 0, challenge: null, light: true, text: 'md', motion: 'auto', game: true, unlimitedRun: 0, units: {}, gread: {} };
 // Storage consent: 'save' = localStorage, 'none' = memory only, null = not chosen yet (nothing written until chosen).
 const CKEY = 'apexly-consent', ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -59,14 +59,6 @@ function touchStreak() {
   else S.streak.days = 1;
   S.streak.last = t;
 }
-function earn(base, why) {
-  let amt = base;
-  if (S.doubleLeft > 0) { amt *= 2; S.doubleLeft--; }
-  amt = Math.round(amt);
-  S.sparks += amt; S.earned += amt;
-  const d = S.daily[day()] ||= { a: 0, c: 0, s: 0 }; d.s = (d.s || 0) + amt;
-  return amt;
-}
 // record one graded item. frac = 0..1 credit
 function record(q, frac) {
   touchStreak();
@@ -77,14 +69,10 @@ function record(q, frac) {
   d.a++; cs.a++; us.a++; if (ok) { d.c++; cs.c++; us.c++; }
   if (q.type === 'frq') S.frq++;
   else { const i = S.miss.indexOf(q.id); if (i >= 0) S.miss.splice(i, 1); if (!ok) { S.miss.push(q.id); if (S.miss.length > 200) S.miss.shift(); } }
-  let got = 0;
-  if (frac > 0) {
-    const base = q.type === 'frq' ? 6 * q.rubric.reduce((s, r) => s + r[0], 0) * frac : [0, 8, 10, 14][q.d];
-    S.run = ok ? S.run + 1 : 0;
-    got = earn(base + (ok ? Math.min(S.run - 1, 10) * 0.5 : 0));
-  } else S.run = 0;
+  // Guppies are paid by the engine in js/cos-polyfive.js (10 correct, 1 wrong, 5 per FRQ point, upgrades and streak).
+  S.run = ok ? S.run + 1 : 0;
   S.bestRun = Math.max(S.bestRun, S.run);
-  return got;
+  return window.APX?.pay ? window.APX.pay(q, frac) : 0;
 }
 
 // ================= grading =================
@@ -120,9 +108,9 @@ const ACH = [
 ];
 function checkAch() {
   const got = [];
-  for (let more = true; more;) { more = false; for (const [id, , name, , fn, rew] of ACH) if (!S.ach[id] && fn()) { S.ach[id] = day(); S.sparks += rew; S.earned += rew; got.push([name, rew]); more = true; } }
+  for (let more = true; more;) { more = false; for (const [id, , name, , fn, rew] of ACH) if (!S.ach[id] && fn()) { S.ach[id] = day(); window.APX?.onGrant?.('ach-' + id, rew); got.push([name, rew]); more = true; } }
   // One quiet toast per batch, so rewards never stack over the result.
-  if (got.length && S.game) toast(got.length === 1 ? `Achievement: <b>${got[0][0]}</b> · +${got[0][1]} Sparks` : `${got.length} achievements: ${got.map(g => `<b>${g[0]}</b>`).join(', ')} · +${got.reduce((a, g) => a + g[1], 0)} Sparks`);
+  if (got.length && S.game) toast(got.length === 1 ? `Achievement: <b>${got[0][0]}</b> · +${got[0][1]} Guppies` : `${got.length} achievements: ${got.map(g => `<b>${g[0]}</b>`).join(', ')} · +${got.reduce((a, g) => a + g[1], 0)} Guppies`);
 }
 const commit = () => { checkAch(); save(); };
 
@@ -131,7 +119,6 @@ const SHOP = [
   ['ti-grinder', 'Title', 'Steady Learner', 300, { title: 'Steady Learner' }], ['ti-scholar', 'Title', 'Scholar', 800, { title: 'Scholar' }], ['ti-five', 'Title', '5 Club', 1500, { title: '5 Club' }], ['ti-1600', 'Title', '1600 Bound', 1500, { title: '1600 Bound' }],
 ];
 const POWER = [
-  ['double', 'layers', 'Double Sparks', 'Doubles Sparks earned on your next 25 rewards.', 400],
   ['hint', 'target', '50/50 Hint', 'Removes two wrong choices in Unlimited mode.', 60],
 ];
 // Color themes: each palette is a hue and chroma; css/style.css derives every light and dark token from them.
@@ -142,6 +129,7 @@ function applyLook() {
   document.documentElement.dataset.palette = palette();
   document.documentElement.dataset.theme = S.light ? 'light' : 'dark';
   document.documentElement.dataset.text = S.text; document.documentElement.dataset.motion = S.motion;
+  window.APX?.onLook?.();
 }
 
 // ================= chrome =================
@@ -365,7 +353,7 @@ A.finish = () => {
     // Unanswered items score zero but are not attempts: no progress record, no mistake-queue change.
     if (isBlank(T.ans[id])) { T.blank.push(id); S.run = 0; } else got += record(q, p / m);
   }
-  if (T.challenge && S.challenge !== day()) { S.challenge = day(); got += earn(100); }
+  if (T.challenge && S.challenge !== day()) { S.challenge = day(); got += window.APX?.onChallenge ? window.APX.onChallenge() : 0; }
   if (score === max && T.qids.length >= 5) S.perfect++;
   Object.assign(T, { score, max, got, phase: 'done', date: new Date().toISOString(), id: Date.now() });
   S.tests.unshift({ id: T.id, date: T.date, title: T.title, cfg: T.cfg, qids: T.qids, ans: T.ans, rub: T.rub, res: T.res, blank: T.blank, score, max, got });
@@ -391,7 +379,7 @@ function reviewTest(T, head) {
   const n = k => qs.filter(q => st(q) === k).length, F = T.filter || 'all';
   const show = qs.map((q, i) => [q, i]).filter(([q]) => F === 'all' || (F === 'incorrect' ? ['incorrect', 'partial'].includes(st(q)) : F === 'unanswered' ? st(q) === 'unanswered' : S.bookmarks.includes(q.id)));
   const fb = (k, l) => `<button class="btn sm ${F === k ? 'on' : ''}" aria-pressed="${F === k}" ${on('click','revFilter',k)}>${l}</button>`;
-  app.innerHTML = head + `<div class="card score"><div class="ring" data-ring="r${T.id}" data-from="0" data-sync="p${T.id}" data-celebrate="t${T.id}"${pct(T.score, T.max) >= 80 ? ' data-burst' : ''} style="--p:${pct(T.score, T.max)}"><b data-num="p${T.id}" data-from="0">${pct(T.score, T.max)}%</b></div><div><div class="stat"><span data-num="s${T.id}" data-from="0">${T.score}</span> / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${qs.length - blank.size} attempted · ${n('correct')} correct${n('partial') ? ` · ${n('partial')} partly correct` : ''} · ${n('incorrect')} incorrect · ${blank.size} unanswered${blank.size ? ' (scored as zero)' : ''}</div><div class="muted small">${S.game && T.got ? T.got + ' Sparks earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
+  app.innerHTML = head + `<div class="card score"><div class="ring" data-ring="r${T.id}" data-from="0" data-sync="p${T.id}" data-celebrate="t${T.id}"${pct(T.score, T.max) >= 80 ? ' data-burst' : ''} style="--p:${pct(T.score, T.max)}"><b data-num="p${T.id}" data-from="0">${pct(T.score, T.max)}%</b></div><div><div class="stat"><span data-num="s${T.id}" data-from="0">${T.score}</span> / ${T.max} <span class="muted" style="font-size:1rem;font-weight:500">points</span></div><div class="muted small">${qs.length - blank.size} attempted · ${n('correct')} correct${n('partial') ? ` · ${n('partial')} partly correct` : ''} · ${n('incorrect')} incorrect · ${blank.size} unanswered${blank.size ? ' (scored as zero)' : ''}</div><div class="muted small">${S.game && T.got ? T.got + ' Guppies earned · ' : ''}${new Date(T.date).toLocaleString()}</div></div>
   <div class="row wrap"><button class="btn" ${on('click','retake',T.id)}>Retake</button><a class="btn pri" href="${T.back || '#/practice'}">${T.back ? 'Back to course' : 'New test'}</a></div></div>` + breakdown(T, qs) +
     `<div class="row wrap revf" role="group" aria-label="Show questions">${fb('all', `All (${qs.length})`)}${fb('incorrect', `Incorrect (${n('incorrect') + n('partial')})`)}${fb('unanswered', `Unanswered (${blank.size})`)}${fb('bookmarked', `Bookmarked (${qs.filter(q => S.bookmarks.includes(q.id)).length})`)}</div>` +
     (show.length ? '' : '<p class="muted">No questions match this filter.</p>') +
@@ -426,9 +414,9 @@ R.unlimited = args => {
     body = `<textarea id="uin" aria-label="Your response" ${U.rub ? 'disabled' : ''} ${on('input','utext','$v')} placeholder="Write your response…">${esc(U.text)}</textarea>`;
     body += U.rub ? rubricBox(q, U.rub, ['uRub'], U.text) + (U.done ? '' : '<button class="btn pri" style="margin-top:10px" data-click="uFrqDone">Confirm score</button>') : '<button class="btn pri" style="margin-top:10px" data-click="uFrq">Submit response</button>';
   }
-  const res = U.done ? `<div class="exp" role="status" data-appear="r${U.used.length}-${q.id}"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `<span class="delta">+${U.got} Sparks</span>` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
+  const res = U.done ? `<div class="exp" role="status" data-appear="r${U.used.length}-${q.id}"><b class="${U.ok ? 'good' : 'bad'}">${U.ok ? 'Correct' : U.partial ? 'Partial credit' : 'Not quite.'}</b> ${U.got && S.game ? `<span class="delta">+${U.got} Guppies</span>` : ''} ${q.exp ? esc(q.exp) : ''}</div>${guideLink(q)}` : '';
   app.innerHTML = `<div style="max-width:760px;margin:0 auto"><h1>${c.name}</h1><div class="row between wrap"><a class="link small" href="#/practice">Back to practice</a><span class="muted small">${S.keys === false ? '' : 'Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> choose A–D · <kbd>Enter</kbd> next · <kbd>S</kbd> skip · <kbd>B</kbd> bookmark · <kbd>H</kbd> hint · '}<button class="btn sm" aria-pressed="${S.keys !== false}" data-click="keys">Keyboard shortcuts: ${S.keys === false ? 'off' : 'on'}</button></span></div>
-  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0"><span data-num="run">${S.run}</span> correct in a row${S.game && Math.min(S.run, 10) * 0.5 > 0 ? ` · next correct earns ${Math.min(S.run, 10) * 0.5} bonus Sparks` : ''}${S.doubleLeft ? ` · Double Sparks active (${S.doubleLeft} left)` : ''}</p>
+  <div class="card" style="margin-top:14px"><p class="small muted" style="margin-top:0"><span data-num="run">${S.run}</span> correct in a row</p>
   <div class="q" data-appear="q${U.used.length}-${q.id}"><div class="row between"><div><b>Question</b> <span class="muted small">${esc(c.units[q.u])} · ${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></div>${qTools(q)}</div>${qText(q)}${body}${res}</div>
   <div class="row">${q.type === 'mcq' && !U.done && S.game ? `<button class="btn" ${S.inv.hint && !U.hidden.length ? '' : 'disabled'} data-click="uHint">50/50 hint (${S.inv.hint} left)</button>` : ''}
   <button class="btn pri" style="flex:1" data-click="uNext">${U.done ? `Next question ${ic('arrow')}` : 'Skip question'}</button></div></div></div>`;
@@ -491,12 +479,12 @@ R.profile = () => {
   <section class="card" aria-labelledby="st"><h2 id="st">Storage choice</h2><p><b>Current:</b> ${mode}</p>
   <div class="row wrap"><button class="btn ${consent === 'save' ? 'pri' : ''}" aria-pressed="${consent === 'save'}" data-click="consent" data-args='["save"]'>Save on this device</button><button class="btn ${consent === 'none' ? 'pri' : ''}" aria-pressed="${consent === 'none'}" data-click="consent" data-args='["none"]'>Don't save</button></div>
   <p class="small muted">Choosing "Don't save" erases stored progress from this browser; your current session keeps working until you close the tab.</p></section>
-  <section class="card" aria-labelledby="gf"><h2 id="gf">Game features</h2><p class="small muted">Sparks, the shop, achievements and the practice leaderboard. Turning them off hides them; your study progress is kept.</p><button class="btn" aria-pressed="${S.game}" data-click="game">Game features: ${S.game ? 'on' : 'off'}</button></section>
+  <section class="card" aria-labelledby="gf"><h2 id="gf">Game features</h2><p class="small muted">Guppies, the shop, achievements and the practice leaderboard. Turning them off hides them; your study progress is kept.</p><button class="btn" aria-pressed="${S.game}" data-click="game">Game features: ${S.game ? 'on' : 'off'}</button></section>
   <section class="card" aria-labelledby="dn"><h2 id="dn">Display name</h2><label class="f" for="dname">Name shown in the app (use a nickname, not your real full name)</label><input id="dname" maxlength="24" autocomplete="off" value="${esc(S.name)}" ${on('change','rename','$v')}></section>
   <section class="card" aria-labelledby="dm"><h2 id="dm">Manage your data</h2><p class="small muted">Stored: display name, scores and answers, test history, bookmarks, missed questions, question reports, streaks, achievements, and appearance settings.</p><div class="row wrap"><button class="btn" data-click="exportData">Download my data (JSON)</button><label class="btn">Import data<input type="file" accept=".json,application/json" class="sr-only" ${on('change','importData','$f')}></label><button class="btn danger" data-click="reset">Delete all my data</button></div>
   <p class="small muted">See the <a class="link" href="#/legal/privacy">privacy policy</a> and <a class="link" href="#/legal/cookies">storage policy</a>.</p></section>
   <section class="card" aria-labelledby="rp"><h2 id="rp">Your question reports</h2>${Object.keys(S.reports).length ? `<p class="small muted">Saved only in this browser. Copy them to send through the contact details on the <a class="link" href="#/legal/about">About</a> page.</p><ul class="plain replist">${Object.entries(S.reports).map(([id, r]) => `<li><b class="small">${esc(id)}</b> <span class="small muted">${esc((qById(id)?.q || '').slice(0, 80))}</span><p>${esc(r)}</p></li>`).join('')}</ul><div class="row wrap"><button class="btn" data-click="copyReports">Copy reports</button><button class="btn danger" data-click="clearReports">Delete reports</button></div>` : '<p class="small muted">None yet. Use "Report a problem" on any question to flag a mistake.</p>'}</section></div>
-  <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${t.a ? pct(t.c, t.a) + '%' : '–'}</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Sparks earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;
+  <section class="card" aria-labelledby="sx"><h2 id="sx">Stats</h2><table class="t"><tr><td>Questions answered</td><td>${t.a}</td></tr><tr><td>Accuracy</td><td>${t.a ? pct(t.c, t.a) + '%' : '–'}</td></tr><tr><td>Tests taken</td><td>${S.tests.length}</td></tr><tr><td>Best run</td><td>${S.bestRun}</td></tr><tr><td>Total Guppies earned</td><td>${S.earned.toLocaleString()}</td></tr><tr><td>Reported questions</td><td>${Object.keys(S.reports).length}</td></tr></table></section></div>`;
 };
 A.rename = v => { S.name = v.trim().slice(0, 24) || 'Student'; save(); };
 A.copyReports = () => { const t = Object.entries(S.reports).map(([id, r]) => id + ': ' + r).join('\n\n'); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast('Reports copied.'), () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = 'polyfive-reports.txt'; a.click(); }); };
@@ -526,8 +514,8 @@ function render() {
 }
 window.render = render;
 // Shared API for page modules (js/pages/*.js), which register renderers on R and actions on A.
-window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuffle, toast, day, int, addDays, totals, cfgLabel, earn, SHOP, POWER, ACH, get S() { return S; }, get consent() { return consent; },
-  dialog, shape, load, replaceState: o => { S = shape(load(JSON.stringify(o))); persist(); chrome(); }, hasData: () => totals().a > 0 || S.bookmarks.length > 0 || S.tests.length > 0 || S.miss.length > 0 };
+window.APX = { R, A, on, ic, render, save, commit, esc, pct, pool, defCfg, shuffle, toast, day, int, addDays, totals, cfgLabel, SHOP, POWER, ACH, get S() { return S; }, get consent() { return consent; },
+  dialog, shape, load, replaceState: o => { S = shape(load(JSON.stringify(o))); window.APX.onReplace?.(); persist(); chrome(); }, hasData: () => totals().a > 0 || S.bookmarks.length > 0 || S.tests.length > 0 || S.miss.length > 0 };
 app.addEventListener('animationend', () => app.classList.remove('enter'));
 window.addEventListener('hashchange', () => { app.classList.remove('enter'); render(); void app.offsetWidth; app.classList.add('enter'); scrollTo(0, 0); document.querySelector('details.more')?.removeAttribute('open'); app.focus({ preventScroll: true });
   const h = app.querySelector('h1'); document.title = (h ? h.textContent.trim() + ' · ' : '') + BRAND.name; });

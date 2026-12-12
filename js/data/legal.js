@@ -114,9 +114,9 @@ Please do not:
 
 There are no accounts, so there is nothing to sign up for or cancel. Your data lives in your browser. You are responsible for exporting a backup if you want to keep it.
 
-## Sparks and the leaderboard
+## Guppies and the leaderboard
 
-Sparks are virtual points inside {BRAND}. They have no money value. You cannot buy, sell, or redeem them.
+Guppies are virtual points inside {BRAND}. They have no money value. You cannot buy, sell, or redeem them.
 
 The leaderboard compares you only against labeled computer "practice bots" with scripted point totals. There are no other real users.
 
@@ -229,9 +229,9 @@ The host of the site may log technical request data such as IP address, user age
 
 Because you never pay anything, there is nothing to refund.
 
-## Sparks
+## Guppies
 
-Sparks are virtual points inside the app. They have no monetary value. You cannot buy them, sell them, or redeem them for money or prizes. The in-app shop uses Sparks only, never real money.
+Guppies are virtual points inside the app. They have no monetary value. You cannot buy them, sell them, or redeem them for money or prizes. The in-app shop uses Guppies only, never real money.
 
 ## If paid plans ever exist
 
