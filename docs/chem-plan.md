@@ -51,14 +51,30 @@ College Board AP Chemistry CED (Fall 2024), equation sheet (2025), CED clarifica
 - 2026-12-11: framework verified; typesetter js/mathfmt.js built (no dependency; KaTeX not added because the project forbids runtime dependencies and the CSP allows only same-origin scripts).
 - Units 1–3 complete (guide, diagrams, MCQs, FRQs, cards, verify checks): commits 8a3fef9, 9f4a843, 7b0fd6f. Math rows wrap on phones (css/style.css), `\ ` is a non-breaking space (js/mathfmt.js).
 - Owner, 2026-12-11: write the Unit 4–9 guides first (explanations, coverage, worked examples, essential diagrams and tables, misconceptions, unit review). Questions for Units 4–9 follow the guides.
-
-## Deferred (still required; do after the Unit 4–9 guides)
-- Units 4–9 question banks: about 55–65 MCQs per unit (Unit 8 more), 7–10 FRQs, cards, chem-verify checks; add js/data/chem/uN.js to COURSE_META before cards.js.
-- 3–5 full exams from exam-only (`xo`) items, excluded from practice pools; tools/build-chem-exams.js wired into check.js.
-- Review resources in outro.md: equation reference (sheet versus memorize), method selection, lab review, misconceptions, math skills, cumulative review, review tables.
-- User-controlled interactive visuals; blurb with real counts; browser-check, flow-check, independent QA pass, screenshots, final report.
 - 2026-12-11: Unit 6 guide rewritten (9 topics, 14 worked examples, method table, review) with 8 diagrams; lint 0 errors (Unit 6 warnings are intentional parallel lines); 390 px overflow 0.
 - 2026-12-11: Unit 7 guide rewritten (12 topics; 7.13–7.14 later moved to 8.11 and 9.6, 18 worked examples, review) with 8 diagrams; lint 0 errors; 390 px overflow 0.
 - 2026-12-11: Unit 8 guide rewritten (10 topics, 20 worked examples, method table, review) with 8 diagrams (titration curves computed from the charge balance); lint 0 errors; 390 px overflow 0.
 - 2026-12-11: Unit 9 guide rewritten (9.1–9.11, 13 worked examples, 9 diagrams in tools/chem-dia/u9.js); 7.13/7.14 renumbered to 8.11 and 9.6 per CED. All 9 unit guides drafted (~59.9k words). Lint 0 errors; check.js passed; no raw TeX or overflow at 1280/390 on Units 6–9.
 - 2026-12-11: outro.md course review written (equation reference provided vs derived, cross-course method table, math skills, lab review with error analysis, misconceptions, reference tables, 10 mixed self-tests). Guide ~62.4k words; lint 0 errors; check.js passed. Remaining review-resource gap: a longer cumulative review set (planned with the question banks).
+- 2026-12-12: Unit 4–9 banks (ec3a591, 5f091bf, b3f0d59 and 9410de7), guide deepening to 91/91 topics (a86807e), flashcards (7487d09), 3 exams (aeea5ea) and step-throughs for 5 process diagrams (5b9cfeb).
+
+## Status (2026-12-12)
+| Item | Count | Target |
+|---|---|---|
+| Unit guides | 9 + course review, 91/91 topics, ~63.3k words | 9 |
+| Practice MCQs | 519 (U1 59, U2 60, U3 90, U4 52, U5 53, U6 44, U7 54, U8 56, U9 51) | 450–600 |
+| FRQs | 69 (long and short, rubrics and samples) | 63–90 |
+| Full exams | 3 (60 MCQ + 3 long + 4 short each) | 3–5 |
+| Flashcards | 453 (325 deck cards + 128 guide self-tests) | 450–650 |
+| Diagrams | 95 original SVGs; 5 with step-through tours | 100–150 (short by 5) |
+| Worked examples | 161 | 150–250 |
+Verification: check.js, chem-verify (183 numeric key checks, 0 failures), guide-lint (0 errors; 19 warnings reviewed), flow-check, browser-check with axe, and axe (WCAG tags) on chem routes in both themes; no raw TeX or overflow at 1280 and 390 px on all 11 guide pages. An 18-item random sample of keys was read by hand (all correct). These checks are structural and numeric; they do not establish scientific accuracy. Status stays draft until a subject expert reviews it.
+
+## Decisions
+- Exams draw disjoint sets of practice-bank items (the Macro precedent) instead of exam-only `xo` items, so exam questions also appear in practice. The 519 practice MCQs are not inflated by exam items. Revisit if separate exam-only items are wanted.
+
+## Known gaps and next actions
+- Subject-expert review of guides, keys, FRQ rubrics and diagrams (owner; required before removing draft).
+- Diagrams: 95 against the 100–150 target; add a few (for example a PES spectrum per period or more cell diagrams) if wanted.
+- Exam-only items (see Decisions); a longer cumulative review set.
+- axe best-practice rule `landmark-unique` notes duplicate landmarks on some long guide pages (no WCAG violations); not investigated.

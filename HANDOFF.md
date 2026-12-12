@@ -2,7 +2,7 @@
 
 Update at every milestone and before stopping. Keep it short; history goes in PROGRESS.md, backlog in ROADMAP.md.
 
-## 1. State (2026-12-11)
+## 1. State (2026-12-12)
 - Static SPA (vanilla JS, no build, no dependencies). Courses load data on demand via `COURSE_META[id].files` (js/data/courses.js). Guides are markdown in `GUIDES[id]` (js/guides/), built from docs/<id>-drafts with `node tools/build-guide.js <id>`.
 - Branches: integration `claude/determined-pascal-32w6xk` (all work; Claude commits here). Codex: `codex/<task-slug>` branches, merged into integration after checks. `main` is behind (owner approval to update).
 - Last verified commit on integration: see section 5.
@@ -16,7 +16,7 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | AP Psychology | draft (ready for human expert review: AI-assisted line-by-line review of guide, all MCQ keys and FRQs done 2026-12-11) | 5 units, 35 topics, guide 21.9k words, 349 MCQ (94 stimulus/diagram), 10 AAQ + 10 EBQ, 18 diagrams, 115 cards, 4 exams | check.js, psych-status 0 short, browser-check |
 | AP Biology | ready (maintained) | 8 units, 227 questions, 55 figures, exams | check.js |
 | AP Statistics | draft (ready for human expert review: rebuilt for the revised 2026-27 CED; AI-assisted line-by-line review of guide, all MCQ keys and FRQs done 2026-12-11) | 5 units, 55 topics, guide 17.0k words, 221 MCQ (2 sets of 3 per exam), 12 FRQ (3 each of fq1-fq4, 10-point rubrics), 9 diagrams, 86 cards, 2 exams; old 9-unit items retired (ids kept) | check.js, stats-status 0 short, guide-lint 0 errors, near-dupes none >= 0.75, worked numbers script-checked |
-| AP Chemistry | draft (in development; owner 2026-12-11) | 9 unit guides + course review drafted (~62.4k words, 95 diagrams); banks for Units 1–3 only (209 MCQ/numeric, 26 FRQ, 118 cards). Next: Unit 4–9 banks, exams, interactives, QA (docs/chem-plan.md Deferred) | check.js, guide-lint 0 errors, 390 px overflow 0 |
+| AP Chemistry | draft (content complete 2026-12-12; needs subject-expert review) | 9 unit guides + course review (91/91 topics, ~63.3k words, 95 diagrams, 161 worked examples, 5 diagram tours), 519 MCQ, 69 FRQ, 3 exams (from the bank), 453 flashcards | check.js, chem-verify 183/0, guide-lint 0 errors, flow-check, browser-check, axe both themes, 390 px overflow 0 |
 | Others (Phys 1, Calc AB, Lang, World, SAT) | draft, on hold | small early guides and banks | not reviewed |
 
 ## 3. Task board (claim before editing; one owner per row)
@@ -42,18 +42,20 @@ Update at every milestone and before stopping. Keep it short; history goes in PR
 | Guide quality audit (owner 2026-12-10; docs/guide-quality.md). Done: renderer fix, APUSH Units 4 and 6 rewrites, Unit 5 review, fact sweep of Units 1–3 and 7–9, Macro graphs and all numeric items verified, Psych diagrams, disputed claims and ethics. Remaining (lower priority): none: AI-assisted line-by-line reads of APUSH, Macro, Psych and Bio done 2026-12-11; human expert review remains | Claude | in progress | docs/*-drafts/, js/guides/, tools/guide-lint.js, docs/guide-quality.md | integration |
 | AP Statistics rebuild to the Psych/Macro standard (owner, 2026-12-09). CB revised the course for 2026-27: 5 units (1 One-Variable Data and Collecting Data 20-30%; 2 Probability, Random Variables, Distributions 15-25%; 3 Inference: Proportions 15-25%; 4 Inference: Means 10-20%; 5 Regression Analysis 10-20%), per apcentral.collegeboard.org/courses/ap-statistics. Next: topic list from the Course at a Glance PDF, then docs/stats-plan.md | Claude | done (2026-12-10; expert review is the owner's) | docs/stats-plan.md, docs/ap-stats-drafts/, js/data/stats/, js/data/courses.js (ap-stats rows), js/guides/ap-stats.js, img/ap-stats/ | integration |
 | Motion and interaction pass (owner 2026-12-11): js/motion.js, js/boot.js, tours (js/data/fig-steps.js), DESIGN.md Motion | Claude | done 2026-12-11 | js/motion.js, js/boot.js, css/style.css, js/*.js, tools/flow-check.js | integration |
-| AP Chemistry full course (owner 2026-12-11; docs/chem-plan.md): typesetter, 9 unit guides, MCQs, FRQs, cards, diagrams, exams, review resources, QA | Claude | in progress | js/mathfmt.js, docs/chem-plan.md, docs/chem-coverage.md, docs/ap-chem-drafts/, js/data/chem/, js/guides/ap-chem.js, img/ap-chem/, tools/chem-*.js, tools/build-chem-exams.js, js/data/courses.js (ap-chem rows) | integration |
+| AP Chemistry full course (owner 2026-12-11; docs/chem-plan.md): typesetter, 9 unit guides, MCQs, FRQs, cards, diagrams, exams, review resources, QA | Claude | done 2026-12-12 (expert review is the owner's; gaps in docs/chem-plan.md) | js/mathfmt.js, docs/chem-plan.md, docs/chem-coverage.md, docs/ap-chem-drafts/, js/data/chem/, js/guides/ap-chem.js, img/ap-chem/, tools/chem-*.js, tools/build-chem-exams.js, js/data/courses.js (ap-chem rows) | integration |
 | Visual refinement (next weekly cycle; /unslop) | Claude | scheduled | css/, js/pages.js, DESIGN.md | — |
 | AP Bio MCQ distractor balance (was key longest 63%, 47 items > 1.5x; now 21-38% per unit, 0 > 1.5x; enforced in check.js) | Claude | done | js/data/bank-bio*.js, js/data/questions.js | integration |
 | Human expert review (APUSH, Macro) | owner | blocked (needs a person) | — | — |
 | Deploy, Supabase, legal review | owner | blocked (approval) | — | — |
 
 ## 4. Next actionable task
+AP Chemistry is content-complete as a draft (docs/chem-plan.md: status, decisions, gaps). Owner: subject-expert review; optional extra diagrams and exam-only items.
 All five maintained courses (APUSH, Macro, Psych, Bio, Stats) have AI-assisted line-by-line reviews of guide, keys and FRQs (2026-12-11); only human expert review remains. Platform pass started 2026-12-11: APUSH table-stimulus crash fixed (check.js now guards it); home distinguishes full drafts; deep Playwright smoke of all 12 courses clean (script idea: answer and submit every quiz and exam, FRQ sets, cards, unlimited, archive; watch pageerror and "undefined"/"NaN" text). Stats FRQs now 3 per type (12). Astra audit (15 items) done 2026-12-11; since then: unfinished tests resume after reload (storage on), timed exams run per-section clocks, palette contrast covers test states, Garrison quote verified. Next: further usability and educational fixes (keyword-hint relevance; Carnegie and Anti-Imperialist platform quotes need a scan or human check); visual refinement stays reserved for the weekly cycle. Next weekly cycle: Phase 2e visual refinement.
 
 Unblocked backlog is done (2026-12-09): Bio and all older banks explain every choice; older banks have balanced key positions and no key-length give-aways; 15 near-duplicates retired; APUSH/Macro/Psych have no shared explanations; Macro worked FRQs and 13 graph MCQs added. check.js enforces all of these. Columbus excerpt is now a labeled paraphrase. Owner decisions pending: expert review, deployment, which course comes next.
 
 ## 5. Tests (latest run)
+- 2026-12-12 AP Chemistry (commit 5b9cfeb and the docs commit after it): check.js, chem-verify (183 checks, 0 failures), guide-lint ap-chem (0 errors), flow-check, browser-check with axe, axe on chem routes in light and dark: all passed.
 - 2026-12-11 motion pass: check.js, flow-check (69 checks incl. number tween exactness and interruption, reduced motion, scroll progress, dialog focus return, tours, failed and slow loads), browser-check (axe, palette contrast after entrance motion settles, overflow), deep smoke: all passed.
 - 2026-12-11 (commit 7914f85 and later): check.js, flow-check (10 sections), browser-check (axe, 12-palette contrast incl. test states, overflow), deep smoke through all exam sections: all passed.
 - `node tools/check.js`: all passed (2026-12-09).
