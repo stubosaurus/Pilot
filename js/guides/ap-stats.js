@@ -107,6 +107,11 @@ A justified claim cites the numbers: "More students in this sample ride the bus 
 > - Relative frequencies must sum to 1 (or 100%), allowing for rounding. If they sum to more, categories overlap or a count is wrong.
 > - Comparing counts between two groups of different sizes is misleading; compare relative frequencies.
 
+**Comparing two groups.** Suppose a second school's sample of 50 students includes 15 who walk. The first school has more walkers by count (30 versus 15), but the relative frequencies tell the opposite story: 30/200 = 0.15 against 15/50 = 0.30, so the second school's sample has twice the proportion of walkers.
+
+> [!tip] Exam angle
+> When a question says "use the table to justify," quote the relative frequencies (not only counts) with the context and the sample: "In this sample, 42% of students ride the bus." Claims about all students at the school need a random sample, and even then they are estimates (Unit 3).
+
 ??? In a sample of 250 shoppers, 95 paid with cash. What is the relative frequency of cash payment?
 : 95/250 = 0.38, or 38% of the sampled shoppers.
 
@@ -1214,6 +1219,13 @@ Describe an association with four features, in context:
 > [!warn] Common confusions
 > - Direction describes a *tendency*, not a rule: in a positive association some points with larger x still have smaller y.
 > - Choosing which variable is explanatory does not show that it causes the response.
+> - An outlier in a scatterplot need not be extreme in x or in y alone; it is a point far from the overall pattern of the other points.
+> - "Strong" refers to how tightly points follow the form, not to how steep the pattern is: a nearly flat line can show a strong association.
+
+**Worked example.** A scatterplot of daily high temperature (x, °F) and hot-chocolate sales (y, cups) at a café over 40 winter days shows points falling from upper left to lower right, close to a straight line, with one day at 35 °F and very low sales (the café closed early). Description: "There is a strong, negative, linear association between daily high temperature and hot-chocolate sales for these 40 days, with one unusual point at 35 °F where sales were much lower than the pattern predicts."
+
+> [!tip] Exam angle
+> Mention all four features (form, direction, strength, unusual features) and both variables in context. "Positive correlation" alone describes only direction and uses r before it has been justified as appropriate.
 
 ??? For a sample of cars, engine size and fuel economy (miles per gallon) are plotted. What direction would you expect, and which variable is explanatory?
 : Negative: larger engines tend to get fewer miles per gallon. Engine size is the explanatory variable (x).
