@@ -684,6 +684,11 @@ An estimator is **unbiased** if, on average over all possible samples, it neithe
 > - A larger sample reduces **variability**, not **bias**. A biased method (see 1.12) stays biased however large the sample is.
 > - "Unbiased" is about the long-run average of the estimator, not about any one estimate being correct.
 
+**Examples.** The sample maximum is a **biased** estimator of the population maximum: a sample can never exceed the largest population value, and it usually misses it, so on average it underestimates. The sample range likewise underestimates the population range. By contrast, p-hat from a random sample is unbiased, and its variability shrinks as n grows: quadrupling the sample size halves the standard deviation of p-hat (3.2).
+
+> [!tip] Exam angle
+> To choose between estimators from simulated sampling distributions, compare center (bias) first, then spread (variability). Justify with the graph: "Estimator A's distribution is centered at the parameter value, so it is unbiased; it also has less spread than B."
+
 ??? Simulated sampling distributions of two estimators are centered at 50 and 54; the parameter is 50. Which estimator is biased?
 : The one centered at 54: on average it overestimates the parameter.
 
@@ -762,6 +767,16 @@ Hypotheses are always about **parameters** (p, never p-hat), and the direction o
 
 > [!example] Setting up
 > A district says 30% of its students walk to school. A parent group suspects the true proportion is higher. Parameter: p = the proportion of all students in the district who walk to school. H0: p = 0.30; Ha: p > 0.30.
+
+**Choosing the alternative.** The wording of the question sets Ha: "more than" or "increased" gives Ha: p > p0; "less than" or "decreased" gives Ha: p < p0; "different from" or "changed" gives Ha: p ≠ p0. If the parent group only asked whether the proportion had changed from 0.30, the test would be two-sided.
+
+> [!warn] Common confusions
+> - H0 always contains the equality, even when the claim is worded "at least 30%."
+> - Do not set up a test with p-hat in the hypotheses, and do not choose the direction of Ha after seeing which way the data lean.
+> - The test's large counts check uses n·p0 and n(1 − p0); the interval's check (3.3) uses the observed successes and failures.
+
+> [!tip] Exam angle
+> A complete setup names the procedure, defines p in context (population and success), states H0 and Ha with symbols, and checks conditions with the null value. These are the first two of the four scored steps (state, plan, do, conclude; see the start of this unit).
 
 ??? Why does the test's large counts check use p0 rather than p-hat?
 : The test computes probabilities assuming H0 is true, so the null distribution is built with p = p0.
@@ -1052,6 +1067,16 @@ Because sigma is unknown, the standard error uses s: SE = s/sqrt(n). Replacing s
 > [!example] Setting up
 > A health guideline says teens should average at least 7 hours of sleep. Does the evidence show the school's students average less? Parameter: mu = the mean hours of sleep on school nights for all students at the school. H0: mu = 7; Ha: mu < 7.
 
+**Why t, not z.** The test statistic uses s in place of the unknown sigma, so it follows a t-distribution with n − 1 degrees of freedom (4.2), not the standard normal.
+
+> [!warn] Common confusions
+> - H0 always states equality (mu = 7), even when the claim is worded "at least 7 hours." The inequality belongs in Ha, which carries the researcher's suspicion.
+> - The hypothesized value mu0 comes from the claim or standard being tested, never from the sample mean.
+> - For matched pairs, the hypotheses are about mu_diff, one parameter, not about two separate means.
+
+> [!tip] Exam angle
+> State the parameter with its population and variable ("the true mean hours of sleep on school nights for all students at the school"), give both hypotheses with symbols, and name the procedure: one-sample t-test for mu, or paired t-test for mu_diff.
+
 ??? In the typing study, write hypotheses to test whether layout B is faster on average.
 : With differences B − A, H0: mu_diff = 0; Ha: mu_diff > 0, where mu_diff is the true mean difference in typing speed (B − A) for people like these volunteers.
 
@@ -1114,6 +1139,11 @@ The degrees of freedom come from technology; the value falls between the smaller
 > [!warn] Common confusions
 > - Report the order of subtraction; the sign of the interval depends on it.
 > - For random samples, conclusions are about the populations and are not causal; for randomized experiments, a difference can be attributed to the treatments.
+
+**Interval and test agree.** A C% confidence interval for mu1 − mu2 matches a two-sided test at alpha = 1 − C: the 95% interval contains 0, so a two-sided test at alpha = 0.05 would fail to reject H0: mu1 − mu2 = 0. (For two-sample means both procedures use the same unpooled standard error, so they agree exactly.) The interval also gives what the test does not: a range of plausible sizes for the difference.
+
+> [!tip] Exam angle
+> When asked whether an interval supports a claim, quote the interval, say whether the key value (usually 0) is inside it, and then answer in context: "Because 0 is in the interval, a difference of 0 is plausible, so the interval does not give convincing evidence that the mean reading scores differ."
 
 ??? A 95% interval for mu1 − mu2 is (2.3, 7.9). Is it plausible that mu1 = mu2?
 : No: 0 is not in the interval, so the data give convincing evidence that mu1 is greater than mu2, by between 2.3 and 7.9 units.
