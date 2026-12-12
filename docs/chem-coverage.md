@@ -2,19 +2,19 @@
 
 Covered = at least 2 practice MCQs, at least 250 words of guide text, and a worked example or figure. Draft content: not yet reviewed by a subject expert.
 
-Totals: 91/91 topics covered; 519 practice MCQs, 69 practice FRQs, 0 exam-only items; 161 worked examples in topic sections; 95 diagrams in img/ap-chem; 118 deck cards plus 128 topic self-tests.
+Totals: 91/91 topics covered; 519 practice MCQs, 69 practice FRQs, 0 exam-only items; 161 worked examples in topic sections; 95 diagrams in img/ap-chem; 325 deck cards plus 128 topic self-tests.
 
 | Unit | MCQs | FRQs | Deck cards | Self-tests |
 |---|---|---|---|---|
 | 1 | 59 | 8 | 33 | 17 |
 | 2 | 60 | 8 | 34 | 15 |
 | 3 | 90 | 10 | 51 | 26 |
-| 4 | 52 | 7 | 0 | 15 |
-| 5 | 53 | 7 | 0 | 12 |
-| 6 | 44 | 7 | 0 | 13 |
-| 7 | 54 | 7 | 0 | 9 |
-| 8 | 56 | 8 | 0 | 11 |
-| 9 | 51 | 7 | 0 | 10 |
+| 4 | 52 | 7 | 40 | 15 |
+| 5 | 53 | 7 | 32 | 12 |
+| 6 | 44 | 7 | 36 | 13 |
+| 7 | 54 | 7 | 30 | 9 |
+| 8 | 56 | 8 | 35 | 11 |
+| 9 | 51 | 7 | 34 | 10 |
 
 | Topic | MCQs | FRQs | Examples | Figures | Self-tests | Words | Covered |
 |---|---|---|---|---|---|---|---|
