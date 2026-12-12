@@ -806,6 +806,8 @@ A **Type I error** finds convincing evidence for Ha when H0 is actually true (a 
 - a true parameter value farther from the null value;
 - a larger significance level alpha (but this raises the Type I error probability).
 
+!fig ap-stats/errors-power.svg | The walking test from 3.7 (n = 150, alpha = 0.05) if the true proportion were 0.38, an illustrative value. Samples with p-hat above 0.362 reject H0: about 68% of them when p = 0.38 (power), so beta is about 0.32. || Two bell curves for the sample proportion: one centered at 0.30 for the null hypothesis and one centered at 0.38. A vertical cutoff at 0.362 marks the rejection region. The small area under the null curve beyond the cutoff is alpha, the Type I error probability; under the other curve, the area left of the cutoff is beta and the area to the right is power, about 0.68. || 440x290 || Original diagram by PolyFive.
+
 **Weighing consequences.** Choose alpha by the cost of a Type I error and the sample size by the cost of a Type II error. Testing whether a new drug is better: a Type I error approves an ineffective drug (patients exposed to cost and side effects for nothing); a Type II error shelves an effective drug.
 
 > [!warn] Common confusions
@@ -919,6 +921,8 @@ z = (p-hat1 − p-hat2) / sqrt( p-hat_c(1 − p-hat_c)(1/n1 + 1/n2) )
 
 Expected counts, for example 150 × 145/300 = 72.5, are all greater than 5. chi-square = 0.776 + 0.167 + 2.5 + 0.776 + 0.167 + 2.5, about 6.89, with df = (2 − 1)(3 − 1) = 2. p-value about 0.032.
 
+!fig ap-stats/chi-square.svg | The study-place test: the p-value is the area to the right of 6.89 under the chi-square distribution with df = 2, about 0.032. || A right-skewed chi-square curve with 2 degrees of freedom on an axis from 0 to 12. A vertical line marks the statistic 6.89, and the small area to its right is shaded as the p-value, about 0.032. || 440x280 || Original diagram by PolyFive.
+
 **Conclusion:** "Because 0.032 < 0.05, we reject H0. There is convincing evidence that the distribution of preferred study places differs between all students at School A and all students at School B." The largest contributions (2.5 each) come from the café column: School B students prefer cafés more than expected, School A students less.
 
 > [!warn] Common confusions
@@ -956,6 +960,8 @@ x-bar is an unbiased estimator of mu, and its variability shrinks as n grows.
 Because sigma is unknown, the standard error uses s: SE = s/sqrt(n). Replacing sigma with s adds uncertainty, so we use a **t-distribution** with **n − 1 degrees of freedom**. t-distributions are symmetric, centered at 0 and bell-shaped, with heavier tails than the standard normal; as df increases they approach the standard normal.
 
 **One-sample t-interval:** x-bar ± t* · s/sqrt(n), with t* from the t-distribution with df = n − 1 (for 95% and df = 24, t* is about 2.064, larger than z* = 1.96).
+
+!fig ap-stats/t-vs-normal.svg | A t-distribution with 4 degrees of freedom against the standard normal. Its heavier tails put the 95% critical value at t* = 2.776, outside z* = 1.96. || A solid t curve with 4 degrees of freedom and a dashed standard normal curve on an axis from −4 to 4. The t curve is lower at the center and higher in the tails; the 2.5% tails beyond ±2.776 are shaded, with t* = 2.776 marked to the right of z* = 1.96. || 440x280 || Original diagram by PolyFive.
 
 **Conditions:**
 1. **Randomization**: a random sample or a randomized experiment.
@@ -1124,6 +1130,8 @@ Describe an association with four features, in context:
 ## 5.2 Correlation
 
 The **correlation coefficient r** measures the **strength and direction of a linear association**. It is unit-free, always between −1 and 1, and unchanged if the units of either variable change or if x and y are swapped. r = ±1 is a perfect line; r = 0 means no **linear** association. For the running example r is about 0.993.
+
+!fig ap-stats/scatter-forms.svg | Four scatterplots of 30 points with their correlations. The U-shaped pattern is strong but not linear, so its r is near 0. || Four scatterplots in a grid: a strong positive linear pattern with r = 0.97, a weak negative linear pattern with r = −0.35, a strong U-shaped curve with r = −0.01, and a scattered cloud with no association, r = 0.09. || 440x334 || Original diagram by PolyFive.
 
 **Three cautions the exam tests:**
 - A value of r close to ±1 does **not** prove a linear model is appropriate: curved data can have a high r. Check the scatterplot and the residual plot (5.4).

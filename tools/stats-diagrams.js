@@ -95,6 +95,51 @@ const D = {};
     arrow(60, 195, 60, 230) + arrow(80, 195, 160, 230) + arrow(280, 195, 280, 230) + arrow(300, 195, 380, 230) + t(220, 292, 'Compare growth within each block, then combine.', { a: 'middle', size: 11, c: G });
   D['block-design'] = svg('Randomized block design: 40 plots split into sun and shade blocks; fertilizers A and B randomly assigned to 10 plots each within each block', b, 300); }
 
+// 10. t-distribution (df = 4) versus standard normal, with 95% critical values
+{ const X = z => 220 + z * 48, Y = d => 220 - d * 420, tp = x => 0.375 * Math.pow(1 + x * x / 4, -2.5); let b = '';
+  b += area(tp, 2.776, 4.2, X, Y, 220, '#f4c9b5') + area(tp, -4.2, -2.776, X, Y, 220, '#f4c9b5');
+  b += `<path d="${curve(npdf, -4.2, 4.2, X, Y)}" fill="none" stroke="${C1}" stroke-width="2" stroke-dasharray="6 4"/>` + `<path d="${curve(tp, -4.2, 4.2, X, Y)}" fill="none" stroke="${C2}" stroke-width="2.5"/>` + ln(X(-4.3), 220, X(4.3), 220, G, 1.5);
+  [-4, -3, -2, -1, 0, 1, 2, 3, 4].forEach(z => { b += ln(X(z), 220, X(z), 226, G, 1.5) + t(X(z), 240, z, { a: 'middle', size: 11 }); });
+  b += ln(X(1.96), 150, X(1.96), 220, C1, 1.5, true) + t(X(1.96) - 4, 205, 'z* = 1.96', { a: 'end', size: 11, c: C1 }) + ln(X(2.776), 120, X(2.776), 220, C2, 1.5) + t(X(2.776) + 4, 112, 't* = 2.776', { size: 11, c: C2 });
+  b += t(X(-3.9), 60, 'dashed: standard normal', { size: 11, c: C1 }) + t(X(-3.9), 76, 'solid: t, df = 4', { size: 11, c: C2 }) + t(X(-3.9), 92, 'shaded: 2.5% in each tail', { size: 11, c: G });
+  b += t(220, 266, 'Heavier tails push the 95% critical value outward.', { a: 'middle', size: 12, c: G });
+  D['t-vs-normal'] = svg('A t-distribution with 4 degrees of freedom drawn over the standard normal curve; the t curve is lower in the middle with heavier tails, and its 95% critical value 2.776 lies outside z* = 1.96', b, 280); }
+
+// 11. Type I error, Type II error and power for the walking test: H0 p = 0.30, n = 150, alpha = 0.05 (one-sided); illustrative true p = 0.38
+{ const n = 150, p0 = 0.30, p1 = 0.38, s0 = Math.sqrt(p0 * (1 - p0) / n), s1 = Math.sqrt(p1 * (1 - p1) / n), c = p0 + 1.645 * s0;
+  const Phi = z => { const k = 1 / (1 + 0.2316419 * Math.abs(z)), q = npdf(z) * k * (0.31938153 + k * (-0.356563782 + k * (1.781477937 + k * (-1.821255978 + k * 1.330274429)))); return z >= 0 ? 1 - q : q; };
+  const pow = 1 - Phi((c - p1) / s1), X = v => 30 + (v - 0.18) * 1380, Y = d => 200 - d * 13, f0 = v => npdf((v - p0) / s0) / s0, f1 = v => npdf((v - p1) / s1) / s1; let b = '';
+  b += area(f1, 0.24, c, X, Y, 200, '#dbe6f4') + area(f1, c, 0.46, X, Y, 200, '#cfe7d6') + area(f0, c, 0.44, X, Y, 200, '#f4c9b5');
+  b += `<path d="${curve(f0, 0.18, 0.44, X, Y)}" fill="none" stroke="${C1}" stroke-width="2.5"/>` + `<path d="${curve(f1, 0.24, 0.46, X, Y)}" fill="none" stroke="${C3}" stroke-width="2.5"/>` + ln(X(0.18), 200, X(0.46), 200, G, 1.5);
+  [0.20, 0.25, 0.30, 0.35, 0.40, 0.45].forEach(v => { b += ln(X(v), 200, X(v), 206, G, 1.5) + t(X(v), 220, v.toFixed(2), { a: 'middle', size: 11 }); });
+  b += ln(X(c), 40, X(c), 200, C2, 2) + t(X(c), 32, `reject H0 if p-hat > ${c.toFixed(3)}`, { a: 'middle', size: 11, c: C2 });
+  b += t(X(p0) - 22, 72, 'if H0 true (p = 0.30)', { a: 'end', size: 11, c: C1 }) + t(X(p1) + 30, 60, 'if p = 0.38', { size: 11, c: C3 });
+  b += t(X(0.345), 196, 'β', { a: 'middle', size: 13, b: true, c: C1 }) + t(X(0.375), 178, `power ≈ ${pow.toFixed(2)}`, { size: 12, b: true, c: C3 }) + arrow(X(0.40), 238, X(0.372), 204) + t(X(0.40), 252, 'α = 0.05 (Type I error)', { a: 'middle', size: 11, c: C2 });
+  b += t(220, 276, 'Sampling distributions of p-hat for n = 150', { a: 'middle', size: 12, c: G });
+  D['errors-power'] = svg(`Sampling distributions of p-hat under H0 p = 0.30 and under p = 0.38 for n = 150, with the rejection cutoff ${c.toFixed(3)}; alpha 0.05 shaded under the null curve, beta and power about ${pow.toFixed(2)} under the alternative`, b, 290);
+  console.log(`errors-power: cutoff ${c.toFixed(4)}, beta ${(1 - pow).toFixed(3)}, power ${pow.toFixed(3)}`); }
+
+// 12. Chi-square distribution with df = 2 and the p-value beyond 6.89 (study-place example)
+{ const cp = x => 0.5 * Math.exp(-x / 2), X = x => 40 + x * 30, Y = d => 220 - d * 340; let b = area(cp, 6.89, 12, X, Y, 220, '#f4c9b5');
+  b += `<path d="${curve(cp, 0, 12, X, Y)}" fill="none" stroke="${C1}" stroke-width="2.5"/>` + ln(X(0), 220, X(12.2), 220, G, 1.5) + ln(X(0), 220, X(0), 40, G, 1.5);
+  for (let x = 0; x <= 12; x += 2) b += ln(X(x), 220, X(x), 226, G, 1.5) + t(X(x), 240, x, { a: 'middle', size: 11 });
+  b += ln(X(6.89), 120, X(6.89), 220, C2, 2) + t(X(6.89), 112, 'χ² = 6.89', { a: 'middle', size: 11, c: C2 }) + arrow(X(9.6), 160, X(8.1), 212) + t(X(9.6), 152, `p-value ≈ ${Math.exp(-6.89 / 2).toFixed(3)}`, { a: 'middle', size: 11, c: C2 });
+  b += t(X(1.2), 70, 'df = 2: right-skewed, starts at 0', { size: 11, c: C1 }) + t(220, 266, 'Chi-square statistic (area to the right is the p-value)', { a: 'middle', size: 12, c: G });
+  D['chi-square'] = svg('Chi-square distribution with 2 degrees of freedom; the area to the right of 6.89 is shaded as the p-value of about 0.032', b, 280); }
+
+// 13. Scatterplot forms with computed r (deterministic pseudo-random data)
+{ let seed = 17; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, nrm = () => { let s = 0; for (let i = 0; i < 6; i++) s += rnd(); return (s - 3) / 0.707; };
+  const corr = (xs, ys) => { const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n; let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; }); return sxy / Math.sqrt(sxx * syy); };
+  const xs = Array.from({ length: 30 }, (_, i) => i / 29 * 10), sets = [
+    ['Strong positive linear', xs.map(x => 1 + 0.8 * x + 0.6 * nrm())], ['Weak negative linear', xs.map(x => 8 - 0.35 * x + 1.8 * nrm())],
+    ['Strong curved', xs.map(x => 0.32 * (x - 5) ** 2 + 0.5 + 0.35 * nrm())], ['No association', xs.map(() => 4.5 + 1.8 * nrm())]];
+  let b = ''; sets.forEach(([name, ys], k) => { const ox = 30 + (k % 2) * 210, oy = 20 + Math.floor(k / 2) * 148, X = x => ox + 10 + x * 16, Y = y => oy + 110 - Math.max(0, Math.min(10, y)) * 9.5, r = corr(xs, ys);
+    b += rect(ox, oy, 180, 116, '#fff', '#c9d3df') + xs.map((x, i) => `<circle cx="${f(X(x))}" cy="${f(Y(ys[i]))}" r="3" fill="${C1}"/>`).join('');
+    b += t(ox + 90, oy + 132, `${name}, r = ${r.toFixed(2).replace('-', '−')}`, { a: 'middle', size: 11, b: true }); });
+  b += t(220, 322, 'The curved pattern is strong, yet its r is near 0.', { a: 'middle', size: 12, c: C2 });
+  D['scatter-forms'] = svg('Four scatterplots with their correlations: strong positive linear, weak negative linear, a strong U-shaped curve with r near 0, and no association', b, 334);
+  console.log('scatter-forms r:', sets.map(([n, ys]) => `${n} ${corr(xs, ys).toFixed(3)}`).join('; ')); }
+
 fs.mkdirSync(out, { recursive: true });
 for (const [k, v] of Object.entries(D)) fs.writeFileSync(path.join(out, k + '.svg'), v);
 console.log(`${Object.keys(D).length} diagrams written to img/ap-stats/`);
