@@ -129,7 +129,7 @@ for (const C of [{ c: 'ap-macro', p: 'mac', n: 6, pts: { long: 10, short: 5 }, l
 
 for (const [id, m] of Object.entries(COURSE_META || {})) { const w = { one: 1, two: 2, three: 3, four: 4, five: 5 }, x = String(m.blurb || '').match(/\b(\d+|one|two|three|four|five) (?:full-length )?(?:practice )?exams?\b/i), n = (ctx.EXAMS || []).filter(e => e.course === id).length;
   if (x && (w[x[1].toLowerCase()] || +x[1]) !== n) bad(`${id}: blurb says ${x[0]} but exams.js has ${n}`); }
-for (const b of ['apush', 'macro', 'psych', 'stats']) { // exams.js must equal what each builder prints, so a growing bank cannot silently change an exam
+for (const b of ['apush', 'macro', 'psych', 'stats', 'chem']) { // exams.js must equal what each builder prints, so a growing bank cannot silently change an exam
   const out = JSON.parse('[' + execFileSync('node', [path.join(__dirname, `build-${b}-exams.js`)], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }) + ']');
   out.forEach(x => { if (JSON.stringify(x) !== JSON.stringify((ctx.EXAMS || []).find(e => e.id === x.id))) bad(`exam ${x.id}: differs from tools/build-${b}-exams.js output`); });
 }

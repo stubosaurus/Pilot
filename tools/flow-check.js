@@ -153,7 +153,7 @@ let fails = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`)
   // 12. Student journey: continue studying, leaving a test in-app, unlimited reload, bookmarks, Bio section links.
   { const p = await fresh();
     await go(p, '#/'); ok(/How to start/.test(await p.locator('main').innerText()), 'new visitor home explains how to start');
-    ok(await p.locator('.gclist .gcourse').count() === 5 && await p.locator('.gunits a[href="#/guides/ap-bio?u=2"]').count() === 1, 'home lists 5 study guides with direct unit links');
+    ok(await p.locator('.gclist .gcourse').count() === 6 && await p.locator('.gunits a[href="#/guides/ap-bio?u=2"]').count() === 1, 'home lists 6 study guides with direct unit links');
     await go(p, '#/guides/ap-bio?u=2'); await p.waitForTimeout(400); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(1200);
     await go(p, '#/'); const href = await p.getByRole('link', { name: /Continue studying/ }).getAttribute('href');
     ok(/^#\/guides\/ap-bio\?u=2&s=/.test(href), 'Continue studying opens the guide section last in view: ' + href);
